@@ -1,5 +1,4 @@
 import type { CEFRLevel, ScriptMode, SyllabusIndex } from '../types/curriculum';
-import { supabase } from './supabaseClient';
 
 export interface WeakItemRecord {
   itemId: string;
@@ -37,19 +36,6 @@ export interface LevelProgressSummary {
   activeUnits: number;
   completedItems: number;
   totalTrackedItems: number;
-}
-
-interface UserProgressRow {
-  user_id: string;
-  xp: number;
-  streak_days: number;
-  last_practice_date: string | null;
-  script_mode: ScriptMode;
-  last_unit_id: string | null;
-  last_item_index: number;
-  completed_units: Record<string, UnitProgressRecord> | null;
-  completed_items: Record<string, number> | null;
-  weak_items: Record<string, WeakItemRecord> | null;
 }
 
 function getTodayIso(): string {
@@ -184,36 +170,6 @@ export function applyUnitCompletion(
   };
 }
 
-function rowToState(row: UserProgressRow): UserProgressState {
-  return {
-    version: 2,
-    xp: row.xp ?? 0,
-    streakDays: row.streak_days ?? 0,
-    lastPracticeDate: row.last_practice_date ?? null,
-    scriptMode: row.script_mode ?? 'dual',
-    lastUnitId: row.last_unit_id ?? null,
-    lastItemIndex: row.last_item_index ?? 0,
-    completedUnits: row.completed_units ?? {},
-    completedItems: row.completed_items ?? {},
-    weakItems: row.weak_items ?? {},
-  };
-}
-
-function stateToRow(userId: string, state: UserProgressState): UserProgressRow {
-  return {
-    user_id: userId,
-    xp: state.xp,
-    streak_days: state.streakDays,
-    last_practice_date: state.lastPracticeDate,
-    script_mode: state.scriptMode,
-    last_unit_id: state.lastUnitId,
-    last_item_index: state.lastItemIndex,
-    completed_units: state.completedUnits,
-    completed_items: state.completedItems,
-    weak_items: state.weakItems,
-  };
-}
-
 /**
  * Computes graphical per-level completion percentages (A0–C1).
  * Uses granular item-level completion for active units so the progress chart
@@ -275,44 +231,51 @@ export function computeLevelPercentages(
 }
 
 export const storageService = {
-  async loadCloudProgress(userId: string): Promise<UserProgressState> {
-    if (!supabase) return createDefaultState();
-
-    const { data, error } = await supabase
-      .from('user_progress')
-      .select('*')
-      .eq('user_id', userId)
-      .maybeSingle<UserProgressRow>();
-
-    if (error) {
-      console.error('[Slovo] Failed to load cloud progress:', error.message);
+  async loadCloudProgress(): Promise<UserProgressState> {
+    try {
+      const res = await fetch('/api/slovo-progress', {
+        method: 'GET',
+        credentials: 'include',
+      });
+      if (!res.ok) {
+        return createDefaultState();
+      }
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        progress?: UserProgressState;
+      };
+      return data.progress ?? createDefaultState();
+    } catch (err) {
+      console.error('[Slovo] Failed to load cloud progress:', err);
       return createDefaultState();
     }
-
-    if (!data) {
-      const fresh = createDefaultState();
-      await supabase.from('user_progress').upsert(stateToRow(userId, fresh));
-      return fresh;
-    }
-
-    return rowToState(data);
   },
 
   async syncCloudProgress(
-    userId: string,
     state: UserProgressState
   ): Promise<{ ok: boolean; error?: string }> {
-    if (!supabase) return { ok: false, error: 'Supabase not configured' };
-
-    const { error } = await supabase
-      .from('user_progress')
-      .upsert(stateToRow(userId, state), { onConflict: 'user_id' });
-
-    if (error) {
-      console.error('[Slovo] Cloud sync failed:', error.message);
-      return { ok: false, error: error.message };
+    try {
+      const res = await fetch('/api/slovo-progress', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ progress: state }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          error: data.error || `HTTP ${res.status}`,
+        };
+      }
+      return { ok: true };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Network error';
+      console.error('[Slovo] Cloud sync failed:', msg);
+      return { ok: false, error: msg };
     }
-
-    return { ok: true };
   },
 };

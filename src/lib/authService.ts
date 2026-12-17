@@ -1,159 +1,346 @@
-import type { Session, User } from '@supabase/supabase-js';
-import { isSupabaseConfigured, supabase } from './supabaseClient';
+import type { UserProgressState } from './storageService';
+
+export interface SlovoUser {
+  id: string;
+  email: string;
+  displayName: string;
+  createdAt?: string;
+}
+
+export interface AuthSessionSnapshot {
+  authenticated: boolean;
+  user: SlovoUser | null;
+  progress: UserProgressState | null;
+  mailConfigured: boolean;
+  serviceReady: boolean;
+  fromEmail: string;
+}
 
 export interface AuthActionResult {
   ok: boolean;
   message?: string;
   needsEmailVerification?: boolean;
-  user?: User | null;
+  mailNotConfigured?: boolean;
+  email?: string;
+  user?: SlovoUser | null;
+  progress?: UserProgressState | null;
 }
 
-function getRedirectUrl(): string | undefined {
-  if (typeof window === 'undefined') return undefined;
-  return `${window.location.origin}/`;
+type AuthListener = (snapshot: AuthSessionSnapshot) => void;
+const listeners = new Set<AuthListener>();
+
+let latestSnapshot: AuthSessionSnapshot = {
+  authenticated: false,
+  user: null,
+  progress: null,
+  mailConfigured: true,
+  serviceReady: true,
+  fromEmail: 'alert@sarojparajuli.com.np',
+};
+
+function notifyListeners(snapshot: AuthSessionSnapshot): void {
+  latestSnapshot = snapshot;
+  for (const listener of listeners) {
+    listener(snapshot);
+  }
 }
 
-function notConfiguredError(): AuthActionResult {
-  return {
-    ok: false,
-    message:
-      'Supabase is not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file (or continue as Guest).',
-  };
+async function requestAuthJson(
+  method: 'GET' | 'POST',
+  body?: Record<string, unknown>
+): Promise<{ status: number; data: Record<string, unknown> }> {
+  const res = await fetch('/api/slovo-auth', {
+    method,
+    credentials: 'include',
+    headers:
+      method === 'POST' ? { 'Content-Type': 'application/json' } : undefined,
+    body: method === 'POST' ? JSON.stringify(body ?? {}) : undefined,
+  });
+  const data = (await res.json().catch(() => ({}))) as Record<
+    string,
+    unknown
+  >;
+  return { status: res.status, data };
 }
 
 export const authService = {
-  isConfigured(): boolean {
-    return isSupabaseConfigured;
+  getLatestSnapshot(): AuthSessionSnapshot {
+    return latestSnapshot;
   },
 
-  async getSession(): Promise<Session | null> {
-    if (!supabase) return null;
-    const { data } = await supabase.auth.getSession();
-    return data.session ?? null;
-  },
-
-  onAuthStateChange(callback: (session: Session | null) => void): () => void {
-    if (!supabase) return () => {};
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      callback(session);
-    });
-    return () => subscription.unsubscribe();
-  },
-
-  async signUp(email: string, password: string): Promise<AuthActionResult> {
-    if (!supabase) return notConfiguredError();
-
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        emailRedirectTo: getRedirectUrl(),
-      },
-    });
-
-    if (error) {
-      return { ok: false, message: error.message };
+  async getSession(): Promise<AuthSessionSnapshot> {
+    try {
+      const { data } = await requestAuthJson('GET');
+      const snapshot: AuthSessionSnapshot = {
+        authenticated: Boolean(data.authenticated && data.user),
+        user: (data.user as SlovoUser | null) ?? null,
+        progress: (data.progress as UserProgressState | null) ?? null,
+        mailConfigured:
+          typeof data.mailConfigured === 'boolean' ? data.mailConfigured : true,
+        serviceReady:
+          typeof data.serviceReady === 'boolean' ? data.serviceReady : true,
+        fromEmail:
+          typeof data.fromEmail === 'string' && data.fromEmail
+            ? data.fromEmail
+            : 'alert@sarojparajuli.com.np',
+      };
+      latestSnapshot = snapshot;
+      return snapshot;
+    } catch {
+      const fallback: AuthSessionSnapshot = {
+        ...latestSnapshot,
+        authenticated: false,
+        user: null,
+        progress: null,
+        serviceReady: false,
+      };
+      latestSnapshot = fallback;
+      return fallback;
     }
+  },
 
-    // Supabase returns an empty identities array when email already exists
-    if (data.user && data.user.identities && data.user.identities.length === 0) {
+  onAuthStateChange(callback: AuthListener): () => void {
+    listeners.add(callback);
+    return () => {
+      listeners.delete(callback);
+    };
+  },
+
+  async signUp(
+    displayName: string,
+    email: string,
+    password: string
+  ): Promise<AuthActionResult> {
+    try {
+      const { status, data } = await requestAuthJson('POST', {
+        action: 'signup',
+        displayName: displayName.trim(),
+        email: email.trim(),
+        password,
+      });
+
+      if (status >= 400 || !data.success) {
+        return {
+          ok: false,
+          mailNotConfigured: data.code === 'MAILER_NOT_CONFIGURED',
+          message:
+            (data.error as string) || 'Sign up failed. Please try again.',
+        };
+      }
+
+      return {
+        ok: true,
+        needsEmailVerification: Boolean(data.needsVerification),
+        email: (data.email as string) || email.trim(),
+        message:
+          (data.message as string) ||
+          '6-digit verification code sent! Check your inbox.',
+      };
+    } catch {
       return {
         ok: false,
-        message: 'An account with this email already exists. Please log in instead.',
+        message: 'Network error while contacting Slovo auth service.',
       };
     }
-
-    const needsVerification = !data.session;
-    return {
-      ok: true,
-      needsEmailVerification: needsVerification,
-      user: data.user ?? null,
-      message: needsVerification
-        ? 'Verification email sent! Check your inbox to activate your account.'
-        : 'Account created and signed in.',
-    };
   },
 
   async signIn(email: string, password: string): Promise<AuthActionResult> {
-    if (!supabase) return notConfiguredError();
+    try {
+      const { status, data } = await requestAuthJson('POST', {
+        action: 'login',
+        email: email.trim(),
+        password,
+      });
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
+      if (status >= 400 || !data.authenticated) {
+        return {
+          ok: false,
+          needsEmailVerification: Boolean(data.needsVerification),
+          email: (data.email as string) || email.trim(),
+          message: (data.error as string) || 'Invalid email or password.',
+        };
+      }
 
-    if (error) {
-      const msg = error.message.toLowerCase().includes('email not confirmed')
-        ? 'Please verify your email first. Check your inbox or click Resend below.'
-        : error.message;
-      return { ok: false, message: msg };
+      const user = (data.user as SlovoUser) ?? null;
+      const progress = (data.progress as UserProgressState | null) ?? null;
+      notifyListeners({
+        ...latestSnapshot,
+        authenticated: true,
+        user,
+        progress,
+      });
+
+      return { ok: true, user, progress };
+    } catch {
+      return {
+        ok: false,
+        message: 'Network error while signing in.',
+      };
     }
-
-    return { ok: true, user: data.user ?? null };
   },
 
   async verifyOtp(email: string, token: string): Promise<AuthActionResult> {
-    if (!supabase) return notConfiguredError();
+    try {
+      const { status, data } = await requestAuthJson('POST', {
+        action: 'verify',
+        email: email.trim(),
+        code: token.trim(),
+      });
 
-    const { data, error } = await supabase.auth.verifyOtp({
-      email: email.trim(),
-      token: token.trim(),
-      type: 'signup',
-    });
+      if (status >= 400 || !data.authenticated) {
+        return {
+          ok: false,
+          message:
+            (data.error as string) || 'Invalid or expired verification code.',
+        };
+      }
 
-    if (error) {
-      return { ok: false, message: error.message };
+      const user = (data.user as SlovoUser) ?? null;
+      const progress = (data.progress as UserProgressState | null) ?? null;
+      notifyListeners({
+        ...latestSnapshot,
+        authenticated: true,
+        user,
+        progress,
+      });
+
+      return {
+        ok: true,
+        user,
+        progress,
+        message:
+          (data.message as string) ||
+          'Email verified! Loading your synced progress...',
+      };
+    } catch {
+      return {
+        ok: false,
+        message: 'Network error while verifying code.',
+      };
     }
-
-    return {
-      ok: true,
-      user: data.user ?? null,
-      message: 'Email verified! Loading your synced progress...',
-    };
   },
 
-  async resendVerification(email: string): Promise<AuthActionResult> {
-    if (!supabase) return notConfiguredError();
+  async resendVerification(
+    email: string,
+    purpose: 'signup' | 'reset' = 'signup'
+  ): Promise<AuthActionResult> {
+    try {
+      const { status, data } = await requestAuthJson('POST', {
+        action: 'resend',
+        email: email.trim(),
+        purpose,
+      });
 
-    const { error } = await supabase.auth.resend({
-      type: 'signup',
-      email: email.trim(),
-      options: {
-        emailRedirectTo: getRedirectUrl(),
-      },
-    });
+      if (status >= 400 || !data.success) {
+        return {
+          ok: false,
+          mailNotConfigured: data.code === 'MAILER_NOT_CONFIGURED',
+          message:
+            (data.error as string) || 'Could not resend verification code.',
+        };
+      }
 
-    if (error) {
-      return { ok: false, message: error.message };
+      return {
+        ok: true,
+        message:
+          (data.message as string) ||
+          'A new 6-digit verification code has been sent.',
+      };
+    } catch {
+      return {
+        ok: false,
+        message: 'Network error while resending verification code.',
+      };
     }
-
-    return {
-      ok: true,
-      message: 'Verification email resent. Please check your inbox and spam folder.',
-    };
   },
 
-  async resetPassword(email: string): Promise<AuthActionResult> {
-    if (!supabase) return notConfiguredError();
+  async requestPasswordReset(email: string): Promise<AuthActionResult> {
+    try {
+      const { status, data } = await requestAuthJson('POST', {
+        action: 'request_reset',
+        email: email.trim(),
+      });
 
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: getRedirectUrl(),
-    });
+      if (status >= 400 || !data.success) {
+        return {
+          ok: false,
+          mailNotConfigured: data.code === 'MAILER_NOT_CONFIGURED',
+          message:
+            (data.error as string) || 'Could not send password reset code.',
+        };
+      }
 
-    if (error) {
-      return { ok: false, message: error.message };
+      return {
+        ok: true,
+        message:
+          (data.message as string) ||
+          'If a verified account exists, a 6-digit reset code has been sent.',
+      };
+    } catch {
+      return {
+        ok: false,
+        message: 'Network error while requesting password reset.',
+      };
     }
+  },
 
-    return {
-      ok: true,
-      message: 'Password reset link sent. Check your inbox.',
-    };
+  async resetPassword(
+    email: string,
+    code: string,
+    newPassword: string
+  ): Promise<AuthActionResult> {
+    try {
+      const { status, data } = await requestAuthJson('POST', {
+        action: 'reset_password',
+        email: email.trim(),
+        code: code.trim(),
+        newPassword,
+      });
+
+      if (status >= 400 || !data.authenticated) {
+        return {
+          ok: false,
+          message:
+            (data.error as string) || 'Could not reset password. Check code.',
+        };
+      }
+
+      const user = (data.user as SlovoUser) ?? null;
+      const progress = (data.progress as UserProgressState | null) ?? null;
+      notifyListeners({
+        ...latestSnapshot,
+        authenticated: true,
+        user,
+        progress,
+      });
+
+      return {
+        ok: true,
+        user,
+        progress,
+        message:
+          (data.message as string) ||
+          'Password updated! You are now signed in.',
+      };
+    } catch {
+      return {
+        ok: false,
+        message: 'Network error while resetting password.',
+      };
+    }
   },
 
   async signOut(): Promise<void> {
-    if (!supabase) return;
-    await supabase.auth.signOut();
+    try {
+      await requestAuthJson('POST', { action: 'logout' });
+    } catch {
+      // Clear client state even if request fails
+    }
+    notifyListeners({
+      ...latestSnapshot,
+      authenticated: false,
+      user: null,
+      progress: null,
+    });
   },
 };

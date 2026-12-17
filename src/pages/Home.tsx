@@ -11,6 +11,7 @@ interface HomeProps {
   syllabus: SyllabusIndex;
   progress: UserProgressState;
   userEmail: string | null;
+  userDisplayName?: string | null;
   isGuest: boolean;
   syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
   onSelectUnit: (unitId: string, resumeFromItemIndex?: number) => void;
@@ -22,6 +23,7 @@ export function Home({
   syllabus,
   progress,
   userEmail,
+  userDisplayName,
   isGuest,
   syncStatus,
   onSelectUnit,
@@ -85,7 +87,7 @@ export function Home({
               {resumeUnit.title}
             </h2>
             <p className="text-xs text-[#8A8A8A]">
-              Synced for {userEmail} — pick up right where you left off.
+              Synced for {userDisplayName || userEmail} — pick up right where you left off.
             </p>
           </div>
 

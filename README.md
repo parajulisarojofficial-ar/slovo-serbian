@@ -29,30 +29,26 @@ npm run preview  # Preview production build locally
 
 ---
 
-## 2. Supabase Database & Zoho Mail SMTP Setup (`alert@sarojparajuli.com.np`)
+## 2. Hardened Auth, Supabase & Zoho Mail REST API Setup (`alert@sarojparajuli.com.np`)
 
-### A. Create Supabase Table & Row-Level Security
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor → New Query**, paste the full contents of `supabase/schema.sql`, and click **Run**.
-   - Creates `public.user_progress` with `user_id`, `xp`, `streak_days`, `last_practice_date`, `script_mode`, `last_unit_id`, `last_item_index`, `completed_units`, `completed_items`, and `weak_items`.
-   - Enables strict Row-Level Security (`auth.uid() = user_id`).
-3. Copy **Project URL** and **anon public key** from **Project Settings → API** into `.env` (locally) and **Vercel → Project Settings → Environment Variables** (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_AUTH_SENDER_EMAIL=alert@sarojparajuli.com.np`).
+Slovo uses the same hardened serverless architecture as Super Typist (`/api/slovo-auth`, `/api/slovo-progress`, `scrypt` password hashing, 6-digit HMAC OTP codes, `HttpOnly` `SameSite=Lax; Secure` `slovo_session` cookies, Postgres rate-limit RPC, and **Zoho Mail OAuth 2.0 REST API** — compatible with Zoho Mail Forever Free with zero paid SMTP required).
 
-### B. Configure Zoho Mail Custom SMTP in Supabase Auth
-> **Note on shared `sarojparajuli-site` Supabase project:** The main site's typing practice app (`/api/typing-auth`) uses a custom serverless Zoho Mail REST API mailer and custom `typing_*` tables, whereas Slovo uses native **Supabase Auth (`auth.users`)** directly from the client. Configure Custom SMTP in Supabase Dashboard so Supabase Auth sends Slovo's verification and reset emails from `alert@sarojparajuli.com.np`.
+### A. Create Supabase Tables & Strict RLS Lockdown
+1. Open **SQL Editor → New Query** in Supabase, paste the full contents of `supabase/schema.sql`, and click **Run**.
+   - Creates `public.slovo_users`, `public.slovo_verification_codes`, `public.slovo_sessions`, `public.slovo_progress`, `public.slovo_rate_limits`, and `public.slovo_check_rate_limit`.
+   - Revokes all `PUBLIC`/`anon`/`authenticated` privileges so only Vercel Serverless Functions using `SUPABASE_SERVICE_ROLE_KEY` can read/write.
 
-1. In **Zoho Mail** (for `alert@sarojparajuli.com.np`), enable 2FA if not already enabled and generate an **App-Specific Password** under **Zoho Accounts → Security → App Passwords**.
-2. In **Supabase Dashboard → Authentication → SMTP Settings**, enable **Custom SMTP** and fill in:
-   - **Sender email:** `alert@sarojparajuli.com.np`
-   - **Sender name:** `Slovo Serbian`
-   - **Host:** `smtppro.zoho.com` (for Zoho custom domain accounts; use `smtp.zoho.com` if on standard Zoho Mail, or `.eu`/`.in` if your Zoho account is hosted in another region)
-   - **Port:** `465` (SSL) or `587` (STARTTLS)
-   - **Username:** `alert@sarojparajuli.com.np`
-   - **Password:** Your Zoho App-Specific Password
-3. In **Supabase Dashboard → Authentication → URL Configuration**:
-   - **Site URL:** Keep your existing main **Site URL** (`https://sarojparajuli.com.np`) unchanged on the shared Supabase project.
-   - **Redirect URLs:** **Append** `https://serbian.sarojparajuli.com.np/**` and `http://localhost:5173/**` to the existing Redirect URLs list (never replace or delete existing `sarojparajuli.com.np` entries).
-4. *(Optional OTP support)* In **Authentication → Email Templates → Confirm signup**, include `{{ .Token }}` alongside `{{ .ConfirmationURL }}` if you want learners to be able to verify by either clicking the link or typing the 6-digit code in the app modal.
+### B. Configure Vercel Environment Variables
+In **Vercel → `slovo-serbian` → Settings → Environment Variables**, configure:
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` (Sensitive)
+- `SLOVO_SESSION_SECRET` (Sensitive, 64-char random hex)
+- `ZOHO_CLIENT_ID` (Sensitive)
+- `ZOHO_CLIENT_SECRET` (Sensitive)
+- `ZOHO_REFRESH_TOKEN` (Sensitive)
+- `ZOHO_REGION` (`com` or your Zoho region)
+- `ZOHO_FROM_EMAIL` (`alert@sarojparajuli.com.np`)
+- `VITE_AUTH_SENDER_EMAIL` (`alert@sarojparajuli.com.np`)
 
 ---
 

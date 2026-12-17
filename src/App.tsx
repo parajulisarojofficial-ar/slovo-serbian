@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Session } from '@supabase/supabase-js';
 import type { ScriptMode } from './types/curriculum';
 import { syllabusIndex } from './data/curriculumLoader';
-import { authService } from './lib/authService';
+import {
+  authService,
+  type AuthSessionSnapshot,
+  type SlovoUser,
+} from './lib/authService';
 import {
   applyCheckpoint,
   applyDrillPass,
@@ -20,7 +23,10 @@ import { Home } from './pages/Home';
 import { LessonRunner } from './pages/LessonRunner';
 
 export function App() {
-  const [session, setSession] = useState<Session | null>(null);
+  const [user, setUser] = useState<SlovoUser | null>(null);
+  const [mailConfigured, setMailConfigured] = useState(true);
+  const [serviceReady, setServiceReady] = useState(true);
+  const [fromEmail, setFromEmail] = useState('alert@sarojparajuli.com.np');
   const [authReady, setAuthReady] = useState(false);
   const [isGuest, setIsGuest] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -41,20 +47,28 @@ export function App() {
   } | null>(null);
   const [keyboardModalOpen, setKeyboardModalOpen] = useState(false);
 
-  const userId = session?.user?.id ?? null;
-  const userEmail = session?.user?.email ?? null;
+  const userId = user?.id ?? null;
+  const userEmail = user?.email ?? null;
+  const userDisplayName = user?.displayName ?? null;
 
-  const loadForSession = useCallback(async (nextSession: Session | null) => {
-    setSession(nextSession);
-    if (nextSession?.user?.id) {
+  const loadForSnapshot = useCallback(async (snapshot: AuthSessionSnapshot) => {
+    setUser(snapshot.user);
+    setMailConfigured(snapshot.mailConfigured);
+    setServiceReady(snapshot.serviceReady);
+    setFromEmail(snapshot.fromEmail);
+
+    if (snapshot.authenticated && snapshot.user) {
       setIsGuest(false);
       setAuthModalOpen(false);
-      setSyncStatus('syncing');
-      const cloudState = await storageService.loadCloudProgress(
-        nextSession.user.id
-      );
-      setProgress(cloudState);
-      setSyncStatus('synced');
+      if (snapshot.progress) {
+        setProgress(snapshot.progress);
+        setSyncStatus('synced');
+      } else {
+        setSyncStatus('syncing');
+        const cloudState = await storageService.loadCloudProgress();
+        setProgress(cloudState);
+        setSyncStatus('synced');
+      }
     } else {
       setProgress(createDefaultState());
       setSyncStatus('idle');
@@ -66,24 +80,23 @@ export function App() {
     let mounted = true;
     authService.getSession().then((initial) => {
       if (!mounted) return;
-      loadForSession(initial).then(() => {
-        if (mounted && !initial) {
-          // Prompt learner to log in or sign up before starting (with Guest option)
+      loadForSnapshot(initial).then(() => {
+        if (mounted && !initial.authenticated) {
           setAuthModalOpen(true);
         }
       });
     });
 
-    const unsubscribe = authService.onAuthStateChange((nextSession) => {
+    const unsubscribe = authService.onAuthStateChange((nextSnapshot) => {
       if (!mounted) return;
-      loadForSession(nextSession);
+      loadForSnapshot(nextSnapshot);
     });
 
     return () => {
       mounted = false;
       unsubscribe();
     };
-  }, [loadForSession]);
+  }, [loadForSnapshot]);
 
   const updateProgress = useCallback(
     (updater: (prev: UserProgressState) => UserProgressState) => {
@@ -91,7 +104,7 @@ export function App() {
         const next = updater(prev);
         if (userId) {
           setSyncStatus('syncing');
-          storageService.syncCloudProgress(userId, next).then((res) => {
+          storageService.syncCloudProgress(next).then((res) => {
             setSyncStatus(res.ok ? 'synced' : 'error');
           });
         }
@@ -212,6 +225,7 @@ export function App() {
           syllabus={syllabusIndex}
           progress={progress}
           userEmail={userEmail}
+          userDisplayName={userDisplayName}
           isGuest={isGuest}
           syncStatus={syncStatus}
           onSelectUnit={handleSelectUnit}
@@ -223,6 +237,9 @@ export function App() {
       <AuthModal
         isOpen={authModalOpen}
         canDismiss={Boolean(userEmail || isGuest)}
+        mailConfigured={mailConfigured}
+        serviceReady={serviceReady}
+        fromEmail={fromEmail}
         onClose={() => setAuthModalOpen(false)}
         onContinueAsGuest={handleContinueAsGuest}
         onAuthSuccess={handleAuthSuccess}

@@ -5,6 +5,9 @@ import { AUTH_SENDER_EMAIL } from '../lib/supabaseClient';
 interface AuthModalProps {
   isOpen: boolean;
   canDismiss: boolean;
+  mailConfigured?: boolean;
+  serviceReady?: boolean;
+  fromEmail?: string;
   onClose: () => void;
   onContinueAsGuest: () => void;
   onAuthSuccess: () => void;
@@ -15,27 +18,40 @@ type AuthTab = 'login' | 'signup' | 'reset';
 export function AuthModal({
   isOpen,
   canDismiss,
+  mailConfigured = true,
+  serviceReady = true,
+  fromEmail = AUTH_SENDER_EMAIL,
   onClose,
   onContinueAsGuest,
   onAuthSuccess,
 }: AuthModalProps) {
   const [tab, setTab] = useState<AuthTab>('login');
+  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [awaitingVerification, setAwaitingVerification] = useState(false);
+  const [awaitingResetOtp, setAwaitingResetOtp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const isConfigured = authService.isConfigured();
-
   const resetMessages = () => {
     setErrorMsg(null);
     setInfoMsg(null);
+  };
+
+  const validateStrongPassword = (pw: string): string | null => {
+    if (pw.length < 8) {
+      return 'Password must be at least 8 characters long.';
+    }
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) {
+      return 'Password must include at least one letter and one number.';
+    }
+    return null;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -48,30 +64,69 @@ export function AuthModal({
     }
 
     if (tab === 'reset') {
+      if (!awaitingResetOtp) {
+        setLoading(true);
+        const res = await authService.requestPasswordReset(email);
+        setLoading(false);
+        if (!res.ok) {
+          setErrorMsg(res.message ?? 'Could not send password reset code.');
+        } else {
+          setAwaitingResetOtp(true);
+          setOtpCode('');
+          setPassword('');
+          setConfirmPassword('');
+          setInfoMsg(
+            res.message ??
+              `If a verified account matches ${email.trim()}, a 6-digit code was sent from ${fromEmail}.`
+          );
+        }
+        return;
+      }
+
+      const cleanCode = otpCode.replace(/\s+/g, '');
+      if (!/^\d{6}$/.test(cleanCode)) {
+        setErrorMsg('Please enter the 6-digit reset code from your email.');
+        return;
+      }
+      const pwErr = validateStrongPassword(password);
+      if (pwErr) {
+        setErrorMsg(pwErr);
+        return;
+      }
+      if (password !== confirmPassword) {
+        setErrorMsg('Passwords do not match.');
+        return;
+      }
+
       setLoading(true);
-      const res = await authService.resetPassword(email);
+      const res = await authService.resetPassword(email, cleanCode, password);
       setLoading(false);
       if (!res.ok) {
-        setErrorMsg(res.message ?? 'Could not send reset email.');
-      } else {
-        setInfoMsg(res.message ?? 'Password reset link sent.');
+        setErrorMsg(res.message ?? 'Could not reset password.');
+        return;
       }
+      setAwaitingResetOtp(false);
+      onAuthSuccess();
       return;
     }
 
-    if (password.length < 6) {
-      setErrorMsg('Password must be at least 6 characters.');
-      return;
-    }
-
-    if (tab === 'signup' && password !== confirmPassword) {
-      setErrorMsg('Passwords do not match.');
-      return;
-    }
-
-    setLoading(true);
     if (tab === 'signup') {
-      const res = await authService.signUp(email, password);
+      if (!displayName.trim()) {
+        setErrorMsg('Please enter your name.');
+        return;
+      }
+      const pwErr = validateStrongPassword(password);
+      if (pwErr) {
+        setErrorMsg(pwErr);
+        return;
+      }
+      if (password !== confirmPassword) {
+        setErrorMsg('Passwords do not match.');
+        return;
+      }
+
+      setLoading(true);
+      const res = await authService.signUp(displayName, email, password);
       setLoading(false);
       if (!res.ok) {
         setErrorMsg(res.message ?? 'Sign up failed.');
@@ -79,30 +134,48 @@ export function AuthModal({
       }
       if (res.needsEmailVerification) {
         setAwaitingVerification(true);
+        setOtpCode('');
         setInfoMsg(
-          `Verification email sent from ${AUTH_SENDER_EMAIL} to ${email.trim()}.`
+          res.message ??
+            `6-digit verification code sent from ${fromEmail} to ${email.trim()}.`
         );
       } else {
         onAuthSuccess();
       }
-    } else {
-      const res = await authService.signIn(email, password);
-      setLoading(false);
-      if (!res.ok) {
-        setErrorMsg(res.message ?? 'Invalid email or password.');
-        return;
-      }
-      onAuthSuccess();
+      return;
     }
+
+    // tab === 'login'
+    if (!password) {
+      setErrorMsg('Please enter your password.');
+      return;
+    }
+
+    setLoading(true);
+    const res = await authService.signIn(email, password);
+    setLoading(false);
+    if (!res.ok) {
+      if (res.needsEmailVerification) {
+        setAwaitingVerification(true);
+        setOtpCode('');
+      }
+      setErrorMsg(res.message ?? 'Invalid email or password.');
+      return;
+    }
+    onAuthSuccess();
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     resetMessages();
-    if (!otpCode.trim()) return;
+    const cleanCode = otpCode.replace(/\s+/g, '');
+    if (!/^\d{6}$/.test(cleanCode)) {
+      setErrorMsg('Please enter the 6-digit verification code.');
+      return;
+    }
 
     setLoading(true);
-    const res = await authService.verifyOtp(email, otpCode);
+    const res = await authService.verifyOtp(email, cleanCode);
     setLoading(false);
 
     if (!res.ok) {
@@ -116,12 +189,15 @@ export function AuthModal({
   const handleResend = async () => {
     resetMessages();
     setLoading(true);
-    const res = await authService.resendVerification(email);
+    const res = await authService.resendVerification(
+      email,
+      tab === 'reset' ? 'reset' : 'signup'
+    );
     setLoading(false);
     if (!res.ok) {
-      setErrorMsg(res.message ?? 'Could not resend verification email.');
+      setErrorMsg(res.message ?? 'Could not resend verification code.');
     } else {
-      setInfoMsg(res.message ?? 'Verification email resent.');
+      setInfoMsg(res.message ?? 'A new 6-digit code has been sent.');
     }
   };
 
@@ -160,21 +236,27 @@ export function AuthModal({
         </div>
 
         <p className="mt-2 text-xs leading-relaxed text-[#8A8A8A]">
-          Sync your Serbian A0–C1 progress, streaks, and checkpoints across every device via Supabase.
+          Sync your Serbian A0–C1 progress, streaks, and checkpoints across every device via Supabase &amp; Zoho Mail verification.
         </p>
 
-        {!isConfigured && (
+        {!serviceReady && (
           <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
-            Supabase credentials are not configured in <code className="font-mono">.env</code> yet. You can still explore right now in Guest Mode.
+            Account sync service is temporarily unavailable. You can still practice right now in Guest Mode.
+          </div>
+        )}
+
+        {serviceReady && !mailConfigured && (tab === 'signup' || tab === 'reset') && (
+          <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
+            Email verification via <strong className="text-white">{fromEmail}</strong> is finishing Zoho OAuth setup. Existing accounts can log in, or continue in Guest Mode.
           </div>
         )}
 
         {awaitingVerification ? (
           <div className="mt-5 space-y-4">
             <div className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 p-3.5 text-xs leading-relaxed text-[#A7F3D0]">
-              We sent a verification email from{' '}
-              <strong className="text-white">{AUTH_SENDER_EMAIL}</strong> to{' '}
-              <strong className="text-white">{email}</strong>. Click the link in that email—or enter the 6-digit code below.
+              Enter the 6-digit code sent from{' '}
+              <strong className="text-white">{fromEmail}</strong> to{' '}
+              <strong className="text-white">{email}</strong>. Expires in 10 minutes.
             </div>
 
             <form onSubmit={handleVerifyOtp} className="space-y-3">
@@ -183,14 +265,15 @@ export function AuthModal({
                   htmlFor="otp-code"
                   className="mb-1 block text-xs text-[#8A8A8A]"
                 >
-                  6-Digit Verification Code (optional if using email link)
+                  6-Digit Verification Code
                 </label>
                 <input
                   id="otp-code"
                   type="text"
                   inputMode="numeric"
+                  maxLength={6}
                   value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value)}
+                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="123456"
                   className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
                 />
@@ -209,7 +292,7 @@ export function AuthModal({
 
               <button
                 type="submit"
-                disabled={loading || !otpCode.trim()}
+                disabled={loading || otpCode.trim().length !== 6}
                 className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:opacity-40"
               >
                 {loading ? 'Verifying...' : 'Verify Code & Start'}
@@ -223,7 +306,7 @@ export function AuthModal({
                 disabled={loading}
                 className="underline hover:text-white"
               >
-                Resend verification email
+                Resend 6-digit code
               </button>
               <button
                 type="button"
@@ -245,6 +328,7 @@ export function AuthModal({
                 type="button"
                 onClick={() => {
                   setTab('login');
+                  setAwaitingResetOtp(false);
                   resetMessages();
                 }}
                 className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
@@ -259,6 +343,7 @@ export function AuthModal({
                 type="button"
                 onClick={() => {
                   setTab('signup');
+                  setAwaitingResetOtp(false);
                   resetMessages();
                 }}
                 className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
@@ -272,6 +357,28 @@ export function AuthModal({
             </div>
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+              {tab === 'signup' && (
+                <div>
+                  <label
+                    htmlFor="auth-name"
+                    className="mb-1 block text-xs text-[#8A8A8A]"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="auth-name"
+                    type="text"
+                    required
+                    maxLength={80}
+                    autoComplete="name"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder="Saroj Parajuli"
+                    className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                  />
+                </div>
+              )}
+
               <div>
                 <label
                   htmlFor="auth-email"
@@ -291,43 +398,73 @@ export function AuthModal({
                 />
               </div>
 
-              {tab !== 'reset' && (
+              {tab === 'reset' && awaitingResetOtp && (
+                <div>
+                  <label
+                    htmlFor="reset-otp-code"
+                    className="mb-1 block text-xs text-[#8A8A8A]"
+                  >
+                    6-Digit Reset Code
+                  </label>
+                  <input
+                    id="reset-otp-code"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    required
+                    value={otpCode}
+                    onChange={(e) =>
+                      setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                    }
+                    placeholder="123456"
+                    className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                  />
+                </div>
+              )}
+
+              {(tab !== 'reset' || awaitingResetOtp) && (
                 <div>
                   <label
                     htmlFor="auth-password"
                     className="mb-1 block text-xs text-[#8A8A8A]"
                   >
-                    Password
+                    {tab === 'reset' ? 'New Password' : 'Password'}
                   </label>
                   <input
                     id="auth-password"
                     type="password"
                     required
-                    minLength={6}
+                    minLength={tab === 'login' ? 1 : 8}
                     autoComplete={
-                      tab === 'signup' ? 'new-password' : 'current-password'
+                      tab === 'signup' || tab === 'reset'
+                        ? 'new-password'
+                        : 'current-password'
                     }
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="At least 6 characters"
+                    placeholder={
+                      tab === 'login'
+                        ? 'Enter your password'
+                        : 'Min 8 chars, include a letter & number'
+                    }
                     className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
                   />
                 </div>
               )}
 
-              {tab === 'signup' && (
+              {(tab === 'signup' || (tab === 'reset' && awaitingResetOtp)) && (
                 <div>
                   <label
                     htmlFor="auth-confirm-password"
                     className="mb-1 block text-xs text-[#8A8A8A]"
                   >
-                    Confirm Password
+                    {tab === 'reset' ? 'Confirm New Password' : 'Confirm Password'}
                   </label>
                   <input
                     id="auth-confirm-password"
                     type="password"
                     required
-                    minLength={6}
+                    minLength={8}
                     autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -351,7 +488,7 @@ export function AuthModal({
 
               <button
                 type="submit"
-                disabled={loading || !isConfigured}
+                disabled={loading || !serviceReady}
                 className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {loading
@@ -359,8 +496,10 @@ export function AuthModal({
                   : tab === 'login'
                     ? 'Log In & Sync Progress'
                     : tab === 'signup'
-                      ? 'Sign Up & Send Verification Email'
-                      : 'Send Password Reset Link'}
+                      ? 'Sign Up & Send 6-Digit Code'
+                      : awaitingResetOtp
+                        ? 'Reset Password & Sign In'
+                        : 'Send 6-Digit Reset Code'}
               </button>
 
               <div className="flex items-center justify-between text-[11px] text-[#8A8A8A]">
@@ -369,6 +508,7 @@ export function AuthModal({
                     type="button"
                     onClick={() => {
                       setTab('reset');
+                      setAwaitingResetOtp(false);
                       resetMessages();
                     }}
                     className="hover:text-white"
@@ -380,6 +520,7 @@ export function AuthModal({
                     type="button"
                     onClick={() => {
                       setTab('login');
+                      setAwaitingResetOtp(false);
                       resetMessages();
                     }}
                     className="hover:text-white"
@@ -387,7 +528,7 @@ export function AuthModal({
                     Back to Log In
                   </button>
                 )}
-                <span>Mail via {AUTH_SENDER_EMAIL}</span>
+                <span>Mail via {fromEmail}</span>
               </div>
             </form>
           </>
