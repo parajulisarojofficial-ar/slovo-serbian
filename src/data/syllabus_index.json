@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "levels": [
+    {
+      "level": "A0",
+      "name": "Foundations & Dual Script",
+      "description": "Master all 30 Serbian sounds, Cyrillic & Latin keyboards, minimal-pair sound traps, and essential greetings."
+    },
+    {
+      "level": "A1",
+      "name": "Survival & Everyday Life",
+      "description": "Core verbs, gender, Nominative/Accusative/Locative cases, numbers, cafés, and daily routines."
+    },
+    {
+      "level": "A2",
+      "name": "Practical Communication",
+      "description": "Past & future tenses, aspect pairs, Genitive/Dative/Instrumental cases, travel, health, and work."
+    },
+    {
+      "level": "B1",
+      "name": "Independent Speaker",
+      "description": "Complex clauses, conditionals, reflexive verbs, opinions, storytelling, and Balkan cultural nuance."
+    },
+    {
+      "level": "B2",
+      "name": "Fluent & Analytical",
+      "description": "Nuanced aspect mastery, passive & impersonal structures, media, politics, and professional debates."
+    },
+    {
+      "level": "C1",
+      "name": "Near-Native Mastery",
+      "description": "Idiomatic register shifts, literary & journalistic Serbian, rhetorical precision, and dialect awareness."
+    }
+  ],
+  "units": [
+    { "unit_id": "A0-U01", "level": "A0", "order": 1, "title": "Phonemic Rule & Shared Letters", "subtitle": "5 pure vowels & identical Cyrillic/Latin shapes", "status": "active", "item_count": 18 },
+    { "unit_id": "A0-U02", "level": "A0", "order": 2, "title": "Visual False Friends", "subtitle": "В, Н, Р, С, Х, У — beat the Latin look-alike trap", "status": "active", "item_count": 18 },
+    { "unit_id": "A0-U03", "level": "A0", "order": 3, "title": "Unique Cyrillic & Digraphs", "subtitle": "Distinct Cyrillic letters + Љ/Lj, Њ/Nj, Џ/Dž", "status": "active", "item_count": 18 },
+    { "unit_id": "A0-U04", "level": "A0", "order": 4, "title": "Sound Traps (Minimal Pairs)", "subtitle": "Č vs. Ć, Dž vs. Đ, Š vs. S, Ž vs. Z, syllabic R", "status": "active", "item_count": 18 },
+    { "unit_id": "A0-U05", "level": "A0", "order": 5, "title": "Script Flip & Essential Greetings", "subtitle": "Instant keyboard flip drills & 18 daily essentials", "status": "active", "item_count": 18 },
+
+    { "unit_id": "A1-U01", "level": "A1", "order": 6, "title": "Identity & Verb Biti (To Be)", "subtitle": "Pronouns, clitics, and introducing yourself", "status": "coming_soon" },
+    { "unit_id": "A1-U02", "level": "A1", "order": 7, "title": "Grammatical Gender & Plurals", "subtitle": "Masculine, feminine, and neuter noun patterns", "status": "coming_soon" },
+    { "unit_id": "A1-U03", "level": "A1", "order": 8, "title": "Numbers, Prices & Time", "subtitle": "0–1000, telling time, and days of the week", "status": "coming_soon" },
+    { "unit_id": "A1-U04", "level": "A1", "order": 9, "title": "Present Tense Verb Classes", "subtitle": "-ati, -iti, -eti conjugations and negation", "status": "coming_soon" },
+    { "unit_id": "A1-U05", "level": "A1", "order": 10, "title": "At the Kafana & Bakery", "subtitle": "Ordering food, coffee, and polite requests", "status": "coming_soon" },
+    { "unit_id": "A1-U06", "level": "A1", "order": 11, "title": "Accusative Case (Direct Objects)", "subtitle": "Animate vs. inanimate objects and motion", "status": "coming_soon" },
+    { "unit_id": "A1-U07", "level": "A1", "order": 12, "title": "Locative Case (Places & City)", "subtitle": "u, na, o — talking about where things are", "status": "coming_soon" },
+    { "unit_id": "A1-U08", "level": "A1", "order": 13, "title": "Family & Possessives", "subtitle": "moj, tvoj, njegov, njen and describing people", "status": "coming_soon" },
+    { "unit_id": "A1-U09", "level": "A1", "order": 14, "title": "Daily Routine & Modal Verbs", "subtitle": "moći, morati, hteti, želeti in everyday speech", "status": "coming_soon" },
+    { "unit_id": "A1-U10", "level": "A1", "order": 15, "title": "Questions & A1 Consolidation", "subtitle": "da li, ko, šta, gde, kada, zašto", "status": "coming_soon" },
+
+    { "unit_id": "A2-U01", "level": "A2", "order": 16, "title": "Past Tense (Perfekat)", "subtitle": "Clitic placement and talking about yesterday", "status": "coming_soon" },
+    { "unit_id": "A2-U02", "level": "A2", "order": 17, "title": "Future Tense (Futur I)", "subtitle": "Plans, schedules, and shortened infinitives", "status": "coming_soon" },
+    { "unit_id": "A2-U03", "level": "A2", "order": 18, "title": "Genitive Case Core Uses", "subtitle": "Origin, quantities, bez/od/do, and negation", "status": "coming_soon" },
+    { "unit_id": "A2-U04", "level": "A2", "order": 19, "title": "Dative Case & Indirect Objects", "subtitle": "Giving, liking (sviđati se), and feelings", "status": "coming_soon" },
+    { "unit_id": "A2-U05", "level": "A2", "order": 20, "title": "Instrumental Case", "subtitle": "Transport, tools, company (sa), and professions", "status": "coming_soon" },
+    { "unit_id": "A2-U06", "level": "A2", "order": 21, "title": "Vocative Case & Direct Address", "subtitle": "Calling people naturally in Serbian", "status": "coming_soon" },
+    { "unit_id": "A2-U07", "level": "A2", "order": 22, "title": "Verbal Aspect Introduction", "subtitle": "Imperfective vs. perfective pairs in action", "status": "coming_soon" },
+    { "unit_id": "A2-U08", "level": "A2", "order": 23, "title": "Shopping, Housing & Errands", "subtitle": "Renting apartments, sizes, and comparatives", "status": "coming_soon" },
+    { "unit_id": "A2-U09", "level": "A2", "order": 24, "title": "Health, Pharmacy & Emergencies", "subtitle": "Body parts, symptoms, and doctor visits", "status": "coming_soon" },
+    { "unit_id": "A2-U10", "level": "A2", "order": 25, "title": "Travel & Directions Across Serbia", "subtitle": "Buses, trains, itineraries, and A2 review", "status": "coming_soon" },
+
+    { "unit_id": "B1-U01", "level": "B1", "order": 26, "title": "Clitic Order Mastery (Wackernagel)", "subtitle": "li, auxiliaries, dative/accusative, se, je", "status": "coming_soon" },
+    { "unit_id": "B1-U02", "level": "B1", "order": 27, "title": "Aspect Nuances & Prefixes", "subtitle": "Prefixation patterns (na-, po-, pro-, iz-, za-)", "status": "coming_soon" },
+    { "unit_id": "B1-U03", "level": "B1", "order": 28, "title": "Conditionals (Potencijal)", "subtitle": "bih, bi, bismo — polite requests & hypotheticals", "status": "coming_soon" },
+    { "unit_id": "B1-U04", "level": "B1", "order": 29, "title": "Relative & Subordinate Clauses", "subtitle": "koji, što, jer, iako, dok, čim", "status": "coming_soon" },
+    { "unit_id": "B1-U05", "level": "B1", "order": 30, "title": "Imperative & Softening Commands", "subtitle": "Direct instructions vs. conversational requests", "status": "coming_soon" },
+    { "unit_id": "B1-U06", "level": "B1", "order": 31, "title": "Work, Career & Tech Conversations", "subtitle": "Interviews, projects, deadlines, and meetings", "status": "coming_soon" },
+    { "unit_id": "B1-U07", "level": "B1", "order": 32, "title": "Storytelling & Past Narratives", "subtitle": "Sequencing events with aspect contrast", "status": "coming_soon" },
+    { "unit_id": "B1-U08", "level": "B1", "order": 33, "title": "Opinions, Debate & Persuasion", "subtitle": "Agreeing, disagreeing, and hedging arguments", "status": "coming_soon" },
+    { "unit_id": "B1-U09", "level": "B1", "order": 34, "title": "Serbian Culture, Slava & Traditions", "subtitle": "Social etiquette, idioms, and B1 milestone", "status": "coming_soon" },
+
+    { "unit_id": "B2-U01", "level": "B2", "order": 35, "title": "Passive Voice & Impersonal Se", "subtitle": "Formal news style vs. everyday impersonal speech", "status": "coming_soon" },
+    { "unit_id": "B2-U02", "level": "B2", "order": 36, "title": "Futur II & Complex Conditionals", "subtitle": "Ako budem znao — real vs. unreal conditions", "status": "coming_soon" },
+    { "unit_id": "B2-U03", "level": "B2", "order": 37, "title": "Verbal Adverbs (Prilozi)", "subtitle": "Glagolski prilog sadašnji i prošli", "status": "coming_soon" },
+    { "unit_id": "B2-U04", "level": "B2", "order": 38, "title": "News, Media & Current Affairs", "subtitle": "Comprehending RTS, podcasts, and op-eds", "status": "coming_soon" },
+    { "unit_id": "B2-U05", "level": "B2", "order": 39, "title": "Word Formation & Diminutives", "subtitle": "Emotional suffixes, augmentatives, and compounds", "status": "coming_soon" },
+    { "unit_id": "B2-U06", "level": "B2", "order": 40, "title": "Formal Correspondence & Bureaucracy", "subtitle": "Official emails, institutions, and legal basics", "status": "coming_soon" },
+    { "unit_id": "B2-U07", "level": "B2", "order": 41, "title": "Colloquial Belgrade & Slang", "subtitle": "Brate, bre, smor, bleja, and fast spoken speech", "status": "coming_soon" },
+    { "unit_id": "B2-U08", "level": "B2", "order": 42, "title": "B2 Fluency & Discourse Synthesis", "subtitle": "Structuring extended spoken arguments", "status": "coming_soon" },
+
+    { "unit_id": "C1-U01", "level": "C1", "order": 43, "title": "Pitch Accent & Prosodic Nuance", "subtitle": "Four Serbian accents and meaning-changing length", "status": "coming_soon" },
+    { "unit_id": "C1-U02", "level": "C1", "order": 44, "title": "Aorist & Imperfekat in Modern Use", "subtitle": "Expressive spoken aorist and literary tenses", "status": "coming_soon" },
+    { "unit_id": "C1-U03", "level": "C1", "order": 45, "title": "Ekavica, Ijekavica & Regional Variants", "subtitle": "Seamless comprehension across the BCMS continuum", "status": "coming_soon" },
+    { "unit_id": "C1-U04", "level": "C1", "order": 46, "title": "Idioms, Proverbs & Humor", "subtitle": "Figurative speech, irony, and cultural references", "status": "coming_soon" },
+    { "unit_id": "C1-U05", "level": "C1", "order": 47, "title": "Academic, Legal & Executive Register", "subtitle": "High-register syntax and nominalization", "status": "coming_soon" },
+    { "unit_id": "C1-U06", "level": "C1", "order": 48, "title": "C1 Capstone & Spontaneous Rhetoric", "subtitle": "Full-speed nuance, literature, and mastery review", "status": "coming_soon" }
+  ]
+}

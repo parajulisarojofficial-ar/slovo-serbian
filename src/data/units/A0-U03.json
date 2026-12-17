@@ -1,0 +1,336 @@
+{
+  "unit_id": "A0-U03",
+  "level": "A0",
+  "title": "Unique Cyrillic & Digraphs",
+  "grammar_points": [
+    "Unique Cyrillic letters (Б, Г, Д, З, И, Л, П, Ф, Ц, Ш, Ж) have clean 1-to-1 Latin twins.",
+    "Three single Cyrillic letters map to 2-letter Latin digraphs: Љ = Lj, Њ = Nj, Џ = Dž.",
+    "Always pronounce Љ/Lj ('million') and Њ/Nj ('canyon') as one smooth palatal glide."
+  ],
+  "items": [
+    {
+      "id": "A0-U03-01",
+      "audio_key": "a0_u03_01_brat",
+      "voice": "male",
+      "text": { "cyrillic": "брат", "latin": "brat", "english": "brother", "ipa_hint": "/brât/" },
+      "speak_target": { "cyrillic": "брат", "latin": "brat", "english": "brother" },
+      "note": "Unique Cyrillic Б = B (top bar distinguishes it from В = V).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_рат",
+        "prompt_latin": "_rat",
+        "answer_cyrillic": "б",
+        "answer_latin": "b",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Б (B)"
+      }
+    },
+    {
+      "id": "A0-U03-02",
+      "audio_key": "a0_u03_02_grad",
+      "voice": "female",
+      "text": { "cyrillic": "град", "latin": "grad", "english": "city / town", "ipa_hint": "/ɡrâːd/" },
+      "speak_target": { "cyrillic": "град", "latin": "grad", "english": "city / town" },
+      "note": "Unique Cyrillic Г = hard G (as in 'go') and Д = D.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_рад",
+        "prompt_latin": "_rad",
+        "answer_cyrillic": "г",
+        "answer_latin": "g",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Г (G)"
+      }
+    },
+    {
+      "id": "A0-U03-03",
+      "audio_key": "a0_u03_03_dan",
+      "voice": "male",
+      "text": { "cyrillic": "дан", "latin": "dan", "english": "day", "ipa_hint": "/dâːn/" },
+      "speak_target": { "cyrillic": "дан", "latin": "dan", "english": "day" },
+      "note": "Unique Cyrillic Д = D (looks like a little house with legs).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ан",
+        "prompt_latin": "_an",
+        "answer_cyrillic": "д",
+        "answer_latin": "d",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Д (D)"
+      }
+    },
+    {
+      "id": "A0-U03-04",
+      "audio_key": "a0_u03_04_zima",
+      "voice": "female",
+      "text": { "cyrillic": "зима", "latin": "zima", "english": "winter", "ipa_hint": "/zǐːma/" },
+      "speak_target": { "cyrillic": "зима", "latin": "zima", "english": "winter" },
+      "note": "Unique Cyrillic З = Z (looks like the number 3). Pure vowel И = I.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_има",
+        "prompt_latin": "_ima",
+        "answer_cyrillic": "з",
+        "answer_latin": "z",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic З (Z)"
+      }
+    },
+    {
+      "id": "A0-U03-05",
+      "audio_key": "a0_u03_05_list",
+      "voice": "male",
+      "text": { "cyrillic": "лист", "latin": "list", "english": "leaf / sheet", "ipa_hint": "/lîːst/" },
+      "speak_target": { "cyrillic": "лист", "latin": "list", "english": "leaf / sheet" },
+      "note": "Unique Cyrillic Л = L (arch/tent shape) + И = I.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ист",
+        "prompt_latin": "_ist",
+        "answer_cyrillic": "л",
+        "answer_latin": "l",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Л (L)"
+      }
+    },
+    {
+      "id": "A0-U03-06",
+      "audio_key": "a0_u03_06_put",
+      "voice": "female",
+      "text": { "cyrillic": "пут", "latin": "put", "english": "road / way", "ipa_hint": "/pûːt/" },
+      "speak_target": { "cyrillic": "пут", "latin": "put", "english": "road / way" },
+      "note": "Unique Cyrillic П = P (gate/pi shape). Don't confuse with Р (R)!",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ут",
+        "prompt_latin": "_ut",
+        "answer_cyrillic": "п",
+        "answer_latin": "p",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Type Cyrillic П (P)"
+      }
+    },
+    {
+      "id": "A0-U03-07",
+      "audio_key": "a0_u03_07_film",
+      "voice": "male",
+      "text": { "cyrillic": "филм", "latin": "film", "english": "movie / film", "ipa_hint": "/fîlm/" },
+      "speak_target": { "cyrillic": "филм", "latin": "film", "english": "movie / film" },
+      "note": "Unique Cyrillic Ф = F (circle with vertical line).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_илм",
+        "prompt_latin": "_ilm",
+        "answer_cyrillic": "ф",
+        "answer_latin": "f",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Ф (F)"
+      }
+    },
+    {
+      "id": "A0-U03-08",
+      "audio_key": "a0_u03_08_cvet",
+      "voice": "female",
+      "text": { "cyrillic": "цвет", "latin": "cvet", "english": "flower", "ipa_hint": "/tsvêːt/" },
+      "speak_target": { "cyrillic": "цвет", "latin": "cvet", "english": "flower" },
+      "note": "Unique Cyrillic Ц = C ('ts' as in cats). Pronounced 'tsvet'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_вет",
+        "prompt_latin": "_vet",
+        "answer_cyrillic": "ц",
+        "answer_latin": "c",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Ц (C = ts)"
+      }
+    },
+    {
+      "id": "A0-U03-09",
+      "audio_key": "a0_u03_09_suma",
+      "voice": "male",
+      "text": { "cyrillic": "шума", "latin": "šuma", "english": "forest", "ipa_hint": "/ʃûma/" },
+      "speak_target": { "cyrillic": "шума", "latin": "šuma", "english": "forest" },
+      "note": "Unique Cyrillic Ш = Š ('sh' as in shoe). Three vertical prongs.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ума",
+        "prompt_latin": "_uma",
+        "answer_cyrillic": "ш",
+        "answer_latin": "š",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Š / Ш (sh sound)"
+      }
+    },
+    {
+      "id": "A0-U03-10",
+      "audio_key": "a0_u03_10_zena",
+      "voice": "female",
+      "text": { "cyrillic": "жена", "latin": "žena", "english": "woman / wife", "ipa_hint": "/ʒěna/" },
+      "speak_target": { "cyrillic": "жена", "latin": "žena", "english": "woman / wife" },
+      "note": "Unique Cyrillic Ж = Ž ('zh' as in treasure/measure).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ена",
+        "prompt_latin": "_ena",
+        "answer_cyrillic": "ж",
+        "answer_latin": "ž",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Ž / Ж (zh sound)"
+      }
+    },
+    {
+      "id": "A0-U03-11",
+      "audio_key": "a0_u03_11_ljubav",
+      "voice": "male",
+      "text": { "cyrillic": "љубав", "latin": "ljubav", "english": "love", "ipa_hint": "/ʎǔːbaʋ/" },
+      "speak_target": { "cyrillic": "љубав", "latin": "ljubav", "english": "love" },
+      "note": "Digraph Љ = Lj (soft L like 'lli' in million). 1 Cyrillic letter, 2 Latin letters.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_убав",
+        "prompt_latin": "_ubav",
+        "answer_cyrillic": "љ",
+        "answer_latin": "lj",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Type љ (Cyrillic) or lj (Latin)"
+      }
+    },
+    {
+      "id": "A0-U03-12",
+      "audio_key": "a0_u03_12_njiva",
+      "voice": "female",
+      "text": { "cyrillic": "њива", "latin": "njiva", "english": "field / farmland", "ipa_hint": "/ɲîʋa/" },
+      "speak_target": { "cyrillic": "њива", "latin": "njiva", "english": "field / farmland" },
+      "note": "Digraph Њ = Nj (like 'ny' in canyon or Spanish ñ).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ива",
+        "prompt_latin": "_iva",
+        "answer_cyrillic": "њ",
+        "answer_latin": "nj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type њ (Cyrillic) or nj (Latin)"
+      }
+    },
+    {
+      "id": "A0-U03-13",
+      "audio_key": "a0_u03_13_dzep",
+      "voice": "male",
+      "text": { "cyrillic": "џеп", "latin": "džep", "english": "pocket", "ipa_hint": "/dʒêp/" },
+      "speak_target": { "cyrillic": "џеп", "latin": "džep", "english": "pocket" },
+      "note": "Digraph Џ = Dž (hard 'j' as in jacket/jam). Single Cyrillic letter.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_еп",
+        "prompt_latin": "_ep",
+        "answer_cyrillic": "џ",
+        "answer_latin": "dž",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Type џ (Cyrillic) or dž (Latin)"
+      }
+    },
+    {
+      "id": "A0-U03-14",
+      "audio_key": "a0_u03_14_ljudi",
+      "voice": "female",
+      "text": { "cyrillic": "људи", "latin": "ljudi", "english": "people", "ipa_hint": "/ʎûːdi/" },
+      "speak_target": { "cyrillic": "људи", "latin": "ljudi", "english": "people" },
+      "note": "High-frequency noun reinforcing Љ/Lj + Д/D + И/I.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_уди",
+        "prompt_latin": "_udi",
+        "answer_cyrillic": "љ",
+        "answer_latin": "lj",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Single Cyrillic letter љ"
+      }
+    },
+    {
+      "id": "A0-U03-15",
+      "audio_key": "a0_u03_15_konj",
+      "voice": "male",
+      "text": { "cyrillic": "коњ", "latin": "konj", "english": "horse", "ipa_hint": "/kôɲ/" },
+      "speak_target": { "cyrillic": "коњ", "latin": "konj", "english": "horse" },
+      "note": "Word-final Њ/Nj — release the tongue softly from the palate.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "ко_",
+        "prompt_latin": "ko_",
+        "answer_cyrillic": "њ",
+        "answer_latin": "nj",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Type Latin digraph nj"
+      }
+    },
+    {
+      "id": "A0-U03-16",
+      "audio_key": "a0_u03_16_bol",
+      "voice": "female",
+      "text": { "cyrillic": "бол", "latin": "bol", "english": "pain", "ipa_hint": "/bôːl/" },
+      "speak_target": { "cyrillic": "бол", "latin": "bol", "english": "pain" },
+      "note": "Short anchor combining Б (B) and Л (L).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "бо_",
+        "prompt_latin": "bo_",
+        "answer_cyrillic": "л",
+        "answer_latin": "l",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Л (L)"
+      }
+    },
+    {
+      "id": "A0-U03-17",
+      "audio_key": "a0_u03_17_glas",
+      "voice": "male",
+      "text": { "cyrillic": "глас", "latin": "glas", "english": "voice / vote", "ipa_hint": "/ɡlâːs/" },
+      "speak_target": { "cyrillic": "глас", "latin": "glas", "english": "voice / vote" },
+      "note": "Unique Cyrillic Г + Л + shared А + false friend С (S).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_лас",
+        "prompt_latin": "_las",
+        "answer_cyrillic": "г",
+        "answer_latin": "g",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Г (G)"
+      }
+    },
+    {
+      "id": "A0-U03-18",
+      "audio_key": "a0_u03_18_dom",
+      "voice": "female",
+      "text": { "cyrillic": "дом", "latin": "dom", "english": "home", "ipa_hint": "/dôːm/" },
+      "speak_target": { "cyrillic": "дом", "latin": "dom", "english": "home" },
+      "note": "Unique Cyrillic Д + shared О and М.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ом",
+        "prompt_latin": "_om",
+        "answer_cyrillic": "д",
+        "answer_latin": "d",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Д (D)"
+      }
+    }
+  ]
+}

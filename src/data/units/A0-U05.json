@@ -1,0 +1,336 @@
+{
+  "unit_id": "A0-U05",
+  "level": "A0",
+  "title": "Script Flip & Essential Greetings",
+  "grammar_points": [
+    "Stress rule: In standard Serbian, multi-syllable words NEVER take primary stress on the final syllable.",
+    "Time-of-day greetings shift naturally: Добро јутро (morning) → Добар дан (day) → Добро вече (evening).",
+    "Practice flipping OS keyboard layouts on demand between Serbian Cyrillic and Serbian Latin."
+  ],
+  "items": [
+    {
+      "id": "A0-U05-01",
+      "audio_key": "a0_u05_01_zdravo",
+      "voice": "female",
+      "text": { "cyrillic": "Здраво", "latin": "Zdravo", "english": "Hello", "ipa_hint": "/zdrâʋo/" },
+      "speak_target": { "cyrillic": "Здраво", "latin": "Zdravo", "english": "Hello" },
+      "note": "Stress on ZDRA-vo (never final syllable). Universal friendly greeting.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_____",
+        "prompt_latin": "_____",
+        "answer_cyrillic": "Здраво",
+        "answer_latin": "Zdravo",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Type Zdravo in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-02",
+      "audio_key": "a0_u05_02_cao",
+      "voice": "male",
+      "text": { "cyrillic": "Ћао", "latin": "Ćao", "english": "Hi / Bye (informal)", "ipa_hint": "/tɕâo/" },
+      "speak_target": { "cyrillic": "Ћао", "latin": "Ćao", "english": "Hi / Bye (informal)" },
+      "note": "Used for both 'hi' and 'bye' with friends and peers. Soft initial Ћ/Ć.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "___",
+        "prompt_latin": "___",
+        "answer_cyrillic": "Ћао",
+        "answer_latin": "Ćao",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Type Ćao in Serbian Latin"
+      }
+    },
+    {
+      "id": "A0-U05-03",
+      "audio_key": "a0_u05_03_dobro_jutro",
+      "voice": "female",
+      "text": { "cyrillic": "Добро јутро", "latin": "Dobro jutro", "english": "Good morning", "ipa_hint": "/dǒbro jûtro/" },
+      "speak_target": { "cyrillic": "Добро јутро", "latin": "Dobro jutro", "english": "Good morning" },
+      "note": "Stress on DO-bro JU-tro. Remember Ј/J sounds like English 'Y'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Добро _____",
+        "prompt_latin": "Dobro _____",
+        "answer_cyrillic": "јутро",
+        "answer_latin": "jutro",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Complete 'morning' in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-04",
+      "audio_key": "a0_u05_04_dobar_dan",
+      "voice": "male",
+      "text": { "cyrillic": "Добар дан", "latin": "Dobar dan", "english": "Good day / Good afternoon", "ipa_hint": "/dôbar dâːn/" },
+      "speak_target": { "cyrillic": "Добар дан", "latin": "Dobar dan", "english": "Good day / Good afternoon" },
+      "note": "Polite daytime greeting for shops, offices, and strangers.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Добар ___",
+        "prompt_latin": "Dobar ___",
+        "answer_cyrillic": "дан",
+        "answer_latin": "dan",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Complete 'day' in Latin"
+      }
+    },
+    {
+      "id": "A0-U05-05",
+      "audio_key": "a0_u05_05_dobro_vece",
+      "voice": "female",
+      "text": { "cyrillic": "Добро вече", "latin": "Dobro veče", "english": "Good evening", "ipa_hint": "/dǒbro ʋêtʃe/" },
+      "speak_target": { "cyrillic": "Добро вече", "latin": "Dobro veče", "english": "Good evening" },
+      "note": "Hard Ч/Č in VE-če. Stress stays on the first syllable of each word.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Добро ____",
+        "prompt_latin": "Dobro ____",
+        "answer_cyrillic": "вече",
+        "answer_latin": "veče",
+        "target_script": "latin",
+        "require_speak_after": true,
+        "hint": "Type veče with č"
+      }
+    },
+    {
+      "id": "A0-U05-06",
+      "audio_key": "a0_u05_06_laku_noc",
+      "voice": "male",
+      "text": { "cyrillic": "Лаку ноћ", "latin": "Laku noć", "english": "Good night", "ipa_hint": "/lâku nôːtɕ/" },
+      "speak_target": { "cyrillic": "Лаку ноћ", "latin": "Laku noć", "english": "Good night" },
+      "note": "Literally 'easy/light night'. Ends with soft Ћ/Ć.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Лаку ___",
+        "prompt_latin": "Laku ___",
+        "answer_cyrillic": "ноћ",
+        "answer_latin": "noć",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type 'night' in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-07",
+      "audio_key": "a0_u05_07_hvala",
+      "voice": "female",
+      "text": { "cyrillic": "Хвала", "latin": "Hvala", "english": "Thank you", "ipa_hint": "/xʋǎːla/" },
+      "speak_target": { "cyrillic": "Хвала", "latin": "Hvala", "english": "Thank you" },
+      "note": "Stress on HVA-la. Starts with false friends Х (H) + В (V).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_____",
+        "prompt_latin": "_____",
+        "answer_cyrillic": "Хвала",
+        "answer_latin": "Hvala",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Type Hvala in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-08",
+      "audio_key": "a0_u05_08_molim",
+      "voice": "male",
+      "text": { "cyrillic": "Молим", "latin": "Molim", "english": "Please / You're welcome", "ipa_hint": "/môliːm/" },
+      "speak_target": { "cyrillic": "Молим", "latin": "Molim", "english": "Please / You're welcome" },
+      "note": "Stress on MO-lim. Also used to answer the phone or say 'excuse me?'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_____",
+        "prompt_latin": "_____",
+        "answer_cyrillic": "Молим",
+        "answer_latin": "Molim",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Type Molim in Latin"
+      }
+    },
+    {
+      "id": "A0-U05-09",
+      "audio_key": "a0_u05_09_izvini",
+      "voice": "female",
+      "text": { "cyrillic": "Извини", "latin": "Izvini", "english": "Excuse me / Sorry (informal)", "ipa_hint": "/izʋǐːni/" },
+      "speak_target": { "cyrillic": "Извини", "latin": "Izvini", "english": "Excuse me / Sorry (informal)" },
+      "note": "Stress on middle syllable iz-VI-ni (never final). Formal: Извините / Izvinite.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "______",
+        "prompt_latin": "______",
+        "answer_cyrillic": "Извини",
+        "answer_latin": "Izvini",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Izvini in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-10",
+      "audio_key": "a0_u05_10_dovidjenja",
+      "voice": "male",
+      "text": { "cyrillic": "Довиђења", "latin": "Doviđenja", "english": "Goodbye (polite)", "ipa_hint": "/doʋidʑěːɲa/" },
+      "speak_target": { "cyrillic": "Довиђења", "latin": "Doviđenja", "english": "Goodbye (polite)" },
+      "note": "Showcases both soft Ђ/Đ and digraph Њ/Nj! Stress on do-vi-ĐE-nja.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Дови_ења",
+        "prompt_latin": "Dovi_enja",
+        "answer_cyrillic": "ђ",
+        "answer_latin": "đ",
+        "target_script": "latin",
+        "require_speak_after": true,
+        "hint": "Type soft đ"
+      }
+    },
+    {
+      "id": "A0-U05-11",
+      "audio_key": "a0_u05_11_da",
+      "voice": "female",
+      "text": { "cyrillic": "Да", "latin": "Da", "english": "Yes", "ipa_hint": "/dâ/" },
+      "speak_target": { "cyrillic": "Да", "latin": "Da", "english": "Yes" },
+      "note": "Crisp single syllable. Also serves as the conjunction 'that/to'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "__",
+        "prompt_latin": "__",
+        "answer_cyrillic": "Да",
+        "answer_latin": "Da",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Да in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-12",
+      "audio_key": "a0_u05_12_ne",
+      "voice": "male",
+      "text": { "cyrillic": "Не", "latin": "Ne", "english": "No", "ipa_hint": "/nê/" },
+      "speak_target": { "cyrillic": "Не", "latin": "Ne", "english": "No" },
+      "note": "Pure vowel Е/E (like 'ne' in net). False friend Н = N.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "__",
+        "prompt_latin": "__",
+        "answer_cyrillic": "Не",
+        "answer_latin": "Ne",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Не in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-13",
+      "audio_key": "a0_u05_13_kako_si",
+      "voice": "female",
+      "text": { "cyrillic": "Како си?", "latin": "Kako si?", "english": "How are you? (informal)", "ipa_hint": "/kâko si/" },
+      "speak_target": { "cyrillic": "Како си?", "latin": "Kako si?", "english": "How are you? (informal)" },
+      "note": "Formal/plural version: Како сте? / Kako ste? Stress on KA-ko.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "____ си?",
+        "prompt_latin": "____ si?",
+        "answer_cyrillic": "Како",
+        "answer_latin": "Kako",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Type 'How' (Kako / Како)"
+      }
+    },
+    {
+      "id": "A0-U05-14",
+      "audio_key": "a0_u05_14_dobro_sam",
+      "voice": "male",
+      "text": { "cyrillic": "Добро сам", "latin": "Dobro sam", "english": "I am good", "ipa_hint": "/dǒbro sam/" },
+      "speak_target": { "cyrillic": "Добро сам", "latin": "Dobro sam", "english": "I am good" },
+      "note": "'сам/sam' is a clitic ('am') that naturally sits in second position.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Добро ___",
+        "prompt_latin": "Dobro ___",
+        "answer_cyrillic": "сам",
+        "answer_latin": "sam",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type 'sam' in Cyrillic"
+      }
+    },
+    {
+      "id": "A0-U05-15",
+      "audio_key": "a0_u05_15_ne_razumem",
+      "voice": "female",
+      "text": { "cyrillic": "Не разумем", "latin": "Ne razumem", "english": "I don't understand", "ipa_hint": "/ne razǔmeːm/" },
+      "speak_target": { "cyrillic": "Не разумем", "latin": "Ne razumem", "english": "I don't understand" },
+      "note": "Essential survival phrase. Stress on ra-ZU-mem (not final syllable).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Не _______",
+        "prompt_latin": "Ne _______",
+        "answer_cyrillic": "разумем",
+        "answer_latin": "razumem",
+        "target_script": "latin",
+        "require_speak_after": true,
+        "hint": "Type razumem in Latin"
+      }
+    },
+    {
+      "id": "A0-U05-16",
+      "audio_key": "a0_u05_16_prijatno",
+      "voice": "male",
+      "text": { "cyrillic": "Пријатно", "latin": "Prijatno", "english": "Enjoy your meal / Have a nice day", "ipa_hint": "/prîjatno/" },
+      "speak_target": { "cyrillic": "Пријатно", "latin": "Prijatno", "english": "Enjoy your meal / Have a nice day" },
+      "note": "Said before eating or when leaving a shop. Stress on PRI-jat-no.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "При_атно",
+        "prompt_latin": "Pri_atno",
+        "answer_cyrillic": "ј",
+        "answer_latin": "j",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Shared letter Ј / J"
+      }
+    },
+    {
+      "id": "A0-U05-17",
+      "audio_key": "a0_u05_17_ziveli",
+      "voice": "female",
+      "text": { "cyrillic": "Живели", "latin": "Živeli", "english": "Cheers!", "ipa_hint": "/ʒǐːʋeli/" },
+      "speak_target": { "cyrillic": "Живели", "latin": "Živeli", "english": "Cheers!" },
+      "note": "Literally 'may you live!'. Starts with Ж/Ž ('zh').",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ивели",
+        "prompt_latin": "_iveli",
+        "answer_cyrillic": "Ж",
+        "answer_latin": "Ž",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Capital Ž (or lowercase ž)"
+      }
+    },
+    {
+      "id": "A0-U05-18",
+      "audio_key": "a0_u05_18_vidimo_se",
+      "voice": "male",
+      "text": { "cyrillic": "Видимо се", "latin": "Vidimo se", "english": "See you!", "ipa_hint": "/ʋîdiːmo se/" },
+      "speak_target": { "cyrillic": "Видимо се", "latin": "Vidimo se", "english": "See you!" },
+      "note": "Stress on VI-di-mo. Natural everyday farewell with friends.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "Видимо __",
+        "prompt_latin": "Vidimo __",
+        "answer_cyrillic": "се",
+        "answer_latin": "se",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Type 'se' in Cyrillic"
+      }
+    }
+  ]
+}

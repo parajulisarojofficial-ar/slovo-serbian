@@ -1,0 +1,392 @@
+{
+  "unit_id": "A0-U04",
+  "level": "A0",
+  "title": "Sound Traps (Minimal Pairs)",
+  "grammar_points": [
+    "Hard vs. Soft affricates: Ч/Č ('ch' in church) vs. Ћ/Ć (softer, tongue flat against palate).",
+    "Voiced pair: Џ/Dž (hard 'j' in jam) vs. Ђ/Đ (soft 'dy' as in schedule/during).",
+    "Sibilants & R: Ш/Š vs. С/S, Ж/Ž vs. З/Z, and vowel-less syllabic R (прст, крв, црн, трг)."
+  ],
+  "items": [
+    {
+      "id": "A0-U04-01",
+      "audio_key": "a0_u04_01_caj",
+      "voice": "female",
+      "text": { "cyrillic": "чај", "latin": "čaj", "english": "tea", "ipa_hint": "/tʃâj/" },
+      "speak_target": { "cyrillic": "чај", "latin": "čaj", "english": "tea" },
+      "note": "Hard Ч/Č — tongue tip curled slightly back, like 'ch' in 'chalk'.",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "чај", "latin": "čaj", "english": "tea", "audio_key": "a0_u04_01_caj" },
+          { "cyrillic": "ћао", "latin": "ćao", "english": "hi / bye", "audio_key": "a0_u04_02_cao" }
+        ],
+        "correct_index": 0
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_ај",
+        "prompt_latin": "_aj",
+        "answer_cyrillic": "ч",
+        "answer_latin": "č",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Hard Ч / Č"
+      }
+    },
+    {
+      "id": "A0-U04-02",
+      "audio_key": "a0_u04_02_cao",
+      "voice": "male",
+      "text": { "cyrillic": "ћао", "latin": "ćao", "english": "hi / bye", "ipa_hint": "/tɕâo/" },
+      "speak_target": { "cyrillic": "ћао", "latin": "ćao", "english": "hi / bye" },
+      "note": "Soft Ћ/Ć — tongue blade pressed forward and flat, softer than Ч/Č.",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "чај", "latin": "čaj", "english": "tea", "audio_key": "a0_u04_01_caj" },
+          { "cyrillic": "ћао", "latin": "ćao", "english": "hi / bye", "audio_key": "a0_u04_02_cao" }
+        ],
+        "correct_index": 1
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_ао",
+        "prompt_latin": "_ao",
+        "answer_cyrillic": "ћ",
+        "answer_latin": "ć",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Soft Ћ / Ć"
+      }
+    },
+    {
+      "id": "A0-U04-03",
+      "audio_key": "a0_u04_03_kuca",
+      "voice": "female",
+      "text": { "cyrillic": "кућа", "latin": "kuća", "english": "house", "ipa_hint": "/kûtɕa/" },
+      "speak_target": { "cyrillic": "кућа", "latin": "kuća", "english": "house" },
+      "note": "Soft Ћ/Ć in the middle: KU-ća (contrast with 'kuča', a doghouse/pup).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "ку_а",
+        "prompt_latin": "ku_a",
+        "answer_cyrillic": "ћ",
+        "answer_latin": "ć",
+        "target_script": "latin",
+        "require_speak_after": true,
+        "hint": "Type soft ć (not c or č)"
+      }
+    },
+    {
+      "id": "A0-U04-04",
+      "audio_key": "a0_u04_04_noc",
+      "voice": "male",
+      "text": { "cyrillic": "ноћ", "latin": "noć", "english": "night", "ipa_hint": "/nôːtɕ/" },
+      "speak_target": { "cyrillic": "ноћ", "latin": "noć", "english": "night" },
+      "note": "Word-final soft Ћ/Ć — smile slightly so it stays soft and bright.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "но_",
+        "prompt_latin": "no_",
+        "answer_cyrillic": "ћ",
+        "answer_latin": "ć",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Final soft Ћ / Ć"
+      }
+    },
+    {
+      "id": "A0-U04-05",
+      "audio_key": "a0_u04_05_covek",
+      "voice": "female",
+      "text": { "cyrillic": "човек", "latin": "čovek", "english": "person / man", "ipa_hint": "/tʃǒʋek/" },
+      "speak_target": { "cyrillic": "човек", "latin": "čovek", "english": "person / man" },
+      "note": "Initial hard Ч/Č — solid, slightly deeper 'ch' sound.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_овек",
+        "prompt_latin": "_ovek",
+        "answer_cyrillic": "ч",
+        "answer_latin": "č",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Hard č (with caron)"
+      }
+    },
+    {
+      "id": "A0-U04-06",
+      "audio_key": "a0_u04_06_dzak",
+      "voice": "male",
+      "text": { "cyrillic": "џак", "latin": "džak", "english": "sack / bag", "ipa_hint": "/dʒâk/" },
+      "speak_target": { "cyrillic": "џак", "latin": "džak", "english": "sack / bag" },
+      "note": "Minimal pair: hard Џ/Dž ('dzhak' = sack) vs. soft Ђ/Đ ('djak' = student).",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "џак", "latin": "džak", "english": "sack / bag", "audio_key": "a0_u04_06_dzak" },
+          { "cyrillic": "ђак", "latin": "đak", "english": "pupil / student", "audio_key": "a0_u04_07_djak" }
+        ],
+        "correct_index": 0
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_ак",
+        "prompt_latin": "_ak",
+        "answer_cyrillic": "џ",
+        "answer_latin": "dž",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Hard Џ / Dž"
+      }
+    },
+    {
+      "id": "A0-U04-07",
+      "audio_key": "a0_u04_07_djak",
+      "voice": "female",
+      "text": { "cyrillic": "ђак", "latin": "đak", "english": "pupil / student", "ipa_hint": "/dʑâːk/" },
+      "speak_target": { "cyrillic": "ђак", "latin": "đak", "english": "pupil / student" },
+      "note": "Soft Ђ/Đ — voiced twin of Ћ/Ć. Type 'đ' on Serbian Latin, not 'dj'.",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "џак", "latin": "džak", "english": "sack / bag", "audio_key": "a0_u04_06_dzak" },
+          { "cyrillic": "ђак", "latin": "đak", "english": "pupil / student", "audio_key": "a0_u04_07_djak" }
+        ],
+        "correct_index": 1
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_ак",
+        "prompt_latin": "_ak",
+        "answer_cyrillic": "ђ",
+        "answer_latin": "đ",
+        "target_script": "latin",
+        "require_speak_after": true,
+        "hint": "Soft đ (single letter with stroke)"
+      }
+    },
+    {
+      "id": "A0-U04-08",
+      "audio_key": "a0_u04_08_sala_joke",
+      "voice": "male",
+      "text": { "cyrillic": "шала", "latin": "šala", "english": "joke", "ipa_hint": "/ʃǎːla/" },
+      "speak_target": { "cyrillic": "шала", "latin": "šala", "english": "joke" },
+      "note": "Minimal pair: Ш/Š ('sh' = joke) vs. С/S ('s' = hall).",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "шала", "latin": "šala", "english": "joke", "audio_key": "a0_u04_08_sala_joke" },
+          { "cyrillic": "сала", "latin": "sala", "english": "hall / gym", "audio_key": "a0_u04_09_sala_hall" }
+        ],
+        "correct_index": 0
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_ала",
+        "prompt_latin": "_ala",
+        "answer_cyrillic": "ш",
+        "answer_latin": "š",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Ш / Š (sh sound)"
+      }
+    },
+    {
+      "id": "A0-U04-09",
+      "audio_key": "a0_u04_09_sala_hall",
+      "voice": "female",
+      "text": { "cyrillic": "сала", "latin": "sala", "english": "hall / gym", "ipa_hint": "/sǎːla/" },
+      "speak_target": { "cyrillic": "сала", "latin": "sala", "english": "hall / gym" },
+      "note": "Crisp С/S — tongue tip forward behind teeth, no 'sh' hush.",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "шала", "latin": "šala", "english": "joke", "audio_key": "a0_u04_08_sala_joke" },
+          { "cyrillic": "сала", "latin": "sala", "english": "hall / gym", "audio_key": "a0_u04_09_sala_hall" }
+        ],
+        "correct_index": 1
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_ала",
+        "prompt_latin": "_ala",
+        "answer_cyrillic": "с",
+        "answer_latin": "s",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Plain С / S"
+      }
+    },
+    {
+      "id": "A0-U04-10",
+      "audio_key": "a0_u04_10_zut",
+      "voice": "male",
+      "text": { "cyrillic": "жут", "latin": "žut", "english": "yellow", "ipa_hint": "/ʒûːt/" },
+      "speak_target": { "cyrillic": "жут", "latin": "žut", "english": "yellow" },
+      "note": "Minimal contrast: Ж/Ž ('zh' as in vision) vs. З/Z ('z' as in zoo).",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "жут", "latin": "žut", "english": "yellow", "audio_key": "a0_u04_10_zut" },
+          { "cyrillic": "зуб", "latin": "zub", "english": "tooth", "audio_key": "a0_u04_11_zub" }
+        ],
+        "correct_index": 0
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_ут",
+        "prompt_latin": "_ut",
+        "answer_cyrillic": "ж",
+        "answer_latin": "ž",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Type ž with caron"
+      }
+    },
+    {
+      "id": "A0-U04-11",
+      "audio_key": "a0_u04_11_zub",
+      "voice": "female",
+      "text": { "cyrillic": "зуб", "latin": "zub", "english": "tooth", "ipa_hint": "/zûːb/" },
+      "speak_target": { "cyrillic": "зуб", "latin": "zub", "english": "tooth" },
+      "note": "Clean voiced З/Z — buzz behind upper teeth without curling back.",
+      "drills": ["study", "sound_trap", "speak", "fill_blank"],
+      "sound_trap": {
+        "options": [
+          { "cyrillic": "жут", "latin": "žut", "english": "yellow", "audio_key": "a0_u04_10_zut" },
+          { "cyrillic": "зуб", "latin": "zub", "english": "tooth", "audio_key": "a0_u04_11_zub" }
+        ],
+        "correct_index": 1
+      },
+      "fill_blank": {
+        "prompt_cyrillic": "_уб",
+        "prompt_latin": "_ub",
+        "answer_cyrillic": "з",
+        "answer_latin": "z",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Plain З / Z"
+      }
+    },
+    {
+      "id": "A0-U04-12",
+      "audio_key": "a0_u04_12_prst",
+      "voice": "male",
+      "text": { "cyrillic": "прст", "latin": "prst", "english": "finger", "ipa_hint": "/pr̩̂st/" },
+      "speak_target": { "cyrillic": "прст", "latin": "prst", "english": "finger" },
+      "note": "Syllabic R: no vowel written! Roll Р/R itself as the syllable nucleus.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "п_ст",
+        "prompt_latin": "p_st",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Syllabic Р / R"
+      }
+    },
+    {
+      "id": "A0-U04-13",
+      "audio_key": "a0_u04_13_krv",
+      "voice": "female",
+      "text": { "cyrillic": "крв", "latin": "krv", "english": "blood", "ipa_hint": "/kr̩̂ːʋ/" },
+      "speak_target": { "cyrillic": "крв", "latin": "krv", "english": "blood" },
+      "note": "Vowel-less syllabic Р/R between К and В — trill briefly and cleanly.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "к_в",
+        "prompt_latin": "k_v",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Syllabic Р / R"
+      }
+    },
+    {
+      "id": "A0-U04-14",
+      "audio_key": "a0_u04_14_crn",
+      "voice": "male",
+      "text": { "cyrillic": "црн", "latin": "crn", "english": "black", "ipa_hint": "/tsr̩̂ːn/" },
+      "speak_target": { "cyrillic": "црн", "latin": "crn", "english": "black" },
+      "note": "Pronounced 'tsrn' — 'ts' + rolled syllabic R + 'n'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "ц_н",
+        "prompt_latin": "c_n",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Syllabic Р / R"
+      }
+    },
+    {
+      "id": "A0-U04-15",
+      "audio_key": "a0_u04_15_trg",
+      "voice": "female",
+      "text": { "cyrillic": "трг", "latin": "trg", "english": "city square", "ipa_hint": "/tr̩̂ːɡ/" },
+      "speak_target": { "cyrillic": "трг", "latin": "trg", "english": "city square" },
+      "note": "Very common on Serbian street signs (e.g., Trg Republike in Belgrade).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "т_г",
+        "prompt_latin": "t_g",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Syllabic Р / R"
+      }
+    },
+    {
+      "id": "A0-U04-16",
+      "audio_key": "a0_u04_16_cist",
+      "voice": "male",
+      "text": { "cyrillic": "чист", "latin": "čist", "english": "clean", "ipa_hint": "/tʃîst/" },
+      "speak_target": { "cyrillic": "чист", "latin": "čist", "english": "clean" },
+      "note": "Hard Ч/Č before vowel И/I — keep it firm and crisp.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ист",
+        "prompt_latin": "_ist",
+        "answer_cyrillic": "ч",
+        "answer_latin": "č",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Hard č"
+      }
+    },
+    {
+      "id": "A0-U04-17",
+      "audio_key": "a0_u04_17_cutati",
+      "voice": "female",
+      "text": { "cyrillic": "ћутати", "latin": "ćutati", "english": "to be silent", "ipa_hint": "/tɕǔːtati/" },
+      "speak_target": { "cyrillic": "ћутати", "latin": "ćutati", "english": "to be silent" },
+      "note": "Soft Ћ/Ć before У/U — light palatal release.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_утати",
+        "prompt_latin": "_utati",
+        "answer_cyrillic": "ћ",
+        "answer_latin": "ć",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Soft ć"
+      }
+    },
+    {
+      "id": "A0-U04-18",
+      "audio_key": "a0_u04_18_brz",
+      "voice": "male",
+      "text": { "cyrillic": "брз", "latin": "brz", "english": "fast", "ipa_hint": "/br̩̂ːz/" },
+      "speak_target": { "cyrillic": "брз", "latin": "brz", "english": "fast" },
+      "note": "Syllabic R + voiced Z — quick, energetic single syllable.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "б_з",
+        "prompt_latin": "b_z",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "active",
+        "require_speak_after": true,
+        "hint": "Syllabic Р / R"
+      }
+    }
+  ]
+}

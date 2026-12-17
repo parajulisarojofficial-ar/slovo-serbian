@@ -1,0 +1,336 @@
+{
+  "unit_id": "A0-U02",
+  "level": "A0",
+  "title": "Visual False Friends",
+  "grammar_points": [
+    "6 Cyrillic look-alikes sound completely different from Latin: В=V, Н=N, Р=R, С=S, Х=H, У=U.",
+    "Never guess by Latin shape — rewire your eye directly to the Serbian sound.",
+    "Use Win+Space / Alt+Shift to flip between Serbian Cyrillic and Serbian Latin keyboards."
+  ],
+  "items": [
+    {
+      "id": "A0-U02-01",
+      "audio_key": "a0_u02_01_voda",
+      "voice": "female",
+      "text": { "cyrillic": "вода", "latin": "voda", "english": "water", "ipa_hint": "/vǒda/" },
+      "speak_target": { "cyrillic": "вода", "latin": "voda", "english": "water" },
+      "note": "False friend В = V (never B). Pronounced 'VO-da'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ода",
+        "prompt_latin": "_oda",
+        "answer_cyrillic": "в",
+        "answer_latin": "v",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic В (sounds like V)"
+      }
+    },
+    {
+      "id": "A0-U02-02",
+      "audio_key": "a0_u02_02_nos",
+      "voice": "male",
+      "text": { "cyrillic": "нос", "latin": "nos", "english": "nose", "ipa_hint": "/nôːs/" },
+      "speak_target": { "cyrillic": "нос", "latin": "nos", "english": "nose" },
+      "note": "Double false friend: Н = N (never H) and С = S (never C).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ос",
+        "prompt_latin": "_os",
+        "answer_cyrillic": "н",
+        "answer_latin": "n",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Н (sounds like N)"
+      }
+    },
+    {
+      "id": "A0-U02-03",
+      "audio_key": "a0_u02_03_ruka",
+      "voice": "female",
+      "text": { "cyrillic": "рука", "latin": "ruka", "english": "hand / arm", "ipa_hint": "/rǔːka/" },
+      "speak_target": { "cyrillic": "рука", "latin": "ruka", "english": "hand / arm" },
+      "note": "False friends Р = rolled R (never P) and У = U (never Y).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ука",
+        "prompt_latin": "_uka",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Type Cyrillic Р (sounds like R)"
+      }
+    },
+    {
+      "id": "A0-U02-04",
+      "audio_key": "a0_u02_04_sto",
+      "voice": "male",
+      "text": { "cyrillic": "сто", "latin": "sto", "english": "table / hundred", "ipa_hint": "/stôː/" },
+      "speak_target": { "cyrillic": "сто", "latin": "sto", "english": "table / hundred" },
+      "note": "False friend С = S (never C/K). Pronounced 'sto'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_то",
+        "prompt_latin": "_to",
+        "answer_cyrillic": "с",
+        "answer_latin": "s",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic С (sounds like S)"
+      }
+    },
+    {
+      "id": "A0-U02-05",
+      "audio_key": "a0_u02_05_hleb",
+      "voice": "female",
+      "text": { "cyrillic": "хлеб", "latin": "hleb", "english": "bread", "ipa_hint": "/xlêb/" },
+      "speak_target": { "cyrillic": "хлеб", "latin": "hleb", "english": "bread" },
+      "note": "False friend Х = H (never X/ks). Slight velar friction like 'ch' in Bach.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_леб",
+        "prompt_latin": "_leb",
+        "answer_cyrillic": "х",
+        "answer_latin": "h",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Х (sounds like H)"
+      }
+    },
+    {
+      "id": "A0-U02-06",
+      "audio_key": "a0_u02_06_ulica",
+      "voice": "male",
+      "text": { "cyrillic": "улица", "latin": "ulica", "english": "street", "ipa_hint": "/ûlitsa/" },
+      "speak_target": { "cyrillic": "улица", "latin": "ulica", "english": "street" },
+      "note": "False friend У = pure U ('oo', never Y). Stress on U-li-ca.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_лица",
+        "prompt_latin": "_lica",
+        "answer_cyrillic": "у",
+        "answer_latin": "u",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic У (sounds like U)"
+      }
+    },
+    {
+      "id": "A0-U02-07",
+      "audio_key": "a0_u02_07_vino",
+      "voice": "female",
+      "text": { "cyrillic": "вино", "latin": "vino", "english": "wine", "ipa_hint": "/vǐːno/" },
+      "speak_target": { "cyrillic": "вино", "latin": "vino", "english": "wine" },
+      "note": "Two false friends in one word: В = V and Н = N.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "ви_о",
+        "prompt_latin": "vi_o",
+        "answer_cyrillic": "н",
+        "answer_latin": "n",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Switch to Latin and type N"
+      }
+    },
+    {
+      "id": "A0-U02-08",
+      "audio_key": "a0_u02_08_vetar",
+      "voice": "male",
+      "text": { "cyrillic": "ветар", "latin": "vetar", "english": "wind", "ipa_hint": "/vêtar/" },
+      "speak_target": { "cyrillic": "ветар", "latin": "vetar", "english": "wind" },
+      "note": "Starts with В (V) and ends with Р (rolled R).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "вета_",
+        "prompt_latin": "veta_",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Р (sounds like R)"
+      }
+    },
+    {
+      "id": "A0-U02-09",
+      "audio_key": "a0_u02_09_noc",
+      "voice": "female",
+      "text": { "cyrillic": "ноћ", "latin": "noć", "english": "night", "ipa_hint": "/nôːtɕ/" },
+      "speak_target": { "cyrillic": "ноћ", "latin": "noć", "english": "night" },
+      "note": "Initial Н = N, ending in soft Ћ/Ć.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_оћ",
+        "prompt_latin": "_oć",
+        "answer_cyrillic": "н",
+        "answer_latin": "n",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Type Cyrillic Н (sounds like N)"
+      }
+    },
+    {
+      "id": "A0-U02-10",
+      "audio_key": "a0_u02_10_reka",
+      "voice": "male",
+      "text": { "cyrillic": "река", "latin": "reka", "english": "river", "ipa_hint": "/rěːka/" },
+      "speak_target": { "cyrillic": "река", "latin": "reka", "english": "river" },
+      "note": "Tap the tongue tip on Р/R: 'RE-ka', never 'peka'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ека",
+        "prompt_latin": "_eka",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Switch to Latin and type R"
+      }
+    },
+    {
+      "id": "A0-U02-11",
+      "audio_key": "a0_u02_11_sunce",
+      "voice": "female",
+      "text": { "cyrillic": "сунце", "latin": "sunce", "english": "sun", "ipa_hint": "/sûːntse/" },
+      "speak_target": { "cyrillic": "сунце", "latin": "sunce", "english": "sun" },
+      "note": "Three false friends in a row: С (S), У (U), Н (N).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "с_нце",
+        "prompt_latin": "s_nce",
+        "answer_cyrillic": "у",
+        "answer_latin": "u",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic У (sounds like U)"
+      }
+    },
+    {
+      "id": "A0-U02-12",
+      "audio_key": "a0_u02_12_hrana",
+      "voice": "male",
+      "text": { "cyrillic": "храна", "latin": "hrana", "english": "food", "ipa_hint": "/xrǎːna/" },
+      "speak_target": { "cyrillic": "храна", "latin": "hrana", "english": "food" },
+      "note": "False-friend trio: Х (H) + Р (R) + Н (N).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_рана",
+        "prompt_latin": "_rana",
+        "answer_cyrillic": "х",
+        "answer_latin": "h",
+        "target_script": "latin",
+        "require_speak_after": true,
+        "hint": "Switch to Latin and type H"
+      }
+    },
+    {
+      "id": "A0-U02-13",
+      "audio_key": "a0_u02_13_vrata",
+      "voice": "female",
+      "text": { "cyrillic": "врата", "latin": "vrata", "english": "door", "ipa_hint": "/vrǎːta/" },
+      "speak_target": { "cyrillic": "врата", "latin": "vrata", "english": "door" },
+      "note": "Starts with В (V) + Р (R). Not 'bpata'!",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_рата",
+        "prompt_latin": "_rata",
+        "answer_cyrillic": "в",
+        "answer_latin": "v",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic В (sounds like V)"
+      }
+    },
+    {
+      "id": "A0-U02-14",
+      "audio_key": "a0_u02_14_nebo",
+      "voice": "male",
+      "text": { "cyrillic": "небо", "latin": "nebo", "english": "sky", "ipa_hint": "/nêbo/" },
+      "speak_target": { "cyrillic": "небо", "latin": "nebo", "english": "sky" },
+      "note": "Initial Н = N. Contrast Б (B) vs. В (V).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ебо",
+        "prompt_latin": "_ebo",
+        "answer_cyrillic": "н",
+        "answer_latin": "n",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Switch to Latin and type N"
+      }
+    },
+    {
+      "id": "A0-U02-15",
+      "audio_key": "a0_u02_15_riba",
+      "voice": "female",
+      "text": { "cyrillic": "риба", "latin": "riba", "english": "fish", "ipa_hint": "/rîba/" },
+      "speak_target": { "cyrillic": "риба", "latin": "riba", "english": "fish" },
+      "note": "False friend Р = R + pure И = I ('REE-ba').",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_иба",
+        "prompt_latin": "_iba",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Р (sounds like R)"
+      }
+    },
+    {
+      "id": "A0-U02-16",
+      "audio_key": "a0_u02_16_so",
+      "voice": "male",
+      "text": { "cyrillic": "со", "latin": "so", "english": "salt", "ipa_hint": "/sôː/" },
+      "speak_target": { "cyrillic": "со", "latin": "so", "english": "salt" },
+      "note": "Two letters: С (S) + О (O). Never pronounce as 'co'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_о",
+        "prompt_latin": "_o",
+        "answer_cyrillic": "с",
+        "answer_latin": "s",
+        "target_script": "latin",
+        "require_speak_after": false,
+        "hint": "Switch to Latin and type S"
+      }
+    },
+    {
+      "id": "A0-U02-17",
+      "audio_key": "a0_u02_17_hotel",
+      "voice": "female",
+      "text": { "cyrillic": "хотел", "latin": "hotel", "english": "hotel", "ipa_hint": "/xǒtel/" },
+      "speak_target": { "cyrillic": "хотел", "latin": "hotel", "english": "hotel" },
+      "note": "Cognate anchor for Х = H. Stress on the first syllable HO-tel.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_отел",
+        "prompt_latin": "_otel",
+        "answer_cyrillic": "х",
+        "answer_latin": "h",
+        "target_script": "cyrillic",
+        "require_speak_after": false,
+        "hint": "Type Cyrillic Х (sounds like H)"
+      }
+    },
+    {
+      "id": "A0-U02-18",
+      "audio_key": "a0_u02_18_utorak",
+      "voice": "male",
+      "text": { "cyrillic": "уторак", "latin": "utorak", "english": "Tuesday", "ipa_hint": "/ǔtorak/" },
+      "speak_target": { "cyrillic": "уторак", "latin": "utorak", "english": "Tuesday" },
+      "note": "Combines У (U) and Р (R) with shared letters Т, О, А, К.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "уто_ак",
+        "prompt_latin": "uto_ak",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "cyrillic",
+        "require_speak_after": true,
+        "hint": "Type Cyrillic Р (sounds like R)"
+      }
+    }
+  ]
+}

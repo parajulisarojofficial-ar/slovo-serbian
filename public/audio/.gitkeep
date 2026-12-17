@@ -1,0 +1,2 @@
+# Pre-generated MP3 audio files ({audio_key}_normal.mp3 & {audio_key}_slow.mp3)
+# Run `python3 scripts/generate_audio.py` to populate this directory.
