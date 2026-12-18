@@ -52,26 +52,25 @@ In **Vercel → `slovo-serbian` → Settings → Environment Variables**, config
 
 ---
 
-## 3. Generate Native Serbian Audio (Google Cloud Chirp 3: HD)
+## 3. Generate Native Serbian Audio (ElevenLabs + `ffmpeg`)
 
-The Python audio pipeline reads every JSON unit in `src/data/units/` and generates both **1.0x (`_normal.mp3`)** and **0.78x (`_slow.mp3`)** static MP3s into `public/audio/` using Google Cloud Text-to-Speech **Chirp 3: HD** (`sr-RS-Chirp3-HD-Charon` for male, `sr-RS-Chirp3-HD-Aoede` for female; includes **1M free characters/month**).
+The Python audio pipeline reads every JSON unit in `src/data/units/` and uses **ElevenLabs (`eleven_multilingual_v2`)** (`Brian` for male, `Alice` for female) for **1 API call per item** (`_normal.mp3`, padded with `120ms` leading silence), then derives **`_slow.mp3`** locally for free using `ffmpeg` (`atempo=0.78,adelay=120|120`) while preserving pitch.
 
 ### Setup & Generation
-1. In **Google Cloud Console**, enable the **Cloud Text-to-Speech API**, create a Service Account, and download a JSON key (e.g., `gcp-tts-key.json`, already excluded in `.gitignore` — **never commit it**).
-2. Install Python dependencies and point `GOOGLE_APPLICATION_CREDENTIALS` to your key:
+1. Install Python dependencies and confirm `ffmpeg` is available on `PATH`:
    ```bash
    pip install -r scripts/requirements.txt
-   export GOOGLE_APPLICATION_CREDENTIALS="/path/to/gcp-tts-key.json"
    ```
-   *(On Windows PowerShell: `$env:GOOGLE_APPLICATION_CREDENTIALS = "C:\path\to\gcp-tts-key.json"`)*
-3. Test 2 sample MP3s first (`a0_u01_01_mama_normal.mp3` & `_slow.mp3`), then regenerate all 180 A0 files:
+2. Set `ELEVENLABS_API_KEY` in your shell (or local gitignored `.env` — **never commit it**), test 1 word with `--sample --force`, then generate all 90 A0 items (180 MP3s):
    ```bash
+   export ELEVENLABS_API_KEY="sk_your_key_here"
    python3 scripts/generate_audio.py --sample --force
    python3 scripts/generate_audio.py --force
    ```
+   *(On Windows PowerShell: `$env:ELEVENLABS_API_KEY = "sk_your_key_here"`)*
 
 Useful flags:
-- `python3 scripts/generate_audio.py --dry-run` — preview all 180 target MP3 mappings without credentials or network calls
+- `python3 scripts/generate_audio.py --dry-run` — preview all 90 normal + 90 slow targets without API calls
 - `python3 scripts/generate_audio.py --unit A0-U01 --force` — regenerate a single unit
 - `python3 scripts/generate_audio.py --engine edge --force` — optional `edge-tts` fallback (`sr-RS-NicholasNeural` / `sr-RS-SophieNeural`)
 

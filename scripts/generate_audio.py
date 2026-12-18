@@ -2,18 +2,18 @@
 """
 Idempotent batch MP3 generator for Slovo Serbian curriculum JSON files.
 
-Scans src/data/units/*.json, extracts every unique (audio_key, voice, cyrillic_text)
-from lesson items (including speak_target and sound_trap.options), and synthesizes:
-  - public/audio/{audio_key}_normal.mp3  (1.0x speed)
-  - public/audio/{audio_key}_slow.mp3    (0.78x for Chirp 3: HD, -30% for Edge)
-
-Default engine: Google Cloud Text-to-Speech Chirp 3: HD (language_code="sr-RS")
-  - male   -> sr-RS-Chirp3-HD-Charon
-  - female -> sr-RS-Chirp3-HD-Aoede
+Default engine: ElevenLabs (eleven_multilingual_v2) + local ffmpeg slowdown:
+  - Generates ONLY public/audio/{audio_key}_normal.mp3 via ElevenLabs (1 API call/item),
+    padded with 120ms leading silence so opening consonants are never clipped.
+  - Generates public/audio/{audio_key}_slow.mp3 locally for free via ffmpeg
+    (atempo=0.78, adelay=120|120), preserving pitch and saving 50% of credits.
+  - Default voices (resolved via GET /v1/voices):
+      female -> Alice (override via --female-voice)
+      male   -> Brian (override via --male-voice)
 
 Optional fallback engine: Microsoft Edge TTS (--engine edge)
-  - male   -> sr-RS-NicholasNeural
   - female -> sr-RS-SophieNeural
+  - male   -> sr-RS-NicholasNeural
 
 Usage:
   python3 scripts/generate_audio.py --dry-run
@@ -36,9 +36,9 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 DEFAULT_VOICES = {
-    "chirp3": {
-        "male": "sr-RS-Chirp3-HD-Charon",
-        "female": "sr-RS-Chirp3-HD-Aoede",
+    "elevenlabs": {
+        "male": "Brian",
+        "female": "Alice",
     },
     "edge": {
         "male": "sr-RS-NicholasNeural",
@@ -46,23 +46,29 @@ DEFAULT_VOICES = {
     },
 }
 
-CHIRP3_RATES = {
-    "normal": 1.0,
-    "slow": 0.78,
-}
-
 EDGE_RATES = {
     "normal": "+0%",
     "slow": "-30%",
 }
 
+ELEVENLABS_BASE_URL = "https://api.elevenlabs.io/v1"
+ELEVENLABS_MODEL_ID = "eleven_multilingual_v2"
+ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128"
+ELEVENLABS_VOICE_SETTINGS = {
+    "stability": 0.55,
+    "similarity_boost": 0.75,
+    "style": 0.15,
+    "use_speaker_boost": True,
+}
+ELEVENLABS_CONCURRENCY = 2
+EDGE_CONCURRENCY = 4
+
 SAMPLE_AUDIO_KEY = "a0_u01_01_mama"
 MAX_RETRIES = 3
-CONCURRENCY_LIMIT = 4
 
 
-def format_chirp3_text(text: str) -> str:
-    """Use clean plaintext; append '.' if missing terminal punctuation for natural falling intonation."""
+def format_serbian_text(text: str) -> str:
+    """Append '.' to bare Serbian words lacking terminal punctuation for natural falling intonation."""
     cleaned = text.strip()
     if not cleaned:
         return cleaned
@@ -77,7 +83,7 @@ def collect_audio_entries(
     unit_filter: str | None = None,
     sample_only: bool = False,
 ) -> List[Tuple[str, str, str]]:
-    """Return a deduplicated, sorted list of (audio_key, voice_id, cyrillic_text)."""
+    """Return a deduplicated, sorted list of (audio_key, voice_label_or_id, cyrillic_text)."""
     entries: Dict[str, Tuple[str, str]] = {}
 
     json_files = sorted(units_dir.glob("*.json"))
@@ -94,7 +100,7 @@ def collect_audio_entries(
 
         for item in unit.get("items", []):
             voice_key = item.get("voice", "female")
-            voice_id = voice_map.get(voice_key, voice_map["female"])
+            voice_name = voice_map.get(voice_key, voice_map["female"])
 
             speak_target = item.get("speak_target")
             cyrillic_text = (
@@ -105,7 +111,7 @@ def collect_audio_entries(
 
             audio_key = item["audio_key"].strip()
             if audio_key and cyrillic_text:
-                entries[audio_key] = (voice_id, cyrillic_text)
+                entries[audio_key] = (voice_name, cyrillic_text)
 
             sound_trap = item.get("sound_trap")
             if sound_trap:
@@ -113,7 +119,7 @@ def collect_audio_entries(
                     opt_key = opt.get("audio_key", "").strip()
                     opt_text = opt.get("cyrillic", "").strip()
                     if opt_key and opt_text and opt_key not in entries:
-                        entries[opt_key] = (voice_id, opt_text)
+                        entries[opt_key] = (voice_name, opt_text)
 
     result = [(k, v[0], v[1]) for k, v in sorted(entries.items())]
     if sample_only:
@@ -125,93 +131,90 @@ def collect_audio_entries(
     return result
 
 
-def build_chirp3_client():
-    """Initialize Google Cloud TextToSpeechClient with clear credential diagnostics."""
-    try:
-        import google.auth
-        from google.auth.exceptions import DefaultCredentialsError
-        from google.cloud import texttospeech
-    except ImportError as exc:
-        raise RuntimeError(
-            "google-cloud-texttospeech is not installed. Run: pip install -r scripts/requirements.txt"
-        ) from exc
+def load_elevenlabs_api_key(repo_root: Path) -> str:
+    """Read ELEVENLABS_API_KEY from environment or gitignored local .env."""
+    env_val = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if env_val:
+        return env_val
 
-    cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
-    if cred_path and not Path(cred_path).is_file():
+    env_path = repo_root / ".env"
+    if env_path.is_file():
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            if key.strip() == "ELEVENLABS_API_KEY":
+                cleaned = val.strip().strip('"').strip("'")
+                if cleaned:
+                    return cleaned
+
+    raise RuntimeError(
+        "ELEVENLABS_API_KEY not found. Set it in your shell environment or local .env file."
+    )
+
+
+def resolve_elevenlabs_voices(
+    requests_mod, api_key: str, requested_names: Dict[str, str]
+) -> Dict[str, str]:
+    """Fetch GET /v1/voices once and map requested voice names/IDs to ElevenLabs voice_id."""
+    resp = requests_mod.get(
+        f"{ELEVENLABS_BASE_URL}/voices",
+        headers={"xi-api-key": api_key, "Accept": "application/json"},
+        timeout=30,
+    )
+    if resp.status_code != 200:
         raise RuntimeError(
-            f"GOOGLE_APPLICATION_CREDENTIALS points to a missing file: {cred_path}"
+            f"ElevenLabs GET /v1/voices failed ({resp.status_code}): {resp.text[:300]}"
         )
 
-    try:
-        google.auth.default()
-    except DefaultCredentialsError as exc:
-        raise RuntimeError(
-            "Google Cloud credentials not found. Set GOOGLE_APPLICATION_CREDENTIALS to your "
-            "service account JSON path or run `gcloud auth application-default login`."
-        ) from exc
+    voices = resp.json().get("voices", [])
+    resolved: Dict[str, str] = {}
 
-    return texttospeech, texttospeech.TextToSpeechClient()
+    for role, target in requested_names.items():
+        target_low = target.strip().lower()
+        match = None
+        for v in voices:
+            vid = str(v.get("voice_id", "")).strip()
+            vname = str(v.get("name", "")).strip()
+            vname_low = vname.lower()
+            if vid == target.strip() or vname_low == target_low:
+                match = v
+                break
+        if match is None:
+            for v in voices:
+                vname_low = str(v.get("name", "")).strip().lower()
+                if vname_low.startswith(f"{target_low} ") or vname_low.startswith(f"{target_low} -"):
+                    match = v
+                    break
+        if match is None:
+            available = ", ".join(str(v.get("name", "")) for v in voices[:15])
+            raise RuntimeError(
+                f"Could not find ElevenLabs voice '{target}' for '{role}'. Available sample: {available}"
+            )
+        resolved[target] = str(match["voice_id"])
+
+    return resolved
 
 
-def synthesize_chirp3_sync(
-    tts_mod,
-    client,
-    text: str,
-    voice_id: str,
-    speaking_rate: float,
-    out_path: Path,
-) -> None:
-    """Synthesize a single MP3 via Google Cloud Chirp 3: HD."""
-    synthesis_input = tts_mod.SynthesisInput(text=format_chirp3_text(text))
-    voice = tts_mod.VoiceSelectionParams(
-        language_code="sr-RS",
-        name=voice_id,
-    )
-    audio_config = tts_mod.AudioConfig(
-        audio_encoding=tts_mod.AudioEncoding.MP3,
-        speaking_rate=speaking_rate,
-    )
-
-    response = client.synthesize_speech(
-        input=synthesis_input,
-        voice=voice,
-        audio_config=audio_config,
-    )
-
+def run_ffmpeg_filter(ffmpeg_bin: str, src_path: Path, out_path: Path, af_filter: str) -> None:
+    """Apply an ffmpeg audio filter atomically to produce an MP3 file."""
     tmp_path = out_path.with_suffix(".mp3.tmp")
-    tmp_path.write_bytes(response.audio_content)
-    if not tmp_path.exists() or tmp_path.stat().st_size == 0:
-        tmp_path.unlink(missing_ok=True)
-        raise RuntimeError("Google Cloud TTS returned empty audio content.")
-    tmp_path.replace(out_path)
-
-
-def is_speaking_rate_rejection(exc: Exception) -> bool:
-    """Detect whether the TTS API rejected speaking_rate on this voice/endpoint."""
-    msg = str(exc).lower()
-    return "speaking_rate" in msg or ("rate" in msg and "invalid" in msg)
-
-
-def time_stretch_with_ffmpeg(normal_path: Path, slow_path: Path, rate: float = 0.78) -> None:
-    """Fallback slow MP3 creation preserving pitch via ffmpeg atempo."""
-    ffmpeg_bin = shutil.which("ffmpeg")
-    if not ffmpeg_bin:
-        raise RuntimeError(
-            "ffmpeg is required for the speaking_rate fallback but was not found on PATH."
-        )
-
-    tmp_path = slow_path.with_suffix(".mp3.tmp")
     proc = subprocess.run(
         [
             ffmpeg_bin,
             "-hide_banner",
             "-loglevel",
             "error",
-            "-i",
-            str(normal_path),
-            "-filter:a",
-            f"atempo={rate}",
             "-y",
+            "-i",
+            str(src_path),
+            "-filter:a",
+            af_filter,
+            "-c:a",
+            "libmp3lame",
+            "-q:a",
+            "2",
             str(tmp_path),
         ],
         capture_output=True,
@@ -219,16 +222,66 @@ def time_stretch_with_ffmpeg(normal_path: Path, slow_path: Path, rate: float = 0
     )
     if proc.returncode != 0 or not tmp_path.exists() or tmp_path.stat().st_size == 0:
         tmp_path.unlink(missing_ok=True)
-        raise RuntimeError(f"ffmpeg atempo failed: {proc.stderr.strip()}")
-    tmp_path.replace(slow_path)
+        raise RuntimeError(f"ffmpeg failed ({af_filter}): {proc.stderr.strip()}")
+    tmp_path.replace(out_path)
 
 
-async def run_with_retries(label: str, fn) -> str:
-    """Execute async callable fn() with exponential backoff; returns 'generated' or 'failed'."""
+def synthesize_elevenlabs_sync(
+    requests_mod,
+    ffmpeg_bin: str,
+    api_key: str,
+    voice_id: str,
+    text: str,
+    normal_path: Path,
+    slow_path: Path,
+    need_normal: bool,
+    need_slow: bool,
+) -> None:
+    """Call ElevenLabs TTS once for normal, pad 120ms silence, and derive slow locally via ffmpeg."""
+    if need_normal:
+        spoken_text = format_serbian_text(text)
+        url = f"{ELEVENLABS_BASE_URL}/text-to-speech/{voice_id}"
+        resp = requests_mod.post(
+            url,
+            params={"output_format": ELEVENLABS_OUTPUT_FORMAT},
+            headers={
+                "xi-api-key": api_key,
+                "Content-Type": "application/json",
+                "Accept": "audio/mpeg",
+            },
+            json={
+                "text": spoken_text,
+                "model_id": ELEVENLABS_MODEL_ID,
+                "voice_settings": ELEVENLABS_VOICE_SETTINGS,
+            },
+            timeout=60,
+        )
+        if resp.status_code != 200 or not resp.content:
+            raise RuntimeError(
+                f"ElevenLabs TTS failed ({resp.status_code}): {resp.text[:300]}"
+            )
+
+        raw_tmp = normal_path.with_name(f"{normal_path.stem}_raw.mp3.tmp")
+        raw_tmp.write_bytes(resp.content)
+        try:
+            run_ffmpeg_filter(ffmpeg_bin, raw_tmp, normal_path, "adelay=120|120")
+            if need_slow:
+                run_ffmpeg_filter(
+                    ffmpeg_bin, raw_tmp, slow_path, "atempo=0.78,adelay=120|120"
+                )
+        finally:
+            raw_tmp.unlink(missing_ok=True)
+    elif need_slow:
+        # Derive slow locally from existing normal_path with zero API credits spent
+        run_ffmpeg_filter(ffmpeg_bin, normal_path, slow_path, "atempo=0.78")
+
+
+async def run_with_retries(label: str, fn) -> bool:
+    """Execute async callable fn() with exponential backoff; returns True on success."""
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             await fn()
-            return "generated"
+            return True
         except Exception as exc:
             if attempt < MAX_RETRIES:
                 backoff = 2 ** (attempt - 1)
@@ -242,100 +295,86 @@ async def run_with_retries(label: str, fn) -> str:
                     f"[FAIL] {label} after {MAX_RETRIES} attempts: {exc}",
                     file=sys.stderr,
                 )
-                return "failed"
-    return "failed"
+                return False
+    return False
 
 
-async def process_chirp3_entry(
+async def process_elevenlabs_entry(
     semaphore: asyncio.Semaphore,
-    tts_mod,
-    client,
+    requests_mod,
+    ffmpeg_bin: str | None,
+    api_key: str | None,
+    voice_id_map: Dict[str, str],
     audio_key: str,
-    voice_id: str,
+    voice_name: str,
     text: str,
     audio_dir: Path,
     force: bool,
     dry_run: bool,
 ) -> List[str]:
-    """Generate normal (1.0) then slow (0.78) MP3 for one entry with ffmpeg fallback."""
+    """Generate _normal.mp3 (ElevenLabs + 120ms pad) and _slow.mp3 (ffmpeg atempo=0.78)."""
     normal_path = audio_dir / f"{audio_key}_normal.mp3"
     slow_path = audio_dir / f"{audio_key}_slow.mp3"
-    spoken_text = format_chirp3_text(text)
+    spoken_text = format_serbian_text(text)
+
+    has_normal = normal_path.exists() and normal_path.stat().st_size > 0
+    has_slow = slow_path.exists() and slow_path.stat().st_size > 0
+    need_normal = force or not has_normal
+    need_slow = force or not has_slow
 
     if dry_run:
         statuses: List[str] = []
-        for speed_label, out_path in (("normal", normal_path), ("slow", slow_path)):
-            rate = CHIRP3_RATES[speed_label]
-            cached = not force and out_path.exists() and out_path.stat().st_size > 0
-            tag = "DRY-RUN (cached; use --force)" if cached else "DRY-RUN"
-            print(
-                f"[{tag}] {out_path.name} <- ({voice_id}, rate={rate}) '{spoken_text}'"
-            )
-            statuses.append("skipped" if cached else "generated")
+        n_tag = "DRY-RUN" if need_normal else "DRY-RUN (cached; use --force)"
+        s_tag = "DRY-RUN" if need_slow else "DRY-RUN (cached; use --force)"
+        print(
+            f"[{n_tag}] {normal_path.name} <- (ElevenLabs:{voice_name}, {ELEVENLABS_MODEL_ID}, +120ms) '{spoken_text}'"
+        )
+        print(
+            f"[{s_tag}] {slow_path.name} <- (ffmpeg atempo=0.78, +120ms from {normal_path.name})"
+        )
+        statuses.append("generated" if need_normal else "skipped")
+        statuses.append("generated" if need_slow else "skipped")
         return statuses
 
-    statuses = []
+    if not need_normal and not need_slow:
+        return ["skipped", "skipped"]
+
+    assert requests_mod is not None and ffmpeg_bin is not None and api_key is not None
+    voice_id = voice_id_map[voice_name]
+
     async with semaphore:
-        # 1. Normal speed (1.0)
-        if not force and normal_path.exists() and normal_path.stat().st_size > 0:
-            statuses.append("skipped")
-        else:
-            async def gen_normal() -> None:
-                await asyncio.to_thread(
-                    synthesize_chirp3_sync,
-                    tts_mod,
-                    client,
-                    text,
-                    voice_id,
-                    CHIRP3_RATES["normal"],
-                    normal_path,
-                )
+        async def work() -> None:
+            await asyncio.to_thread(
+                synthesize_elevenlabs_sync,
+                requests_mod,
+                ffmpeg_bin,
+                api_key,
+                voice_id,
+                text,
+                normal_path,
+                slow_path,
+                need_normal,
+                need_slow,
+            )
+            if need_normal:
                 print(f"[OK] {normal_path.name} ({normal_path.stat().st_size} bytes)")
+            if need_slow:
+                print(
+                    f"[OK] {slow_path.name} ({slow_path.stat().st_size} bytes, ffmpeg atempo=0.78)"
+                )
 
-            statuses.append(await run_with_retries(normal_path.name, gen_normal))
+        ok = await run_with_retries(audio_key, work)
 
-        # 2. Slow speed (0.78, with automatic normal + ffmpeg atempo fallback if API rejects speaking_rate)
-        if not force and slow_path.exists() and slow_path.stat().st_size > 0:
-            statuses.append("skipped")
-        else:
-            async def gen_slow() -> None:
-                try:
-                    await asyncio.to_thread(
-                        synthesize_chirp3_sync,
-                        tts_mod,
-                        client,
-                        text,
-                        voice_id,
-                        CHIRP3_RATES["slow"],
-                        slow_path,
-                    )
-                    print(f"[OK] {slow_path.name} ({slow_path.stat().st_size} bytes)")
-                except Exception as exc:
-                    if not is_speaking_rate_rejection(exc):
-                        raise
-                    if not normal_path.exists() or normal_path.stat().st_size == 0:
-                        await asyncio.to_thread(
-                            synthesize_chirp3_sync,
-                            tts_mod,
-                            client,
-                            text,
-                            voice_id,
-                            CHIRP3_RATES["normal"],
-                            normal_path,
-                        )
-                    await asyncio.to_thread(
-                        time_stretch_with_ffmpeg,
-                        normal_path,
-                        slow_path,
-                        CHIRP3_RATES["slow"],
-                    )
-                    print(
-                        f"[OK] {slow_path.name} ({slow_path.stat().st_size} bytes, ffmpeg atempo={CHIRP3_RATES['slow']})"
-                    )
+    if not ok:
+        return [
+            "failed" if need_normal else "skipped",
+            "failed" if need_slow else "skipped",
+        ]
 
-            statuses.append(await run_with_retries(slow_path.name, gen_slow))
-
-    return statuses
+    return [
+        "generated" if need_normal else "skipped",
+        "generated" if need_slow else "skipped",
+    ]
 
 
 async def process_edge_entry(
@@ -348,7 +387,7 @@ async def process_edge_entry(
     force: bool,
     dry_run: bool,
 ) -> List[str]:
-    """Generate normal (+0%) and slow (-30%) MP3 via optional edge-tts fallback."""
+    """Optional edge-tts fallback generating _normal.mp3 (+0%) and _slow.mp3 (-30%)."""
     statuses: List[str] = []
     for speed_label, rate in EDGE_RATES.items():
         out_path = audio_dir / f"{audio_key}_{speed_label}.mp3"
@@ -373,7 +412,8 @@ async def process_edge_entry(
                 tmp_path.replace(out_p)
                 print(f"[OK] {out_p.name} ({out_p.stat().st_size} bytes)")
 
-            statuses.append(await run_with_retries(out_path.name, gen_edge))
+            ok = await run_with_retries(out_path.name, gen_edge)
+            statuses.append("generated" if ok else "failed")
 
     return statuses
 
@@ -406,13 +446,30 @@ async def run_pipeline(
         f"({len(entries) * 2} target MP3 files)."
     )
 
-    tts_mod = None
-    tts_client = None
+    requests_mod = None
+    ffmpeg_bin = None
+    api_key = None
+    voice_id_map: Dict[str, str] = {}
     edge_tts_mod = None
 
     if not dry_run:
-        if engine == "chirp3":
-            tts_mod, tts_client = build_chirp3_client()
+        if engine == "elevenlabs":
+            try:
+                import requests as _requests
+            except ImportError as exc:
+                raise RuntimeError(
+                    "requests is not installed. Run: pip install -r scripts/requirements.txt"
+                ) from exc
+            requests_mod = _requests
+
+            ffmpeg_bin = shutil.which("ffmpeg")
+            if not ffmpeg_bin:
+                raise RuntimeError(
+                    "ffmpeg is required to pad _normal.mp3 (+120ms) and generate _slow.mp3 (atempo=0.78)."
+                )
+
+            api_key = load_elevenlabs_api_key(repo_root)
+            voice_id_map = resolve_elevenlabs_voices(requests_mod, api_key, voice_map)
         else:
             try:
                 import edge_tts as _edge_tts
@@ -422,35 +479,38 @@ async def run_pipeline(
                 ) from exc
             edge_tts_mod = _edge_tts
 
-    semaphore = asyncio.Semaphore(CONCURRENCY_LIMIT)
-    if engine == "chirp3":
+    if engine == "elevenlabs":
+        semaphore = asyncio.Semaphore(ELEVENLABS_CONCURRENCY)
         tasks = [
-            process_chirp3_entry(
+            process_elevenlabs_entry(
                 semaphore=semaphore,
-                tts_mod=tts_mod,
-                client=tts_client,
+                requests_mod=requests_mod,
+                ffmpeg_bin=ffmpeg_bin,
+                api_key=api_key,
+                voice_id_map=voice_id_map,
                 audio_key=audio_key,
-                voice_id=voice_id,
+                voice_name=voice_name,
                 text=text,
                 audio_dir=audio_dir,
                 force=force,
                 dry_run=dry_run,
             )
-            for audio_key, voice_id, text in entries
+            for audio_key, voice_name, text in entries
         ]
     else:
+        semaphore = asyncio.Semaphore(EDGE_CONCURRENCY)
         tasks = [
             process_edge_entry(
                 semaphore=semaphore,
                 edge_tts_mod=edge_tts_mod,
                 audio_key=audio_key,
-                voice_id=voice_id,
+                voice_id=voice_name,
                 text=text,
                 audio_dir=audio_dir,
                 force=force,
                 dry_run=dry_run,
             )
-            for audio_key, voice_id, text in entries
+            for audio_key, voice_name, text in entries
         ]
 
     nested_results = await asyncio.gather(*tasks)
@@ -471,25 +531,25 @@ async def run_pipeline(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate 1.0x and slow Serbian MP3 audio files using Google Cloud Chirp 3: HD (default) or edge-tts."
+        description="Generate 1.0x and 0.78x Serbian MP3 audio files using ElevenLabs (default) + ffmpeg or edge-tts."
     )
     parser.add_argument(
         "--engine",
-        choices=["chirp3", "edge"],
-        default="chirp3",
-        help="TTS engine to use (default: chirp3).",
+        choices=["elevenlabs", "edge"],
+        default="elevenlabs",
+        help="TTS engine to use (default: elevenlabs).",
     )
     parser.add_argument(
         "--male-voice",
         type=str,
         default=None,
-        help="Override male voice ID (default for chirp3: sr-RS-Chirp3-HD-Charon).",
+        help="Override male voice name or ID (default for elevenlabs: Brian).",
     )
     parser.add_argument(
         "--female-voice",
         type=str,
         default=None,
-        help="Override female voice ID (default for chirp3: sr-RS-Chirp3-HD-Aoede).",
+        help="Override female voice name or ID (default for elevenlabs: Alice).",
     )
     parser.add_argument(
         "--unit",
@@ -500,7 +560,7 @@ def main() -> None:
     parser.add_argument(
         "--sample",
         action="store_true",
-        help=f"Generate only 2 sample MP3s ({SAMPLE_AUDIO_KEY}_normal.mp3 & _slow.mp3).",
+        help=f"Generate only 1 sample item ({SAMPLE_AUDIO_KEY}_normal.mp3 & _slow.mp3).",
     )
     parser.add_argument(
         "--force",
@@ -510,7 +570,7 @@ def main() -> None:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Preview all target MP3 files without network calls or credentials.",
+        help="Preview all target MP3 files without network calls or API keys.",
     )
     args = parser.parse_args()
 

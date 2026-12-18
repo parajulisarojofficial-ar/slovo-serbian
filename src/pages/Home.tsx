@@ -185,6 +185,10 @@ export function Home({
         progress={progress}
         onSelectUnit={(id) => onSelectUnit(id, 0)}
       />
+
+      <footer className="border-t border-[#26221E] pt-4 text-center text-[11px] text-[#736B62]">
+        Audio via ElevenLabs
+      </footer>
     </main>
   );
 }
