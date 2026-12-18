@@ -52,19 +52,28 @@ In **Vercel → `slovo-serbian` → Settings → Environment Variables**, config
 
 ---
 
-## 3. Generate Native Serbian Audio (`edge-tts`)
+## 3. Generate Native Serbian Audio (Google Cloud Chirp 3: HD)
 
-The Python audio pipeline reads every JSON unit in `src/data/units/` and generates both **1.0x (`_normal.mp3`)** and **0.7x (`_slow.mp3`)** static MP3s into `public/audio/` using `sr-RS-NicholasNeural` (male) and `sr-RS-SophieNeural` (female).
+The Python audio pipeline reads every JSON unit in `src/data/units/` and generates both **1.0x (`_normal.mp3`)** and **0.78x (`_slow.mp3`)** static MP3s into `public/audio/` using Google Cloud Text-to-Speech **Chirp 3: HD** (`sr-RS-Chirp3-HD-Charon` for male, `sr-RS-Chirp3-HD-Aoede` for female; includes **1M free characters/month**).
 
-```bash
-pip install -r scripts/requirements.txt
-python3 scripts/generate_audio.py
-```
+### Setup & Generation
+1. In **Google Cloud Console**, enable the **Cloud Text-to-Speech API**, create a Service Account, and download a JSON key (e.g., `gcp-tts-key.json`, already excluded in `.gitignore` — **never commit it**).
+2. Install Python dependencies and point `GOOGLE_APPLICATION_CREDENTIALS` to your key:
+   ```bash
+   pip install -r scripts/requirements.txt
+   export GOOGLE_APPLICATION_CREDENTIALS="/path/to/gcp-tts-key.json"
+   ```
+   *(On Windows PowerShell: `$env:GOOGLE_APPLICATION_CREDENTIALS = "C:\path\to\gcp-tts-key.json"`)*
+3. Test 2 sample MP3s first (`a0_u01_01_mama_normal.mp3` & `_slow.mp3`), then regenerate all 180 A0 files:
+   ```bash
+   python3 scripts/generate_audio.py --sample --force
+   python3 scripts/generate_audio.py --force
+   ```
 
 Useful flags:
-- `python3 scripts/generate_audio.py --unit A0-U01` — regenerate a single unit
-- `python3 scripts/generate_audio.py --force` — overwrite existing non-empty MP3s
-- `python3 scripts/generate_audio.py --dry-run` — preview all target MP3 files without network calls
+- `python3 scripts/generate_audio.py --dry-run` — preview all 180 target MP3 mappings without credentials or network calls
+- `python3 scripts/generate_audio.py --unit A0-U01 --force` — regenerate a single unit
+- `python3 scripts/generate_audio.py --engine edge --force` — optional `edge-tts` fallback (`sr-RS-NicholasNeural` / `sr-RS-SophieNeural`)
 
 ---
 

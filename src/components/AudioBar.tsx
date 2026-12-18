@@ -113,7 +113,7 @@ export function AudioBar({
 
       {voice && (
         <span className="px-1.5 text-xs text-[#736B62]">
-          {voice === 'male' ? 'Nicholas' : 'Sophie'}
+          {voice === 'male' ? 'Charon' : 'Aoede'}
         </span>
       )}
     </div>

@@ -13,3 +13,5 @@ __pycache__/
 .env*
 
 supabase/.temp/
+gcp-*.json
+*service-account*.json

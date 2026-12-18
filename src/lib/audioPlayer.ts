@@ -70,6 +70,11 @@ export async function playItemAudio(
 
     audio.onerror = () => {
       if (currentAudio === audio) currentAudio = null;
+      if (import.meta.env.DEV) {
+        console.warn(
+          `[Slovo] Audio file ${src} failed to load (404 or decode error); falling back to browser speechSynthesis.`
+        );
+      }
       if (fallbackText) {
         speakWithBrowserFallback(fallbackText, speed).then(resolve);
       } else {
@@ -77,8 +82,14 @@ export async function playItemAudio(
       }
     };
 
-    audio.play().catch(() => {
+    audio.play().catch((err: unknown) => {
       if (currentAudio === audio) currentAudio = null;
+      if (import.meta.env.DEV) {
+        console.warn(
+          `[Slovo] Audio playback failed for ${src}; falling back to browser speechSynthesis.`,
+          err
+        );
+      }
       if (fallbackText) {
         speakWithBrowserFallback(fallbackText, speed).then(resolve);
       } else {
