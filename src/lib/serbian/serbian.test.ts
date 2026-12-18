@@ -6,7 +6,16 @@ import {
   gradePronunciation,
   levenshteinDistance,
   normalizeSerbianForSpeech,
+  PASS_THRESHOLD_PERCENT,
 } from './phoneticGrader';
+import u01 from '../../data/units/A0-U01.json';
+import u02 from '../../data/units/A0-U02.json';
+import u03 from '../../data/units/A0-U03.json';
+import u04 from '../../data/units/A0-U04.json';
+import u05 from '../../data/units/A0-U05.json';
+import type { UnitData } from '../../types/curriculum';
+
+const ALL_ACTIVE_UNITS: UnitData[] = [u01, u02, u03, u04, u05] as UnitData[];
 
 describe('transliterate', () => {
   it('converts Serbian Cyrillic to Latin including digraphs and casing', () => {
@@ -80,36 +89,85 @@ describe('phoneticGrader', () => {
     expect(levenshteinDistance('voda', 'vino')).toBe(3);
   });
 
-  it('passes exact or >=0.85 matches across Cyrillic/Latin STT alternatives', () => {
+  it('passes exact or >=85% matches across Cyrillic/Latin STT alternatives', () => {
     const res = gradePronunciation('Добро јутро', ['dobro jutro', 'dobro jutra']);
     expect(res.grade).toBe('pass');
     expect(res.score).toBe(1);
+    expect(res.scorePercent).toBe(100);
+    expect(res.canAdvance).toBe(true);
 
     const cyrStt = gradePronunciation('kafa', ['кафа']);
     expect(cyrStt.grade).toBe('pass');
-    expect(cyrStt.score).toBe(1);
+    expect(cyrStt.scorePercent).toBe(100);
+    expect(cyrStt.canAdvance).toBe(true);
   });
 
-  it('selects the highest scoring alternative out of 3 candidates', () => {
+  it('enforces the exact 85% gate on scorePercent and canAdvance', () => {
+    expect(PASS_THRESHOLD_PERCENT).toBe(85);
+
+    // 6 / 7 chars match -> 86% -> pass & canAdvance
+    const pass86 = gradePronunciation('prijatn', ['prijato']);
+    expect(pass86.scorePercent).toBe(86);
+    expect(pass86.canAdvance).toBe(true);
+    expect(pass86.grade).toBe('pass');
+
+    // 5 / 6 chars match -> 83% -> close & cannot advance
+    const close83 = gradePronunciation('dobro!', ['dobrа']);
+    expect(close83.scorePercent).toBe(80);
+    expect(close83.canAdvance).toBe(false);
+    expect(close83.grade).toBe('close');
+
+    // Empty capture -> 0% -> fail & cannot advance
+    const empty = gradePronunciation('mama', []);
+    expect(empty.scorePercent).toBe(0);
+    expect(empty.canAdvance).toBe(false);
+    expect(empty.grade).toBe('fail');
+  });
+
+  it('handles legitimate sr-RS STT quirks without relaxing minimal pairs', () => {
+    // Google sr-RS STT transcribes "sto" as "100" and "đ" as "dj"
+    const numSto = gradePronunciation('sto', ['100']);
+    expect(numSto.scorePercent).toBe(100);
+    expect(numSto.canAdvance).toBe(true);
+
+    const djDjak = gradePronunciation('đak', ['djak']);
+    expect(djDjak.scorePercent).toBe(100);
+    expect(djDjak.canAdvance).toBe(true);
+
+    const djDovidjenja = gradePronunciation('doviđenja', ['dovidjenja']);
+    expect(djDovidjenja.scorePercent).toBe(100);
+    expect(djDovidjenja.canAdvance).toBe(true);
+
+    // Minimal pairs with missing diacritics remain strictly below 85%
+    expect(gradePronunciation('čaj', ['caj']).canAdvance).toBe(false);
+    expect(gradePronunciation('šala', ['sala']).canAdvance).toBe(false);
+    expect(gradePronunciation('žut', ['zut']).canAdvance).toBe(false);
+  });
+
+  it('selects the highest scoring alternative out of 5 candidates', () => {
     const res = gradePronunciation('кућа', ['kuca', 'kuća', 'kuka']);
     expect(res.grade).toBe('pass');
     expect(res.bestTranscript).toBe('kuća');
-    expect(res.score).toBe(1);
+    expect(res.scorePercent).toBe(100);
+    expect(res.canAdvance).toBe(true);
   });
 
-  it('grades 0.65 <= score < 0.85 as close with character-level diff', () => {
-    // "caj" vs "čaj" -> distance 1, len 3 -> score 0.667
+  it('grades 65% <= score < 85% as close with character-level diff', () => {
+    // "caj" vs "čaj" -> distance 1, len 3 -> score 0.667 (67%)
     const res = gradePronunciation('čaj', ['caj']);
     expect(res.grade).toBe('close');
+    expect(res.scorePercent).toBe(67);
+    expect(res.canAdvance).toBe(false);
     expect(res.score).toBeCloseTo(0.667, 2);
     const mismatch = res.diff.find((d) => d.status === 'mismatch');
     expect(mismatch).toEqual({ char: 'c', status: 'mismatch', expected: 'č' });
   });
 
-  it('grades < 0.65 as fail', () => {
+  it('grades < 65% as fail', () => {
     const res = gradePronunciation('хвала', ['вода']);
     expect(res.grade).toBe('fail');
-    expect(res.score).toBeLessThan(0.65);
+    expect(res.scorePercent).toBeLessThan(65);
+    expect(res.canAdvance).toBe(false);
   });
 
   it('produces readable char diffs for missing and extra characters', () => {
@@ -119,5 +177,37 @@ describe('phoneticGrader', () => {
       status: 'missing',
       expected: 'o',
     });
+  });
+
+  it('grades all 90 items across A0-U01..A0-U05 cleanly at 100% pass and <85% reject', () => {
+    expect(ALL_ACTIVE_UNITS).toHaveLength(5);
+
+    for (const unit of ALL_ACTIVE_UNITS) {
+      expect(unit.items).toHaveLength(18);
+
+      for (const item of unit.items) {
+        const target = item.speak_target ?? item.text;
+        expect(target.cyrillic.trim().length).toBeGreaterThan(0);
+        expect(target.latin.trim().length).toBeGreaterThan(0);
+
+        // Both Cyrillic and Latin STT output must pass at 100%
+        const latPass = gradePronunciation(target.latin, [target.latin]);
+        expect(latPass.scorePercent).toBe(100);
+        expect(latPass.canAdvance).toBe(true);
+
+        const cyrPass = gradePronunciation(target.latin, [target.cyrillic]);
+        expect(cyrPass.scorePercent).toBe(100);
+        expect(cyrPass.canAdvance).toBe(true);
+
+        // Completely unrelated word must fail the 85% gate
+        const unrelated =
+          normalizeSerbianForSpeech(target.latin) === 'nešto sasvim drugo'
+            ? 'potpuno pogrešno'
+            : 'potpuno pogrešna reč';
+        const failRes = gradePronunciation(target.latin, [unrelated]);
+        expect(failRes.canAdvance).toBe(false);
+        expect(failRes.scorePercent).toBeLessThan(85);
+      }
+    }
   });
 });

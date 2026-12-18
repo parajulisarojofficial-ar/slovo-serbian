@@ -4,6 +4,7 @@ interface SpeechRecognitionAlternativeLike {
 }
 
 interface SpeechRecognitionResultLike {
+  isFinal?: boolean;
   length: number;
   [index: number]: SpeechRecognitionAlternativeLike;
 }
@@ -58,6 +59,7 @@ export function isMediaRecorderSupported(): boolean {
 
 export interface SpeechCaptureCallbacks {
   onTranscripts: (alternatives: string[]) => void;
+  onInterim?: (transcript: string) => void;
   onAudioRecorded?: (blobUrl: string) => void;
   onError: (message: string) => void;
   onEnd: () => void;
@@ -67,9 +69,11 @@ export interface SpeechCaptureHandle {
   stop: () => void;
 }
 
+const MAX_CAPTURE_MS = 8000;
+
 /**
- * Starts a simultaneous Serbian Web Speech API session (sr-RS, maxAlternatives=3)
- * and local MediaRecorder capture for A/B voice comparison against native audio.
+ * Starts a simultaneous Serbian Web Speech API session (sr-RS, maxAlternatives=5)
+ * with live interim feedback and local MediaRecorder capture for A/B comparison.
  */
 export async function startSpeechCapture(
   callbacks: SpeechCaptureCallbacks
@@ -77,7 +81,7 @@ export async function startSpeechCapture(
   const Ctor = getSpeechRecognitionCtor();
   if (!Ctor) {
     callbacks.onError(
-      'Web Speech API is unavailable in this browser. Use Chrome/Edge or tap Self-Verify.'
+      'Speech recognition is unavailable in this browser. Open Slovo in Chrome, Edge, or Safari to test pronunciation (85% required).'
     );
     callbacks.onEnd();
     return { stop: () => {} };
@@ -87,6 +91,14 @@ export async function startSpeechCapture(
   let mediaRecorder: MediaRecorder | null = null;
   const audioChunks: Blob[] = [];
   let finished = false;
+  let guardTimer: number | null = null;
+
+  const clearGuardTimer = () => {
+    if (guardTimer !== null) {
+      window.clearTimeout(guardTimer);
+      guardTimer = null;
+    }
+  };
 
   const stopRecorder = () => {
     if (mediaRecorder && mediaRecorder.state !== 'inactive') {
@@ -136,20 +148,78 @@ export async function startSpeechCapture(
   const recognition = new Ctor();
   recognition.lang = 'sr-RS';
   recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 3;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 5;
 
   recognition.onresult = (event) => {
-    const alternatives: string[] = [];
-    const firstResult = event.results[0];
-    if (firstResult) {
+    const finalResults: SpeechRecognitionResultLike[] = [];
+    const interimParts: string[] = [];
+
+    for (let idx = 0; idx < event.results.length; idx++) {
+      const res = event.results[idx];
+      if (!res) continue;
+      if (res.isFinal === false) {
+        const text = res[0]?.transcript?.trim();
+        if (text) interimParts.push(text);
+      } else {
+        finalResults.push(res);
+      }
+    }
+
+    if (interimParts.length > 0 && callbacks.onInterim) {
+      callbacks.onInterim(interimParts.join(' '));
+    }
+
+    if (finalResults.length === 0) {
+      return;
+    }
+
+    // Collect combined top phrase + per-alternative variants across segments
+    const candidateMap = new Map<string, number>();
+    const combinedTop = finalResults
+      .map((r) => r[0]?.transcript?.trim() ?? '')
+      .filter(Boolean)
+      .join(' ')
+      .trim();
+    if (combinedTop) {
+      candidateMap.set(combinedTop, finalResults[0]?.[0]?.confidence ?? 1);
+    }
+
+    // If multi-segment, also expand single-segment alternatives with the remaining prefix/suffix
+    if (finalResults.length === 1) {
+      const firstResult = finalResults[0];
       for (let i = 0; i < firstResult.length; i++) {
-        const transcript = firstResult[i]?.transcript?.trim();
-        if (transcript) {
-          alternatives.push(transcript);
+        const alt = firstResult[i];
+        const transcript = alt?.transcript?.trim();
+        if (transcript && !candidateMap.has(transcript)) {
+          candidateMap.set(transcript, alt.confidence ?? 0);
+        }
+      }
+    } else {
+      const lastIdx = finalResults.length - 1;
+      const prefix = finalResults
+        .slice(0, lastIdx)
+        .map((r) => r[0]?.transcript?.trim() ?? '')
+        .filter(Boolean)
+        .join(' ');
+      const lastResult = finalResults[lastIdx];
+      for (let i = 0; i < lastResult.length; i++) {
+        const alt = lastResult[i];
+        const tail = alt?.transcript?.trim();
+        if (!tail) continue;
+        const merged = prefix ? `${prefix} ${tail}` : tail;
+        if (!candidateMap.has(merged)) {
+          candidateMap.set(merged, alt.confidence ?? 0);
         }
       }
     }
+
+    const alternatives = Array.from(candidateMap.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([text]) => text)
+      .slice(0, 5);
+
+    clearGuardTimer();
     stopRecorder();
     if (!finished) {
       finished = true;
@@ -158,6 +228,7 @@ export async function startSpeechCapture(
   };
 
   recognition.onerror = (event) => {
+    clearGuardTimer();
     stopRecorder();
     if (!finished) {
       finished = true;
@@ -174,13 +245,24 @@ export async function startSpeechCapture(
   };
 
   recognition.onend = () => {
+    clearGuardTimer();
     stopRecorder();
     callbacks.onEnd();
   };
 
+  guardTimer = window.setTimeout(() => {
+    try {
+      recognition.stop();
+    } catch {
+      // Ignore
+    }
+    stopRecorder();
+  }, MAX_CAPTURE_MS);
+
   try {
     recognition.start();
   } catch {
+    clearGuardTimer();
     stopRecorder();
     callbacks.onError('Could not start speech recognition. Please try again.');
     callbacks.onEnd();
@@ -188,6 +270,7 @@ export async function startSpeechCapture(
 
   return {
     stop: () => {
+      clearGuardTimer();
       try {
         recognition.stop();
       } catch {

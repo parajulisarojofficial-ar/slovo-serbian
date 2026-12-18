@@ -1,5 +1,8 @@
 import { cyrillicToLatin } from './transliterate';
 
+export const PASS_THRESHOLD_PERCENT = 85;
+export const CLOSE_THRESHOLD_PERCENT = 65;
+
 export type PhoneticGrade = 'pass' | 'close' | 'fail';
 
 export interface DiffToken {
@@ -11,6 +14,10 @@ export interface DiffToken {
 export interface PhoneticGradeResult {
   grade: PhoneticGrade;
   score: number;
+  scorePercent: number;
+  canAdvance: boolean;
+  passThreshold: number;
+  feedbackTip: string;
   bestTranscript: string;
   normalizedTarget: string;
   normalizedHeard: string;
@@ -107,8 +114,70 @@ export function computeCharDiff(heard: string, target: string): DiffToken[] {
 }
 
 /**
- * Evaluates all Web Speech API candidate transcripts (maxAlternatives = 3)
- * against the target Serbian word/phrase and returns the best phonetic score.
+ * Normalizes known sr-RS Web Speech API orthographic variations that are
+ * phonetically identical to the Serbian target (e.g., "100" -> "sto", "dj" -> "đ").
+ */
+function normalizeCandidateForTarget(
+  normCandidate: string,
+  normTarget: string
+): string {
+  let adjusted = normCandidate;
+
+  if (/\bsto\b/.test(normTarget)) {
+    adjusted = adjusted.replace(/\b100\b/g, 'sto');
+  }
+
+  if (normTarget.includes('đ')) {
+    adjusted = adjusted.replace(/dj/g, 'đ');
+  }
+
+  return adjusted;
+}
+
+function buildFeedbackTip(
+  scorePercent: number,
+  diff: DiffToken[]
+): string {
+  if (scorePercent === 100) {
+    return 'Exact pronunciation match.';
+  }
+  if (scorePercent >= PASS_THRESHOLD_PERCENT) {
+    return 'Clear pronunciation — 85% threshold met.';
+  }
+
+  const diacriticMismatch = diff.find(
+    (tok) =>
+      tok.status === 'mismatch' &&
+      tok.expected &&
+      /[čćđšž]/.test(tok.expected)
+  );
+  if (diacriticMismatch && diacriticMismatch.expected) {
+    return `Listen for the Serbian “${diacriticMismatch.expected}” sound instead of “${diacriticMismatch.char}”.`;
+  }
+
+  const firstMismatch = diff.find((tok) => tok.status === 'mismatch' && tok.expected);
+  if (firstMismatch && firstMismatch.expected) {
+    return `Articulate “${firstMismatch.expected}” clearly instead of “${firstMismatch.char}” to reach ${PASS_THRESHOLD_PERCENT}%.`;
+  }
+
+  const missingChars = diff
+    .filter((tok) => tok.status === 'missing')
+    .map((tok) => tok.char)
+    .join('');
+  if (missingChars) {
+    return `Pronounce the full word clearly — missed “${missingChars}”.`;
+  }
+
+  if (scorePercent >= CLOSE_THRESHOLD_PERCENT) {
+    return `Almost there (${scorePercent}%). Play 0.78x slow audio and repeat clearly to reach ${PASS_THRESHOLD_PERCENT}%.`;
+  }
+
+  return `Play the 0.78x slow audio, match each syllable, and score at least ${PASS_THRESHOLD_PERCENT}% to continue.`;
+}
+
+/**
+ * Evaluates all Web Speech API candidate transcripts against the target
+ * Serbian word/phrase and returns the best phonetic score out of 100%.
  */
 export function gradePronunciation(
   target: string,
@@ -117,13 +186,18 @@ export function gradePronunciation(
   const normalizedTarget = normalizeSerbianForSpeech(target);
 
   if (!alternatives.length || !normalizedTarget) {
+    const diff = computeCharDiff('', normalizedTarget);
     return {
       grade: 'fail',
       score: 0,
+      scorePercent: 0,
+      canAdvance: false,
+      passThreshold: PASS_THRESHOLD_PERCENT,
+      feedbackTip: buildFeedbackTip(0, diff),
       bestTranscript: '',
       normalizedTarget,
       normalizedHeard: '',
-      diff: computeCharDiff('', normalizedTarget),
+      diff,
     };
   }
 
@@ -131,33 +205,70 @@ export function gradePronunciation(
   let bestRaw = alternatives[0];
   let bestNormalized = '';
 
+  const targetWords = normalizedTarget.split(' ').filter(Boolean);
+
   for (const raw of alternatives) {
-    const norm = normalizeSerbianForSpeech(raw);
+    const baseNorm = normalizeSerbianForSpeech(raw);
+    const norm = normalizeCandidateForTarget(baseNorm, normalizedTarget);
+
     const maxLen = Math.max(norm.length, normalizedTarget.length);
     const dist = levenshteinDistance(norm, normalizedTarget);
-    const score = maxLen === 0 ? 1 : Math.max(0, 1 - dist / maxLen);
+    const fullScore = maxLen === 0 ? 1 : Math.max(0, 1 - dist / maxLen);
 
-    if (score > bestScore) {
-      bestScore = score;
+    let candidateScore = fullScore;
+    let candidateHeard = norm;
+
+    // Allow a lightly penalized window match if STT captured a surrounding filler word
+    const candWords = norm.split(' ').filter(Boolean);
+    if (candWords.length > targetWords.length && targetWords.length > 0) {
+      const extraWords = candWords.length - targetWords.length;
+      const extraPenalty = extraWords * 0.08;
+      for (let start = 0; start <= candWords.length - targetWords.length; start++) {
+        const slice = candWords
+          .slice(start, start + targetWords.length)
+          .join(' ');
+        const sliceMax = Math.max(slice.length, normalizedTarget.length);
+        const sliceDist = levenshteinDistance(slice, normalizedTarget);
+        const rawSliceScore =
+          sliceMax === 0 ? 1 : Math.max(0, 1 - sliceDist / sliceMax);
+        const penalized = Math.max(0, rawSliceScore - extraPenalty);
+        if (penalized > candidateScore) {
+          candidateScore = penalized;
+          candidateHeard = slice;
+        }
+      }
+    }
+
+    if (candidateScore > bestScore) {
+      bestScore = candidateScore;
       bestRaw = raw;
-      bestNormalized = norm;
+      bestNormalized = candidateHeard;
     }
   }
 
   const roundedScore = Math.round(bestScore * 1000) / 1000;
+  const scorePercent = Math.max(0, Math.min(100, Math.round(roundedScore * 100)));
+  const canAdvance = scorePercent >= PASS_THRESHOLD_PERCENT;
+
   let grade: PhoneticGrade = 'fail';
-  if (roundedScore >= 0.85) {
+  if (canAdvance) {
     grade = 'pass';
-  } else if (roundedScore >= 0.65) {
+  } else if (scorePercent >= CLOSE_THRESHOLD_PERCENT) {
     grade = 'close';
   }
+
+  const diff = computeCharDiff(bestNormalized, normalizedTarget);
 
   return {
     grade,
     score: roundedScore,
+    scorePercent,
+    canAdvance,
+    passThreshold: PASS_THRESHOLD_PERCENT,
+    feedbackTip: buildFeedbackTip(scorePercent, diff),
     bestTranscript: bestRaw,
     normalizedTarget,
     normalizedHeard: bestNormalized,
-    diff: computeCharDiff(bestNormalized, normalizedTarget),
+    diff,
   };
 }
