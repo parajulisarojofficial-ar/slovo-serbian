@@ -60,6 +60,10 @@ ELEVENLABS_VOICE_SETTINGS = {
     "style": 0.15,
     "use_speaker_boost": True,
 }
+ELEVENLABS_PREMADE_VOICE_IDS = {
+    "alice": "Xb7hH8MSUJpSbSDYk0k2",
+    "brian": "nPczCjzI2devNBz1zQrb",
+}
 ELEVENLABS_CONCURRENCY = 2
 EDGE_CONCURRENCY = 4
 
@@ -157,12 +161,31 @@ def load_elevenlabs_api_key(repo_root: Path) -> str:
 def resolve_elevenlabs_voices(
     requests_mod, api_key: str, requested_names: Dict[str, str]
 ) -> Dict[str, str]:
-    """Fetch GET /v1/voices once and map requested voice names/IDs to ElevenLabs voice_id."""
+    """Fetch GET /v1/voices once (with premade voice_id fallback for TTS-only scoped keys)."""
     resp = requests_mod.get(
         f"{ELEVENLABS_BASE_URL}/voices",
         headers={"xi-api-key": api_key, "Accept": "application/json"},
         timeout=30,
     )
+    if resp.status_code in (401, 403):
+        print(
+            "[INFO] ElevenLabs API key lacks voices_read; using premade/direct voice_id mapping.",
+            file=sys.stderr,
+        )
+        fallback: Dict[str, str] = {}
+        for role, target in requested_names.items():
+            cleaned = target.strip()
+            low = cleaned.lower()
+            if low in ELEVENLABS_PREMADE_VOICE_IDS:
+                fallback[target] = ELEVENLABS_PREMADE_VOICE_IDS[low]
+            elif len(cleaned) >= 16 and cleaned.isalnum():
+                fallback[target] = cleaned
+            else:
+                raise RuntimeError(
+                    f"Cannot resolve ElevenLabs voice '{target}' ({role}) without voices_read permission."
+                )
+        return fallback
+
     if resp.status_code != 200:
         raise RuntimeError(
             f"ElevenLabs GET /v1/voices failed ({resp.status_code}): {resp.text[:300]}"
@@ -199,7 +222,7 @@ def resolve_elevenlabs_voices(
 
 def run_ffmpeg_filter(ffmpeg_bin: str, src_path: Path, out_path: Path, af_filter: str) -> None:
     """Apply an ffmpeg audio filter atomically to produce an MP3 file."""
-    tmp_path = out_path.with_suffix(".mp3.tmp")
+    tmp_path = out_path.with_name(f"{out_path.stem}.tmp.mp3")
     proc = subprocess.run(
         [
             ffmpeg_bin,
@@ -215,6 +238,8 @@ def run_ffmpeg_filter(ffmpeg_bin: str, src_path: Path, out_path: Path, af_filter
             "libmp3lame",
             "-q:a",
             "2",
+            "-f",
+            "mp3",
             str(tmp_path),
         ],
         capture_output=True,
@@ -261,7 +286,7 @@ def synthesize_elevenlabs_sync(
                 f"ElevenLabs TTS failed ({resp.status_code}): {resp.text[:300]}"
             )
 
-        raw_tmp = normal_path.with_name(f"{normal_path.stem}_raw.mp3.tmp")
+        raw_tmp = normal_path.with_name(f"{normal_path.stem}_raw.tmp.mp3")
         raw_tmp.write_bytes(resp.content)
         try:
             run_ffmpeg_filter(ffmpeg_bin, raw_tmp, normal_path, "adelay=120|120")
