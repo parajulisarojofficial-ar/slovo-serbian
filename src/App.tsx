@@ -184,14 +184,14 @@ export function App() {
 
   if (!authReady) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-black text-xs text-[#8A8A8A]">
+      <div className="flex min-h-screen items-center justify-center bg-[#0B0A09] text-xs text-[#A89F94]">
         Loading Slovo...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-[#F5F5F5]">
+    <div className="min-h-screen bg-[#0B0A09] text-[#F3EFEA]">
       <Header
         scriptMode={progress.scriptMode}
         onChangeScriptMode={handleScriptModeChange}

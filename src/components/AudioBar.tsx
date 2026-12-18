@@ -9,6 +9,24 @@ interface AudioBarProps {
   disableHotkeys?: boolean;
 }
 
+function SoundWave({ active }: { active: boolean }) {
+  return (
+    <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
+      <span
+        className={`w-[2px] rounded-full bg-current ${active ? 'slovo-wave-bar h-3' : 'h-1.5 opacity-65'}`}
+      />
+      <span
+        className={`w-[2px] rounded-full bg-current ${active ? 'slovo-wave-bar h-3' : 'h-2.5 opacity-85'}`}
+        style={active ? { animationDelay: '160ms' } : undefined}
+      />
+      <span
+        className={`w-[2px] rounded-full bg-current ${active ? 'slovo-wave-bar h-3' : 'h-2 opacity-70'}`}
+        style={active ? { animationDelay: '320ms' } : undefined}
+      />
+    </span>
+  );
+}
+
 export function AudioBar({
   audioKey,
   fallbackText,
@@ -64,14 +82,15 @@ export function AudioBar({
       <button
         type="button"
         onClick={() => handlePlay('normal')}
-        className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors ${
+        className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all active:scale-[0.985] ${
           playingSpeed === 'normal'
-            ? 'border-white bg-white text-black'
-            : 'border-[#1F1F1F] bg-black text-[#F5F5F5] hover:border-[#3A3A3A]'
+            ? 'border-[#D4714A] bg-[#D4714A] text-[#0B0A09]'
+            : 'border-[#26221E] bg-[#0B0A09] text-[#F3EFEA] hover:border-[#3D362F] hover:bg-[#1B1815]'
         }`}
       >
+        <SoundWave active={playingSpeed === 'normal'} />
         <span>{playingSpeed === 'normal' ? 'Playing...' : 'Play 1.0x'}</span>
-        <kbd className="hidden rounded border border-current/25 px-1.5 py-0.5 text-[10px] opacity-70 sm:inline">
+        <kbd className="hidden rounded border border-current/25 px-1.5 py-0.5 font-mono text-[10px] opacity-70 sm:inline">
           R
         </kbd>
       </button>
@@ -79,20 +98,21 @@ export function AudioBar({
       <button
         type="button"
         onClick={() => handlePlay('slow')}
-        className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors ${
+        className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all active:scale-[0.985] ${
           playingSpeed === 'slow'
-            ? 'border-white bg-white text-black'
-            : 'border-[#1F1F1F] bg-black text-[#F5F5F5] hover:border-[#3A3A3A]'
+            ? 'border-[#D4714A] bg-[#D4714A] text-[#0B0A09]'
+            : 'border-[#26221E] bg-[#0B0A09] text-[#F3EFEA] hover:border-[#3D362F] hover:bg-[#1B1815]'
         }`}
       >
+        <SoundWave active={playingSpeed === 'slow'} />
         <span>{playingSpeed === 'slow' ? 'Playing...' : 'Slow 0.7x'}</span>
-        <kbd className="hidden rounded border border-current/25 px-1.5 py-0.5 text-[10px] opacity-70 sm:inline">
+        <kbd className="hidden rounded border border-current/25 px-1.5 py-0.5 font-mono text-[10px] opacity-70 sm:inline">
           S
         </kbd>
       </button>
 
       {voice && (
-        <span className="rounded-lg border border-[#1F1F1F] bg-black px-2.5 py-1 text-[11px] uppercase tracking-wider text-[#8A8A8A]">
+        <span className="px-1.5 text-xs text-[#736B62]">
           {voice === 'male' ? 'Nicholas' : 'Sophie'}
         </span>
       )}

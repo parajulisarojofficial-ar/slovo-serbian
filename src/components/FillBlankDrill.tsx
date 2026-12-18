@@ -77,13 +77,12 @@ export function FillBlankDrill({
 
   if (!spec) return null;
 
-  // Chain into spoken check after typing pass when required
   if (typedPassed && spec.require_speak_after) {
     return (
       <SpeakDrill
         item={item}
         scriptMode={scriptMode}
-        badgeLabel="Typing Passed ✓ → Now Speak It"
+        badgeLabel="Typing passed — now say it out loud"
         onPass={(speakHadMistake) => onPass(hadMistake || speakHadMistake)}
         onMiss={onMiss}
       />
@@ -107,7 +106,6 @@ export function FillBlankDrill({
     const trimmed = value.trim();
     if (!trimmed) return;
 
-    // 1. Block wrong script without XP penalty
     const submitCheck = detectScriptMismatch(
       trimmed,
       expectedScript,
@@ -126,7 +124,6 @@ export function FillBlankDrill({
       return;
     }
 
-    // 2. Exact case-insensitive match
     if (trimmed.toLowerCase() === expectedAnswer.trim().toLowerCase()) {
       playPassChime();
       setWrongMsg(null);
@@ -154,23 +151,19 @@ export function FillBlankDrill({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <span className="rounded-full border border-[#1F1F1F] bg-black px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#8A8A8A]">
-            Fill in the Blank
-          </span>
-          <span className="rounded-full border border-[#1F1F1F] bg-black px-3 py-1 text-[11px] font-medium text-[#F5F5F5]">
-            Keyboard: {expectedScript === 'cyrillic' ? 'Serbian Cyrillic' : 'Serbian Latin'}
-          </span>
-        </div>
+        <p className="text-xs font-medium text-[#D4714A]">
+          Fill in the blank using{' '}
+          {expectedScript === 'cyrillic' ? 'Serbian Cyrillic' : 'Serbian Latin'}
+        </p>
 
-        <p className="mt-5 font-mono text-4xl font-bold tracking-wider text-[#F5F5F5]">
+        <p className="mt-4 font-serif text-4xl font-semibold tracking-wide text-[#F3EFEA]">
           {promptDisplay}
         </p>
 
-        <p className="mt-2 text-sm text-[#8A8A8A]">{item.text.english}</p>
+        <p className="mt-2 text-sm text-[#A89F94]">{item.text.english}</p>
 
         {spec.hint && (
-          <p className="mt-1 text-xs text-[#666666]">Hint: {spec.hint}</p>
+          <p className="mt-1 text-xs text-[#736B62]">Hint: {spec.hint}</p>
         )}
       </div>
 
@@ -197,24 +190,24 @@ export function FillBlankDrill({
               ? 'Type missing Cyrillic letters...'
               : 'Type missing Serbian Latin letters...'
           }
-          className={`w-full rounded-xl border bg-black px-4 py-3.5 text-center text-xl font-medium text-[#F5F5F5] placeholder-[#525252] focus:outline-none ${
+          className={`w-full rounded-xl border bg-[#0B0A09] px-4 py-3.5 text-center font-serif text-xl font-medium text-[#F3EFEA] placeholder-[#736B62] transition-colors focus:outline-none ${
             typedPassed
-              ? 'border-[#10B981]'
+              ? 'border-[#6FB587]'
               : scriptCheck.status !== 'ok'
-                ? 'border-[#F59E0B]'
+                ? 'border-[#D9A14A]'
                 : wrongMsg
-                  ? 'border-[#EF4444]'
-                  : 'border-[#1F1F1F] focus:border-white'
+                  ? 'border-[#D96B6B]'
+                  : 'border-[#26221E] focus:border-[#D4714A]'
           }`}
         />
 
         {scriptCheck.status === 'wrong_script' && (
-          <div className="flex flex-col items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-3 text-xs text-[#FCD34D] sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-2 rounded-xl border border-[#D9A14A]/45 bg-[#D9A14A]/10 px-4 py-3 text-xs text-[#E8C078] sm:flex-row">
             <span>{scriptCheck.message}</span>
             <button
               type="button"
               onClick={onOpenKeyboardModal}
-              className="shrink-0 rounded-lg border border-[#F59E0B]/40 px-2.5 py-1 text-[11px] font-medium text-[#FCD34D] hover:bg-[#F59E0B]/20"
+              className="shrink-0 rounded-lg border border-[#D9A14A]/40 px-2.5 py-1 text-[11px] font-medium text-[#E8C078] hover:bg-[#D9A14A]/20"
             >
               Setup Guide
             </button>
@@ -222,29 +215,29 @@ export function FillBlankDrill({
         )}
 
         {scriptCheck.status === 'missing_diacritic' && (
-          <div className="rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-3 text-center text-xs text-[#FCD34D]">
+          <div className="rounded-xl border border-[#D9A14A]/45 bg-[#D9A14A]/10 px-4 py-3 text-center text-xs text-[#E8C078]">
             {scriptCheck.message}
           </div>
         )}
 
         {wrongMsg && scriptCheck.status === 'ok' && (
-          <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-center text-xs text-[#FCA5A5]">
+          <div className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-4 py-3 text-center text-xs text-[#E8A0A0]">
             {wrongMsg}
           </div>
         )}
 
         {typedPassed ? (
           <div className="space-y-3">
-            <div className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-3 text-center text-sm text-[#10B981]">
+            <div className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-4 py-3 text-center text-sm text-[#6FB587]">
               Exact match:{' '}
-              <strong className="text-[#F5F5F5]">
+              <strong className="font-serif text-[#F3EFEA]">
                 {item.text.cyrillic} / {item.text.latin}
               </strong>
             </div>
             <button
               type="button"
               onClick={() => onPass(hadMistake)}
-              className="w-full rounded-xl bg-white py-3.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+              className="w-full rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
             >
               Continue <span className="ml-1 text-xs opacity-60">(Enter)</span>
             </button>
@@ -253,10 +246,10 @@ export function FillBlankDrill({
           <button
             type="submit"
             disabled={isSubmitBlocked}
-            className={`w-full rounded-xl py-3.5 text-sm font-semibold transition-opacity ${
+            className={`w-full rounded-xl py-3.5 text-sm font-semibold transition-all ${
               isSubmitBlocked
-                ? 'cursor-not-allowed border border-[#1F1F1F] bg-[#0D0D0D] text-[#525252]'
-                : 'bg-white text-black hover:opacity-90'
+                ? 'cursor-not-allowed border border-[#26221E] bg-[#0F0E0C] text-[#736B62]'
+                : 'bg-[#F3EFEA] text-[#0B0A09] active:scale-[0.985] hover:bg-white'
             }`}
           >
             Check Answer <span className="ml-1 text-xs opacity-60">(Enter)</span>

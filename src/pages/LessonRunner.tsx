@@ -82,7 +82,6 @@ export function LessonRunner({
     return list;
   }, [unit]);
 
-  // Compute starting step index if resuming from a saved checkpoint
   const resumeStepIndex = useMemo(() => {
     if (!initialItemIndex || initialItemIndex <= 0) return 0;
     const found = steps.findIndex((s) => s.itemIndex === initialItemIndex);
@@ -164,7 +163,7 @@ export function LessonRunner({
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-16 text-center text-sm text-[#8A8A8A]">
+      <main className="mx-auto max-w-2xl px-4 py-16 text-center text-sm text-[#A89F94]">
         Loading {unitId}...
       </main>
     );
@@ -173,13 +172,13 @@ export function LessonRunner({
   if (!unit) {
     return (
       <main className="mx-auto max-w-2xl space-y-4 px-4 py-16 text-center">
-        <p className="text-sm text-[#8A8A8A]">Unit {unitId} is not available yet.</p>
+        <p className="text-sm text-[#A89F94]">Unit {unitId} is not available yet.</p>
         <button
           type="button"
           onClick={onExit}
-          className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black"
+          className="rounded-xl bg-[#F3EFEA] px-5 py-2.5 text-sm font-semibold text-[#0B0A09]"
         >
-          Back to Roadmap
+          Back to curriculum
         </button>
       </main>
     );
@@ -188,45 +187,47 @@ export function LessonRunner({
   if (phase === 'briefing') {
     const canResume = resumeStepIndex > 0;
     return (
-      <main className="mx-auto max-w-2xl space-y-4 px-4 py-8">
+      <main className="slovo-fade-up mx-auto max-w-2xl space-y-4 px-4 py-8">
         {isGuest && (
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#FCD34D]">
-            <span>Guest Mode: this session will not be saved.</span>
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#D9A14A]/35 bg-[#D9A14A]/10 px-4 py-2.5 text-xs text-[#E8C078]">
+            <span>Guest session: progress in this unit will not be saved.</span>
             <button
               type="button"
               onClick={onOpenAuthModal}
-              className="shrink-0 font-semibold underline hover:text-white"
+              className="shrink-0 font-semibold underline hover:text-[#F3EFEA]"
             >
               Log In
             </button>
           </div>
         )}
 
-        <div className="rounded-2xl border border-[#1F1F1F] bg-[#0D0D0D] p-6 sm:p-8">
+        <div className="rounded-2xl border border-[#26221E] bg-[#141210] p-6 sm:p-8">
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded-md border border-[#1F1F1F] bg-black px-2.5 py-1 font-mono text-xs font-semibold text-white">
+            <span className="rounded-md border border-[#26221E] bg-[#0B0A09] px-2.5 py-1 font-mono text-xs font-medium text-[#D4714A]">
               {unit.unit_id}
             </span>
-            <span className="text-xs text-[#8A8A8A]">
-              {unit.items.length} items • {steps.length} drills
+            <span className="text-xs text-[#A89F94]">
+              {unit.items.length} words, {steps.length} drills
             </span>
           </div>
 
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#F5F5F5]">
+          <h1 className="mt-4 font-serif text-2xl font-semibold tracking-tight text-[#F3EFEA] sm:text-[28px]">
             {unit.title}
           </h1>
 
           <div className="mt-6 space-y-2.5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#8A8A8A]">
-              Key Points
+            <p className="text-xs font-medium text-[#A89F94]">
+              What you will practice
             </p>
             <ul className="space-y-2">
-              {unit.grammar_points.map((point) => (
+              {unit.grammar_points.map((point, idx) => (
                 <li
                   key={point}
-                  className="flex gap-2.5 rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-3 text-xs leading-relaxed text-[#E5E5E5]"
+                  className="flex gap-3 rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-3 text-xs leading-relaxed text-[#E5DFD7]"
                 >
-                  <span className="text-[#8A8A8A]">•</span>
+                  <span className="font-mono text-[11px] font-medium text-[#D4714A]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                   <span>{point}</span>
                 </li>
               ))}
@@ -239,15 +240,15 @@ export function LessonRunner({
                 <button
                   type="button"
                   onClick={() => startDrills(true)}
-                  className="flex-1 rounded-xl bg-white py-3.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+                  className="flex-1 rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
                 >
-                  Resume at Item {initialItemIndex + 1}{' '}
+                  Resume at item {initialItemIndex + 1}{' '}
                   <span className="ml-1 text-xs opacity-60">(Enter)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => startDrills(false)}
-                  className="rounded-xl border border-[#1F1F1F] bg-black px-5 py-3.5 text-sm font-medium text-[#F5F5F5] hover:border-[#3A3A3A]"
+                  className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-5 py-3.5 text-sm font-medium text-[#F3EFEA] transition-colors hover:border-[#3D362F]"
                 >
                   Restart
                 </button>
@@ -256,17 +257,17 @@ export function LessonRunner({
               <button
                 type="button"
                 onClick={() => startDrills(false)}
-                className="flex-1 rounded-xl bg-white py-3.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+                className="flex-1 rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
               >
-                Start Audio Lesson <span className="ml-1 text-xs opacity-60">(Enter)</span>
+                Start lesson <span className="ml-1 text-xs opacity-60">(Enter)</span>
               </button>
             )}
             <button
               type="button"
               onClick={onExit}
-              className="rounded-xl border border-[#1F1F1F] bg-black px-5 py-3.5 text-sm font-medium text-[#8A8A8A] hover:text-white"
+              className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-5 py-3.5 text-sm font-medium text-[#A89F94] transition-colors hover:text-[#F3EFEA]"
             >
-              Cancel
+              Back
             </button>
           </div>
         </div>
@@ -279,49 +280,41 @@ export function LessonRunner({
     const accuracy = Math.round((cleanSteps / total) * 100);
 
     return (
-      <main className="mx-auto max-w-2xl px-4 py-8">
-        <div className="rounded-2xl border border-[#10B981]/50 bg-[#0D0D0D] p-6 text-center sm:p-8">
-          <span className="inline-block rounded-full bg-[#10B981]/15 px-3 py-1 text-xs font-semibold text-[#10B981]">
-            Unit Completed
-          </span>
-          <h1 className="mt-3 text-2xl font-bold text-[#F5F5F5]">
+      <main className="slovo-fade-up mx-auto max-w-2xl px-4 py-8">
+        <div className="rounded-2xl border border-[#6FB587]/45 bg-[#141210] p-6 text-center sm:p-8">
+          <p className="text-xs font-medium text-[#6FB587]">Unit completed</p>
+          <h1 className="mt-2 font-serif text-2xl font-semibold text-[#F3EFEA]">
             {unit.unit_id}: {unit.title}
           </h1>
 
           {isGuest && (
-            <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
-              You completed this unit in Guest Mode, so it was not saved to the cloud.{' '}
+            <div className="mt-4 rounded-xl border border-[#D9A14A]/35 bg-[#D9A14A]/10 p-3 text-xs text-[#E8C078]">
+              Completed in Guest mode, so this result is not saved.{' '}
               <button
                 type="button"
                 onClick={onOpenAuthModal}
-                className="font-semibold underline hover:text-white"
+                className="font-semibold underline hover:text-[#F3EFEA]"
               >
                 Log in or sign up
               </button>{' '}
-              to track future progress across devices.
+              to keep progress across devices.
             </div>
           )}
 
           <div className="mt-6 grid grid-cols-3 gap-3">
-            <div className="rounded-xl border border-[#1F1F1F] bg-black p-4">
-              <p className="text-[11px] uppercase tracking-wider text-[#8A8A8A]">
-                Accuracy
-              </p>
-              <p className="mt-1 text-2xl font-bold text-[#10B981]">{accuracy}%</p>
+            <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] p-4">
+              <p className="text-[11px] font-medium text-[#736B62]">Accuracy</p>
+              <p className="mt-1 text-2xl font-bold text-[#6FB587]">{accuracy}%</p>
             </div>
-            <div className="rounded-xl border border-[#1F1F1F] bg-black p-4">
-              <p className="text-[11px] uppercase tracking-wider text-[#8A8A8A]">
-                XP Earned
-              </p>
-              <p className="mt-1 text-2xl font-bold text-[#F5F5F5]">
+            <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] p-4">
+              <p className="text-[11px] font-medium text-[#736B62]">XP earned</p>
+              <p className="mt-1 text-2xl font-bold text-[#F3EFEA]">
                 +{sessionXp + 50}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1F1F1F] bg-black p-4">
-              <p className="text-[11px] uppercase tracking-wider text-[#8A8A8A]">
-                Items
-              </p>
-              <p className="mt-1 text-2xl font-bold text-[#F5F5F5]">
+            <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] p-4">
+              <p className="text-[11px] font-medium text-[#736B62]">Words</p>
+              <p className="mt-1 text-2xl font-bold text-[#F3EFEA]">
                 {unit.items.length}
               </p>
             </div>
@@ -331,9 +324,9 @@ export function LessonRunner({
             <button
               type="button"
               onClick={onExit}
-              className="flex-1 rounded-xl bg-white py-3.5 text-sm font-semibold text-black hover:opacity-90"
+              className="flex-1 rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
             >
-              Back to Roadmap
+              Back to curriculum
             </button>
             <button
               type="button"
@@ -343,9 +336,9 @@ export function LessonRunner({
                 setSessionXp(0);
                 startDrills(false);
               }}
-              className="rounded-xl border border-[#1F1F1F] bg-black px-5 py-3.5 text-sm font-medium text-[#F5F5F5] hover:border-[#3A3A3A]"
+              className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-5 py-3.5 text-sm font-medium text-[#F3EFEA] transition-colors hover:border-[#3D362F]"
             >
-              Practice Again
+              Practice again
             </button>
           </div>
         </div>
@@ -360,32 +353,33 @@ export function LessonRunner({
   return (
     <main className="mx-auto max-w-2xl space-y-5 px-4 py-6">
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-[#8A8A8A]">
+        <div className="flex items-center justify-between text-xs text-[#A89F94]">
           <span className="font-mono">
-            {unit.unit_id} • Item {currentStep.itemIndex + 1}/{unit.items.length}
+            {unit.unit_id} — item {currentStep.itemIndex + 1} of {unit.items.length}
           </span>
           <span>
-            Step {stepIdx + 1}/{steps.length}
+            Step {stepIdx + 1} of {steps.length}
           </span>
         </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1F1F1F]">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#26221E]">
           <div
-            className="h-full rounded-full bg-white transition-all duration-300"
+            className="h-full rounded-full bg-[#D4714A] transition-all duration-300 ease-out"
             style={{ width: `${progressPct}%` }}
           />
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#1F1F1F] bg-[#0D0D0D] p-5 sm:p-7">
+      <div
+        key={`${currentStep.item.id}-${currentStep.drill}-${stepIdx}`}
+        className="slovo-fade-up rounded-2xl border border-[#26221E] bg-[#141210] p-5 sm:p-7"
+      >
         {currentStep.drill === 'study' && (
           <div className="space-y-6 text-center">
-            <span className="inline-block rounded-full border border-[#1F1F1F] bg-black px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#8A8A8A]">
-              Listen &amp; Anchor
-            </span>
+            <p className="text-xs font-medium text-[#D4714A]">Listen &amp; anchor</p>
 
             <div className="space-y-2">
               {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                <h2 className="text-4xl font-bold tracking-tight text-[#F5F5F5]">
+                <h2 className="font-serif text-4xl font-semibold tracking-tight text-[#F3EFEA]">
                   {currentStep.item.text.cyrillic}
                 </h2>
               )}
@@ -393,18 +387,18 @@ export function LessonRunner({
                 <p
                   className={
                     scriptMode === 'dual'
-                      ? 'text-2xl text-[#8A8A8A]'
-                      : 'text-4xl font-bold tracking-tight text-[#F5F5F5]'
+                      ? 'font-serif text-2xl text-[#A89F94]'
+                      : 'font-serif text-4xl font-semibold tracking-tight text-[#F3EFEA]'
                   }
                 >
                   {currentStep.item.text.latin}
                 </p>
               )}
-              <p className="pt-1 text-base text-[#D4D4D4]">
+              <p className="pt-1 text-base text-[#E5DFD7]">
                 {currentStep.item.text.english}
               </p>
               {currentStep.item.text.ipa_hint && (
-                <p className="font-mono text-xs text-[#666666]">
+                <p className="font-mono text-xs text-[#736B62]">
                   {currentStep.item.text.ipa_hint}
                 </p>
               )}
@@ -421,7 +415,7 @@ export function LessonRunner({
             />
 
             {currentStep.item.note && (
-              <p className="mx-auto max-w-lg rounded-xl border border-[#1F1F1F] bg-black px-4 py-3 text-xs leading-relaxed text-[#A3A3A3]">
+              <p className="mx-auto max-w-lg rounded-xl border border-[#26221E] bg-[#0B0A09] px-4 py-3 text-xs leading-relaxed text-[#A89F94]">
                 {currentStep.item.note}
               </p>
             )}
@@ -429,7 +423,7 @@ export function LessonRunner({
             <button
               type="button"
               onClick={() => advanceStep(false, 5)}
-              className="w-full rounded-xl bg-white py-3.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+              className="w-full rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
             >
               Continue <span className="ml-1 text-xs opacity-60">(Enter)</span>
             </button>
@@ -465,17 +459,36 @@ export function LessonRunner({
         )}
       </div>
 
-      <div className="flex items-center justify-between text-[11px] text-[#666666]">
-        <span>Shortcuts: R = 1.0x • S = 0.7x • Enter = Check/Next</span>
+      <div className="flex items-center justify-between text-[11px] text-[#736B62]">
+        <span className="flex flex-wrap items-center gap-2">
+          <span>
+            <kbd className="rounded border border-[#26221E] px-1 py-0.5 font-mono text-[10px]">
+              R
+            </kbd>{' '}
+            1.0x
+          </span>
+          <span>
+            <kbd className="rounded border border-[#26221E] px-1 py-0.5 font-mono text-[10px]">
+              S
+            </kbd>{' '}
+            0.7x
+          </span>
+          <span>
+            <kbd className="rounded border border-[#26221E] px-1 py-0.5 font-mono text-[10px]">
+              Enter
+            </kbd>{' '}
+            next
+          </span>
+        </span>
         <button
           type="button"
           onClick={() => {
             stopCurrentAudio();
             onExit();
           }}
-          className="hover:text-[#F5F5F5]"
+          className="hover:text-[#F3EFEA]"
         >
-          Exit Lesson
+          Exit lesson
         </button>
       </div>
     </main>

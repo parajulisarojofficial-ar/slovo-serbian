@@ -58,7 +58,6 @@ export function SoundTrapQuiz({
       playFailChime();
       setHadMistake(true);
       onMiss();
-      // Auto-replay slow 0.7x audio to train the ear
       window.setTimeout(() => {
         playItemAudio(targetOption.audio_key, 'slow', targetOption.cyrillic);
       }, 280);
@@ -68,14 +67,14 @@ export function SoundTrapQuiz({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <span className="inline-block rounded-full border border-[#1F1F1F] bg-black px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#8A8A8A]">
-          Sound Trap • Ear Training
-        </span>
-        <h2 className="mt-3 text-xl font-semibold text-[#F5F5F5]">
+        <p className="text-xs font-medium text-[#D4714A]">
+          Ear training: minimal pair contrast
+        </p>
+        <h2 className="mt-2 font-serif text-2xl font-semibold text-[#F3EFEA]">
           Which word did you hear?
         </h2>
-        <p className="mt-1 text-xs text-[#8A8A8A]">
-          Listen closely to the consonant contrast, then pick the exact match.
+        <p className="mt-1 text-xs text-[#A89F94]">
+          Listen closely to the consonant contrast, then pick the matching card.
         </p>
       </div>
 
@@ -91,11 +90,12 @@ export function SoundTrapQuiz({
           const isSelected = selectedIdx === idx;
           const isCorrect = idx === spec.correct_index;
 
-          let borderClass = 'border-[#1F1F1F] hover:border-[#3A3A3A]';
+          let cardClass =
+            'border-[#26221E] bg-[#0B0A09] hover:border-[#D4714A]/65 hover:bg-[#1B1815]';
           if (passed && isCorrect) {
-            borderClass = 'border-[#10B981] bg-[#10B981]/10';
+            cardClass = 'border-[#6FB587] bg-[#6FB587]/10';
           } else if (isSelected && !isCorrect) {
-            borderClass = 'border-[#EF4444] bg-[#EF4444]/10';
+            cardClass = 'border-[#D96B6B] bg-[#D96B6B]/10';
           }
 
           return (
@@ -103,11 +103,11 @@ export function SoundTrapQuiz({
               key={`${opt.audio_key}-${idx}`}
               type="button"
               onClick={() => handleSelect(idx)}
-              className={`rounded-2xl border bg-black p-5 text-left transition-colors ${borderClass}`}
+              className={`rounded-2xl border p-5 text-left transition-all active:scale-[0.985] ${cardClass}`}
             >
               <div className="space-y-1">
                 {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                  <p className="text-2xl font-semibold tracking-tight text-[#F5F5F5]">
+                  <p className="font-serif text-2xl font-semibold tracking-tight text-[#F3EFEA]">
                     {opt.cyrillic}
                   </p>
                 )}
@@ -115,14 +115,14 @@ export function SoundTrapQuiz({
                   <p
                     className={
                       scriptMode === 'dual'
-                        ? 'text-base text-[#8A8A8A]'
-                        : 'text-2xl font-semibold tracking-tight text-[#F5F5F5]'
+                        ? 'font-serif text-base text-[#A89F94]'
+                        : 'font-serif text-2xl font-semibold tracking-tight text-[#F3EFEA]'
                     }
                   >
                     {opt.latin}
                   </p>
                 )}
-                <p className="pt-1 text-xs text-[#8A8A8A]">{opt.english}</p>
+                <p className="pt-1 text-xs text-[#A89F94]">{opt.english}</p>
               </div>
             </button>
           );
@@ -130,15 +130,15 @@ export function SoundTrapQuiz({
       </div>
 
       {selectedIdx !== null && !passed && (
-        <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-center text-xs text-[#FCA5A5]">
-          Not quite — replaying at 0.7x speed. Listen to the exact consonant and try again.
+        <div className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-4 py-3 text-center text-xs text-[#E8A0A0]">
+          Not quite — replaying at 0.7x speed. Listen to the consonant and try again.
         </div>
       )}
 
       {passed && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-3 text-center text-sm text-[#10B981]">
-            Correct! Compare both sounds side by side before continuing.
+          <div className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-4 py-3 text-center text-sm text-[#6FB587]">
+            Correct. Compare both sounds side by side before continuing.
           </div>
 
           <div className="flex flex-wrap justify-center gap-2">
@@ -147,7 +147,7 @@ export function SoundTrapQuiz({
                 key={`compare-${opt.audio_key}`}
                 type="button"
                 onClick={() => playItemAudio(opt.audio_key, 'normal', opt.cyrillic)}
-                className="rounded-lg border border-[#1F1F1F] bg-black px-3 py-1.5 text-xs text-[#F5F5F5] hover:border-[#3A3A3A]"
+                className="rounded-lg border border-[#26221E] bg-[#0B0A09] px-3 py-1.5 text-xs text-[#F3EFEA] transition-colors hover:border-[#3D362F]"
               >
                 Hear “{scriptMode === 'latin' ? opt.latin : opt.cyrillic}”
               </button>
@@ -157,7 +157,7 @@ export function SoundTrapQuiz({
           <button
             type="button"
             onClick={() => onPass(hadMistake)}
-            className="w-full rounded-xl bg-white py-3.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+            className="w-full rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
           >
             Continue <span className="ml-1 text-xs opacity-60">(Enter)</span>
           </button>

@@ -21,12 +21,12 @@ function CircularRing({
 
   const strokeColor =
     clamped >= 100
-      ? '#10B981'
+      ? '#6FB587'
       : clamped > 0
-        ? '#FFFFFF'
+        ? '#D4714A'
         : isActiveLevel
-          ? '#3F3F46'
-          : '#1F1F1F';
+          ? '#4D453E'
+          : '#26221E';
 
   return (
     <div className="relative flex h-14 w-14 items-center justify-center">
@@ -36,8 +36,8 @@ function CircularRing({
           cy="28"
           r={radius}
           fill="none"
-          stroke="#1F1F1F"
-          strokeWidth="4"
+          stroke="#26221E"
+          strokeWidth="3.5"
         />
         <circle
           cx="28"
@@ -45,14 +45,14 @@ function CircularRing({
           r={radius}
           fill="none"
           stroke={strokeColor}
-          strokeWidth="4"
+          strokeWidth="3.5"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
-          className="transition-all duration-500"
+          className="transition-all duration-700 ease-out"
         />
       </svg>
-      <span className="absolute font-mono text-[11px] font-semibold text-[#F5F5F5]">
+      <span className="absolute font-mono text-[11px] font-medium text-[#F3EFEA]">
         {clamped}%
       </span>
     </div>
@@ -66,67 +66,65 @@ export function LevelProgressChart({
   syncStatus,
 }: LevelProgressChartProps) {
   return (
-    <section className="rounded-2xl border border-[#1F1F1F] bg-[#0D0D0D] p-5">
+    <section className="rounded-2xl border border-[#26221E] bg-[#141210] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold tracking-tight text-[#F5F5F5]">
-            Level Mastery Tracker (A0–C1)
+          <h2 className="font-serif text-base font-semibold tracking-tight text-[#F3EFEA]">
+            Your Progress
           </h2>
-          <p className="text-xs text-[#8A8A8A]">
-            Live completion percentage across every CEFR level
+          <p className="text-xs text-[#A89F94]">
+            Mastery across CEFR levels A0 through C1
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="rounded-full border border-[#1F1F1F] bg-black px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F5F5F5]">
-            Overall {overallPercentage}%
+        <div className="flex items-center gap-2 text-xs">
+          <span className="rounded-lg border border-[#26221E] bg-[#0B0A09] px-2.5 py-1 font-mono text-[11px] text-[#F3EFEA]">
+            {overallPercentage}% total
           </span>
           {isGuest ? (
-            <span className="rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-medium text-[#FCD34D]">
-              Guest • Not Saved
+            <span className="rounded-lg border border-[#D9A14A]/35 bg-[#D9A14A]/10 px-2.5 py-1 text-[11px] font-medium text-[#E8C078]">
+              Guest mode (unsaved)
             </span>
           ) : (
             <span
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+              className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
                 syncStatus === 'error'
-                  ? 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#FCA5A5]'
-                  : 'border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]'
+                  ? 'border-[#D96B6B]/40 bg-[#D96B6B]/10 text-[#E8A0A0]'
+                  : 'border-[#6FB587]/35 bg-[#6FB587]/10 text-[#6FB587]'
               }`}
             >
               {syncStatus === 'syncing'
-                ? 'Syncing...'
+                ? 'Saving...'
                 : syncStatus === 'error'
-                  ? 'Sync Retry'
-                  : 'Cloud Synced'}
+                  ? 'Sync pending'
+                  : 'Saved to cloud'}
             </span>
           )}
         </div>
       </div>
 
-      {/* Overall A0-C1 Progress Bar */}
       <div className="mt-4">
-        <div className="h-2 w-full overflow-hidden rounded-full bg-black ring-1 ring-[#1F1F1F]">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0B0A09] ring-1 ring-[#26221E]">
           <div
-            className="h-full rounded-full bg-white transition-all duration-500"
+            className="h-full rounded-full bg-[#D4714A] transition-all duration-700 ease-out"
             style={{ width: `${overallPercentage}%` }}
           />
         </div>
       </div>
 
-      {/* 6 CEFR Level Circular Rings + Mini Bars */}
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
         {levels.map((lvl) => {
           const isActiveLevel = lvl.activeUnits > 0;
           return (
             <div
               key={lvl.level}
-              className={`flex flex-col items-center rounded-xl border p-3 text-center ${
+              className={`flex flex-col items-center rounded-xl border p-3 text-center transition-colors ${
                 isActiveLevel
-                  ? 'border-[#1F1F1F] bg-black'
-                  : 'border-[#141414] bg-[#070707] opacity-70'
+                  ? 'border-[#26221E] bg-[#0B0A09]'
+                  : 'border-[#1E1A17] bg-[#0F0E0C] opacity-65'
               }`}
             >
-              <span className="font-mono text-xs font-bold text-[#F5F5F5]">
+              <span className="font-mono text-xs font-medium text-[#F3EFEA]">
                 {lvl.level}
               </span>
 
@@ -137,16 +135,7 @@ export function LevelProgressChart({
                 />
               </div>
 
-              <div className="h-1 w-full overflow-hidden rounded-full bg-[#1F1F1F]">
-                <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    lvl.percentage >= 100 ? 'bg-[#10B981]' : 'bg-white'
-                  }`}
-                  style={{ width: `${lvl.percentage}%` }}
-                />
-              </div>
-
-              <span className="mt-2 text-[10px] text-[#8A8A8A]">
+              <span className="text-[11px] text-[#A89F94]">
                 {lvl.completedUnits}/{lvl.totalUnits} units
               </span>
             </div>

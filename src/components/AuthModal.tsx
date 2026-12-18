@@ -145,7 +145,6 @@ export function AuthModal({
       return;
     }
 
-    // tab === 'login'
     if (!password) {
       setErrorMsg('Please enter your password.');
       return;
@@ -203,69 +202,69 @@ export function AuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0A09]/90 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#1F1F1F] bg-[#0D0D0D] p-6 text-[#F5F5F5] shadow-2xl">
+      <div className="slovo-modal-in w-full max-w-md rounded-2xl border border-[#26221E] bg-[#141210] p-6 text-[#F3EFEA] shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[#8A8A8A]">
+            <p className="text-xs font-medium text-[#D4714A]">
               Slovo Cloud Sync
             </p>
-            <h2 id="auth-modal-title" className="mt-1 text-xl font-bold">
+            <h2 id="auth-modal-title" className="mt-1 font-serif text-xl font-semibold">
               {awaitingVerification
-                ? 'Verify Your Email'
+                ? 'Verify your email'
                 : tab === 'login'
-                  ? 'Log In to Continue'
+                  ? 'Log in to continue'
                   : tab === 'signup'
-                    ? 'Create Your Account'
-                    : 'Reset Password'}
+                    ? 'Create your account'
+                    : 'Reset password'}
             </h2>
           </div>
           {canDismiss && (
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#1F1F1F] px-2.5 py-1 text-xs text-[#8A8A8A] hover:border-[#3A3A3A] hover:text-white"
+              className="rounded-lg border border-[#26221E] px-2.5 py-1 text-xs text-[#A89F94] hover:border-[#3D362F] hover:text-[#F3EFEA]"
             >
               Close
             </button>
           )}
         </div>
 
-        <p className="mt-2 text-xs leading-relaxed text-[#8A8A8A]">
-          Sync your Serbian A0–C1 progress, streaks, and checkpoints across every device via Supabase &amp; Zoho Mail verification.
+        <p className="mt-2 text-xs leading-relaxed text-[#A89F94]">
+          Save your Serbian A0–C1 progress, streaks, and checkpoints across every device.
         </p>
 
         {!serviceReady && (
-          <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
-            Account sync service is temporarily unavailable. You can still practice right now in Guest Mode.
+          <div className="mt-4 rounded-xl border border-[#D9A14A]/35 bg-[#D9A14A]/10 p-3 text-xs text-[#E8C078]">
+            Account sync service is temporarily unavailable. You can still practice right now in Guest mode.
           </div>
         )}
 
         {serviceReady && !mailConfigured && (tab === 'signup' || tab === 'reset') && (
-          <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
-            Email verification via <strong className="text-white">{fromEmail}</strong> is finishing Zoho OAuth setup. Existing accounts can log in, or continue in Guest Mode.
+          <div className="mt-4 rounded-xl border border-[#D9A14A]/35 bg-[#D9A14A]/10 p-3 text-xs text-[#E8C078]">
+            Email verification via <strong className="text-[#F3EFEA]">{fromEmail}</strong> is finishing Zoho OAuth setup. Existing accounts can log in, or continue as Guest.
           </div>
         )}
 
         {awaitingVerification ? (
           <div className="mt-5 space-y-4">
-            <div className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 p-3.5 text-xs leading-relaxed text-[#A7F3D0]">
+            <div className="rounded-xl border border-[#6FB587]/35 bg-[#6FB587]/10 p-3.5 text-xs leading-relaxed text-[#B9DEC5]">
               Enter the 6-digit code sent from{' '}
-              <strong className="text-white">{fromEmail}</strong> to{' '}
-              <strong className="text-white">{email}</strong>. Expires in 10 minutes.
+              <strong className="text-[#F3EFEA]">{fromEmail}</strong> to{' '}
+              <strong className="text-[#F3EFEA]">{email}</strong>. Expires in 10 minutes.
             </div>
 
             <form onSubmit={handleVerifyOtp} className="space-y-3">
               <div>
                 <label
                   htmlFor="otp-code"
-                  className="mb-1 block text-xs text-[#8A8A8A]"
+                  className="mb-1 block text-xs text-[#A89F94]"
                 >
-                  6-Digit Verification Code
+                  6-digit verification code
                 </label>
                 <input
                   id="otp-code"
@@ -275,17 +274,17 @@ export function AuthModal({
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="123456"
-                  className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
                 />
               </div>
 
               {errorMsg && (
-                <p className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#FCA5A5]">
+                <p className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-3 py-2 text-xs text-[#E8A0A0]">
                   {errorMsg}
                 </p>
               )}
               {infoMsg && (
-                <p className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#A7F3D0]">
+                <p className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-3 py-2 text-xs text-[#B9DEC5]">
                   {infoMsg}
                 </p>
               )}
@@ -293,18 +292,18 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={loading || otpCode.trim().length !== 6}
-                className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:opacity-40"
+                className="w-full rounded-xl bg-[#F3EFEA] py-3 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white disabled:opacity-40"
               >
                 {loading ? 'Verifying...' : 'Verify Code & Start'}
               </button>
             </form>
 
-            <div className="flex items-center justify-between text-xs text-[#8A8A8A]">
+            <div className="flex items-center justify-between text-xs text-[#A89F94]">
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={loading}
-                className="underline hover:text-white"
+                className="underline hover:text-[#F3EFEA]"
               >
                 Resend 6-digit code
               </button>
@@ -315,7 +314,7 @@ export function AuthModal({
                   setTab('login');
                   resetMessages();
                 }}
-                className="hover:text-white"
+                className="hover:text-[#F3EFEA]"
               >
                 Back to Log In
               </button>
@@ -323,7 +322,7 @@ export function AuthModal({
           </div>
         ) : (
           <>
-            <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl border border-[#1F1F1F] bg-black p-1">
+            <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl border border-[#26221E] bg-[#0B0A09] p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -331,10 +330,10 @@ export function AuthModal({
                   setAwaitingResetOtp(false);
                   resetMessages();
                 }}
-                className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+                className={`rounded-lg py-2 text-xs font-semibold transition-all ${
                   tab === 'login'
-                    ? 'bg-white text-black'
-                    : 'text-[#8A8A8A] hover:text-white'
+                    ? 'bg-[#F3EFEA] text-[#0B0A09]'
+                    : 'text-[#A89F94] hover:text-[#F3EFEA]'
                 }`}
               >
                 Log In
@@ -346,10 +345,10 @@ export function AuthModal({
                   setAwaitingResetOtp(false);
                   resetMessages();
                 }}
-                className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+                className={`rounded-lg py-2 text-xs font-semibold transition-all ${
                   tab === 'signup'
-                    ? 'bg-white text-black'
-                    : 'text-[#8A8A8A] hover:text-white'
+                    ? 'bg-[#F3EFEA] text-[#0B0A09]'
+                    : 'text-[#A89F94] hover:text-[#F3EFEA]'
                 }`}
               >
                 Sign Up
@@ -361,9 +360,9 @@ export function AuthModal({
                 <div>
                   <label
                     htmlFor="auth-name"
-                    className="mb-1 block text-xs text-[#8A8A8A]"
+                    className="mb-1 block text-xs text-[#A89F94]"
                   >
-                    Your Name
+                    Your name
                   </label>
                   <input
                     id="auth-name"
@@ -374,7 +373,7 @@ export function AuthModal({
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Saroj Parajuli"
-                    className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
                   />
                 </div>
               )}
@@ -382,7 +381,7 @@ export function AuthModal({
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="mb-1 block text-xs text-[#8A8A8A]"
+                  className="mb-1 block text-xs text-[#A89F94]"
                 >
                   Email
                 </label>
@@ -394,7 +393,7 @@ export function AuthModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
                 />
               </div>
 
@@ -402,9 +401,9 @@ export function AuthModal({
                 <div>
                   <label
                     htmlFor="reset-otp-code"
-                    className="mb-1 block text-xs text-[#8A8A8A]"
+                    className="mb-1 block text-xs text-[#A89F94]"
                   >
-                    6-Digit Reset Code
+                    6-digit reset code
                   </label>
                   <input
                     id="reset-otp-code"
@@ -417,7 +416,7 @@ export function AuthModal({
                       setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
                     }
                     placeholder="123456"
-                    className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
                   />
                 </div>
               )}
@@ -426,9 +425,9 @@ export function AuthModal({
                 <div>
                   <label
                     htmlFor="auth-password"
-                    className="mb-1 block text-xs text-[#8A8A8A]"
+                    className="mb-1 block text-xs text-[#A89F94]"
                   >
-                    {tab === 'reset' ? 'New Password' : 'Password'}
+                    {tab === 'reset' ? 'New password' : 'Password'}
                   </label>
                   <input
                     id="auth-password"
@@ -447,7 +446,7 @@ export function AuthModal({
                         ? 'Enter your password'
                         : 'Min 8 chars, include a letter & number'
                     }
-                    className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
                   />
                 </div>
               )}
@@ -456,9 +455,9 @@ export function AuthModal({
                 <div>
                   <label
                     htmlFor="auth-confirm-password"
-                    className="mb-1 block text-xs text-[#8A8A8A]"
+                    className="mb-1 block text-xs text-[#A89F94]"
                   >
-                    {tab === 'reset' ? 'Confirm New Password' : 'Confirm Password'}
+                    {tab === 'reset' ? 'Confirm new password' : 'Confirm password'}
                   </label>
                   <input
                     id="auth-confirm-password"
@@ -469,19 +468,19 @@ export function AuthModal({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="w-full rounded-xl border border-[#1F1F1F] bg-black px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#525252] focus:border-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
                   />
                 </div>
               )}
 
               {errorMsg && (
-                <p className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#FCA5A5]">
+                <p className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-3 py-2 text-xs text-[#E8A0A0]">
                   {errorMsg}
                 </p>
               )}
 
               {infoMsg && (
-                <p className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#A7F3D0]">
+                <p className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-3 py-2 text-xs text-[#B9DEC5]">
                   {infoMsg}
                 </p>
               )}
@@ -489,7 +488,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={loading || !serviceReady}
-                className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full rounded-xl bg-[#F3EFEA] py-3 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {loading
                   ? 'Please wait...'
@@ -502,7 +501,7 @@ export function AuthModal({
                         : 'Send 6-Digit Reset Code'}
               </button>
 
-              <div className="flex items-center justify-between text-[11px] text-[#8A8A8A]">
+              <div className="flex items-center justify-between text-[11px] text-[#A89F94]">
                 {tab === 'login' ? (
                   <button
                     type="button"
@@ -511,7 +510,7 @@ export function AuthModal({
                       setAwaitingResetOtp(false);
                       resetMessages();
                     }}
-                    className="hover:text-white"
+                    className="hover:text-[#F3EFEA]"
                   >
                     Forgot password?
                   </button>
@@ -523,7 +522,7 @@ export function AuthModal({
                       setAwaitingResetOtp(false);
                       resetMessages();
                     }}
-                    className="hover:text-white"
+                    className="hover:text-[#F3EFEA]"
                   >
                     Back to Log In
                   </button>
@@ -534,14 +533,14 @@ export function AuthModal({
           </>
         )}
 
-        <div className="mt-5 border-t border-[#1F1F1F] pt-4">
-          <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
-            <strong>Guest Mode Warning:</strong> If you continue without logging in, your learning progress, XP, and level percentages will <strong>not</strong> be tracked or saved.
+        <div className="mt-5 border-t border-[#26221E] pt-4">
+          <div className="rounded-xl border border-[#D9A14A]/30 bg-[#D9A14A]/8 p-3 text-xs text-[#E8C078]">
+            <strong>Guest mode notice:</strong> If you continue without logging in, your progress, XP, and level percentages will <strong>not</strong> be saved.
           </div>
           <button
             type="button"
             onClick={onContinueAsGuest}
-            className="mt-3 w-full rounded-xl border border-[#1F1F1F] bg-black py-2.5 text-xs font-semibold text-[#D4D4D4] transition-colors hover:border-[#3A3A3A] hover:text-white"
+            className="mt-3 w-full rounded-xl border border-[#26221E] bg-[#0B0A09] py-2.5 text-xs font-semibold text-[#D4CEC6] transition-colors hover:border-[#3D362F] hover:text-[#F3EFEA]"
           >
             Continue as Guest (Progress Not Saved)
           </button>

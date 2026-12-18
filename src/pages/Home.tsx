@@ -19,6 +19,20 @@ interface HomeProps {
   onOpenKeyboardModal: () => void;
 }
 
+function getSerbianGreeting(): { serbian: string; english: string } {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 11) {
+    return { serbian: 'Добро јутро', english: 'Good morning' };
+  }
+  if (hour >= 11 && hour < 18) {
+    return { serbian: 'Добар дан', english: 'Good afternoon' };
+  }
+  if (hour >= 18 && hour < 23) {
+    return { serbian: 'Добро вече', english: 'Good evening' };
+  }
+  return { serbian: 'Лаку ноћ', english: 'Quiet night for practice' };
+}
+
 export function Home({
   syllabus,
   progress,
@@ -47,22 +61,25 @@ export function Home({
       )
     : null;
 
+  const greeting = getSerbianGreeting();
+  const firstName = userDisplayName?.trim().split(/\s+/)[0] ?? null;
+
   return (
-    <main className="mx-auto max-w-3xl space-y-6 px-4 py-7">
+    <main className="slovo-fade-up mx-auto max-w-3xl space-y-6 px-4 py-7 sm:py-8">
       {isGuest && !userEmail && (
-        <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-4 sm:flex-row sm:items-center">
-          <div className="space-y-0.5 text-xs text-[#FCD34D]">
-            <p className="font-semibold">
-              Guest Mode — Progress is not tracked or saved
+        <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#D9A14A]/35 bg-[#D9A14A]/8 p-4 sm:flex-row sm:items-center">
+          <div className="space-y-0.5 text-xs">
+            <p className="font-semibold text-[#E8C078]">
+              Guest session — progress is not saved
             </p>
-            <p className="text-[#FDE68A]/80">
-              Log in or create an account to save your XP, streaks, and continue from any device.
+            <p className="text-[#A89F94]">
+              Log in or verify an account to keep your XP, streak, and unit checkpoints across devices.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenAuthModal}
-            className="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-black hover:opacity-90"
+            className="shrink-0 rounded-xl bg-[#F3EFEA] px-4 py-2 text-xs font-semibold text-[#0B0A09] transition-colors active:scale-[0.985] hover:bg-white"
           >
             Log In / Sign Up
           </button>
@@ -70,24 +87,24 @@ export function Home({
       )}
 
       {userEmail && resumeUnit && (
-        <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#10B981]/45 bg-[#0D0D0D] p-5 sm:flex-row sm:items-center">
+        <section className="group flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#6FB587]/40 bg-[#141210] p-5 transition-colors hover:border-[#6FB587]/70 sm:flex-row sm:items-center">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#10B981]">
-                Continue Learning
+            <div className="flex items-center gap-2.5 text-xs">
+              <span className="font-medium text-[#6FB587]">
+                Continue where you left off
               </span>
-              <span className="font-mono text-xs text-[#8A8A8A]">
+              <span className="font-mono text-[#A89F94]">
                 {resumeUnit.unit_id}
                 {progress.lastItemIndex > 0
-                  ? ` • Item ${progress.lastItemIndex + 1}`
+                  ? `, item ${progress.lastItemIndex + 1}`
                   : ''}
               </span>
             </div>
-            <h2 className="text-base font-semibold text-[#F5F5F5]">
+            <h2 className="font-serif text-lg font-semibold text-[#F3EFEA]">
               {resumeUnit.title}
             </h2>
-            <p className="text-xs text-[#8A8A8A]">
-              Synced for {userDisplayName || userEmail} — pick up right where you left off.
+            <p className="text-xs text-[#A89F94]">
+              Synced for {userDisplayName || userEmail}
             </p>
           </div>
 
@@ -96,59 +113,61 @@ export function Home({
             onClick={() =>
               onSelectUnit(resumeUnit.unit_id, progress.lastItemIndex)
             }
-            className="shrink-0 rounded-xl bg-white px-5 py-2.5 text-xs font-semibold text-black transition-opacity hover:opacity-90"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#F3EFEA] px-5 py-2.5 text-xs font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
           >
-            Resume Lesson →
+            <span>Resume lesson</span>
+            <span className="transition-transform group-hover:translate-x-0.5">
+              →
+            </span>
           </button>
         </section>
       )}
 
-      <section className="rounded-2xl border border-[#1F1F1F] bg-[#0D0D0D] p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#8A8A8A]">
-              Слово • Audio-First Serbian
+      <section className="rounded-2xl border border-[#26221E] bg-[#141210] p-5 sm:p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+          <div className="space-y-2">
+            <p className="text-xs font-medium text-[#D4714A]">
+              {greeting.english}
+              {firstName ? `, ${firstName}` : ''}
             </p>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F5F5F5]">
-              Listen. Speak. Type in both scripts.
+            <h1 className="font-serif text-2xl font-semibold tracking-tight text-[#F3EFEA] sm:text-[28px] sm:leading-snug">
+              {greeting.serbian}. Listen, speak, and write Serbian by hand.
             </h1>
-            <p className="max-w-xl text-xs leading-relaxed text-[#8A8A8A]">
-              Every item pairs native 1.0x and 0.7x audio with live pronunciation checks and native OS Serbian Cyrillic &amp; Latin keyboard drills.
+            <p className="max-w-xl text-sm leading-relaxed text-[#A89F94]">
+              Native recordings at full and 0.7x speed, spoken check-ins, and real Serbian Cyrillic and Latin typing on your own keyboard.
             </p>
           </div>
 
           <button
             type="button"
             onClick={onOpenKeyboardModal}
-            className="shrink-0 rounded-xl border border-[#1F1F1F] bg-black px-4 py-2.5 text-xs font-semibold text-[#F5F5F5] transition-colors hover:border-[#3A3A3A]"
+            className="shrink-0 rounded-xl border border-[#26221E] bg-[#0B0A09] px-4 py-2.5 text-xs font-medium text-[#F3EFEA] transition-colors active:scale-[0.985] hover:border-[#3D362F] hover:bg-[#1B1815]"
           >
-            Setup OS Keyboards
+            Keyboard guide
           </button>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-[#1F1F1F] pt-4 text-center sm:text-left">
-          <div className="rounded-xl border border-[#1F1F1F] bg-black px-3 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8A8A8A]">
-              A0 Units
-            </p>
-            <p className="mt-0.5 text-base font-semibold text-[#F5F5F5]">
-              {completedA0}/{activeA0Units.length} done
+        <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[#26221E] pt-4 text-center sm:text-left">
+          <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5">
+            <p className="text-[11px] font-medium text-[#736B62]">A0 units</p>
+            <p className="mt-0.5 text-base font-semibold text-[#F3EFEA]">
+              {completedA0} of {activeA0Units.length} done
             </p>
           </div>
-          <div className="rounded-xl border border-[#1F1F1F] bg-black px-3 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8A8A8A]">
-              Streak / XP
+          <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5">
+            <p className="text-[11px] font-medium text-[#736B62]">
+              Streak and XP
             </p>
-            <p className="mt-0.5 text-base font-semibold text-[#F5F5F5]">
-              {progress.streakDays}d • {progress.xp} XP
+            <p className="mt-0.5 text-base font-semibold text-[#F3EFEA]">
+              {progress.streakDays}d, {progress.xp} XP
             </p>
           </div>
-          <div className="rounded-xl border border-[#1F1F1F] bg-black px-3 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-[#8A8A8A]">
-              Weak Items
+          <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5">
+            <p className="text-[11px] font-medium text-[#736B62]">
+              Review queue
             </p>
-            <p className="mt-0.5 text-base font-semibold text-[#F5F5F5]">
-              {weakCount}
+            <p className="mt-0.5 text-base font-semibold text-[#F3EFEA]">
+              {weakCount} {weakCount === 1 ? 'item' : 'items'}
             </p>
           </div>
         </div>
