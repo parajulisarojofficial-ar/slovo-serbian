@@ -2,7 +2,7 @@
 """
 Idempotent batch MP3 generator for Slovo Serbian curriculum JSON files.
 
-Default engine: ElevenLabs (eleven_multilingual_v2) + local ffmpeg slowdown:
+Default engine: ElevenLabs (eleven_v3, language_code='sr') + local ffmpeg slowdown:
   - Generates ONLY public/audio/{audio_key}_normal.mp3 via ElevenLabs (1 API call/item),
     padded with 120ms leading silence so opening consonants are never clipped.
   - Generates public/audio/{audio_key}_slow.mp3 locally for free via ffmpeg
@@ -52,13 +52,11 @@ EDGE_RATES = {
 }
 
 ELEVENLABS_BASE_URL = "https://api.elevenlabs.io/v1"
-ELEVENLABS_MODEL_ID = "eleven_multilingual_v2"
+ELEVENLABS_MODEL_ID = "eleven_v3"
+ELEVENLABS_LANGUAGE_CODE = "sr"
 ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128"
 ELEVENLABS_VOICE_SETTINGS = {
-    "stability": 0.55,
-    "similarity_boost": 0.75,
-    "style": 0.15,
-    "use_speaker_boost": True,
+    "stability": 1.0,
 }
 ELEVENLABS_PREMADE_VOICE_IDS = {
     "alice": "Xb7hH8MSUJpSbSDYk0k2",
@@ -69,6 +67,11 @@ EDGE_CONCURRENCY = 4
 
 SAMPLE_AUDIO_KEY = "a0_u01_01_mama"
 MAX_RETRIES = 3
+
+# Per-key prompt overrides where Serbian Latin prevents Russianized Cyrillic reads in eleven_v3.
+TTS_TEXT_OVERRIDES = {
+    "a0_u01_l07_evropa": "Evropa",
+}
 
 
 def format_serbian_text(text: str) -> str:
@@ -106,16 +109,26 @@ def collect_audio_entries(
             voice_key = item.get("voice", "female")
             voice_name = voice_map.get(voice_key, voice_map["female"])
 
-            speak_target = item.get("speak_target")
-            cyrillic_text = (
-                speak_target["cyrillic"]
-                if speak_target and speak_target.get("cyrillic")
-                else item["text"]["cyrillic"]
-            ).strip()
+            letter = item.get("letter")
+            if letter and letter.get("examples"):
+                for ex in letter.get("examples", []):
+                    ex_key = ex.get("audio_key", "").strip()
+                    ex_text = ex.get("cyrillic", "").strip()
+                    ex_voice_key = ex.get("voice", voice_key)
+                    ex_voice_name = voice_map.get(ex_voice_key, voice_map["female"])
+                    if ex_key and ex_text and ex_key not in entries:
+                        entries[ex_key] = (ex_voice_name, ex_text)
+            else:
+                speak_target = item.get("speak_target")
+                cyrillic_text = (
+                    speak_target["cyrillic"]
+                    if speak_target and speak_target.get("cyrillic")
+                    else item["text"]["cyrillic"]
+                ).strip()
 
-            audio_key = item["audio_key"].strip()
-            if audio_key and cyrillic_text:
-                entries[audio_key] = (voice_name, cyrillic_text)
+                audio_key = item["audio_key"].strip()
+                if audio_key and cyrillic_text and audio_key not in entries:
+                    entries[audio_key] = (voice_name, cyrillic_text)
 
             sound_trap = item.get("sound_trap")
             if sound_trap:
@@ -264,7 +277,7 @@ def synthesize_elevenlabs_sync(
 ) -> None:
     """Call ElevenLabs TTS once for normal, pad 120ms silence, and derive slow locally via ffmpeg."""
     if need_normal:
-        spoken_text = format_serbian_text(text)
+        spoken_text = format_serbian_text(TTS_TEXT_OVERRIDES.get(normal_path.stem.removesuffix("_normal"), text))
         url = f"{ELEVENLABS_BASE_URL}/text-to-speech/{voice_id}"
         resp = requests_mod.post(
             url,
@@ -277,6 +290,7 @@ def synthesize_elevenlabs_sync(
             json={
                 "text": spoken_text,
                 "model_id": ELEVENLABS_MODEL_ID,
+                "language_code": ELEVENLABS_LANGUAGE_CODE,
                 "voice_settings": ELEVENLABS_VOICE_SETTINGS,
             },
             timeout=60,

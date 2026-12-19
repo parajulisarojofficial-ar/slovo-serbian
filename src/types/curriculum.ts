@@ -29,6 +29,31 @@ export interface SoundTrapSpec {
   correct_index: number;
 }
 
+export interface LetterPracticeWord {
+  cyrillic: string;
+  latin: string;
+  english: string;
+  ipa_hint?: string;
+  audio_key: string;
+  voice: 'male' | 'female';
+  highlight_cyrillic?: string;
+  highlight_latin?: string;
+}
+
+export interface LetterSpec {
+  index: number;
+  total: number;
+  upper_cyrillic: string;
+  lower_cyrillic: string;
+  upper_latin: string;
+  lower_latin: string;
+  sound_ipa: string;
+  english_cue: string;
+  category: 'vowel' | 'shared' | 'false_friend' | 'unique' | 'digraph';
+  is_vowel: boolean;
+  examples: LetterPracticeWord[];
+}
+
 export interface LessonItem {
   id: string;
   audio_key: string;
@@ -39,6 +64,7 @@ export interface LessonItem {
   drills: DrillType[];
   fill_blank?: FillBlankSpec;
   sound_trap?: SoundTrapSpec;
+  letter?: LetterSpec;
 }
 
 export interface UnitData {

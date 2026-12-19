@@ -1,11 +1,11 @@
 {
   "unit_id": "A0-U01",
   "level": "A0",
-  "title": "Phonemic Rule & Shared Letters",
+  "title": "The Serbian Azbuka (А–Ш)",
   "grammar_points": [
-    "Vuk's Rule: One letter = one sound. Every letter in Serbian is always pronounced.",
-    "5 pure, crisp vowels (A, E, I, O, U) — never glide or reduce them like English.",
-    "Shared shapes (А, Е, Ј, К, М, О, Т) look and sound identical in Cyrillic and Latin."
+    "All 30 Serbian letters in official Azbuka order from А to Ш — one letter always equals one sound.",
+    "5 pure vowels (А, Е, И, О, У) plus 25 consonants including Serbian's unique letters (Ђ, Љ, Њ, Ћ, Џ).",
+    "Every letter comes with 2 native ElevenLabs example words — score 85%+ aloud on both words to advance."
   ],
   "items": [
     {
@@ -14,7 +14,7 @@
       "voice": "female",
       "text": { "cyrillic": "мама", "latin": "mama", "english": "mom", "ipa_hint": "/mâma/" },
       "speak_target": { "cyrillic": "мама", "latin": "mama", "english": "mom" },
-      "note": "Pure open vowel А/A (like 'a' in father). Both М and А are shared letters.",
+      "note": "Pure open vowel А/A — like 'a' in 'father'. Keep it short and steady, never 'uh'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
         "prompt_cyrillic": "м_ма",
@@ -23,196 +23,304 @@
         "answer_latin": "a",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Type the pure vowel A"
+        "hint": "Type the letter А / A"
+      },
+      "letter": {
+        "index": 1,
+        "total": 30,
+        "upper_cyrillic": "А",
+        "lower_cyrillic": "а",
+        "upper_latin": "A",
+        "lower_latin": "a",
+        "sound_ipa": "/a/",
+        "english_cue": "a in father",
+        "category": "vowel",
+        "is_vowel": true,
+        "examples": [
+          { "cyrillic": "мама", "latin": "mama", "english": "mom", "ipa_hint": "/mâma/", "audio_key": "a0_u01_01_mama", "voice": "female", "highlight_cyrillic": "а", "highlight_latin": "a" },
+          { "cyrillic": "тата", "latin": "tata", "english": "dad", "ipa_hint": "/tâta/", "audio_key": "a0_u01_02_tata", "voice": "male", "highlight_cyrillic": "а", "highlight_latin": "a" }
+        ]
       }
     },
     {
       "id": "A0-U01-02",
-      "audio_key": "a0_u01_02_tata",
-      "voice": "male",
-      "text": { "cyrillic": "тата", "latin": "tata", "english": "dad", "ipa_hint": "/tâta/" },
-      "speak_target": { "cyrillic": "тата", "latin": "tata", "english": "dad" },
-      "note": "Crisp unaspirated Т/T — tongue behind upper teeth without a puff of air.",
+      "audio_key": "a0_u01_l02_beograd",
+      "voice": "female",
+      "text": { "cyrillic": "Београд", "latin": "Beograd", "english": "Belgrade", "ipa_hint": "/beǒɡrad/" },
+      "speak_target": { "cyrillic": "Београд", "latin": "Beograd", "english": "Belgrade" },
+      "note": "Cyrillic Б looks different from Latin B, but always makes a clean 'b' sound (never confuse it with В, which is 'v').",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "_ата",
-        "prompt_latin": "_ata",
-        "answer_cyrillic": "т",
-        "answer_latin": "t",
+        "prompt_cyrillic": "_еоград",
+        "prompt_latin": "_eograd",
+        "answer_cyrillic": "б",
+        "answer_latin": "b",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Shared letter T"
+        "hint": "Type the letter Б / B"
+      },
+      "letter": {
+        "index": 2,
+        "total": 30,
+        "upper_cyrillic": "Б",
+        "lower_cyrillic": "б",
+        "upper_latin": "B",
+        "lower_latin": "b",
+        "sound_ipa": "/b/",
+        "english_cue": "b in bed",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "Београд", "latin": "Beograd", "english": "Belgrade", "ipa_hint": "/beǒɡrad/", "audio_key": "a0_u01_l02_beograd", "voice": "female", "highlight_cyrillic": "б", "highlight_latin": "b" },
+          { "cyrillic": "брат", "latin": "brat", "english": "brother", "ipa_hint": "/brât/", "audio_key": "a0_u03_01_brat", "voice": "male", "highlight_cyrillic": "б", "highlight_latin": "b" }
+        ]
       }
     },
     {
       "id": "A0-U01-03",
-      "audio_key": "a0_u01_03_oko",
+      "audio_key": "a0_u02_01_voda",
       "voice": "female",
-      "text": { "cyrillic": "око", "latin": "oko", "english": "eye", "ipa_hint": "/ôko/" },
-      "speak_target": { "cyrillic": "око", "latin": "oko", "english": "eye" },
-      "note": "Pure rounded О/O (never 'oh-w'). Shared letters О and К.",
+      "text": { "cyrillic": "вода", "latin": "voda", "english": "water", "ipa_hint": "/vǒda/" },
+      "speak_target": { "cyrillic": "вода", "latin": "voda", "english": "water" },
+      "note": "False friend! Cyrillic В looks like Latin B, yet ALWAYS sounds like 'v' in 'voice'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "о_о",
-        "prompt_latin": "o_o",
-        "answer_cyrillic": "к",
-        "answer_latin": "k",
+        "prompt_cyrillic": "_ода",
+        "prompt_latin": "_oda",
+        "answer_cyrillic": "в",
+        "answer_latin": "v",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Shared letter K"
+        "hint": "Type the letter В / V (sounds like V)"
+      },
+      "letter": {
+        "index": 3,
+        "total": 30,
+        "upper_cyrillic": "В",
+        "lower_cyrillic": "в",
+        "upper_latin": "V",
+        "lower_latin": "v",
+        "sound_ipa": "/v/",
+        "english_cue": "v in voice",
+        "category": "false_friend",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "вода", "latin": "voda", "english": "water", "ipa_hint": "/vǒda/", "audio_key": "a0_u02_01_voda", "voice": "female", "highlight_cyrillic": "в", "highlight_latin": "v" },
+          { "cyrillic": "вино", "latin": "vino", "english": "wine", "ipa_hint": "/vǐːno/", "audio_key": "a0_u02_07_vino", "voice": "female", "highlight_cyrillic": "в", "highlight_latin": "v" }
+        ]
       }
     },
     {
       "id": "A0-U01-04",
-      "audio_key": "a0_u01_04_kafa",
-      "voice": "male",
-      "text": { "cyrillic": "кафа", "latin": "kafa", "english": "coffee", "ipa_hint": "/kǎfa/" },
-      "speak_target": { "cyrillic": "кафа", "latin": "kafa", "english": "coffee" },
-      "note": "Short, clean К/K (no heavy puff of air) + two identical pure 'a' vowels.",
+      "audio_key": "a0_u03_02_grad",
+      "voice": "female",
+      "text": { "cyrillic": "град", "latin": "grad", "english": "city / town", "ipa_hint": "/ɡrâːd/" },
+      "speak_target": { "cyrillic": "град", "latin": "grad", "english": "city / town" },
+      "note": "Always a hard 'g' as in 'go', never a soft 'j' sound.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "_афа",
-        "prompt_latin": "_afa",
-        "answer_cyrillic": "к",
-        "answer_latin": "k",
+        "prompt_cyrillic": "_рад",
+        "prompt_latin": "_rad",
+        "answer_cyrillic": "г",
+        "answer_latin": "g",
         "target_script": "active",
-        "require_speak_after": true,
-        "hint": "First shared consonant K"
+        "require_speak_after": false,
+        "hint": "Type the letter Г / G"
+      },
+      "letter": {
+        "index": 4,
+        "total": 30,
+        "upper_cyrillic": "Г",
+        "lower_cyrillic": "г",
+        "upper_latin": "G",
+        "lower_latin": "g",
+        "sound_ipa": "/ɡ/",
+        "english_cue": "hard g in go",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "град", "latin": "grad", "english": "city / town", "ipa_hint": "/ɡrâːd/", "audio_key": "a0_u03_02_grad", "voice": "female", "highlight_cyrillic": "г", "highlight_latin": "g" },
+          { "cyrillic": "глас", "latin": "glas", "english": "voice / vote", "ipa_hint": "/ɡlâːs/", "audio_key": "a0_u03_17_glas", "voice": "male", "highlight_cyrillic": "г", "highlight_latin": "g" }
+        ]
       }
     },
     {
       "id": "A0-U01-05",
-      "audio_key": "a0_u01_05_tema",
-      "voice": "female",
-      "text": { "cyrillic": "тема", "latin": "tema", "english": "topic / theme", "ipa_hint": "/těːma/" },
-      "speak_target": { "cyrillic": "тема", "latin": "tema", "english": "topic / theme" },
-      "note": "Pure vowel Е/E (like 'e' in met, never 'ay'). Every letter is shared.",
+      "audio_key": "a0_u03_03_dan",
+      "voice": "male",
+      "text": { "cyrillic": "дан", "latin": "dan", "english": "day", "ipa_hint": "/dâːn/" },
+      "speak_target": { "cyrillic": "дан", "latin": "dan", "english": "day" },
+      "note": "Crisp dental 'd' with the tongue tip touching the back of your upper teeth.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "т_ма",
-        "prompt_latin": "t_ma",
-        "answer_cyrillic": "е",
-        "answer_latin": "e",
+        "prompt_cyrillic": "_ан",
+        "prompt_latin": "_an",
+        "answer_cyrillic": "д",
+        "answer_latin": "d",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Pure vowel E"
+        "hint": "Type the letter Д / D"
+      },
+      "letter": {
+        "index": 5,
+        "total": 30,
+        "upper_cyrillic": "Д",
+        "lower_cyrillic": "д",
+        "upper_latin": "D",
+        "lower_latin": "d",
+        "sound_ipa": "/d/",
+        "english_cue": "d in day",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "дан", "latin": "dan", "english": "day", "ipa_hint": "/dâːn/", "audio_key": "a0_u03_03_dan", "voice": "male", "highlight_cyrillic": "д", "highlight_latin": "d" },
+          { "cyrillic": "дом", "latin": "dom", "english": "home", "ipa_hint": "/dôːm/", "audio_key": "a0_u03_18_dom", "voice": "female", "highlight_cyrillic": "д", "highlight_latin": "d" }
+        ]
       }
     },
     {
       "id": "A0-U01-06",
-      "audio_key": "a0_u01_06_metak",
-      "voice": "male",
-      "text": { "cyrillic": "метак", "latin": "metak", "english": "bullet", "ipa_hint": "/měːtak/" },
-      "speak_target": { "cyrillic": "метак", "latin": "metak", "english": "bullet" },
-      "note": "All 5 letters (М, Е, Т, А, К) are identical across Cyrillic and Latin.",
+      "audio_key": "a0_u04_07_djak",
+      "voice": "female",
+      "text": { "cyrillic": "ђак", "latin": "đak", "english": "pupil / student", "ipa_hint": "/dʑâːk/" },
+      "speak_target": { "cyrillic": "ђак", "latin": "đak", "english": "pupil / student" },
+      "note": "Soft palatal 'dj' sound — tongue blade high near the hard palate, softer than English 'j' in 'jam'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "ме_ак",
-        "prompt_latin": "me_ak",
-        "answer_cyrillic": "т",
-        "answer_latin": "t",
+        "prompt_cyrillic": "_ак",
+        "prompt_latin": "_ak",
+        "answer_cyrillic": "ђ",
+        "answer_latin": "đ",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Middle shared consonant T"
+        "hint": "Type the letter Ђ / Đ"
+      },
+      "letter": {
+        "index": 6,
+        "total": 30,
+        "upper_cyrillic": "Ђ",
+        "lower_cyrillic": "ђ",
+        "upper_latin": "Đ",
+        "lower_latin": "đ",
+        "sound_ipa": "/dʑ/",
+        "english_cue": "soft j in jeans",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "ђак", "latin": "đak", "english": "pupil / student", "ipa_hint": "/dʑâːk/", "audio_key": "a0_u04_07_djak", "voice": "female", "highlight_cyrillic": "ђ", "highlight_latin": "đ" },
+          { "cyrillic": "ђумбир", "latin": "đumbir", "english": "ginger", "ipa_hint": "/dʑǔmbir/", "audio_key": "a0_u01_l06_djumbir", "voice": "male", "highlight_cyrillic": "ђ", "highlight_latin": "đ" }
+        ]
       }
     },
     {
       "id": "A0-U01-07",
-      "audio_key": "a0_u01_07_kome",
+      "audio_key": "a0_u01_l07_evropa",
       "voice": "female",
-      "text": { "cyrillic": "коме", "latin": "kome", "english": "to whom", "ipa_hint": "/kôme/" },
-      "speak_target": { "cyrillic": "коме", "latin": "kome", "english": "to whom" },
-      "note": "Keep both О and Е crisp and unreduced — never turn final 'e' into 'uh'.",
+      "text": { "cyrillic": "Европа", "latin": "Evropa", "english": "Europe", "ipa_hint": "/eʋrǒːpa/" },
+      "speak_target": { "cyrillic": "Европа", "latin": "Evropa", "english": "Europe" },
+      "note": "Pure crisp vowel Е/E — like 'e' in 'met', never a gliding 'ay' or 'ye'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "ко_е",
-        "prompt_latin": "ko_e",
-        "answer_cyrillic": "м",
-        "answer_latin": "m",
+        "prompt_cyrillic": "_вропа",
+        "prompt_latin": "_vropa",
+        "answer_cyrillic": "е",
+        "answer_latin": "e",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Shared consonant M"
+        "hint": "Type the letter Е / E"
+      },
+      "letter": {
+        "index": 7,
+        "total": 30,
+        "upper_cyrillic": "Е",
+        "lower_cyrillic": "е",
+        "upper_latin": "E",
+        "lower_latin": "e",
+        "sound_ipa": "/e/",
+        "english_cue": "e in met",
+        "category": "vowel",
+        "is_vowel": true,
+        "examples": [
+          { "cyrillic": "Европа", "latin": "Evropa", "english": "Europe", "ipa_hint": "/eʋrǒːpa/", "audio_key": "a0_u01_l07_evropa", "voice": "female", "highlight_cyrillic": "е", "highlight_latin": "e" },
+          { "cyrillic": "тема", "latin": "tema", "english": "topic / theme", "ipa_hint": "/těːma/", "audio_key": "a0_u01_05_tema", "voice": "female", "highlight_cyrillic": "е", "highlight_latin": "e" }
+        ]
       }
     },
     {
       "id": "A0-U01-08",
-      "audio_key": "a0_u01_08_tamo",
-      "voice": "male",
-      "text": { "cyrillic": "тамо", "latin": "tamo", "english": "there", "ipa_hint": "/tâmo/" },
-      "speak_target": { "cyrillic": "тамо", "latin": "tamo", "english": "there" },
-      "note": "Stress on the first syllable TA-mo. Every letter is shared.",
+      "audio_key": "a0_u03_10_zena",
+      "voice": "female",
+      "text": { "cyrillic": "жена", "latin": "žena", "english": "woman / wife", "ipa_hint": "/ʒěna/" },
+      "speak_target": { "cyrillic": "жена", "latin": "žena", "english": "woman / wife" },
+      "note": "Voiced 'zh' sound like the 's' in 'measure' or 'treasure'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "там_",
-        "prompt_latin": "tam_",
-        "answer_cyrillic": "о",
-        "answer_latin": "o",
+        "prompt_cyrillic": "_ена",
+        "prompt_latin": "_ena",
+        "answer_cyrillic": "ж",
+        "answer_latin": "ž",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Final pure vowel O"
+        "hint": "Type the letter Ж / Ž"
+      },
+      "letter": {
+        "index": 8,
+        "total": 30,
+        "upper_cyrillic": "Ж",
+        "lower_cyrillic": "ж",
+        "upper_latin": "Ž",
+        "lower_latin": "ž",
+        "sound_ipa": "/ʒ/",
+        "english_cue": "s in measure",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "жена", "latin": "žena", "english": "woman / wife", "ipa_hint": "/ʒěna/", "audio_key": "a0_u03_10_zena", "voice": "female", "highlight_cyrillic": "ж", "highlight_latin": "ž" },
+          { "cyrillic": "жут", "latin": "žut", "english": "yellow", "ipa_hint": "/ʒûːt/", "audio_key": "a0_u04_10_zut", "voice": "male", "highlight_cyrillic": "ж", "highlight_latin": "ž" }
+        ]
       }
     },
     {
       "id": "A0-U01-09",
-      "audio_key": "a0_u01_09_jaje",
+      "audio_key": "a0_u03_04_zima",
       "voice": "female",
-      "text": { "cyrillic": "јаје", "latin": "jaje", "english": "egg", "ipa_hint": "/jǎːje/" },
-      "speak_target": { "cyrillic": "јаје", "latin": "jaje", "english": "egg" },
-      "note": "Shared letter Ј/J ALWAYS sounds like English 'Y' in 'yes', never like 'J' in 'jam'.",
+      "text": { "cyrillic": "зима", "latin": "zima", "english": "winter", "ipa_hint": "/zǐːma/" },
+      "speak_target": { "cyrillic": "зима", "latin": "zima", "english": "winter" },
+      "note": "Crisp 'z' like 'zoo' — don't mistake Cyrillic З for the digit 3.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "_аје",
-        "prompt_latin": "_aje",
-        "answer_cyrillic": "ј",
-        "answer_latin": "j",
+        "prompt_cyrillic": "_има",
+        "prompt_latin": "_ima",
+        "answer_cyrillic": "з",
+        "answer_latin": "z",
         "target_script": "active",
-        "require_speak_after": true,
-        "hint": "Serbian J = English Y sound"
+        "require_speak_after": false,
+        "hint": "Type the letter З / Z"
+      },
+      "letter": {
+        "index": 9,
+        "total": 30,
+        "upper_cyrillic": "З",
+        "lower_cyrillic": "з",
+        "upper_latin": "Z",
+        "lower_latin": "z",
+        "sound_ipa": "/z/",
+        "english_cue": "z in zoo",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "зима", "latin": "zima", "english": "winter", "ipa_hint": "/zǐːma/", "audio_key": "a0_u03_04_zima", "voice": "female", "highlight_cyrillic": "з", "highlight_latin": "z" },
+          { "cyrillic": "зуб", "latin": "zub", "english": "tooth", "ipa_hint": "/zûːb/", "audio_key": "a0_u04_11_zub", "voice": "female", "highlight_cyrillic": "з", "highlight_latin": "z" }
+        ]
       }
     },
     {
       "id": "A0-U01-10",
-      "audio_key": "a0_u01_10_jako",
-      "voice": "male",
-      "text": { "cyrillic": "јако", "latin": "jako", "english": "strong / very", "ipa_hint": "/jâːko/" },
-      "speak_target": { "cyrillic": "јако", "latin": "jako", "english": "strong / very" },
-      "note": "Pronounced 'YA-ko'. Notice how Ј, А, К, О match across both scripts.",
-      "drills": ["study", "speak", "fill_blank"],
-      "fill_blank": {
-        "prompt_cyrillic": "_ако",
-        "prompt_latin": "_ako",
-        "answer_cyrillic": "ј",
-        "answer_latin": "j",
-        "target_script": "active",
-        "require_speak_after": false,
-        "hint": "Initial letter J"
-      }
-    },
-    {
-      "id": "A0-U01-11",
-      "audio_key": "a0_u01_11_auto",
-      "voice": "female",
-      "text": { "cyrillic": "ауто", "latin": "auto", "english": "car", "ipa_hint": "/âuto/" },
-      "speak_target": { "cyrillic": "ауто", "latin": "auto", "english": "car" },
-      "note": "Pure vowel У/U (like 'oo' in moon). Pronounce both vowels clearly: a-u-to.",
-      "drills": ["study", "speak", "fill_blank"],
-      "fill_blank": {
-        "prompt_cyrillic": "а_то",
-        "prompt_latin": "a_to",
-        "answer_cyrillic": "у",
-        "answer_latin": "u",
-        "target_script": "active",
-        "require_speak_after": false,
-        "hint": "Pure vowel U (У in Cyrillic)"
-      }
-    },
-    {
-      "id": "A0-U01-12",
       "audio_key": "a0_u01_12_ime",
       "voice": "male",
       "text": { "cyrillic": "име", "latin": "ime", "english": "name", "ipa_hint": "/îme/" },
       "speak_target": { "cyrillic": "име", "latin": "ime", "english": "name" },
-      "note": "Pure vowel И/I (like 'ee' in see, never 'ih'). Note Cyrillic И looks like reversed N.",
+      "note": "Pure vowel И/I — like 'ee' in 'see', never short English 'ih'. Cyrillic И looks like a backwards N.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
         "prompt_cyrillic": "_ме",
@@ -220,116 +328,704 @@
         "answer_cyrillic": "и",
         "answer_latin": "i",
         "target_script": "active",
-        "require_speak_after": true,
-        "hint": "Pure vowel I (И in Cyrillic)"
+        "require_speak_after": false,
+        "hint": "Type the letter И / I"
+      },
+      "letter": {
+        "index": 10,
+        "total": 30,
+        "upper_cyrillic": "И",
+        "lower_cyrillic": "и",
+        "upper_latin": "I",
+        "lower_latin": "i",
+        "sound_ipa": "/i/",
+        "english_cue": "ee in see",
+        "category": "vowel",
+        "is_vowel": true,
+        "examples": [
+          { "cyrillic": "име", "latin": "ime", "english": "name", "ipa_hint": "/îme/", "audio_key": "a0_u01_12_ime", "voice": "male", "highlight_cyrillic": "и", "highlight_latin": "i" },
+          { "cyrillic": "исток", "latin": "istok", "english": "east", "ipa_hint": "/îstok/", "audio_key": "a0_u01_l10_istok", "voice": "female", "highlight_cyrillic": "и", "highlight_latin": "i" }
+        ]
       }
     },
     {
-      "id": "A0-U01-13",
-      "audio_key": "a0_u01_13_macka",
+      "id": "A0-U01-11",
+      "audio_key": "a0_u01_09_jaje",
       "voice": "female",
-      "text": { "cyrillic": "мачка", "latin": "mačka", "english": "cat", "ipa_hint": "/mâtʃka/" },
-      "speak_target": { "cyrillic": "мачка", "latin": "mačka", "english": "cat" },
-      "note": "Everyday anchor noun combining shared letters М, А, К with hard Ч/Č ('ch').",
+      "text": { "cyrillic": "јаје", "latin": "jaje", "english": "egg", "ipa_hint": "/jǎːje/" },
+      "speak_target": { "cyrillic": "јаје", "latin": "jaje", "english": "egg" },
+      "note": "Big trap for English speakers: Serbian Ј/J ALWAYS sounds like 'y' in 'yes', never like 'j' in 'jam'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "_ачка",
-        "prompt_latin": "_ačka",
-        "answer_cyrillic": "м",
-        "answer_latin": "m",
+        "prompt_cyrillic": "_аје",
+        "prompt_latin": "_aje",
+        "answer_cyrillic": "ј",
+        "answer_latin": "j",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Initial shared letter M"
+        "hint": "Type the letter Ј / J (sounds like Y)"
+      },
+      "letter": {
+        "index": 11,
+        "total": 30,
+        "upper_cyrillic": "Ј",
+        "lower_cyrillic": "ј",
+        "upper_latin": "J",
+        "lower_latin": "j",
+        "sound_ipa": "/j/",
+        "english_cue": "y in yes",
+        "category": "shared",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "јаје", "latin": "jaje", "english": "egg", "ipa_hint": "/jǎːje/", "audio_key": "a0_u01_09_jaje", "voice": "female", "highlight_cyrillic": "ј", "highlight_latin": "j" },
+          { "cyrillic": "јако", "latin": "jako", "english": "strong / very", "ipa_hint": "/jâːko/", "audio_key": "a0_u01_10_jako", "voice": "male", "highlight_cyrillic": "ј", "highlight_latin": "j" }
+        ]
       }
     },
     {
-      "id": "A0-U01-14",
-      "audio_key": "a0_u01_14_tok",
+      "id": "A0-U01-12",
+      "audio_key": "a0_u01_04_kafa",
       "voice": "male",
-      "text": { "cyrillic": "ток", "latin": "tok", "english": "flow / stream", "ipa_hint": "/tôːk/" },
-      "speak_target": { "cyrillic": "ток", "latin": "tok", "english": "flow / stream" },
-      "note": "Three shared letters: Т + О + К. Keep final K crisp.",
+      "text": { "cyrillic": "кафа", "latin": "kafa", "english": "coffee", "ipa_hint": "/kǎfa/" },
+      "speak_target": { "cyrillic": "кафа", "latin": "kafa", "english": "coffee" },
+      "note": "Shared shape К/K — crisp and unaspirated (no heavy puff of air after it).",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "т_к",
-        "prompt_latin": "t_k",
-        "answer_cyrillic": "о",
-        "answer_latin": "o",
-        "target_script": "active",
-        "require_speak_after": false,
-        "hint": "Center vowel O"
-      }
-    },
-    {
-      "id": "A0-U01-15",
-      "audio_key": "a0_u01_15_kako",
-      "voice": "female",
-      "text": { "cyrillic": "како", "latin": "kako", "english": "how", "ipa_hint": "/kâko/" },
-      "speak_target": { "cyrillic": "како", "latin": "kako", "english": "how" },
-      "note": "High-frequency question word built entirely from shared letters К, А, О.",
-      "drills": ["study", "speak", "fill_blank"],
-      "fill_blank": {
-        "prompt_cyrillic": "ка_о",
-        "prompt_latin": "ka_o",
+        "prompt_cyrillic": "_афа",
+        "prompt_latin": "_afa",
         "answer_cyrillic": "к",
         "answer_latin": "k",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Shared consonant K"
+        "hint": "Type the letter К / K"
+      },
+      "letter": {
+        "index": 12,
+        "total": 30,
+        "upper_cyrillic": "К",
+        "lower_cyrillic": "к",
+        "upper_latin": "K",
+        "lower_latin": "k",
+        "sound_ipa": "/k/",
+        "english_cue": "k in ski",
+        "category": "shared",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "кафа", "latin": "kafa", "english": "coffee", "ipa_hint": "/kǎfa/", "audio_key": "a0_u01_04_kafa", "voice": "male", "highlight_cyrillic": "к", "highlight_latin": "k" },
+          { "cyrillic": "кућа", "latin": "kuća", "english": "house", "ipa_hint": "/kûtɕa/", "audio_key": "a0_u04_03_kuca", "voice": "female", "highlight_cyrillic": "к", "highlight_latin": "k" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-13",
+      "audio_key": "a0_u03_05_list",
+      "voice": "male",
+      "text": { "cyrillic": "лист", "latin": "list", "english": "leaf / sheet", "ipa_hint": "/lîːst/" },
+      "speak_target": { "cyrillic": "лист", "latin": "list", "english": "leaf / sheet" },
+      "note": "Clear 'l' like the start of 'light' — notice the peaked tent shape of Cyrillic Л.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ист",
+        "prompt_latin": "_ist",
+        "answer_cyrillic": "л",
+        "answer_latin": "l",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Л / L"
+      },
+      "letter": {
+        "index": 13,
+        "total": 30,
+        "upper_cyrillic": "Л",
+        "lower_cyrillic": "л",
+        "upper_latin": "L",
+        "lower_latin": "l",
+        "sound_ipa": "/l/",
+        "english_cue": "l in light",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "лист", "latin": "list", "english": "leaf / sheet", "ipa_hint": "/lîːst/", "audio_key": "a0_u03_05_list", "voice": "male", "highlight_cyrillic": "л", "highlight_latin": "l" },
+          { "cyrillic": "лето", "latin": "leto", "english": "summer", "ipa_hint": "/lêto/", "audio_key": "a0_u01_l13_leto", "voice": "female", "highlight_cyrillic": "л", "highlight_latin": "l" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-14",
+      "audio_key": "a0_u03_11_ljubav",
+      "voice": "male",
+      "text": { "cyrillic": "љубав", "latin": "ljubav", "english": "love", "ipa_hint": "/ʎǔːbaʋ/" },
+      "speak_target": { "cyrillic": "љубав", "latin": "ljubav", "english": "love" },
+      "note": "One Serbian letter, one blended sound — like 'lli' in 'million'. In Latin it is written as the digraph 'lj'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_убав",
+        "prompt_latin": "_ubav",
+        "answer_cyrillic": "љ",
+        "answer_latin": "lj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Љ / Lj"
+      },
+      "letter": {
+        "index": 14,
+        "total": 30,
+        "upper_cyrillic": "Љ",
+        "lower_cyrillic": "љ",
+        "upper_latin": "Lj",
+        "lower_latin": "lj",
+        "sound_ipa": "/ʎ/",
+        "english_cue": "lli in million",
+        "category": "digraph",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "љубав", "latin": "ljubav", "english": "love", "ipa_hint": "/ʎǔːbaʋ/", "audio_key": "a0_u03_11_ljubav", "voice": "male", "highlight_cyrillic": "љ", "highlight_latin": "lj" },
+          { "cyrillic": "људи", "latin": "ljudi", "english": "people", "ipa_hint": "/ʎûːdi/", "audio_key": "a0_u03_14_ljudi", "voice": "female", "highlight_cyrillic": "љ", "highlight_latin": "lj" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-15",
+      "audio_key": "a0_u01_l15_more",
+      "voice": "female",
+      "text": { "cyrillic": "море", "latin": "more", "english": "sea", "ipa_hint": "/môːre/" },
+      "speak_target": { "cyrillic": "море", "latin": "more", "english": "sea" },
+      "note": "Shared letter М/M — identical in shape and sound across both scripts.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_оре",
+        "prompt_latin": "_ore",
+        "answer_cyrillic": "м",
+        "answer_latin": "m",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter М / M"
+      },
+      "letter": {
+        "index": 15,
+        "total": 30,
+        "upper_cyrillic": "М",
+        "lower_cyrillic": "м",
+        "upper_latin": "M",
+        "lower_latin": "m",
+        "sound_ipa": "/m/",
+        "english_cue": "m in mom",
+        "category": "shared",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "море", "latin": "more", "english": "sea", "ipa_hint": "/môːre/", "audio_key": "a0_u01_l15_more", "voice": "female", "highlight_cyrillic": "м", "highlight_latin": "m" },
+          { "cyrillic": "моја", "latin": "moja", "english": "my (feminine)", "ipa_hint": "/mǒja/", "audio_key": "a0_u01_18_moja", "voice": "male", "highlight_cyrillic": "м", "highlight_latin": "m" }
+        ]
       }
     },
     {
       "id": "A0-U01-16",
-      "audio_key": "a0_u01_16_otac",
+      "audio_key": "a0_u02_02_nos",
       "voice": "male",
-      "text": { "cyrillic": "отац", "latin": "otac", "english": "father", "ipa_hint": "/ǒtats/" },
-      "speak_target": { "cyrillic": "отац", "latin": "otac", "english": "father" },
-      "note": "Final Ц/C is always pronounced 'ts' (as in cats), never 'k'.",
+      "text": { "cyrillic": "нос", "latin": "nos", "english": "nose", "ipa_hint": "/nôːs/" },
+      "speak_target": { "cyrillic": "нос", "latin": "nos", "english": "nose" },
+      "note": "False friend! Cyrillic Н looks like Latin H, but always sounds like 'n' in 'nose'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "о_ац",
-        "prompt_latin": "o_ac",
-        "answer_cyrillic": "т",
-        "answer_latin": "t",
+        "prompt_cyrillic": "_ос",
+        "prompt_latin": "_os",
+        "answer_cyrillic": "н",
+        "answer_latin": "n",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Shared consonant T"
+        "hint": "Type the letter Н / N (sounds like N)"
+      },
+      "letter": {
+        "index": 16,
+        "total": 30,
+        "upper_cyrillic": "Н",
+        "lower_cyrillic": "н",
+        "upper_latin": "N",
+        "lower_latin": "n",
+        "sound_ipa": "/n/",
+        "english_cue": "n in nose",
+        "category": "false_friend",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "нос", "latin": "nos", "english": "nose", "ipa_hint": "/nôːs/", "audio_key": "a0_u02_02_nos", "voice": "male", "highlight_cyrillic": "н", "highlight_latin": "n" },
+          { "cyrillic": "небо", "latin": "nebo", "english": "sky", "ipa_hint": "/nêbo/", "audio_key": "a0_u02_14_nebo", "voice": "male", "highlight_cyrillic": "н", "highlight_latin": "n" }
+        ]
       }
     },
     {
       "id": "A0-U01-17",
-      "audio_key": "a0_u01_17_uho",
+      "audio_key": "a0_u03_12_njiva",
       "voice": "female",
-      "text": { "cyrillic": "ухо", "latin": "uho", "english": "ear", "ipa_hint": "/ûho/" },
-      "speak_target": { "cyrillic": "ухо", "latin": "uho", "english": "ear" },
-      "note": "Pure rounded У/U followed by soft breathy Х/H and pure О/O.",
+      "text": { "cyrillic": "њива", "latin": "njiva", "english": "field / farmland", "ipa_hint": "/ɲîʋa/" },
+      "speak_target": { "cyrillic": "њива", "latin": "njiva", "english": "field / farmland" },
+      "note": "One blended palatal sound like 'ny' in 'canyon' or Spanish 'ñ'. Written 'nj' in Latin.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "_хо",
-        "prompt_latin": "_ho",
-        "answer_cyrillic": "у",
-        "answer_latin": "u",
+        "prompt_cyrillic": "_ива",
+        "prompt_latin": "_iva",
+        "answer_cyrillic": "њ",
+        "answer_latin": "nj",
         "target_script": "active",
         "require_speak_after": false,
-        "hint": "Initial pure vowel U"
+        "hint": "Type the letter Њ / Nj"
+      },
+      "letter": {
+        "index": 17,
+        "total": 30,
+        "upper_cyrillic": "Њ",
+        "lower_cyrillic": "њ",
+        "upper_latin": "Nj",
+        "lower_latin": "nj",
+        "sound_ipa": "/ɲ/",
+        "english_cue": "ny in canyon",
+        "category": "digraph",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "њива", "latin": "njiva", "english": "field / farmland", "ipa_hint": "/ɲîʋa/", "audio_key": "a0_u03_12_njiva", "voice": "female", "highlight_cyrillic": "њ", "highlight_latin": "nj" },
+          { "cyrillic": "коњ", "latin": "konj", "english": "horse", "ipa_hint": "/kôɲ/", "audio_key": "a0_u03_15_konj", "voice": "male", "highlight_cyrillic": "њ", "highlight_latin": "nj" }
+        ]
       }
     },
     {
       "id": "A0-U01-18",
-      "audio_key": "a0_u01_18_moja",
-      "voice": "male",
-      "text": { "cyrillic": "моја", "latin": "moja", "english": "my (feminine)", "ipa_hint": "/mǒja/" },
-      "speak_target": { "cyrillic": "моја", "latin": "moja", "english": "my (feminine)" },
-      "note": "Combines М, О, Ј ('y'), А — pronounced 'MO-ya'.",
+      "audio_key": "a0_u01_03_oko",
+      "voice": "female",
+      "text": { "cyrillic": "око", "latin": "oko", "english": "eye", "ipa_hint": "/ôko/" },
+      "speak_target": { "cyrillic": "око", "latin": "oko", "english": "eye" },
+      "note": "Pure rounded vowel О/O — keep it crisp and never turn it into English 'oh-w'.",
       "drills": ["study", "speak", "fill_blank"],
       "fill_blank": {
-        "prompt_cyrillic": "мо_а",
-        "prompt_latin": "mo_a",
-        "answer_cyrillic": "ј",
-        "answer_latin": "j",
+        "prompt_cyrillic": "_ко",
+        "prompt_latin": "_ko",
+        "answer_cyrillic": "о",
+        "answer_latin": "o",
         "target_script": "active",
-        "require_speak_after": true,
-        "hint": "Shared letter J (sounds like Y)"
+        "require_speak_after": false,
+        "hint": "Type the letter О / O"
+      },
+      "letter": {
+        "index": 18,
+        "total": 30,
+        "upper_cyrillic": "О",
+        "lower_cyrillic": "о",
+        "upper_latin": "O",
+        "lower_latin": "o",
+        "sound_ipa": "/o/",
+        "english_cue": "o in more",
+        "category": "vowel",
+        "is_vowel": true,
+        "examples": [
+          { "cyrillic": "око", "latin": "oko", "english": "eye", "ipa_hint": "/ôko/", "audio_key": "a0_u01_03_oko", "voice": "female", "highlight_cyrillic": "о", "highlight_latin": "o" },
+          { "cyrillic": "отац", "latin": "otac", "english": "father", "ipa_hint": "/ǒtats/", "audio_key": "a0_u01_16_otac", "voice": "male", "highlight_cyrillic": "о", "highlight_latin": "o" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-19",
+      "audio_key": "a0_u03_06_put",
+      "voice": "female",
+      "text": { "cyrillic": "пут", "latin": "put", "english": "road / way", "ipa_hint": "/pûːt/" },
+      "speak_target": { "cyrillic": "пут", "latin": "put", "english": "road / way" },
+      "note": "Shaped like Greek Pi — always a clean, unaspirated 'p' (no puff of air).",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ут",
+        "prompt_latin": "_ut",
+        "answer_cyrillic": "п",
+        "answer_latin": "p",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter П / P"
+      },
+      "letter": {
+        "index": 19,
+        "total": 30,
+        "upper_cyrillic": "П",
+        "lower_cyrillic": "п",
+        "upper_latin": "P",
+        "lower_latin": "p",
+        "sound_ipa": "/p/",
+        "english_cue": "p in spin",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "пут", "latin": "put", "english": "road / way", "ipa_hint": "/pûːt/", "audio_key": "a0_u03_06_put", "voice": "female", "highlight_cyrillic": "п", "highlight_latin": "p" },
+          { "cyrillic": "пиво", "latin": "pivo", "english": "beer", "ipa_hint": "/pǐːʋo/", "audio_key": "a0_u01_l19_pivo", "voice": "male", "highlight_cyrillic": "п", "highlight_latin": "p" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-20",
+      "audio_key": "a0_u02_10_reka",
+      "voice": "male",
+      "text": { "cyrillic": "река", "latin": "reka", "english": "river", "ipa_hint": "/rěːka/" },
+      "speak_target": { "cyrillic": "река", "latin": "reka", "english": "river" },
+      "note": "False friend! Cyrillic Р looks like Latin P, yet it is a lightly tapped/rolled 'r'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ека",
+        "prompt_latin": "_eka",
+        "answer_cyrillic": "р",
+        "answer_latin": "r",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Р / R (rolled r)"
+      },
+      "letter": {
+        "index": 20,
+        "total": 30,
+        "upper_cyrillic": "Р",
+        "lower_cyrillic": "р",
+        "upper_latin": "R",
+        "lower_latin": "r",
+        "sound_ipa": "/r/",
+        "english_cue": "tapped r",
+        "category": "false_friend",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "река", "latin": "reka", "english": "river", "ipa_hint": "/rěːka/", "audio_key": "a0_u02_10_reka", "voice": "male", "highlight_cyrillic": "р", "highlight_latin": "r" },
+          { "cyrillic": "рука", "latin": "ruka", "english": "hand / arm", "ipa_hint": "/rǔːka/", "audio_key": "a0_u02_03_ruka", "voice": "female", "highlight_cyrillic": "р", "highlight_latin": "r" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-21",
+      "audio_key": "a0_u02_11_sunce",
+      "voice": "female",
+      "text": { "cyrillic": "сунце", "latin": "sunce", "english": "sun", "ipa_hint": "/sûːntse/" },
+      "speak_target": { "cyrillic": "сунце", "latin": "sunce", "english": "sun" },
+      "note": "False friend! Cyrillic С looks like Latin C, but ALWAYS sounds like 's' in 'sun'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_унце",
+        "prompt_latin": "_unce",
+        "answer_cyrillic": "с",
+        "answer_latin": "s",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter С / S (sounds like S)"
+      },
+      "letter": {
+        "index": 21,
+        "total": 30,
+        "upper_cyrillic": "С",
+        "lower_cyrillic": "с",
+        "upper_latin": "S",
+        "lower_latin": "s",
+        "sound_ipa": "/s/",
+        "english_cue": "s in sun",
+        "category": "false_friend",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "сунце", "latin": "sunce", "english": "sun", "ipa_hint": "/sûːntse/", "audio_key": "a0_u02_11_sunce", "voice": "female", "highlight_cyrillic": "с", "highlight_latin": "s" },
+          { "cyrillic": "со", "latin": "so", "english": "salt", "ipa_hint": "/sôː/", "audio_key": "a0_u02_16_so", "voice": "male", "highlight_cyrillic": "с", "highlight_latin": "s" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-22",
+      "audio_key": "a0_u01_08_tamo",
+      "voice": "male",
+      "text": { "cyrillic": "тамо", "latin": "tamo", "english": "there", "ipa_hint": "/tâmo/" },
+      "speak_target": { "cyrillic": "тамо", "latin": "tamo", "english": "there" },
+      "note": "Shared letter Т/T — crisp and unaspirated, tongue right behind the upper teeth.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_амо",
+        "prompt_latin": "_amo",
+        "answer_cyrillic": "т",
+        "answer_latin": "t",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Т / T"
+      },
+      "letter": {
+        "index": 22,
+        "total": 30,
+        "upper_cyrillic": "Т",
+        "lower_cyrillic": "т",
+        "upper_latin": "T",
+        "lower_latin": "t",
+        "sound_ipa": "/t/",
+        "english_cue": "t in stop",
+        "category": "shared",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "тамо", "latin": "tamo", "english": "there", "ipa_hint": "/tâmo/", "audio_key": "a0_u01_08_tamo", "voice": "male", "highlight_cyrillic": "т", "highlight_latin": "t" },
+          { "cyrillic": "трг", "latin": "trg", "english": "city square", "ipa_hint": "/tr̩̂ːɡ/", "audio_key": "a0_u04_15_trg", "voice": "female", "highlight_cyrillic": "т", "highlight_latin": "t" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-23",
+      "audio_key": "a0_u04_02_cao",
+      "voice": "male",
+      "text": { "cyrillic": "ћао", "latin": "ćao", "english": "hi / bye", "ipa_hint": "/tɕâo/" },
+      "speak_target": { "cyrillic": "ћао", "latin": "ćao", "english": "hi / bye" },
+      "note": "Soft 'ch' — smile slightly and press the middle of the tongue up, lighter than hard Ч/Č.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ао",
+        "prompt_latin": "_ao",
+        "answer_cyrillic": "ћ",
+        "answer_latin": "ć",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Ћ / Ć"
+      },
+      "letter": {
+        "index": 23,
+        "total": 30,
+        "upper_cyrillic": "Ћ",
+        "lower_cyrillic": "ћ",
+        "upper_latin": "Ć",
+        "lower_latin": "ć",
+        "sound_ipa": "/tɕ/",
+        "english_cue": "soft ch in cheese",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "ћао", "latin": "ćao", "english": "hi / bye", "ipa_hint": "/tɕâo/", "audio_key": "a0_u04_02_cao", "voice": "male", "highlight_cyrillic": "ћ", "highlight_latin": "ć" },
+          { "cyrillic": "ноћ", "latin": "noć", "english": "night", "ipa_hint": "/nôːtɕ/", "audio_key": "a0_u04_04_noc", "voice": "male", "highlight_cyrillic": "ћ", "highlight_latin": "ć" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-24",
+      "audio_key": "a0_u02_06_ulica",
+      "voice": "male",
+      "text": { "cyrillic": "улица", "latin": "ulica", "english": "street", "ipa_hint": "/ûlitsa/" },
+      "speak_target": { "cyrillic": "улица", "latin": "ulica", "english": "street" },
+      "note": "Pure rounded vowel У/U (like 'oo' in 'moon'). Watch out — Cyrillic У looks like Latin Y!",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_лица",
+        "prompt_latin": "_lica",
+        "answer_cyrillic": "у",
+        "answer_latin": "u",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter У / U"
+      },
+      "letter": {
+        "index": 24,
+        "total": 30,
+        "upper_cyrillic": "У",
+        "lower_cyrillic": "у",
+        "upper_latin": "U",
+        "lower_latin": "u",
+        "sound_ipa": "/u/",
+        "english_cue": "oo in moon",
+        "category": "vowel",
+        "is_vowel": true,
+        "examples": [
+          { "cyrillic": "улица", "latin": "ulica", "english": "street", "ipa_hint": "/ûlitsa/", "audio_key": "a0_u02_06_ulica", "voice": "male", "highlight_cyrillic": "у", "highlight_latin": "u" },
+          { "cyrillic": "ухо", "latin": "uho", "english": "ear", "ipa_hint": "/ûho/", "audio_key": "a0_u01_17_uho", "voice": "female", "highlight_cyrillic": "у", "highlight_latin": "u" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-25",
+      "audio_key": "a0_u03_07_film",
+      "voice": "male",
+      "text": { "cyrillic": "филм", "latin": "film", "english": "movie / film", "ipa_hint": "/fîlm/" },
+      "speak_target": { "cyrillic": "филм", "latin": "film", "english": "movie / film" },
+      "note": "Clean 'f' sound — think of the Greek letter Phi (Φ) as a memory hook.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_илм",
+        "prompt_latin": "_ilm",
+        "answer_cyrillic": "ф",
+        "answer_latin": "f",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Ф / F"
+      },
+      "letter": {
+        "index": 25,
+        "total": 30,
+        "upper_cyrillic": "Ф",
+        "lower_cyrillic": "ф",
+        "upper_latin": "F",
+        "lower_latin": "f",
+        "sound_ipa": "/f/",
+        "english_cue": "f in film",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "филм", "latin": "film", "english": "movie / film", "ipa_hint": "/fîlm/", "audio_key": "a0_u03_07_film", "voice": "male", "highlight_cyrillic": "ф", "highlight_latin": "f" },
+          { "cyrillic": "фирма", "latin": "firma", "english": "company", "ipa_hint": "/fîːrma/", "audio_key": "a0_u01_l25_firma", "voice": "female", "highlight_cyrillic": "ф", "highlight_latin": "f" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-26",
+      "audio_key": "a0_u02_05_hleb",
+      "voice": "female",
+      "text": { "cyrillic": "хлеб", "latin": "hleb", "english": "bread", "ipa_hint": "/xlêb/" },
+      "speak_target": { "cyrillic": "хлеб", "latin": "hleb", "english": "bread" },
+      "note": "False friend! Cyrillic Х looks like Latin X, but makes a light breathy 'h' sound (never 'ks').",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_леб",
+        "prompt_latin": "_leb",
+        "answer_cyrillic": "х",
+        "answer_latin": "h",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Х / H (sounds like H)"
+      },
+      "letter": {
+        "index": 26,
+        "total": 30,
+        "upper_cyrillic": "Х",
+        "lower_cyrillic": "х",
+        "upper_latin": "H",
+        "lower_latin": "h",
+        "sound_ipa": "/x/",
+        "english_cue": "h in hello",
+        "category": "false_friend",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "хлеб", "latin": "hleb", "english": "bread", "ipa_hint": "/xlêb/", "audio_key": "a0_u02_05_hleb", "voice": "female", "highlight_cyrillic": "х", "highlight_latin": "h" },
+          { "cyrillic": "Хвала", "latin": "Hvala", "english": "Thank you", "ipa_hint": "/xʋǎːla/", "audio_key": "a0_u05_07_hvala", "voice": "female", "highlight_cyrillic": "х", "highlight_latin": "h" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-27",
+      "audio_key": "a0_u03_08_cvet",
+      "voice": "female",
+      "text": { "cyrillic": "цвет", "latin": "cvet", "english": "flower", "ipa_hint": "/tsvêːt/" },
+      "speak_target": { "cyrillic": "цвет", "latin": "cvet", "english": "flower" },
+      "note": "ALWAYS pronounced 'ts' like the end of 'cats' — never like English 'k' or 's'.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_вет",
+        "prompt_latin": "_vet",
+        "answer_cyrillic": "ц",
+        "answer_latin": "c",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Ц / C (sounds like TS)"
+      },
+      "letter": {
+        "index": 27,
+        "total": 30,
+        "upper_cyrillic": "Ц",
+        "lower_cyrillic": "ц",
+        "upper_latin": "C",
+        "lower_latin": "c",
+        "sound_ipa": "/ts/",
+        "english_cue": "ts in cats",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "цвет", "latin": "cvet", "english": "flower", "ipa_hint": "/tsvêːt/", "audio_key": "a0_u03_08_cvet", "voice": "female", "highlight_cyrillic": "ц", "highlight_latin": "c" },
+          { "cyrillic": "црн", "latin": "crn", "english": "black", "ipa_hint": "/tsr̩̂ːn/", "audio_key": "a0_u04_14_crn", "voice": "male", "highlight_cyrillic": "ц", "highlight_latin": "c" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-28",
+      "audio_key": "a0_u04_01_caj",
+      "voice": "female",
+      "text": { "cyrillic": "чај", "latin": "čaj", "english": "tea", "ipa_hint": "/tʃâj/" },
+      "speak_target": { "cyrillic": "чај", "latin": "čaj", "english": "tea" },
+      "note": "Hard 'ch' like 'church' — curl the tongue tip slightly back, firmer than soft Ћ/Ć.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ај",
+        "prompt_latin": "_aj",
+        "answer_cyrillic": "ч",
+        "answer_latin": "č",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Ч / Č"
+      },
+      "letter": {
+        "index": 28,
+        "total": 30,
+        "upper_cyrillic": "Ч",
+        "lower_cyrillic": "ч",
+        "upper_latin": "Č",
+        "lower_latin": "č",
+        "sound_ipa": "/tʃ/",
+        "english_cue": "hard ch in church",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "чај", "latin": "čaj", "english": "tea", "ipa_hint": "/tʃâj/", "audio_key": "a0_u04_01_caj", "voice": "female", "highlight_cyrillic": "ч", "highlight_latin": "č" },
+          { "cyrillic": "човек", "latin": "čovek", "english": "person / man", "ipa_hint": "/tʃǒʋek/", "audio_key": "a0_u04_05_covek", "voice": "female", "highlight_cyrillic": "ч", "highlight_latin": "č" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-29",
+      "audio_key": "a0_u04_06_dzak",
+      "voice": "male",
+      "text": { "cyrillic": "џак", "latin": "džak", "english": "sack / bag", "ipa_hint": "/dʒâk/" },
+      "speak_target": { "cyrillic": "џак", "latin": "džak", "english": "sack / bag" },
+      "note": "Hard 'j' sound like 'jump' — tongue tip slightly back, firmer than soft Ђ/Đ. Written 'dž' in Latin.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ак",
+        "prompt_latin": "_ak",
+        "answer_cyrillic": "џ",
+        "answer_latin": "dž",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Џ / Dž"
+      },
+      "letter": {
+        "index": 29,
+        "total": 30,
+        "upper_cyrillic": "Џ",
+        "lower_cyrillic": "џ",
+        "upper_latin": "Dž",
+        "lower_latin": "dž",
+        "sound_ipa": "/dʒ/",
+        "english_cue": "j in jump",
+        "category": "digraph",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "џак", "latin": "džak", "english": "sack / bag", "ipa_hint": "/dʒâk/", "audio_key": "a0_u04_06_dzak", "voice": "male", "highlight_cyrillic": "џ", "highlight_latin": "dž" },
+          { "cyrillic": "џеп", "latin": "džep", "english": "pocket", "ipa_hint": "/dʒêp/", "audio_key": "a0_u03_13_dzep", "voice": "male", "highlight_cyrillic": "џ", "highlight_latin": "dž" }
+        ]
+      }
+    },
+    {
+      "id": "A0-U01-30",
+      "audio_key": "a0_u03_09_suma",
+      "voice": "male",
+      "text": { "cyrillic": "шума", "latin": "šuma", "english": "forest", "ipa_hint": "/ʃûma/" },
+      "speak_target": { "cyrillic": "шума", "latin": "šuma", "english": "forest" },
+      "note": "Final letter of the Azbuka! Pronounced like 'sh' in 'shoe' — never confuse with С/S.",
+      "drills": ["study", "speak", "fill_blank"],
+      "fill_blank": {
+        "prompt_cyrillic": "_ума",
+        "prompt_latin": "_uma",
+        "answer_cyrillic": "ш",
+        "answer_latin": "š",
+        "target_script": "active",
+        "require_speak_after": false,
+        "hint": "Type the letter Ш / Š"
+      },
+      "letter": {
+        "index": 30,
+        "total": 30,
+        "upper_cyrillic": "Ш",
+        "lower_cyrillic": "ш",
+        "upper_latin": "Š",
+        "lower_latin": "š",
+        "sound_ipa": "/ʃ/",
+        "english_cue": "sh in shoe",
+        "category": "unique",
+        "is_vowel": false,
+        "examples": [
+          { "cyrillic": "шума", "latin": "šuma", "english": "forest", "ipa_hint": "/ʃûma/", "audio_key": "a0_u03_09_suma", "voice": "male", "highlight_cyrillic": "ш", "highlight_latin": "š" },
+          { "cyrillic": "шала", "latin": "šala", "english": "joke", "ipa_hint": "/ʃǎːla/", "audio_key": "a0_u04_08_sala_joke", "voice": "male", "highlight_cyrillic": "ш", "highlight_latin": "š" }
+        ]
       }
     }
   ]

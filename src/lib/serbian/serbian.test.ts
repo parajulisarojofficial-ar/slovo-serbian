@@ -179,11 +179,43 @@ describe('phoneticGrader', () => {
     });
   });
 
-  it('grades all 90 items across A0-U01..A0-U05 cleanly at 100% pass and <85% reject', () => {
+  it('covers all 30 Serbian Azbuka letters in A0-U01 with 2 graded example words each', () => {
+    const azbuka = [...'АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ'];
+    expect(u01.items).toHaveLength(30);
+
+    u01.items.forEach((item, idx) => {
+      const letter = (item as UnitData['items'][number]).letter;
+      expect(letter).toBeDefined();
+      expect(letter!.index).toBe(idx + 1);
+      expect(letter!.total).toBe(30);
+      expect(letter!.upper_cyrillic).toBe(azbuka[idx]);
+      expect(letter!.examples).toHaveLength(2);
+
+      for (const ex of letter!.examples) {
+        expect(ex.audio_key.trim().length).toBeGreaterThan(0);
+        expect(ex.cyrillic.toLowerCase()).toContain(letter!.lower_cyrillic);
+        expect(ex.latin.toLowerCase()).toContain(letter!.lower_latin);
+
+        const latPass = gradePronunciation(ex.latin, [ex.latin]);
+        expect(latPass.scorePercent).toBe(100);
+        expect(latPass.canAdvance).toBe(true);
+
+        const cyrPass = gradePronunciation(ex.latin, [ex.cyrillic]);
+        expect(cyrPass.scorePercent).toBe(100);
+        expect(cyrPass.canAdvance).toBe(true);
+
+        const failRes = gradePronunciation(ex.latin, ['potpuno pogrešna reč']);
+        expect(failRes.canAdvance).toBe(false);
+        expect(failRes.scorePercent).toBeLessThan(85);
+      }
+    });
+  });
+
+  it('grades all 102 items across A0-U01..A0-U05 cleanly at 100% pass and <85% reject', () => {
     expect(ALL_ACTIVE_UNITS).toHaveLength(5);
 
     for (const unit of ALL_ACTIVE_UNITS) {
-      expect(unit.items).toHaveLength(18);
+      expect(unit.items).toHaveLength(unit.unit_id === 'A0-U01' ? 30 : 18);
 
       for (const item of unit.items) {
         const target = item.speak_target ?? item.text;

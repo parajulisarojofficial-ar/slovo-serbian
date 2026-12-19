@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { DrillType, LessonItem, ScriptMode, UnitData } from '../types/curriculum';
+import type {
+  DrillType,
+  LessonItem,
+  LetterPracticeWord,
+  LetterSpec,
+  ScriptMode,
+  UnitData,
+} from '../types/curriculum';
 import { loadUnitData } from '../data/curriculumLoader';
-import { stopCurrentAudio } from '../lib/audioPlayer';
+import { playItemAudio, stopCurrentAudio, type AudioSpeed } from '../lib/audioPlayer';
 import { AudioBar } from '../components/AudioBar';
 import { SpeakDrill } from '../components/SpeakDrill';
 import { FillBlankDrill } from '../components/FillBlankDrill';
@@ -25,6 +32,172 @@ interface DrillStep {
   item: LessonItem;
   drill: DrillType;
   itemIndex: number;
+  letterWord?: LetterPracticeWord;
+  exampleIndex?: number;
+  exampleCount?: number;
+}
+
+const CATEGORY_META: Record<
+  LetterSpec['category'],
+  { label: string; tileClass: string; badgeClass: string }
+> = {
+  vowel: {
+    label: 'Pure vowel',
+    tileClass: 'border-[#D4714A]/55 bg-[#D4714A]/12 text-[#F3EFEA] hover:border-[#D4714A]',
+    badgeClass: 'border-[#D4714A]/40 bg-[#D4714A]/12 text-[#E59272]',
+  },
+  false_friend: {
+    label: 'False friend',
+    tileClass: 'border-[#D9A14A]/50 bg-[#D9A14A]/10 text-[#F3EFEA] hover:border-[#D9A14A]',
+    badgeClass: 'border-[#D9A14A]/40 bg-[#D9A14A]/10 text-[#E8C078]',
+  },
+  shared: {
+    label: 'Shared shape',
+    tileClass: 'border-[#26221E] bg-[#0B0A09] text-[#F3EFEA] hover:border-[#D4714A]/70',
+    badgeClass: 'border-[#26221E] bg-[#0B0A09] text-[#A89F94]',
+  },
+  digraph: {
+    label: 'Serbian digraph',
+    tileClass: 'border-[#6FB587]/40 bg-[#6FB587]/8 text-[#F3EFEA] hover:border-[#6FB587]',
+    badgeClass: 'border-[#6FB587]/40 bg-[#6FB587]/10 text-[#88C79D]',
+  },
+  unique: {
+    label: 'Unique letter',
+    tileClass: 'border-[#26221E] bg-[#0B0A09] text-[#F3EFEA] hover:border-[#D4714A]/70',
+    badgeClass: 'border-[#26221E] bg-[#0B0A09] text-[#A89F94]',
+  },
+};
+
+function renderHighlightedWord(word: string, target?: string) {
+  if (!target) return word;
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${escaped})`, 'gi');
+  const parts = word.split(regex);
+  return parts.map((part, idx) =>
+    part.toLowerCase() === target.toLowerCase() ? (
+      <span key={idx} className="text-[#D4714A]">
+        {part}
+      </span>
+    ) : (
+      <span key={idx}>{part}</span>
+    )
+  );
+}
+
+function LetterWordCards({
+  examples,
+  scriptMode,
+}: {
+  examples: LetterPracticeWord[];
+  scriptMode: ScriptMode;
+}) {
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+
+  const playWord = useCallback(async (word: LetterPracticeWord, speed: AudioSpeed) => {
+    const tag = `${word.audio_key}:${speed}`;
+    setActiveKey(tag);
+    await playItemAudio(word.audio_key, speed, word.cyrillic);
+    setActiveKey((curr) => (curr === tag ? null : curr));
+  }, []);
+
+  useEffect(() => {
+    if (!examples[0]) return;
+    const timer = window.setTimeout(() => {
+      void playWord(examples[0], 'normal');
+    }, 140);
+    return () => window.clearTimeout(timer);
+  }, [examples, playWord]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable);
+      if (isTyping || e.metaKey || e.ctrlKey || e.altKey || !examples[0]) return;
+      const k = e.key.toLowerCase();
+      if (k === 'r') {
+        e.preventDefault();
+        void playWord(examples[0], 'normal');
+      } else if (k === 's') {
+        e.preventDefault();
+        void playWord(examples[0], 'slow');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [examples, playWord]);
+
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {examples.map((ex, idx) => {
+        const normalActive = activeKey === `${ex.audio_key}:normal`;
+        const slowActive = activeKey === `${ex.audio_key}:slow`;
+        return (
+          <div
+            key={ex.audio_key}
+            className="flex flex-col justify-between rounded-2xl border border-[#26221E] bg-[#0B0A09] p-4 text-left"
+          >
+            <div>
+              <div className="flex items-center justify-between text-[11px] text-[#736B62]">
+                <span className="font-mono">Word {idx + 1}</span>
+                <span>{ex.voice === 'male' ? 'Brian' : 'Alice'}</span>
+              </div>
+
+              {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
+                <p className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#F3EFEA]">
+                  {renderHighlightedWord(ex.cyrillic, ex.highlight_cyrillic)}
+                </p>
+              )}
+              {(scriptMode === 'latin' || scriptMode === 'dual') && (
+                <p
+                  className={
+                    scriptMode === 'dual'
+                      ? 'font-serif text-lg text-[#A89F94]'
+                      : 'mt-2 font-serif text-3xl font-semibold tracking-tight text-[#F3EFEA]'
+                  }
+                >
+                  {renderHighlightedWord(ex.latin, ex.highlight_latin)}
+                </p>
+              )}
+
+              <p className="mt-1.5 text-sm text-[#E5DFD7]">{ex.english}</p>
+              {ex.ipa_hint && (
+                <p className="font-mono text-[11px] text-[#736B62]">{ex.ipa_hint}</p>
+              )}
+            </div>
+
+            <div className="mt-3.5 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void playWord(ex, 'normal')}
+                className={`flex-1 rounded-xl border px-3 py-2 text-xs font-medium transition-all active:scale-[0.985] ${
+                  normalActive
+                    ? 'border-[#D4714A] bg-[#D4714A] text-[#0B0A09]'
+                    : 'border-[#26221E] bg-[#141210] text-[#F3EFEA] hover:border-[#3D362F]'
+                }`}
+              >
+                {normalActive ? 'Playing...' : 'Play 1.0x'}
+              </button>
+              <button
+                type="button"
+                onClick={() => void playWord(ex, 'slow')}
+                className={`rounded-xl border px-3 py-2 text-xs font-medium transition-all active:scale-[0.985] ${
+                  slowActive
+                    ? 'border-[#D4714A] bg-[#D4714A] text-[#0B0A09]'
+                    : 'border-[#26221E] bg-[#141210] text-[#A89F94] hover:border-[#3D362F] hover:text-[#F3EFEA]'
+                }`}
+              >
+                {slowActive ? 'Playing...' : 'Slow 0.78x'}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export function LessonRunner({
@@ -69,6 +242,19 @@ export function LessonRunner({
     };
   }, [unitId]);
 
+  const isAlphabetUnit = useMemo(
+    () => Boolean(unit?.items.some((item) => Boolean(item.letter))),
+    [unit]
+  );
+
+  const totalExampleWords = useMemo(() => {
+    if (!unit) return 0;
+    return unit.items.reduce(
+      (sum, item) => sum + (item.letter?.examples.length ?? 0),
+      0
+    );
+  }, [unit]);
+
   const steps: DrillStep[] = useMemo(() => {
     if (!unit) return [];
     const list: DrillStep[] = [];
@@ -76,6 +262,19 @@ export function LessonRunner({
       for (const drill of item.drills) {
         if (drill === 'fill_blank' && !item.fill_blank) continue;
         if (drill === 'sound_trap' && !item.sound_trap) continue;
+        if (drill === 'speak' && item.letter && item.letter.examples.length > 0) {
+          item.letter.examples.forEach((example, exampleIndex) => {
+            list.push({
+              item,
+              drill,
+              itemIndex,
+              letterWord: example,
+              exampleIndex,
+              exampleCount: item.letter!.examples.length,
+            });
+          });
+          continue;
+        }
         list.push({ item, drill, itemIndex });
       }
     });
@@ -89,6 +288,17 @@ export function LessonRunner({
   }, [steps, initialItemIndex]);
 
   const currentStep = steps[stepIdx] ?? null;
+
+  const startAtItem = useCallback(
+    (targetItemIndex: number) => {
+      const found = steps.findIndex((s) => s.itemIndex === targetItemIndex);
+      const targetStep = found >= 0 ? found : 0;
+      setStepIdx(targetStep);
+      setPhase('drills');
+      onCheckpoint(unitId, steps[targetStep]?.itemIndex ?? 0);
+    },
+    [onCheckpoint, steps, unitId]
+  );
 
   const startDrills = useCallback(
     (fromResume = false) => {
@@ -207,7 +417,9 @@ export function LessonRunner({
               {unit.unit_id}
             </span>
             <span className="text-xs text-[#A89F94]">
-              {unit.items.length} words, {steps.length} drills
+              {isAlphabetUnit
+                ? `${unit.items.length} letters, ${totalExampleWords} words, ${steps.length} drills`
+                : `${unit.items.length} words, ${steps.length} drills`}
             </span>
           </div>
 
@@ -233,6 +445,48 @@ export function LessonRunner({
               ))}
             </ul>
           </div>
+
+          {isAlphabetUnit && (
+            <div className="mt-6 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A89F94]">
+                <span className="font-medium">
+                  Full Azbuka ({unit.items.length} letters) — tap any letter to jump in
+                </span>
+                <span className="flex flex-wrap items-center gap-3 text-[11px] text-[#736B62]">
+                  <span className="text-[#E59272]">Vowels</span>
+                  <span className="text-[#E8C078]">False friends</span>
+                  <span className="text-[#88C79D]">Digraphs</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-2 sm:grid-cols-6 md:grid-cols-10">
+                {unit.items.map((item, idx) => {
+                  const letter = item.letter;
+                  if (!letter) return null;
+                  const meta = CATEGORY_META[letter.category];
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => startAtItem(idx)}
+                      title={`${letter.upper_cyrillic} / ${letter.upper_latin} (${letter.sound_ipa}) — ${letter.english_cue}`}
+                      className={`flex flex-col items-center justify-center rounded-xl border py-2 transition-all active:scale-[0.96] ${meta.tileClass}`}
+                    >
+                      <span className="font-serif text-lg font-semibold leading-none">
+                        {scriptMode === 'latin'
+                          ? letter.upper_latin
+                          : letter.upper_cyrillic}
+                      </span>
+                      <span className="mt-1 font-mono text-[10px] opacity-65">
+                        {scriptMode === 'latin'
+                          ? letter.upper_cyrillic
+                          : letter.upper_latin}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
             {canResume ? (
@@ -313,7 +567,9 @@ export function LessonRunner({
               </p>
             </div>
             <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] p-4">
-              <p className="text-[11px] font-medium text-[#736B62]">Words</p>
+              <p className="text-[11px] font-medium text-[#736B62]">
+                {isAlphabetUnit ? 'Letters' : 'Words'}
+              </p>
               <p className="mt-1 text-2xl font-bold text-[#F3EFEA]">
                 {unit.items.length}
               </p>
@@ -355,7 +611,8 @@ export function LessonRunner({
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs text-[#A89F94]">
           <span className="font-mono">
-            {unit.unit_id} — item {currentStep.itemIndex + 1} of {unit.items.length}
+            {unit.unit_id} — {isAlphabetUnit ? 'letter' : 'item'}{' '}
+            {currentStep.itemIndex + 1} of {unit.items.length}
           </span>
           <span>
             Step {stepIdx + 1} of {steps.length}
@@ -373,7 +630,78 @@ export function LessonRunner({
         key={`${currentStep.item.id}-${currentStep.drill}-${stepIdx}`}
         className="slovo-fade-up rounded-2xl border border-[#26221E] bg-[#141210] p-5 sm:p-7"
       >
-        {currentStep.drill === 'study' && (
+        {currentStep.drill === 'study' && currentStep.item.letter && (() => {
+          const letter = currentStep.item.letter;
+          const meta = CATEGORY_META[letter.category];
+          return (
+            <div className="space-y-6 text-center">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <span className="font-mono text-xs text-[#A89F94]">
+                  Letter {letter.index} of {letter.total}
+                </span>
+                <span
+                  className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${meta.badgeClass}`}
+                >
+                  {meta.label}
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
+                  <h2 className="font-serif text-6xl font-semibold tracking-tight text-[#F3EFEA] sm:text-7xl">
+                    {letter.upper_cyrillic}{' '}
+                    <span className="text-[#A89F94]">{letter.lower_cyrillic}</span>
+                  </h2>
+                )}
+                {(scriptMode === 'latin' || scriptMode === 'dual') && (
+                  <p
+                    className={
+                      scriptMode === 'dual'
+                        ? 'font-serif text-2xl text-[#A89F94]'
+                        : 'font-serif text-6xl font-semibold tracking-tight text-[#F3EFEA] sm:text-7xl'
+                    }
+                  >
+                    {letter.upper_latin}{' '}
+                    <span className="text-[#736B62]">{letter.lower_latin}</span>
+                  </p>
+                )}
+                <p className="pt-1 text-sm text-[#E5DFD7]">
+                  <span className="mr-2 font-mono text-xs text-[#D4714A]">
+                    {letter.sound_ipa}
+                  </span>
+                  {letter.english_cue}
+                </p>
+              </div>
+
+              {currentStep.item.note && (
+                <p className="mx-auto max-w-lg rounded-xl border border-[#26221E] bg-[#0B0A09] px-4 py-3 text-xs leading-relaxed text-[#A89F94]">
+                  {currentStep.item.note}
+                </p>
+              )}
+
+              <div className="space-y-2.5 text-left">
+                <p className="text-center text-xs font-medium text-[#A89F94]">
+                  Listen to both practice words, then pronounce each one
+                </p>
+                <LetterWordCards
+                  examples={letter.examples}
+                  scriptMode={scriptMode}
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => advanceStep(false, 5)}
+                className="w-full rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
+              >
+                Practice speaking both words{' '}
+                <span className="ml-1 text-xs opacity-60">(Enter)</span>
+              </button>
+            </div>
+          );
+        })()}
+
+        {currentStep.drill === 'study' && !currentStep.item.letter && (
           <div className="space-y-6 text-center">
             <p className="text-xs font-medium text-[#D4714A]">Listen &amp; anchor</p>
 
@@ -439,14 +767,46 @@ export function LessonRunner({
           />
         )}
 
-        {currentStep.drill === 'speak' && (
-          <SpeakDrill
-            item={currentStep.item}
-            scriptMode={scriptMode}
-            onPass={(hadMistake) => advanceStep(hadMistake, 15)}
-            onMiss={() => onDrillMiss(unit.unit_id, currentStep.item.id)}
-          />
-        )}
+        {currentStep.drill === 'speak' && (() => {
+          const lw = currentStep.letterWord;
+          const letter = currentStep.item.letter;
+          const speakItem: LessonItem =
+            lw && letter
+              ? {
+                  ...currentStep.item,
+                  id: `${currentStep.item.id}-ex${(currentStep.exampleIndex ?? 0) + 1}`,
+                  audio_key: lw.audio_key,
+                  voice: lw.voice,
+                  text: {
+                    cyrillic: lw.cyrillic,
+                    latin: lw.latin,
+                    english: lw.english,
+                    ipa_hint: lw.ipa_hint,
+                  },
+                  speak_target: {
+                    cyrillic: lw.cyrillic,
+                    latin: lw.latin,
+                    english: lw.english,
+                  },
+                  note: `Letter ${letter.upper_cyrillic}/${letter.upper_latin} (${letter.sound_ipa}, ${letter.english_cue}) — ${currentStep.item.note ?? ''}`.trim(),
+                }
+              : currentStep.item;
+
+          const badgeLabel =
+            lw && letter
+              ? `Letter ${letter.upper_cyrillic}/${letter.upper_latin} — word ${(currentStep.exampleIndex ?? 0) + 1} of ${currentStep.exampleCount ?? letter.examples.length}: score 85%+`
+              : undefined;
+
+          return (
+            <SpeakDrill
+              item={speakItem}
+              scriptMode={scriptMode}
+              badgeLabel={badgeLabel}
+              onPass={(hadMistake) => advanceStep(hadMistake, 15)}
+              onMiss={() => onDrillMiss(unit.unit_id, currentStep.item.id)}
+            />
+          );
+        })()}
 
         {currentStep.drill === 'fill_blank' && (
           <FillBlankDrill

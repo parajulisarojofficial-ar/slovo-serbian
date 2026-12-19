@@ -35,7 +35,7 @@ export function UnitMap({ syllabus, progress, onSelectUnit }: UnitMapProps) {
             Curriculum
           </h2>
           <p className="text-xs text-[#A89F94]">
-            48 units from first sounds to fluency — A0 unlocked with 90 guided drills
+            48 units from first sounds to fluency — A0 unlocked with all 30 letters and 102 guided items
           </p>
         </div>
 
@@ -115,7 +115,9 @@ export function UnitMap({ syllabus, progress, onSelectUnit }: UnitMapProps) {
                               </span>
                             ) : (
                               <span className="text-[11px] text-[#A89F94]">
-                                {unit.item_count ?? 18} words
+                                {unit.unit_id === 'A0-U01'
+                                  ? `${unit.item_count ?? 30} letters`
+                                  : `${unit.item_count ?? 18} words`}
                               </span>
                             )
                           ) : (

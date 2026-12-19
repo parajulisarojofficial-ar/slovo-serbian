@@ -23,13 +23,13 @@ describe('storageService progress & level percentages', () => {
 
   it('tracks live item-level percentage mid-unit and 100% when A0 is completed', () => {
     let state = createDefaultState();
-    // Pass 9 unique items in A0-U01 (out of 90 total A0 items = 10%)
+    // Pass 9 unique items in A0-U01 (out of 102 total A0 items = 9%)
     for (let i = 1; i <= 9; i++) {
       state = applyDrillPass(state, `A0-U01-${String(i).padStart(2, '0')}`, 10);
     }
     const mid = computeLevelPercentages(syllabus, state);
     const a0Mid = mid.levels.find((l) => l.level === 'A0')!;
-    expect(a0Mid.percentage).toBe(10);
+    expect(a0Mid.percentage).toBe(9);
     expect(state.xp).toBe(90);
 
     // Complete all 5 A0 units -> 100% A0

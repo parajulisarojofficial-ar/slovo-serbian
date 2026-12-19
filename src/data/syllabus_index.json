@@ -33,7 +33,7 @@
     }
   ],
   "units": [
-    { "unit_id": "A0-U01", "level": "A0", "order": 1, "title": "Phonemic Rule & Shared Letters", "subtitle": "5 pure vowels & identical Cyrillic/Latin shapes", "status": "active", "item_count": 18 },
+    { "unit_id": "A0-U01", "level": "A0", "order": 1, "title": "The Serbian Azbuka (А–Ш)", "subtitle": "All 30 letters in order with 2 spoken practice words each", "status": "active", "item_count": 30 },
     { "unit_id": "A0-U02", "level": "A0", "order": 2, "title": "Visual False Friends", "subtitle": "В, Н, Р, С, Х, У — beat the Latin look-alike trap", "status": "active", "item_count": 18 },
     { "unit_id": "A0-U03", "level": "A0", "order": 3, "title": "Unique Cyrillic & Digraphs", "subtitle": "Distinct Cyrillic letters + Љ/Lj, Њ/Nj, Џ/Dž", "status": "active", "item_count": 18 },
     { "unit_id": "A0-U04", "level": "A0", "order": 4, "title": "Sound Traps (Minimal Pairs)", "subtitle": "Č vs. Ć, Dž vs. Đ, Š vs. S, Ž vs. Z, syllabic R", "status": "active", "item_count": 18 },
