@@ -54,13 +54,13 @@ export function Header({
             {/* Desktop Primary Navigation */}
             <nav
               aria-label="Primary"
-              className="hidden items-center gap-1 rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:flex"
+              className="hidden shrink-0 items-center gap-1 rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:flex"
             >
               <button
                 type="button"
                 onClick={() => onNavigateTab('today')}
                 aria-current={activeTab === 'today' ? 'page' : undefined}
-                className={`min-h-[36px] rounded-lg px-3.5 text-xs font-semibold transition-colors ${
+                className={`min-h-[36px] whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors md:px-3.5 ${
                   activeTab === 'today'
                     ? 'bg-[#FFFFFF] text-[#000000]'
                     : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -72,7 +72,7 @@ export function Header({
                 type="button"
                 onClick={() => onNavigateTab('roadmap')}
                 aria-current={activeTab === 'roadmap' ? 'page' : undefined}
-                className={`min-h-[36px] rounded-lg px-3.5 text-xs font-semibold transition-colors ${
+                className={`min-h-[36px] whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors md:px-3.5 ${
                   activeTab === 'roadmap'
                     ? 'bg-[#FFFFFF] text-[#000000]'
                     : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -85,7 +85,7 @@ export function Header({
 
           {/* Desktop Script Switcher */}
           <div
-            className="hidden items-center rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:flex"
+            className="hidden shrink-0 items-center rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:flex"
             role="group"
             aria-label="Script display mode"
           >
@@ -97,25 +97,26 @@ export function Header({
                   type="button"
                   onClick={() => onChangeScriptMode(opt.value)}
                   aria-pressed={active}
-                  className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold transition-colors md:px-3 ${
                     active
                       ? 'bg-[#F59E0B] text-[#000000]'
                       : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
                   }`}
                 >
-                  {opt.label}
+                  <span className="hidden md:inline">{opt.label}</span>
+                  <span className="md:hidden">{opt.short}</span>
                 </button>
               );
             })}
           </div>
 
           {/* Right controls: Settings (desktop) + Account */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={onOpenSettings}
               aria-label="Open settings"
-              className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#0D0D0D] px-3 text-xs font-medium text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#161616] sm:inline-flex"
+              className="hidden min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#262626] bg-[#0D0D0D] px-3 text-xs font-medium text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#161616] sm:inline-flex"
             >
               <svg
                 className="h-4 w-4 text-[#B3B3B3]"
@@ -137,7 +138,7 @@ export function Header({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="min-h-[44px] rounded-xl border border-[#262626] bg-[#0D0D0D] px-3.5 text-xs font-medium text-[#B3B3B3] transition-colors hover:border-[#404040] hover:text-[#FFFFFF]"
+                className="min-h-[44px] shrink-0 whitespace-nowrap rounded-xl border border-[#262626] bg-[#0D0D0D] px-3.5 text-xs font-medium text-[#B3B3B3] transition-colors hover:border-[#404040] hover:text-[#FFFFFF]"
                 title={`Signed in as ${userEmail}`}
               >
                 Log Out
@@ -146,7 +147,7 @@ export function Header({
               <button
                 type="button"
                 onClick={onOpenAuthModal}
-                className="min-h-[44px] rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-[#000000] transition-colors active:scale-[0.98] hover:bg-[#FBBF24]"
+                className="min-h-[44px] shrink-0 whitespace-nowrap rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-[#000000] transition-colors active:scale-[0.98] hover:bg-[#FBBF24]"
               >
                 {isGuest ? 'Log In' : 'Sign In'}
               </button>
