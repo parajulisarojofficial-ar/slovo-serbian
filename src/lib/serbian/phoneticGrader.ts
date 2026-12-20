@@ -169,10 +169,10 @@ function buildFeedbackTip(
   }
 
   if (scorePercent >= CLOSE_THRESHOLD_PERCENT) {
-    return `Almost there (${scorePercent}%). Play 0.78x slow audio and repeat clearly to reach ${PASS_THRESHOLD_PERCENT}%.`;
+    return `Almost there (${scorePercent}%). Play Slow 0.7x audio and repeat clearly to reach ${PASS_THRESHOLD_PERCENT}%.`;
   }
 
-  return `Play the 0.78x slow audio, match each syllable, and score at least ${PASS_THRESHOLD_PERCENT}% to continue.`;
+  return `Play Slow 0.7x audio, match each syllable, and score at least ${PASS_THRESHOLD_PERCENT}% to continue.`;
 }
 
 /**
