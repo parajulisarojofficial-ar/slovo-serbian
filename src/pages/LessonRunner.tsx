@@ -22,6 +22,7 @@ import { SoundTrapQuiz } from '../components/SoundTrapQuiz';
 interface LessonRunnerProps {
   unitId: string;
   initialItemIndex?: number;
+  autoStart?: boolean;
   scriptMode: ScriptMode;
   quietMode: boolean;
   defaultSlowAudio: boolean;
@@ -232,6 +233,7 @@ function LetterWordCards({
 export function LessonRunner({
   unitId,
   initialItemIndex = 0,
+  autoStart = false,
   scriptMode,
   quietMode,
   defaultSlowAudio,
@@ -256,6 +258,8 @@ export function LessonRunner({
 
   const defaultSpeed: AudioSpeed = defaultSlowAudio ? 'slow' : 'normal';
 
+  const [autoStartedUnit, setAutoStartedUnit] = useState<string | null>(null);
+
   useEffect(() => {
     let active = true;
     setLoading(true);
@@ -264,6 +268,7 @@ export function LessonRunner({
     setCleanSteps(0);
     setMissedSteps(0);
     setSessionXp(0);
+    setAutoStartedUnit(null);
 
     loadUnitData(unitId).then((data) => {
       if (!active) return;
@@ -321,6 +326,19 @@ export function LessonRunner({
     const found = steps.findIndex((s) => s.itemIndex === initialItemIndex);
     return found >= 0 ? found : 0;
   }, [steps, initialItemIndex]);
+
+  useEffect(() => {
+    if (
+      autoStart &&
+      unit &&
+      steps.length > 0 &&
+      autoStartedUnit !== unit.unit_id
+    ) {
+      setAutoStartedUnit(unit.unit_id);
+      setStepIdx(resumeStepIndex);
+      setPhase('drills');
+    }
+  }, [autoStart, autoStartedUnit, resumeStepIndex, steps.length, unit]);
 
   const currentStep = steps[stepIdx] ?? null;
 

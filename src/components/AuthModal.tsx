@@ -31,11 +31,23 @@ export function AuthModal({
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [otpCode, setOtpCode] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [awaitingVerification, setAwaitingVerification] = useState(false);
   const [awaitingResetOtp, setAwaitingResetOtp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setErrorMsg(null);
+      setInfoMsg(null);
+      setPassword('');
+      setConfirmPassword('');
+      setOtpCode('');
+      setShowPassword(false);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen || !canDismiss) return;
@@ -460,25 +472,35 @@ export function AuthModal({
                   >
                     {tab === 'reset' ? 'New password' : 'Password'}
                   </label>
-                  <input
-                    id="auth-password"
-                    type="password"
-                    required
-                    minLength={tab === 'login' ? 1 : 8}
-                    autoComplete={
-                      tab === 'signup' || tab === 'reset'
-                        ? 'new-password'
-                        : 'current-password'
-                    }
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={
-                      tab === 'login'
-                        ? 'Enter your password'
-                        : 'Min 8 chars, include a letter & number'
-                    }
-                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
-                  />
+                  <div className="relative">
+                    <input
+                      id="auth-password"
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      minLength={tab === 'login' ? 1 : 8}
+                      autoComplete={
+                        tab === 'signup' || tab === 'reset'
+                          ? 'new-password'
+                          : 'current-password'
+                      }
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={
+                        tab === 'login'
+                          ? 'Enter your password'
+                          : 'Min 8 chars, include a letter & number'
+                      }
+                      className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] pl-3.5 pr-16 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute inset-y-0 right-1.5 my-auto rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
+                    >
+                      {showPassword ? 'Hide' : 'Show'}
+                    </button>
+                  </div>
                 </div>
               )}
 

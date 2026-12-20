@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ScriptMode } from './types/curriculum';
 import { isUnitAvailable, syllabusIndex } from './data/curriculumLoader';
 import {
@@ -17,6 +17,7 @@ import {
   storageService,
   type UserProgressState,
 } from './lib/storageService';
+import { countLearnedItems } from './lib/serbian/learnedVocabulary';
 import { Header, type ActiveTab } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
@@ -25,13 +26,15 @@ import { SettingsModal } from './components/SettingsModal';
 import { KeyboardSetupModal } from './components/KeyboardSetupModal';
 import { AuthModal } from './components/AuthModal';
 import { Home } from './pages/Home';
+import { Learned } from './pages/Learned';
 import { Roadmap } from './pages/Roadmap';
 import { LessonRunner } from './pages/LessonRunner';
 
 type AppRoute =
   | { view: 'today' }
+  | { view: 'learned' }
   | { view: 'roadmap' }
-  | { view: 'unit'; unitId: string; itemIndex: number };
+  | { view: 'unit'; unitId: string; itemIndex: number; autoStart?: boolean };
 
 const PREFS_STORAGE_KEY = 'slovo_local_prefs_v2';
 
@@ -70,6 +73,9 @@ function parseRouteFromLocation(): AppRoute {
   if (path === '/roadmap') {
     return { view: 'roadmap' };
   }
+  if (path === '/learned') {
+    return { view: 'learned' };
+  }
   const unitMatch = /^\/unit\/([A-Za-z0-9-]+)$/.exec(path);
   if (unitMatch) {
     const unitId = unitMatch[1].toUpperCase();
@@ -78,10 +84,25 @@ function parseRouteFromLocation(): AppRoute {
         typeof window.history.state?.itemIndex === 'number'
           ? window.history.state.itemIndex
           : 0;
-      return { view: 'unit', unitId, itemIndex: Math.max(0, stateIdx) };
+      const autoStart = Boolean(window.history.state?.autoStart);
+      return {
+        view: 'unit',
+        unitId,
+        itemIndex: Math.max(0, stateIdx),
+        autoStart,
+      };
     }
   }
   return { view: 'today' };
+}
+
+function hasAnyProgress(state: UserProgressState | null | undefined): boolean {
+  if (!state) return false;
+  return (
+    state.xp > 0 ||
+    Object.keys(state.completedItems ?? {}).length > 0 ||
+    Object.keys(state.completedUnits ?? {}).length > 0
+  );
 }
 
 export function App() {
@@ -101,6 +122,7 @@ export function App() {
   const [pendingUnitLaunch, setPendingUnitLaunch] = useState<{
     unitId: string;
     itemIndex: number;
+    autoStart?: boolean;
   } | null>(null);
 
   const [progress, setProgress] = useState<UserProgressState>(() => {
@@ -113,6 +135,9 @@ export function App() {
     };
   });
 
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+
   const [syncStatus, setSyncStatus] = useState<
     'idle' | 'syncing' | 'synced' | 'error'
   >('idle');
@@ -121,15 +146,32 @@ export function App() {
   const userEmail = user?.email ?? null;
   const userDisplayName = user?.displayName ?? null;
 
+  const unitItemCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const u of syllabusIndex.units) {
+      map[u.unit_id] = u.item_count ?? 18;
+    }
+    return map;
+  }, []);
+
+  const learnedCount = useMemo(
+    () => countLearnedItems(progress, unitItemCounts),
+    [progress, unitItemCounts]
+  );
+
   const navigate = useCallback((next: AppRoute, replace = false) => {
     const url =
       next.view === 'today'
         ? '/'
-        : next.view === 'roadmap'
-          ? '/roadmap'
-          : `/unit/${next.unitId}`;
+        : next.view === 'learned'
+          ? '/learned'
+          : next.view === 'roadmap'
+            ? '/roadmap'
+            : `/unit/${next.unitId}`;
     const state =
-      next.view === 'unit' ? { itemIndex: next.itemIndex } : undefined;
+      next.view === 'unit'
+        ? { itemIndex: next.itemIndex, autoStart: Boolean(next.autoStart) }
+        : undefined;
     if (replace) {
       window.history.replaceState(state, '', url);
     } else if (window.location.pathname !== url) {
@@ -157,25 +199,33 @@ export function App() {
     if (snapshot.authenticated && snapshot.user) {
       setIsGuest(false);
       setAuthModalOpen(false);
-      if (snapshot.progress) {
-        setProgress({
-          ...createDefaultState(),
-          ...snapshot.progress,
-          quietMode: snapshot.progress.quietMode ?? Boolean(local.quietMode),
-          defaultSlowAudio:
-            snapshot.progress.defaultSlowAudio ?? Boolean(local.defaultSlowAudio),
-        });
-        setSyncStatus('synced');
-      } else {
+      const rawCloud =
+        snapshot.progress ?? (await storageService.loadCloudProgress());
+
+      // If signing into a brand-new account right after practicing in Guest Mode,
+      // carry over the guest progress into their cloud account instead of discarding it.
+      const guestCarryover =
+        !hasAnyProgress(rawCloud) && hasAnyProgress(progressRef.current)
+          ? progressRef.current
+          : null;
+
+      const resolved: UserProgressState = {
+        ...createDefaultState(),
+        ...(guestCarryover ?? rawCloud),
+        quietMode:
+          (guestCarryover ?? rawCloud).quietMode ?? Boolean(local.quietMode),
+        defaultSlowAudio:
+          (guestCarryover ?? rawCloud).defaultSlowAudio ??
+          Boolean(local.defaultSlowAudio),
+      };
+
+      setProgress(resolved);
+
+      if (guestCarryover) {
         setSyncStatus('syncing');
-        const cloudState = await storageService.loadCloudProgress();
-        setProgress({
-          ...createDefaultState(),
-          ...cloudState,
-          quietMode: cloudState.quietMode ?? Boolean(local.quietMode),
-          defaultSlowAudio:
-            cloudState.defaultSlowAudio ?? Boolean(local.defaultSlowAudio),
-        });
+        const syncRes = await storageService.syncCloudProgress(resolved);
+        setSyncStatus(syncRes.ok ? 'synced' : 'error');
+      } else {
         setSyncStatus('synced');
       }
     } else {
@@ -288,28 +338,53 @@ export function App() {
     (tab: ActiveTab) => {
       setSettingsModalOpen(false);
       setReturnTab(tab);
-      navigate(tab === 'roadmap' ? { view: 'roadmap' } : { view: 'today' });
+      navigate(
+        tab === 'roadmap'
+          ? { view: 'roadmap' }
+          : tab === 'learned'
+            ? { view: 'learned' }
+            : { view: 'today' }
+      );
     },
     [navigate]
   );
 
   const handleSelectUnit = useCallback(
-    (unitId: string, resumeFromItemIndex = 0) => {
-      if (route.view === 'today' || route.view === 'roadmap') {
+    (unitId: string, resumeFromItemIndex = 0, autoStart = false) => {
+      if (
+        route.view === 'today' ||
+        route.view === 'learned' ||
+        route.view === 'roadmap'
+      ) {
         setReturnTab(route.view);
       }
       if (!userId && !isGuest) {
-        setPendingUnitLaunch({ unitId, itemIndex: resumeFromItemIndex });
+        setPendingUnitLaunch({
+          unitId,
+          itemIndex: resumeFromItemIndex,
+          autoStart,
+        });
         setAuthModalOpen(true);
         return;
       }
-      navigate({ view: 'unit', unitId, itemIndex: resumeFromItemIndex });
+      navigate({
+        view: 'unit',
+        unitId,
+        itemIndex: resumeFromItemIndex,
+        autoStart,
+      });
     },
     [isGuest, navigate, route.view, userId]
   );
 
   const handleExitLesson = useCallback(() => {
-    navigate(returnTab === 'roadmap' ? { view: 'roadmap' } : { view: 'today' });
+    navigate(
+      returnTab === 'roadmap'
+        ? { view: 'roadmap' }
+        : returnTab === 'learned'
+          ? { view: 'learned' }
+          : { view: 'today' }
+    );
   }, [navigate, returnTab]);
 
   const handleContinueAsGuest = () => {
@@ -320,6 +395,7 @@ export function App() {
         view: 'unit',
         unitId: pendingUnitLaunch.unitId,
         itemIndex: pendingUnitLaunch.itemIndex,
+        autoStart: pendingUnitLaunch.autoStart,
       });
       setPendingUnitLaunch(null);
     }
@@ -332,6 +408,7 @@ export function App() {
         view: 'unit',
         unitId: pendingUnitLaunch.unitId,
         itemIndex: pendingUnitLaunch.itemIndex,
+        autoStart: pendingUnitLaunch.autoStart,
       });
       setPendingUnitLaunch(null);
     }
@@ -354,13 +431,19 @@ export function App() {
   }
 
   const inLesson = route.view === 'unit';
-  const activeTab: ActiveTab = route.view === 'roadmap' ? 'roadmap' : 'today';
+  const activeTab: ActiveTab =
+    route.view === 'roadmap'
+      ? 'roadmap'
+      : route.view === 'learned'
+        ? 'learned'
+        : 'today';
 
   return (
     <div className="flex min-h-screen flex-col bg-[#000000] text-[#FFFFFF]">
       {!inLesson && (
         <Header
           activeTab={activeTab}
+          learnedCount={learnedCount}
           onNavigateTab={handleNavigateTab}
           scriptMode={progress.scriptMode}
           onChangeScriptMode={handleScriptModeChange}
@@ -377,6 +460,7 @@ export function App() {
           <LessonRunner
             unitId={route.unitId}
             initialItemIndex={route.itemIndex}
+            autoStart={Boolean(route.autoStart)}
             scriptMode={progress.scriptMode}
             quietMode={Boolean(progress.quietMode)}
             defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
@@ -389,6 +473,15 @@ export function App() {
             onExit={handleExitLesson}
             onOpenAuthModal={() => setAuthModalOpen(true)}
           />
+        ) : route.view === 'learned' ? (
+          <Learned
+            progress={progress}
+            userEmail={userEmail}
+            isGuest={isGuest}
+            onStartUnit={(id) => handleSelectUnit(id, 0, false)}
+            onBackToToday={() => handleNavigateTab('today')}
+            onOpenAuthModal={() => setAuthModalOpen(true)}
+          />
         ) : route.view === 'roadmap' ? (
           <Roadmap
             syllabus={syllabusIndex}
@@ -396,7 +489,7 @@ export function App() {
             scriptMode={progress.scriptMode}
             isGuest={isGuest && !userEmail}
             syncStatus={syncStatus}
-            onSelectUnit={(id) => handleSelectUnit(id, 0)}
+            onSelectUnit={(id) => handleSelectUnit(id, 0, false)}
             onBackToToday={() => handleNavigateTab('today')}
           />
         ) : (
@@ -404,10 +497,13 @@ export function App() {
             syllabus={syllabusIndex}
             progress={progress}
             scriptMode={progress.scriptMode}
+            learnedCount={learnedCount}
             userEmail={userEmail}
             userDisplayName={userDisplayName}
             isGuest={isGuest}
+            syncStatus={syncStatus}
             onSelectUnit={handleSelectUnit}
+            onOpenLearned={() => handleNavigateTab('learned')}
             onOpenRoadmap={() => handleNavigateTab('roadmap')}
             onOpenAuthModal={() => setAuthModalOpen(true)}
           />
@@ -419,6 +515,7 @@ export function App() {
       {!inLesson && (
         <MobileBottomNav
           activeTab={activeTab}
+          learnedCount={learnedCount}
           settingsOpen={settingsModalOpen}
           onNavigateTab={handleNavigateTab}
           onOpenSettings={() => setSettingsModalOpen(true)}

@@ -70,7 +70,18 @@ export const authService = {
 
   async getSession(): Promise<AuthSessionSnapshot> {
     try {
-      const { data } = await requestAuthJson('GET');
+      const { status, data } = await requestAuthJson('GET');
+      if (status >= 400 || typeof data.authenticated !== 'boolean') {
+        const unavailable: AuthSessionSnapshot = {
+          ...latestSnapshot,
+          authenticated: false,
+          user: null,
+          progress: null,
+          serviceReady: false,
+        };
+        latestSnapshot = unavailable;
+        return unavailable;
+      }
       const snapshot: AuthSessionSnapshot = {
         authenticated: Boolean(data.authenticated && data.user),
         user: (data.user as SlovoUser | null) ?? null,

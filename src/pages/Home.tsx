@@ -15,10 +15,17 @@ interface HomeProps {
   syllabus: SyllabusIndex;
   progress: UserProgressState;
   scriptMode: ScriptMode;
+  learnedCount: number;
   userEmail: string | null;
   userDisplayName?: string | null;
   isGuest: boolean;
-  onSelectUnit: (unitId: string, resumeFromItemIndex?: number) => void;
+  syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
+  onSelectUnit: (
+    unitId: string,
+    resumeFromItemIndex?: number,
+    autoStart?: boolean
+  ) => void;
+  onOpenLearned: () => void;
   onOpenRoadmap: () => void;
   onOpenAuthModal: () => void;
 }
@@ -27,10 +34,13 @@ export function Home({
   syllabus,
   progress,
   scriptMode,
+  learnedCount,
   userEmail,
   userDisplayName,
   isGuest,
+  syncStatus,
   onSelectUnit,
+  onOpenLearned,
   onOpenRoadmap,
   onOpenAuthModal,
 }: HomeProps) {
@@ -85,7 +95,9 @@ export function Home({
   const resumeIndex =
     upNextUnit && progress.lastUnitId === upNextUnit.unit_id
       ? Math.min(progress.lastItemIndex, Math.max(0, upNextTotal - 1))
-      : 0;
+      : upNextCompletedItems > 0 && upNextCompletedItems < upNextTotal
+        ? upNextCompletedItems
+        : 0;
 
   const isStarted =
     upNextCompletedItems > 0 ||
@@ -109,6 +121,15 @@ export function Home({
   );
   const firstName = userDisplayName?.trim().split(/\s+/)[0] ?? null;
 
+  // Logged-in users always see a clear Continue CTA; guests see Resume/Start
+  const primaryCtaLabel = userEmail
+    ? isStarted
+      ? `Continue ${upNextUnit?.unit_id ?? 'Lesson'} →`
+      : 'Continue Learning →'
+    : isStarted
+      ? 'Resume Lesson →'
+      : 'Start Lesson →';
+
   return (
     <main className="slovo-fade-up mx-auto max-w-4xl space-y-6 px-4 py-6 pb-24 sm:py-8 sm:pb-12">
       {isGuest && !userEmail && (
@@ -118,7 +139,7 @@ export function Home({
               Guest mode — progress is not saved
             </p>
             <p className="text-[#B3B3B3]">
-              Log in or verify an account to sync XP, streaks, and checkpoints across devices.
+              Log in or verify an account to sync XP, learned words, and checkpoints across devices.
             </p>
           </div>
           <button
@@ -154,7 +175,7 @@ export function Home({
             className="rounded-xl border border-[#262626] bg-[#0D0D0D] px-3 py-1.5 font-medium text-[#FFFFFF]"
             title={`Total XP: ${progress.xp}`}
           >
-            {todayXp} XP today
+            {todayXp > 0 ? `${todayXp} XP today` : `${progress.xp} XP`}
           </span>
           <span
             className="rounded-xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-3 py-1.5 font-mono font-semibold text-[#F59E0B]"
@@ -165,20 +186,31 @@ export function Home({
         </div>
       </section>
 
-      {/* Single-Focus "Up Next" Hero Card */}
+      {/* Single-Focus "Up Next / Continue" Hero Card */}
       {upNextUnit && (
         <section
           aria-label="Up Next Lesson"
-          className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-7"
+          className={`rounded-2xl border bg-[#0D0D0D] p-5 sm:p-7 ${
+            userEmail ? 'border-[#10B981]/45' : 'border-[#262626]'
+          }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-[#F59E0B] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#000000]">
-                Up Next
+                {userEmail ? 'Continue' : 'Up Next'}
               </span>
               <span className="font-mono text-xs font-semibold text-[#FFFFFF]">
                 {upNextUnit.unit_id}
               </span>
+              {userEmail && (
+                <span className="rounded-md border border-[#10B981]/40 bg-[#10B981]/10 px-2 py-0.5 text-[11px] font-medium text-[#34D399]">
+                  {syncStatus === 'syncing'
+                    ? 'Saving...'
+                    : syncStatus === 'error'
+                      ? 'Sync pending'
+                      : `Synced · ${firstName || userEmail}`}
+                </span>
+              )}
             </div>
             <span className="font-mono text-xs text-[#B3B3B3]">
               ~{isStarted ? estimatedMinutes : 4} min
@@ -211,10 +243,12 @@ export function Home({
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
               type="button"
-              onClick={() => onSelectUnit(upNextUnit.unit_id, resumeIndex)}
+              onClick={() =>
+                onSelectUnit(upNextUnit.unit_id, resumeIndex, Boolean(isStarted))
+              }
               className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-6 text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24] sm:w-auto"
             >
-              <span>{isStarted ? 'Resume Lesson →' : 'Start Lesson →'}</span>
+              <span>{primaryCtaLabel}</span>
             </button>
 
             <button
@@ -227,6 +261,49 @@ export function Home({
           </div>
         </section>
       )}
+
+      {/* Learned Letters & Words Quick-Access Card */}
+      <section aria-label="Learned Letters and Words">
+        <button
+          type="button"
+          onClick={onOpenLearned}
+          className="group flex min-h-[76px] w-full items-center justify-between gap-4 rounded-2xl border border-[#262626] bg-[#0D0D0D] p-4 text-left transition-all active:scale-[0.995] hover:border-[#F59E0B]/70 hover:bg-[#161616] sm:px-5"
+        >
+          <div className="flex min-w-0 items-center gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]">
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-serif text-base font-semibold text-[#FFFFFF]">
+                  Learned Letters &amp; Words
+                </h2>
+                <span className="rounded-md bg-[#161616] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F59E0B]">
+                  {learnedCount} {learnedCount === 1 ? 'item' : 'items'}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-[#B3B3B3]">
+                Review everything you&apos;ve learned in Cyrillic, Latin &amp; English with native Serbian audio
+              </p>
+            </div>
+          </div>
+
+          <span className="shrink-0 text-xs font-semibold text-[#FFFFFF] group-hover:text-[#F59E0B]">
+            <span className="hidden sm:inline">Open </span>→
+          </span>
+        </button>
+      </section>
 
       {/* Linear Current-Level Path (A0 Foundations) */}
       <section aria-label="A0 Foundations Path" className="space-y-3">
@@ -262,7 +339,8 @@ export function Home({
                       unit.unit_id,
                       unit.unit_id === progress.lastUnitId
                         ? progress.lastItemIndex
-                        : 0
+                        : 0,
+                      false
                     )
                   }
                   className={`group flex min-h-[72px] w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all active:scale-[0.995] ${

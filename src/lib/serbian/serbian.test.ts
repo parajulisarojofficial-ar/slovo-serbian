@@ -14,6 +14,16 @@ import {
   getTimeOfDayGreeting,
 } from './scriptFormat';
 import { buildFillBlankQuiz } from './quizGenerator';
+import {
+  countLearnedItems,
+  extractLearnedVocabulary,
+  matchesVocabQuery,
+} from './learnedVocabulary';
+import {
+  applyDrillPass,
+  applyUnitCompletion,
+  createDefaultState,
+} from '../storageService';
 import u01 from '../../data/units/A0-U01.json';
 import u02 from '../../data/units/A0-U02.json';
 import u03 from '../../data/units/A0-U03.json';
@@ -327,5 +337,48 @@ describe('quizGenerator (4-option contextual fill-in-the-blank)', () => {
         );
       }
     }
+  });
+});
+
+describe('learnedVocabulary', () => {
+  it('extracts learned Azbuka letters and deduplicated words with Cyrillic, Latin, English, and audio keys', () => {
+    let state = createDefaultState();
+    state = applyDrillPass(state, 'A0-U01-01', 15); // А: мама, тата
+    state = applyDrillPass(state, 'A0-U01-02', 15); // Б: Београд, брат
+    state = applyDrillPass(state, 'A0-U03-01', 15); // брат (duplicate of A0-U01-02 example)
+    state = applyDrillPass(state, 'A0-U05-01', 15); // Здраво
+
+    const vocab = extractLearnedVocabulary(ALL_ACTIVE_UNITS, state);
+    expect(vocab.letters.map((l) => l.letter.upper_cyrillic)).toEqual(['А', 'Б']);
+    expect(vocab.letters[0].primaryAudioKey).toBe('a0_u01_01_mama');
+    expect(vocab.letters[1].primaryAudioKey).toBe('a0_u01_l02_beograd');
+
+    // мама, тата, Београд, брат (deduplicated!), Здраво => 5 unique words
+    expect(vocab.words).toHaveLength(5);
+    for (const w of vocab.words) {
+      expect(w.cyrillic.length).toBeGreaterThan(0);
+      expect(w.latin.length).toBeGreaterThan(0);
+      expect(w.english.length).toBeGreaterThan(0);
+      expect(w.audioKey.length).toBeGreaterThan(0);
+    }
+
+    const counts = { 'A0-U01': 30, 'A0-U02': 18, 'A0-U03': 18, 'A0-U04': 18, 'A0-U05': 18 };
+    expect(countLearnedItems(state, counts)).toBe(4);
+
+    // Completing A0-U01 marks all 30 Azbuka letters learned
+    const fullA01 = applyUnitCompletion(createDefaultState(), 'A0-U01', 96);
+    const fullVocab = extractLearnedVocabulary(ALL_ACTIVE_UNITS, fullA01);
+    expect(fullVocab.letters).toHaveLength(30);
+    expect(fullVocab.words.length).toBeGreaterThanOrEqual(55);
+    expect(countLearnedItems(fullA01, counts)).toBe(30);
+  });
+
+  it('matches search queries across Cyrillic, Latin (diacritic-insensitive), and English', () => {
+    const sample = { cyrillic: 'чај', latin: 'čaj', english: 'tea' };
+    expect(matchesVocabQuery('чај', sample)).toBe(true);
+    expect(matchesVocabQuery('caj', sample)).toBe(true);
+    expect(matchesVocabQuery('čaj', sample)).toBe(true);
+    expect(matchesVocabQuery('tea', sample)).toBe(true);
+    expect(matchesVocabQuery('coffee', sample)).toBe(false);
   });
 });

@@ -2,6 +2,7 @@ import type { ActiveTab } from './Header';
 
 interface MobileBottomNavProps {
   activeTab: ActiveTab;
+  learnedCount: number;
   settingsOpen: boolean;
   onNavigateTab: (tab: ActiveTab) => void;
   onOpenSettings: () => void;
@@ -9,6 +10,7 @@ interface MobileBottomNavProps {
 
 export function MobileBottomNav({
   activeTab,
+  learnedCount,
   settingsOpen,
   onNavigateTab,
   onOpenSettings,
@@ -19,7 +21,7 @@ export function MobileBottomNav({
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[#262626] bg-[#000000]/95 backdrop-blur-md sm:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <div className="mx-auto grid max-w-md grid-cols-3 gap-1 px-2 py-1.5">
+      <div className="mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-1.5">
         <button
           type="button"
           onClick={() => onNavigateTab('today')}
@@ -44,6 +46,38 @@ export function MobileBottomNav({
             <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
           </svg>
           <span>Today</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigateTab('learned')}
+          aria-current={!settingsOpen && activeTab === 'learned' ? 'page' : undefined}
+          className={`relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition-colors ${
+            !settingsOpen && activeTab === 'learned'
+              ? 'text-[#F59E0B]'
+              : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+          }`}
+        >
+          <span className="relative">
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+            {learnedCount > 0 && (
+              <span className="absolute -right-2.5 -top-1.5 min-w-[16px] rounded-full bg-[#F59E0B] px-1 text-center font-mono text-[9px] font-bold leading-4 text-[#000000]">
+                {learnedCount}
+              </span>
+            )}
+          </span>
+          <span>Learned</span>
         </button>
 
         <button

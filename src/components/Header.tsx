@@ -1,9 +1,10 @@
 import type { ScriptMode } from '../types/curriculum';
 
-export type ActiveTab = 'today' | 'roadmap';
+export type ActiveTab = 'today' | 'learned' | 'roadmap';
 
 interface HeaderProps {
   activeTab: ActiveTab;
+  learnedCount: number;
   onNavigateTab: (tab: ActiveTab) => void;
   scriptMode: ScriptMode;
   onChangeScriptMode: (mode: ScriptMode) => void;
@@ -22,6 +23,7 @@ const SCRIPT_OPTIONS: Array<{ value: ScriptMode; label: string; short: string }>
 
 export function Header({
   activeTab,
+  learnedCount,
   onNavigateTab,
   scriptMode,
   onChangeScriptMode,
@@ -34,13 +36,13 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-[#262626] bg-[#000000]/95 backdrop-blur-md">
       <div className="mx-auto max-w-4xl px-4 py-3">
-        <div className="flex items-center justify-between gap-3">
-          {/* Brand */}
-          <div className="flex items-center gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          {/* Brand + Primary Navigation */}
+          <div className="flex items-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => onNavigateTab('today')}
-              className="group flex min-h-[44px] items-center gap-2.5 rounded-lg pr-1 text-left transition-transform active:scale-[0.98]"
+              className="group flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-lg pr-1 text-left transition-transform active:scale-[0.98]"
               aria-label="Slovo — go to Today"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#F59E0B]/50 bg-[#0D0D0D] font-serif text-lg font-bold text-[#F59E0B] transition-colors group-hover:border-[#F59E0B]">
@@ -51,7 +53,6 @@ export function Header({
               </span>
             </button>
 
-            {/* Desktop Primary Navigation */}
             <nav
               aria-label="Primary"
               className="hidden shrink-0 items-center gap-1 rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:flex"
@@ -60,7 +61,7 @@ export function Header({
                 type="button"
                 onClick={() => onNavigateTab('today')}
                 aria-current={activeTab === 'today' ? 'page' : undefined}
-                className={`min-h-[36px] whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors md:px-3.5 ${
+                className={`min-h-[36px] whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
                   activeTab === 'today'
                     ? 'bg-[#FFFFFF] text-[#000000]'
                     : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -68,11 +69,36 @@ export function Header({
               >
                 Today
               </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigateTab('learned')}
+                aria-current={activeTab === 'learned' ? 'page' : undefined}
+                className={`inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
+                  activeTab === 'learned'
+                    ? 'bg-[#FFFFFF] text-[#000000]'
+                    : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                }`}
+              >
+                <span>Learned</span>
+                {learnedCount > 0 && (
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none ${
+                      activeTab === 'learned'
+                        ? 'bg-[#000000] text-[#F59E0B]'
+                        : 'bg-[#F59E0B]/20 text-[#F59E0B]'
+                    }`}
+                  >
+                    {learnedCount}
+                  </span>
+                )}
+              </button>
+
               <button
                 type="button"
                 onClick={() => onNavigateTab('roadmap')}
                 aria-current={activeTab === 'roadmap' ? 'page' : undefined}
-                className={`min-h-[36px] whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors md:px-3.5 ${
+                className={`min-h-[36px] whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
                   activeTab === 'roadmap'
                     ? 'bg-[#FFFFFF] text-[#000000]'
                     : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -97,14 +123,14 @@ export function Header({
                   type="button"
                   onClick={() => onChangeScriptMode(opt.value)}
                   aria-pressed={active}
-                  className={`min-h-[36px] whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold transition-colors md:px-3 ${
+                  className={`min-h-[36px] whitespace-nowrap rounded-lg px-2 text-xs font-semibold transition-colors md:px-2.5 ${
                     active
                       ? 'bg-[#F59E0B] text-[#000000]'
                       : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
                   }`}
                 >
-                  <span className="hidden md:inline">{opt.label}</span>
-                  <span className="md:hidden">{opt.short}</span>
+                  <span className="hidden lg:inline">{opt.label}</span>
+                  <span className="lg:hidden">{opt.short}</span>
                 </button>
               );
             })}
@@ -131,7 +157,7 @@ export function Header({
                 <circle cx="12" cy="12" r="3" />
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
               </svg>
-              <span>Settings</span>
+              <span className="hidden md:inline">Settings</span>
             </button>
 
             {userEmail ? (
