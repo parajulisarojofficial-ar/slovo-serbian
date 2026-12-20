@@ -1,261 +1,255 @@
-import { useEffect, useRef, useState } from 'react';
-import type { LessonItem, ScriptMode } from '../types/curriculum';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { LessonItem, ScriptMode, UnitData } from '../types/curriculum';
 import {
   playFailChime,
   playItemAudio,
   playPassChime,
+  type AudioSpeed,
 } from '../lib/audioPlayer';
-import {
-  detectScriptMismatch,
-  type ScriptCheckResult,
-} from '../lib/serbian/scriptDetector';
+import { buildFillBlankQuiz } from '../lib/serbian/quizGenerator';
+import { formatScriptCopy } from '../lib/serbian/scriptFormat';
 import { AudioBar } from './AudioBar';
-import { SpeakDrill } from './SpeakDrill';
 
 interface FillBlankDrillProps {
+  unit: UnitData;
   item: LessonItem;
   scriptMode: ScriptMode;
+  defaultSpeed?: AudioSpeed;
+  isLastStep?: boolean;
   onPass: (hadMistake: boolean) => void;
   onMiss: () => void;
-  onOpenKeyboardModal: () => void;
+}
+
+function renderSentenceWithBlank(
+  sentence: string,
+  solvedText: string | null
+) {
+  const parts = sentence.split('______');
+  if (parts.length < 2) return sentence;
+
+  return (
+    <>
+      {parts[0]}
+      {solvedText ? (
+        <span className="mx-1 inline-block rounded-lg border border-[#10B981]/50 bg-[#10B981]/15 px-2.5 py-0.5 font-semibold text-[#34D399]">
+          {solvedText}
+        </span>
+      ) : (
+        <span className="mx-1 inline-block min-w-[84px] rounded-lg border border-dashed border-[#F59E0B] bg-[#F59E0B]/10 px-2.5 py-0.5 font-mono text-[#F59E0B]">
+          ______
+        </span>
+      )}
+      {parts.slice(1).join('______')}
+    </>
+  );
 }
 
 export function FillBlankDrill({
+  unit,
   item,
   scriptMode,
+  defaultSpeed = 'normal',
+  isLastStep = false,
   onPass,
   onMiss,
-  onOpenKeyboardModal,
 }: FillBlankDrillProps) {
-  const spec = item.fill_blank;
-  const [value, setValue] = useState('');
-  const [scriptCheck, setScriptCheck] = useState<ScriptCheckResult>({ status: 'ok' });
-  const [wrongMsg, setWrongMsg] = useState<string | null>(null);
-  const [typedPassed, setTypedPassed] = useState(false);
-  const [hadMistake, setHadMistake] = useState(false);
-  const inputRef = useRef<HTMLInputElement | null>(null);
-
-  const expectedScript: 'cyrillic' | 'latin' =
-    spec?.target_script === 'cyrillic'
-      ? 'cyrillic'
-      : spec?.target_script === 'latin'
-        ? 'latin'
-        : scriptMode === 'latin'
-          ? 'latin'
-          : 'cyrillic';
-
-  const expectedAnswer =
-    expectedScript === 'cyrillic'
-      ? (spec?.answer_cyrillic ?? '')
-      : (spec?.answer_latin ?? '');
-
-  const promptDisplay =
-    expectedScript === 'cyrillic'
-      ? (spec?.prompt_cyrillic ?? '')
-      : (spec?.prompt_latin ?? '');
+  const quiz = useMemo(() => buildFillBlankQuiz(unit, item), [unit, item]);
+  const [wrongIndices, setWrongIndices] = useState<number[]>([]);
+  const [passed, setPassed] = useState(false);
 
   useEffect(() => {
-    setValue('');
-    setScriptCheck({ status: 'ok' });
-    setWrongMsg(null);
-    setTypedPassed(false);
-    setHadMistake(false);
-    window.setTimeout(() => inputRef.current?.focus(), 60);
-  }, [item.id, expectedScript]);
+    setWrongIndices([]);
+    setPassed(false);
+  }, [item.id, unit.unit_id]);
+
+  const handleSelect = useCallback(
+    (idx: number) => {
+      if (passed) return;
+      const option = quiz.options[idx];
+      if (!option) return;
+
+      if (option.isCorrect) {
+        playPassChime();
+        setPassed(true);
+      } else {
+        playFailChime();
+        setWrongIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+        onMiss();
+        window.setTimeout(() => {
+          void playItemAudio(
+            item.audio_key,
+            'slow',
+            item.speak_target?.cyrillic ?? item.text.cyrillic
+          );
+        }, 260);
+      }
+    },
+    [item.audio_key, item.speak_target?.cyrillic, item.text.cyrillic, onMiss, passed, quiz.options]
+  );
 
   useEffect(() => {
-    if (!typedPassed || spec?.require_speak_after) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable);
+      if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (passed && e.key === 'Enter') {
         e.preventDefault();
-        onPass(hadMistake);
+        onPass(wrongIndices.length > 0);
+        return;
+      }
+
+      if (!passed && ['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        handleSelect(Number(e.key) - 1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [typedPassed, spec?.require_speak_after, hadMistake, onPass]);
+  }, [handleSelect, onPass, passed, wrongIndices.length]);
 
-  if (!spec) return null;
-
-  if (typedPassed && spec.require_speak_after) {
-    return (
-      <SpeakDrill
-        item={item}
-        scriptMode={scriptMode}
-        badgeLabel="Typing passed — now say it out loud"
-        onPass={(speakHadMistake) => onPass(hadMistake || speakHadMistake)}
-        onMiss={onMiss}
-      />
-    );
-  }
-
-  const handleChange = (nextVal: string) => {
-    setValue(nextVal);
-    setWrongMsg(null);
-    const check = detectScriptMismatch(nextVal, expectedScript, expectedAnswer, false);
-    setScriptCheck(check);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (typedPassed) {
-      onPass(hadMistake);
-      return;
-    }
-
-    const trimmed = value.trim();
-    if (!trimmed) return;
-
-    const submitCheck = detectScriptMismatch(
-      trimmed,
-      expectedScript,
-      expectedAnswer,
-      true
-    );
-    setScriptCheck(submitCheck);
-
-    if (submitCheck.status === 'wrong_script') {
-      return;
-    }
-
-    if (submitCheck.status === 'missing_diacritic') {
-      setHadMistake(true);
-      onMiss();
-      return;
-    }
-
-    if (trimmed.toLowerCase() === expectedAnswer.trim().toLowerCase()) {
-      playPassChime();
-      setWrongMsg(null);
-      setTypedPassed(true);
-    } else {
-      playFailChime();
-      setHadMistake(true);
-      onMiss();
-      setWrongMsg(
-        `Not quite — listen at 0.7x and check the target (${expectedScript === 'cyrillic' ? 'Cyrillic' : 'Latin'}).`
-      );
-      window.setTimeout(() => {
-        playItemAudio(
-          item.audio_key,
-          'slow',
-          item.speak_target?.cyrillic ?? item.text.cyrillic
-        );
-      }, 260);
-    }
-  };
-
-  const isSubmitBlocked =
-    !value.trim() || scriptCheck.status === 'wrong_script';
+  const hadMistake = wrongIndices.length > 0;
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <p className="text-xs font-medium text-[#D4714A]">
-          Fill in the blank using{' '}
-          {expectedScript === 'cyrillic' ? 'Serbian Cyrillic' : 'Serbian Latin'}
+      <div className="space-y-2 text-center">
+        <p className="text-xs font-semibold text-[#F59E0B]">
+          Step 3 · Fill in the Blank
         </p>
 
-        <p className="mt-4 font-serif text-4xl font-semibold tracking-wide text-[#F3EFEA]">
-          {promptDisplay}
-        </p>
+        <div className="rounded-2xl border border-[#262626] bg-[#000000] px-4 py-5 sm:px-6">
+          {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
+            <p className="font-serif text-2xl font-semibold leading-relaxed text-[#FFFFFF] sm:text-[26px]">
+              {renderSentenceWithBlank(
+                quiz.sentenceCyrillic,
+                passed ? quiz.correctCyrillic : null
+              )}
+            </p>
+          )}
+          {(scriptMode === 'latin' || scriptMode === 'dual') && (
+            <p
+              className={
+                scriptMode === 'dual'
+                  ? 'mt-2 font-serif text-lg leading-relaxed text-[#B3B3B3]'
+                  : 'font-serif text-2xl font-semibold leading-relaxed text-[#FFFFFF] sm:text-[26px]'
+              }
+            >
+              {renderSentenceWithBlank(
+                quiz.sentenceLatin,
+                passed ? quiz.correctLatin : null
+              )}
+            </p>
+          )}
 
-        <p className="mt-2 text-sm text-[#A89F94]">{item.text.english}</p>
-
-        {spec.hint && (
-          <p className="mt-1 text-xs text-[#736B62]">Hint: {spec.hint}</p>
-        )}
+          <p className="mt-3 text-sm text-[#B3B3B3]">{quiz.sentenceEnglish}</p>
+        </div>
       </div>
 
       <AudioBar
         audioKey={item.audio_key}
         fallbackText={item.speak_target?.cyrillic ?? item.text.cyrillic}
         autoPlay
+        defaultSpeed={defaultSpeed}
         voice={item.voice}
       />
 
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <input
-          ref={inputRef}
-          type="text"
-          value={value}
-          onChange={(e) => handleChange(e.target.value)}
-          disabled={typedPassed}
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          placeholder={
-            expectedScript === 'cyrillic'
-              ? 'Type missing Cyrillic letters...'
-              : 'Type missing Serbian Latin letters...'
+      <div
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+        role="group"
+        aria-label="Choose the missing Serbian word"
+      >
+        {quiz.options.map((opt, idx) => {
+          const isWrong = wrongIndices.includes(idx);
+          const isSolvedCorrect = passed && opt.isCorrect;
+
+          let cardClass =
+            'border-[#262626] bg-[#161616] text-[#FFFFFF] hover:border-[#F59E0B] hover:bg-[#1E1E1E]';
+          if (isSolvedCorrect) {
+            cardClass = 'border-[#10B981] bg-[#10B981]/15 text-[#FFFFFF]';
+          } else if (isWrong) {
+            cardClass = 'border-[#EF4444] bg-[#EF4444]/15 text-[#FCA5A5]';
+          } else if (passed) {
+            cardClass = 'border-[#1E1E1E] bg-[#0A0A0A] text-[#8A8A8A] opacity-60';
           }
-          className={`w-full rounded-xl border bg-[#0B0A09] px-4 py-3.5 text-center font-serif text-xl font-medium text-[#F3EFEA] placeholder-[#736B62] transition-colors focus:outline-none ${
-            typedPassed
-              ? 'border-[#6FB587]'
-              : scriptCheck.status !== 'ok'
-                ? 'border-[#D9A14A]'
-                : wrongMsg
-                  ? 'border-[#D96B6B]'
-                  : 'border-[#26221E] focus:border-[#D4714A]'
-          }`}
-        />
 
-        {scriptCheck.status === 'wrong_script' && (
-          <div className="flex flex-col items-center justify-between gap-2 rounded-xl border border-[#D9A14A]/45 bg-[#D9A14A]/10 px-4 py-3 text-xs text-[#E8C078] sm:flex-row">
-            <span>{scriptCheck.message}</span>
+          return (
             <button
+              key={`${opt.id}-${idx}`}
               type="button"
-              onClick={onOpenKeyboardModal}
-              className="shrink-0 rounded-lg border border-[#D9A14A]/40 px-2.5 py-1 text-[11px] font-medium text-[#E8C078] hover:bg-[#D9A14A]/20"
+              onClick={() => handleSelect(idx)}
+              disabled={passed}
+              className={`flex min-h-[60px] items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all active:scale-[0.985] disabled:cursor-default ${cardClass}`}
             >
-              Setup Guide
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${
+                  isSolvedCorrect
+                    ? 'border-[#10B981] bg-[#10B981] text-[#000000]'
+                    : isWrong
+                      ? 'border-[#EF4444] bg-[#EF4444]/20 text-[#FCA5A5]'
+                      : 'border-[#333333] bg-[#000000] text-[#B3B3B3]'
+                }`}
+              >
+                {idx + 1}
+              </span>
+
+              <div className="min-w-0 flex-1">
+                {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
+                  <span className="block font-serif text-xl font-semibold leading-snug">
+                    {opt.cyrillic}
+                  </span>
+                )}
+                {(scriptMode === 'latin' || scriptMode === 'dual') && (
+                  <span
+                    className={
+                      scriptMode === 'dual'
+                        ? 'block font-serif text-sm text-[#B3B3B3]'
+                        : 'block font-serif text-xl font-semibold leading-snug'
+                    }
+                  >
+                    {opt.latin}
+                  </span>
+                )}
+              </div>
             </button>
-          </div>
-        )}
+          );
+        })}
+      </div>
 
-        {scriptCheck.status === 'missing_diacritic' && (
-          <div className="rounded-xl border border-[#D9A14A]/45 bg-[#D9A14A]/10 px-4 py-3 text-center text-xs text-[#E8C078]">
-            {scriptCheck.message}
-          </div>
-        )}
+      {!passed && wrongIndices.length > 0 && (
+        <p
+          role="status"
+          className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-center text-xs text-[#FCA5A5]"
+        >
+          Not quite — listen at Slow 0.7x and pick another option.
+        </p>
+      )}
 
-        {wrongMsg && scriptCheck.status === 'ok' && (
-          <div className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-4 py-3 text-center text-xs text-[#E8A0A0]">
-            {wrongMsg}
-          </div>
-        )}
-
-        {typedPassed ? (
-          <div className="space-y-3">
-            <div className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-4 py-3 text-center text-sm text-[#6FB587]">
-              Exact match:{' '}
-              <strong className="font-serif text-[#F3EFEA]">
-                {item.text.cyrillic} / {item.text.latin}
-              </strong>
-            </div>
-            <button
-              type="button"
-              onClick={() => onPass(hadMistake)}
-              className="w-full rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
-            >
-              Continue <span className="ml-1 text-xs opacity-60">(Enter)</span>
-            </button>
-          </div>
-        ) : (
-          <button
-            type="submit"
-            disabled={isSubmitBlocked}
-            className={`w-full rounded-xl py-3.5 text-sm font-semibold transition-all ${
-              isSubmitBlocked
-                ? 'cursor-not-allowed border border-[#26221E] bg-[#0F0E0C] text-[#736B62]'
-                : 'bg-[#F3EFEA] text-[#0B0A09] active:scale-[0.985] hover:bg-white'
-            }`}
+      {passed && (
+        <div className="slovo-fade-up space-y-4">
+          <div
+            role="status"
+            className="rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3.5 text-xs leading-relaxed text-[#D1FAE5]"
           >
-            Check Answer <span className="ml-1 text-xs opacity-60">(Enter)</span>
+            <p className="font-semibold text-[#34D399]">Correct!</p>
+            <p className="mt-1 text-[#FFFFFF]">
+              {formatScriptCopy(quiz.explanation, scriptMode)}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onPass(hadMistake)}
+            className="min-h-[52px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+          >
+            {isLastStep ? 'Finish Lesson →' : 'Continue →'}{' '}
+            <span className="ml-1 text-xs opacity-75">(Enter)</span>
           </button>
-        )}
-      </form>
+        </div>
+      )}
     </div>
   );
 }

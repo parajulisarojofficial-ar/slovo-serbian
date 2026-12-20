@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ScriptMode } from './types/curriculum';
-import { syllabusIndex } from './data/curriculumLoader';
+import { isUnitAvailable, syllabusIndex } from './data/curriculumLoader';
 import {
   authService,
   type AuthSessionSnapshot,
@@ -9,6 +9,7 @@ import {
 import {
   applyCheckpoint,
   applyDrillPass,
+  applyPreferences,
   applyScriptMode,
   applyUnitCompletion,
   applyWeakItem,
@@ -16,13 +17,76 @@ import {
   storageService,
   type UserProgressState,
 } from './lib/storageService';
-import { Header } from './components/Header';
+import { Header, type ActiveTab } from './components/Header';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { Footer } from './components/Footer';
+import { LegalModal, type LegalDocType } from './components/LegalModal';
+import { SettingsModal } from './components/SettingsModal';
 import { KeyboardSetupModal } from './components/KeyboardSetupModal';
 import { AuthModal } from './components/AuthModal';
 import { Home } from './pages/Home';
+import { Roadmap } from './pages/Roadmap';
 import { LessonRunner } from './pages/LessonRunner';
 
+type AppRoute =
+  | { view: 'today' }
+  | { view: 'roadmap' }
+  | { view: 'unit'; unitId: string; itemIndex: number };
+
+const PREFS_STORAGE_KEY = 'slovo_local_prefs_v2';
+
+function loadLocalPrefs(): {
+  scriptMode?: ScriptMode;
+  quietMode?: boolean;
+  defaultSlowAudio?: boolean;
+} {
+  try {
+    const raw = window.localStorage.getItem(PREFS_STORAGE_KEY);
+    if (!raw) return {};
+    return JSON.parse(raw) as {
+      scriptMode?: ScriptMode;
+      quietMode?: boolean;
+      defaultSlowAudio?: boolean;
+    };
+  } catch {
+    return {};
+  }
+}
+
+function saveLocalPrefs(prefs: {
+  scriptMode: ScriptMode;
+  quietMode: boolean;
+  defaultSlowAudio: boolean;
+}) {
+  try {
+    window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function parseRouteFromLocation(): AppRoute {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/roadmap') {
+    return { view: 'roadmap' };
+  }
+  const unitMatch = /^\/unit\/([A-Za-z0-9-]+)$/.exec(path);
+  if (unitMatch) {
+    const unitId = unitMatch[1].toUpperCase();
+    if (isUnitAvailable(unitId)) {
+      const stateIdx =
+        typeof window.history.state?.itemIndex === 'number'
+          ? window.history.state.itemIndex
+          : 0;
+      return { view: 'unit', unitId, itemIndex: Math.max(0, stateIdx) };
+    }
+  }
+  return { view: 'today' };
+}
+
 export function App() {
+  const [route, setRoute] = useState<AppRoute>(() => parseRouteFromLocation());
+  const [returnTab, setReturnTab] = useState<ActiveTab>('today');
   const [user, setUser] = useState<SlovoUser | null>(null);
   const [mailConfigured, setMailConfigured] = useState(true);
   const [serviceReady, setServiceReady] = useState(true);
@@ -30,47 +94,97 @@ export function App() {
   const [authReady, setAuthReady] = useState(false);
   const [isGuest, setIsGuest] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [settingsModalOpen, setSettingsModalOpen] = useState(false);
+  const [keyboardModalOpen, setKeyboardModalOpen] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+
   const [pendingUnitLaunch, setPendingUnitLaunch] = useState<{
     unitId: string;
     itemIndex: number;
   } | null>(null);
 
-  const [progress, setProgress] = useState<UserProgressState>(() =>
-    createDefaultState()
-  );
+  const [progress, setProgress] = useState<UserProgressState>(() => {
+    const local = loadLocalPrefs();
+    return {
+      ...createDefaultState(),
+      ...(local.scriptMode ? { scriptMode: local.scriptMode } : {}),
+      quietMode: Boolean(local.quietMode),
+      defaultSlowAudio: Boolean(local.defaultSlowAudio),
+    };
+  });
+
   const [syncStatus, setSyncStatus] = useState<
     'idle' | 'syncing' | 'synced' | 'error'
   >('idle');
-  const [activeUnit, setActiveUnit] = useState<{
-    unitId: string;
-    itemIndex: number;
-  } | null>(null);
-  const [keyboardModalOpen, setKeyboardModalOpen] = useState(false);
 
   const userId = user?.id ?? null;
   const userEmail = user?.email ?? null;
   const userDisplayName = user?.displayName ?? null;
+
+  const navigate = useCallback((next: AppRoute, replace = false) => {
+    const url =
+      next.view === 'today'
+        ? '/'
+        : next.view === 'roadmap'
+          ? '/roadmap'
+          : `/unit/${next.unitId}`;
+    const state =
+      next.view === 'unit' ? { itemIndex: next.itemIndex } : undefined;
+    if (replace) {
+      window.history.replaceState(state, '', url);
+    } else if (window.location.pathname !== url) {
+      window.history.pushState(state, '', url);
+    }
+    setRoute(next);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(parseRouteFromLocation());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const loadForSnapshot = useCallback(async (snapshot: AuthSessionSnapshot) => {
     setUser(snapshot.user);
     setMailConfigured(snapshot.mailConfigured);
     setServiceReady(snapshot.serviceReady);
     setFromEmail(snapshot.fromEmail);
+    const local = loadLocalPrefs();
 
     if (snapshot.authenticated && snapshot.user) {
       setIsGuest(false);
       setAuthModalOpen(false);
       if (snapshot.progress) {
-        setProgress(snapshot.progress);
+        setProgress({
+          ...createDefaultState(),
+          ...snapshot.progress,
+          quietMode: snapshot.progress.quietMode ?? Boolean(local.quietMode),
+          defaultSlowAudio:
+            snapshot.progress.defaultSlowAudio ?? Boolean(local.defaultSlowAudio),
+        });
         setSyncStatus('synced');
       } else {
         setSyncStatus('syncing');
         const cloudState = await storageService.loadCloudProgress();
-        setProgress(cloudState);
+        setProgress({
+          ...createDefaultState(),
+          ...cloudState,
+          quietMode: cloudState.quietMode ?? Boolean(local.quietMode),
+          defaultSlowAudio:
+            cloudState.defaultSlowAudio ?? Boolean(local.defaultSlowAudio),
+        });
         setSyncStatus('synced');
       }
     } else {
-      setProgress(createDefaultState());
+      setProgress({
+        ...createDefaultState(),
+        ...(local.scriptMode ? { scriptMode: local.scriptMode } : {}),
+        quietMode: Boolean(local.quietMode),
+        defaultSlowAudio: Boolean(local.defaultSlowAudio),
+      });
       setSyncStatus('idle');
     }
     setAuthReady(true);
@@ -89,7 +203,7 @@ export function App() {
 
     const unsubscribe = authService.onAuthStateChange((nextSnapshot) => {
       if (!mounted) return;
-      loadForSnapshot(nextSnapshot);
+      void loadForSnapshot(nextSnapshot);
     });
 
     return () => {
@@ -102,6 +216,11 @@ export function App() {
     (updater: (prev: UserProgressState) => UserProgressState) => {
       setProgress((prev) => {
         const next = updater(prev);
+        saveLocalPrefs({
+          scriptMode: next.scriptMode,
+          quietMode: Boolean(next.quietMode),
+          defaultSlowAudio: Boolean(next.defaultSlowAudio),
+        });
         if (userId) {
           setSyncStatus('syncing');
           storageService.syncCloudProgress(next).then((res) => {
@@ -114,9 +233,26 @@ export function App() {
     [userId]
   );
 
-  const handleScriptModeChange = (mode: ScriptMode) => {
-    updateProgress((prev) => applyScriptMode(prev, mode));
-  };
+  const handleScriptModeChange = useCallback(
+    (mode: ScriptMode) => {
+      updateProgress((prev) => applyScriptMode(prev, mode));
+    },
+    [updateProgress]
+  );
+
+  const handleToggleQuietMode = useCallback(
+    (quietMode: boolean) => {
+      updateProgress((prev) => applyPreferences(prev, { quietMode }));
+    },
+    [updateProgress]
+  );
+
+  const handleToggleDefaultSlowAudio = useCallback(
+    (defaultSlowAudio: boolean) => {
+      updateProgress((prev) => applyPreferences(prev, { defaultSlowAudio }));
+    },
+    [updateProgress]
+  );
 
   const handleCheckpoint = useCallback(
     (unitId: string, itemIndex: number) => {
@@ -148,20 +284,43 @@ export function App() {
     [updateProgress]
   );
 
-  const handleSelectUnit = (unitId: string, resumeFromItemIndex = 0) => {
-    if (!userId && !isGuest) {
-      setPendingUnitLaunch({ unitId, itemIndex: resumeFromItemIndex });
-      setAuthModalOpen(true);
-      return;
-    }
-    setActiveUnit({ unitId, itemIndex: resumeFromItemIndex });
-  };
+  const handleNavigateTab = useCallback(
+    (tab: ActiveTab) => {
+      setSettingsModalOpen(false);
+      setReturnTab(tab);
+      navigate(tab === 'roadmap' ? { view: 'roadmap' } : { view: 'today' });
+    },
+    [navigate]
+  );
+
+  const handleSelectUnit = useCallback(
+    (unitId: string, resumeFromItemIndex = 0) => {
+      if (route.view === 'today' || route.view === 'roadmap') {
+        setReturnTab(route.view);
+      }
+      if (!userId && !isGuest) {
+        setPendingUnitLaunch({ unitId, itemIndex: resumeFromItemIndex });
+        setAuthModalOpen(true);
+        return;
+      }
+      navigate({ view: 'unit', unitId, itemIndex: resumeFromItemIndex });
+    },
+    [isGuest, navigate, route.view, userId]
+  );
+
+  const handleExitLesson = useCallback(() => {
+    navigate(returnTab === 'roadmap' ? { view: 'roadmap' } : { view: 'today' });
+  }, [navigate, returnTab]);
 
   const handleContinueAsGuest = () => {
     setIsGuest(true);
     setAuthModalOpen(false);
     if (pendingUnitLaunch) {
-      setActiveUnit(pendingUnitLaunch);
+      navigate({
+        view: 'unit',
+        unitId: pendingUnitLaunch.unitId,
+        itemIndex: pendingUnitLaunch.itemIndex,
+      });
       setPendingUnitLaunch(null);
     }
   };
@@ -169,70 +328,117 @@ export function App() {
   const handleAuthSuccess = () => {
     setAuthModalOpen(false);
     if (pendingUnitLaunch) {
-      setActiveUnit(pendingUnitLaunch);
+      navigate({
+        view: 'unit',
+        unitId: pendingUnitLaunch.unitId,
+        itemIndex: pendingUnitLaunch.itemIndex,
+      });
       setPendingUnitLaunch(null);
     }
   };
 
   const handleSignOut = async () => {
     await authService.signOut();
-    setActiveUnit(null);
     setIsGuest(false);
     setProgress(createDefaultState());
+    navigate({ view: 'today' }, true);
     setAuthModalOpen(true);
   };
 
   if (!authReady) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0B0A09] text-xs text-[#A89F94]">
+      <div className="flex min-h-screen items-center justify-center bg-[#000000] text-xs text-[#B3B3B3]">
         Loading Slovo...
       </div>
     );
   }
 
-  return (
-    <div className="min-h-screen bg-[#0B0A09] text-[#F3EFEA]">
-      <Header
-        scriptMode={progress.scriptMode}
-        onChangeScriptMode={handleScriptModeChange}
-        xp={progress.xp}
-        streakDays={progress.streakDays}
-        userEmail={userEmail}
-        isGuest={isGuest}
-        onOpenAuthModal={() => setAuthModalOpen(true)}
-        onSignOut={handleSignOut}
-        onOpenKeyboardModal={() => setKeyboardModalOpen(true)}
-        onGoHome={() => setActiveUnit(null)}
-        inLesson={Boolean(activeUnit)}
-      />
+  const inLesson = route.view === 'unit';
+  const activeTab: ActiveTab = route.view === 'roadmap' ? 'roadmap' : 'today';
 
-      {activeUnit ? (
-        <LessonRunner
-          unitId={activeUnit.unitId}
-          initialItemIndex={activeUnit.itemIndex}
+  return (
+    <div className="flex min-h-screen flex-col bg-[#000000] text-[#FFFFFF]">
+      {!inLesson && (
+        <Header
+          activeTab={activeTab}
+          onNavigateTab={handleNavigateTab}
           scriptMode={progress.scriptMode}
-          isGuest={isGuest && !userEmail}
-          onCheckpoint={handleCheckpoint}
-          onDrillPass={handleDrillPass}
-          onDrillMiss={handleDrillMiss}
-          onUnitComplete={handleUnitComplete}
-          onExit={() => setActiveUnit(null)}
-          onOpenKeyboardModal={() => setKeyboardModalOpen(true)}
-          onOpenAuthModal={() => setAuthModalOpen(true)}
-        />
-      ) : (
-        <Home
-          syllabus={syllabusIndex}
-          progress={progress}
+          onChangeScriptMode={handleScriptModeChange}
           userEmail={userEmail}
-          userDisplayName={userDisplayName}
           isGuest={isGuest}
-          syncStatus={syncStatus}
-          onSelectUnit={handleSelectUnit}
           onOpenAuthModal={() => setAuthModalOpen(true)}
-          onOpenKeyboardModal={() => setKeyboardModalOpen(true)}
+          onSignOut={handleSignOut}
+          onOpenSettings={() => setSettingsModalOpen(true)}
         />
       )}
+
+      <div className="flex-1">
+        {route.view === 'unit' ? (
+          <LessonRunner
+            unitId={route.unitId}
+            initialItemIndex={route.itemIndex}
+            scriptMode={progress.scriptMode}
+            quietMode={Boolean(progress.quietMode)}
+            defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
+            isGuest={isGuest && !userEmail}
+            onChangeScriptMode={handleScriptModeChange}
+            onCheckpoint={handleCheckpoint}
+            onDrillPass={handleDrillPass}
+            onDrillMiss={handleDrillMiss}
+            onUnitComplete={handleUnitComplete}
+            onExit={handleExitLesson}
+            onOpenAuthModal={() => setAuthModalOpen(true)}
+          />
+        ) : route.view === 'roadmap' ? (
+          <Roadmap
+            syllabus={syllabusIndex}
+            progress={progress}
+            scriptMode={progress.scriptMode}
+            isGuest={isGuest && !userEmail}
+            syncStatus={syncStatus}
+            onSelectUnit={(id) => handleSelectUnit(id, 0)}
+            onBackToToday={() => handleNavigateTab('today')}
+          />
+        ) : (
+          <Home
+            syllabus={syllabusIndex}
+            progress={progress}
+            scriptMode={progress.scriptMode}
+            userEmail={userEmail}
+            userDisplayName={userDisplayName}
+            isGuest={isGuest}
+            onSelectUnit={handleSelectUnit}
+            onOpenRoadmap={() => handleNavigateTab('roadmap')}
+            onOpenAuthModal={() => setAuthModalOpen(true)}
+          />
+        )}
+      </div>
+
+      {!inLesson && <Footer onOpenLegal={(doc) => setLegalDoc(doc)} />}
+
+      {!inLesson && (
+        <MobileBottomNav
+          activeTab={activeTab}
+          settingsOpen={settingsModalOpen}
+          onNavigateTab={handleNavigateTab}
+          onOpenSettings={() => setSettingsModalOpen(true)}
+        />
+      )}
+
+      <SettingsModal
+        isOpen={settingsModalOpen}
+        quietMode={Boolean(progress.quietMode)}
+        defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
+        userEmail={userEmail}
+        userDisplayName={userDisplayName}
+        isGuest={isGuest}
+        onClose={() => setSettingsModalOpen(false)}
+        onToggleQuietMode={handleToggleQuietMode}
+        onToggleDefaultSlowAudio={handleToggleDefaultSlowAudio}
+        onOpenAuthModal={() => setAuthModalOpen(true)}
+        onSignOut={handleSignOut}
+        onOpenKeyboardGuide={() => setKeyboardModalOpen(true)}
+      />
 
       <AuthModal
         isOpen={authModalOpen}
@@ -249,6 +455,8 @@ export function App() {
         isOpen={keyboardModalOpen}
         onClose={() => setKeyboardModalOpen(false)}
       />
+
+      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </div>
   );
 }

@@ -92,6 +92,9 @@ export async function startSpeechCapture(
   const audioChunks: Blob[] = [];
   let finished = false;
   let guardTimer: number | null = null;
+  // Latest interim hypotheses: used as a fallback when the browser ends the
+  // session without ever emitting a final result (common for short words).
+  let lastInterimAlternatives: string[] = [];
 
   const clearGuardTimer = () => {
     if (guardTimer !== null) {
@@ -161,6 +164,12 @@ export async function startSpeechCapture(
       if (res.isFinal === false) {
         const text = res[0]?.transcript?.trim();
         if (text) interimParts.push(text);
+        const alts: string[] = [];
+        for (let a = 0; a < res.length; a++) {
+          const t = res[a]?.transcript?.trim();
+          if (t) alts.push(t);
+        }
+        if (alts.length > 0) lastInterimAlternatives = alts;
       } else {
         finalResults.push(res);
       }
@@ -247,6 +256,17 @@ export async function startSpeechCapture(
   recognition.onend = () => {
     clearGuardTimer();
     stopRecorder();
+    if (!finished) {
+      finished = true;
+      if (lastInterimAlternatives.length > 0) {
+        // Grade what the browser heard even though it never finalized it
+        callbacks.onTranscripts(lastInterimAlternatives);
+      } else {
+        callbacks.onError(
+          "Didn't catch that. Tap Speak, wait a moment, then say the word clearly."
+        );
+      }
+    }
     callbacks.onEnd();
   };
 

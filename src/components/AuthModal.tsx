@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { authService } from '../lib/authService';
 import { AUTH_SENDER_EMAIL } from '../lib/supabaseClient';
 
@@ -37,11 +37,27 @@ export function AuthModal({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!isOpen || !canDismiss) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [canDismiss, isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const resetMessages = () => {
     setErrorMsg(null);
     setInfoMsg(null);
+  };
+
+  const switchAuthTab = (next: AuthTab) => {
+    setTab(next);
+    setAwaitingResetOtp(false);
+    setAwaitingVerification(false);
+    resetMessages();
   };
 
   const validateStrongPassword = (pw: string): string | null => {
@@ -202,18 +218,24 @@ export function AuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0A09]/90 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#000000]/90 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
+      onClick={(e) => {
+        if (canDismiss && e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="slovo-modal-in w-full max-w-md rounded-2xl border border-[#26221E] bg-[#141210] p-6 text-[#F3EFEA] shadow-2xl">
+      <div className="slovo-modal-in max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[#262626] bg-[#0D0D0D] p-6 text-[#FFFFFF] shadow-2xl sm:rounded-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-[#D4714A]">
+            <p className="text-xs font-semibold text-[#F59E0B]">
               Slovo Cloud Sync
             </p>
-            <h2 id="auth-modal-title" className="mt-1 font-serif text-xl font-semibold">
+            <h2
+              id="auth-modal-title"
+              className="mt-1 font-serif text-xl font-semibold text-[#FFFFFF]"
+            >
               {awaitingVerification
                 ? 'Verify your email'
                 : tab === 'login'
@@ -227,42 +249,45 @@ export function AuthModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#26221E] px-2.5 py-1 text-xs text-[#A89F94] hover:border-[#3D362F] hover:text-[#F3EFEA]"
+              aria-label="Close login modal"
+              className="min-h-[40px] rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-medium text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]"
             >
               Close
             </button>
           )}
         </div>
 
-        <p className="mt-2 text-xs leading-relaxed text-[#A89F94]">
+        <p className="mt-2 text-xs leading-relaxed text-[#B3B3B3]">
           Save your Serbian A0–C1 progress, streaks, and checkpoints across every device.
         </p>
 
         {!serviceReady && (
-          <div className="mt-4 rounded-xl border border-[#D9A14A]/35 bg-[#D9A14A]/10 p-3 text-xs text-[#E8C078]">
+          <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
             Account sync service is temporarily unavailable. You can still practice right now in Guest mode.
           </div>
         )}
 
-        {serviceReady && !mailConfigured && (tab === 'signup' || tab === 'reset') && (
-          <div className="mt-4 rounded-xl border border-[#D9A14A]/35 bg-[#D9A14A]/10 p-3 text-xs text-[#E8C078]">
-            Email verification via <strong className="text-[#F3EFEA]">{fromEmail}</strong> is finishing Zoho OAuth setup. Existing accounts can log in, or continue as Guest.
-          </div>
-        )}
+        {serviceReady &&
+          !mailConfigured &&
+          (tab === 'signup' || tab === 'reset') && (
+            <div className="mt-4 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FCD34D]">
+              Email verification via <strong className="text-[#FFFFFF]">{fromEmail}</strong> is finishing setup. Existing accounts can log in, or continue as Guest.
+            </div>
+          )}
 
         {awaitingVerification ? (
           <div className="mt-5 space-y-4">
-            <div className="rounded-xl border border-[#6FB587]/35 bg-[#6FB587]/10 p-3.5 text-xs leading-relaxed text-[#B9DEC5]">
+            <div className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 p-3.5 text-xs leading-relaxed text-[#D1FAE5]">
               Enter the 6-digit code sent from{' '}
-              <strong className="text-[#F3EFEA]">{fromEmail}</strong> to{' '}
-              <strong className="text-[#F3EFEA]">{email}</strong>. Expires in 10 minutes.
+              <strong className="text-[#FFFFFF]">{fromEmail}</strong> to{' '}
+              <strong className="text-[#FFFFFF]">{email}</strong>. Expires in 10 minutes.
             </div>
 
             <form onSubmit={handleVerifyOtp} className="space-y-3">
               <div>
                 <label
                   htmlFor="otp-code"
-                  className="mb-1 block text-xs text-[#A89F94]"
+                  className="mb-1 block text-xs text-[#B3B3B3]"
                 >
                   6-digit verification code
                 </label>
@@ -272,19 +297,21 @@ export function AuthModal({
                   inputMode="numeric"
                   maxLength={6}
                   value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  onChange={(e) =>
+                    setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                  }
                   placeholder="123456"
-                  className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
+                  className="min-h-[48px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
                 />
               </div>
 
               {errorMsg && (
-                <p className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-3 py-2 text-xs text-[#E8A0A0]">
+                <p className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#FCA5A5]">
                   {errorMsg}
                 </p>
               )}
               {infoMsg && (
-                <p className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-3 py-2 text-xs text-[#B9DEC5]">
+                <p className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#D1FAE5]">
                   {infoMsg}
                 </p>
               )}
@@ -292,29 +319,25 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={loading || otpCode.trim().length !== 6}
-                className="w-full rounded-xl bg-[#F3EFEA] py-3 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white disabled:opacity-40"
+                className="min-h-[48px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24] disabled:opacity-40"
               >
                 {loading ? 'Verifying...' : 'Verify Code & Start'}
               </button>
             </form>
 
-            <div className="flex items-center justify-between text-xs text-[#A89F94]">
+            <div className="flex items-center justify-between text-xs text-[#B3B3B3]">
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={loading}
-                className="underline hover:text-[#F3EFEA]"
+                className="min-h-[36px] underline hover:text-[#FFFFFF]"
               >
                 Resend 6-digit code
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setAwaitingVerification(false);
-                  setTab('login');
-                  resetMessages();
-                }}
-                className="hover:text-[#F3EFEA]"
+                onClick={() => switchAuthTab('login')}
+                className="min-h-[36px] hover:text-[#FFFFFF]"
               >
                 Back to Log In
               </button>
@@ -322,45 +345,53 @@ export function AuthModal({
           </div>
         ) : (
           <>
-            <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl border border-[#26221E] bg-[#0B0A09] p-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setTab('login');
-                  setAwaitingResetOtp(false);
-                  resetMessages();
-                }}
-                className={`rounded-lg py-2 text-xs font-semibold transition-all ${
-                  tab === 'login'
-                    ? 'bg-[#F3EFEA] text-[#0B0A09]'
-                    : 'text-[#A89F94] hover:text-[#F3EFEA]'
-                }`}
+            {tab !== 'reset' && (
+              <div
+                role="tablist"
+                aria-label="Authentication mode"
+                className="relative mt-4 grid grid-cols-2 rounded-xl border border-[#262626] bg-[#000000] p-1"
               >
-                Log In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTab('signup');
-                  setAwaitingResetOtp(false);
-                  resetMessages();
-                }}
-                className={`rounded-lg py-2 text-xs font-semibold transition-all ${
-                  tab === 'signup'
-                    ? 'bg-[#F3EFEA] text-[#0B0A09]'
-                    : 'text-[#A89F94] hover:text-[#F3EFEA]'
-                }`}
-              >
-                Sign Up
-              </button>
-            </div>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg bg-[#FFFFFF] transition-transform duration-200 ease-out ${
+                    tab === 'signup' ? 'translate-x-full' : 'translate-x-0'
+                  }`}
+                />
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'login'}
+                  onClick={() => switchAuthTab('login')}
+                  className={`relative z-10 min-h-[42px] rounded-lg text-xs font-bold transition-colors ${
+                    tab === 'login'
+                      ? 'text-[#000000]'
+                      : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                  }`}
+                >
+                  Log In
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'signup'}
+                  onClick={() => switchAuthTab('signup')}
+                  className={`relative z-10 min-h-[42px] rounded-lg text-xs font-bold transition-colors ${
+                    tab === 'signup'
+                      ? 'text-[#000000]'
+                      : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                  }`}
+                >
+                  Sign Up
+                </button>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-3">
               {tab === 'signup' && (
                 <div>
                   <label
                     htmlFor="auth-name"
-                    className="mb-1 block text-xs text-[#A89F94]"
+                    className="mb-1 block text-xs text-[#B3B3B3]"
                   >
                     Your name
                   </label>
@@ -372,8 +403,8 @@ export function AuthModal({
                     autoComplete="name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="Saroj Parajuli"
-                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
+                    placeholder="Your full name"
+                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
                   />
                 </div>
               )}
@@ -381,7 +412,7 @@ export function AuthModal({
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="mb-1 block text-xs text-[#A89F94]"
+                  className="mb-1 block text-xs text-[#B3B3B3]"
                 >
                   Email
                 </label>
@@ -393,7 +424,7 @@ export function AuthModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
+                  className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
                 />
               </div>
 
@@ -401,7 +432,7 @@ export function AuthModal({
                 <div>
                   <label
                     htmlFor="reset-otp-code"
-                    className="mb-1 block text-xs text-[#A89F94]"
+                    className="mb-1 block text-xs text-[#B3B3B3]"
                   >
                     6-digit reset code
                   </label>
@@ -416,7 +447,7 @@ export function AuthModal({
                       setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
                     }
                     placeholder="123456"
-                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
+                    className="min-h-[48px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-center font-mono text-lg tracking-widest text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
                   />
                 </div>
               )}
@@ -425,7 +456,7 @@ export function AuthModal({
                 <div>
                   <label
                     htmlFor="auth-password"
-                    className="mb-1 block text-xs text-[#A89F94]"
+                    className="mb-1 block text-xs text-[#B3B3B3]"
                   >
                     {tab === 'reset' ? 'New password' : 'Password'}
                   </label>
@@ -446,7 +477,7 @@ export function AuthModal({
                         ? 'Enter your password'
                         : 'Min 8 chars, include a letter & number'
                     }
-                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
+                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
                   />
                 </div>
               )}
@@ -455,7 +486,7 @@ export function AuthModal({
                 <div>
                   <label
                     htmlFor="auth-confirm-password"
-                    className="mb-1 block text-xs text-[#A89F94]"
+                    className="mb-1 block text-xs text-[#B3B3B3]"
                   >
                     {tab === 'reset' ? 'Confirm new password' : 'Confirm password'}
                   </label>
@@ -468,19 +499,19 @@ export function AuthModal({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="w-full rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:border-[#D4714A] focus:outline-none"
+                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
                   />
                 </div>
               )}
 
               {errorMsg && (
-                <p className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-3 py-2 text-xs text-[#E8A0A0]">
+                <p className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#FCA5A5]">
                   {errorMsg}
                 </p>
               )}
 
               {infoMsg && (
-                <p className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-3 py-2 text-xs text-[#B9DEC5]">
+                <p className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#D1FAE5]">
                   {infoMsg}
                 </p>
               )}
@@ -488,7 +519,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={loading || !serviceReady}
-                className="w-full rounded-xl bg-[#F3EFEA] py-3 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="min-h-[50px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {loading
                   ? 'Please wait...'
@@ -501,28 +532,20 @@ export function AuthModal({
                         : 'Send 6-Digit Reset Code'}
               </button>
 
-              <div className="flex items-center justify-between text-[11px] text-[#A89F94]">
+              <div className="flex items-center justify-between text-[11px] text-[#B3B3B3]">
                 {tab === 'login' ? (
                   <button
                     type="button"
-                    onClick={() => {
-                      setTab('reset');
-                      setAwaitingResetOtp(false);
-                      resetMessages();
-                    }}
-                    className="hover:text-[#F3EFEA]"
+                    onClick={() => switchAuthTab('reset')}
+                    className="min-h-[36px] hover:text-[#FFFFFF]"
                   >
                     Forgot password?
                   </button>
                 ) : (
                   <button
                     type="button"
-                    onClick={() => {
-                      setTab('login');
-                      setAwaitingResetOtp(false);
-                      resetMessages();
-                    }}
-                    className="hover:text-[#F3EFEA]"
+                    onClick={() => switchAuthTab('login')}
+                    className="min-h-[36px] hover:text-[#FFFFFF]"
                   >
                     Back to Log In
                   </button>
@@ -533,14 +556,14 @@ export function AuthModal({
           </>
         )}
 
-        <div className="mt-5 border-t border-[#26221E] pt-4">
-          <div className="rounded-xl border border-[#D9A14A]/30 bg-[#D9A14A]/8 p-3 text-xs text-[#E8C078]">
+        <div className="mt-5 border-t border-[#262626] pt-4">
+          <div className="rounded-xl border border-[#F59E0B]/35 bg-[#161616] p-3 text-xs text-[#FCD34D]">
             <strong>Guest mode notice:</strong> If you continue without logging in, your progress, XP, and level percentages will <strong>not</strong> be saved.
           </div>
           <button
             type="button"
             onClick={onContinueAsGuest}
-            className="mt-3 w-full rounded-xl border border-[#26221E] bg-[#0B0A09] py-2.5 text-xs font-semibold text-[#D4CEC6] transition-colors hover:border-[#3D362F] hover:text-[#F3EFEA]"
+            className="mt-3 min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#161616] text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#1F1F1F]"
           >
             Continue as Guest (Progress Not Saved)
           </button>

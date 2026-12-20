@@ -4,10 +4,12 @@ import type { SyllabusIndex } from '../types/curriculum';
 import {
   applyCheckpoint,
   applyDrillPass,
+  applyPreferences,
   applyUnitCompletion,
   applyWeakItem,
   computeLevelPercentages,
   createDefaultState,
+  getTodayXp,
 } from './storageService';
 
 const syllabus = syllabusRaw as SyllabusIndex;
@@ -54,5 +56,10 @@ describe('storageService progress & level percentages', () => {
 
     state = applyDrillPass(state, 'A0-U02-08', 15);
     expect(state.weakItems['A0-U02-08']).toBeUndefined();
+    expect(getTodayXp(state)).toBe(15);
+
+    state = applyPreferences(state, { quietMode: true, defaultSlowAudio: true });
+    expect(state.quietMode).toBe(true);
+    expect(state.defaultSlowAudio).toBe(true);
   });
 });

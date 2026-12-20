@@ -8,6 +8,12 @@ import {
   normalizeSerbianForSpeech,
   PASS_THRESHOLD_PERCENT,
 } from './phoneticGrader';
+import {
+  formatBilingual,
+  formatScriptCopy,
+  getTimeOfDayGreeting,
+} from './scriptFormat';
+import { buildFillBlankQuiz } from './quizGenerator';
 import u01 from '../../data/units/A0-U01.json';
 import u02 from '../../data/units/A0-U02.json';
 import u03 from '../../data/units/A0-U03.json';
@@ -239,6 +245,86 @@ describe('phoneticGrader', () => {
         const failRes = gradePronunciation(target.latin, [unrelated]);
         expect(failRes.canAdvance).toBe(false);
         expect(failRes.scorePercent).toBeLessThan(85);
+      }
+    }
+  });
+});
+
+describe('scriptFormat & greetings', () => {
+  it('syncs mixed unit titles, vowels, unique letters, and sound contrasts across all 3 script modes', () => {
+    expect(formatScriptCopy('The Serbian Azbuka (А–Ш)', 'cyrillic')).toBe(
+      'The Serbian Azbuka (А–Ш)'
+    );
+    expect(formatScriptCopy('The Serbian Azbuka (А–Ш)', 'latin')).toBe(
+      'The Serbian Azbuka (A–Š)'
+    );
+    expect(formatScriptCopy('The Serbian Azbuka (А–Ш)', 'dual')).toBe(
+      'The Serbian Azbuka (А–Ш / A–Š)'
+    );
+
+    const vowels = '5 pure vowels (А, Е, И, О, У) and unique letters (Ђ, Љ, Њ, Ћ, Џ).';
+    expect(formatScriptCopy(vowels, 'latin')).toBe(
+      '5 pure vowels (A, E, I, O, U) and unique letters (Đ, Lj, Nj, Ć, Dž).'
+    );
+    expect(formatScriptCopy(vowels, 'cyrillic')).toBe(vowels);
+
+    expect(
+      formatScriptCopy('Č vs. Ć, Dž vs. Đ, Š vs. S, Ž vs. Z', 'cyrillic')
+    ).toBe('Ч vs. Ћ, Џ vs. Ђ, Ш vs. С, Ж vs. З');
+
+    expect(formatBilingual('Добро јутро', 'Dobro jutro', 'cyrillic')).toBe(
+      'Добро јутро'
+    );
+    expect(formatBilingual('Добро јутро', 'Dobro jutro', 'latin')).toBe(
+      'Dobro jutro'
+    );
+    expect(formatBilingual('Добро јутро', 'Dobro jutro', 'dual')).toBe(
+      'Добро јутро / Dobro jutro'
+    );
+  });
+
+  it('decouples English morning/afternoon cutoffs strictly at 12:00 and 18:00', () => {
+    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 9, 30)).english).toBe(
+      'Good morning'
+    );
+    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 11, 59)).english).toBe(
+      'Good morning'
+    );
+    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 12, 0)).english).toBe(
+      'Good afternoon'
+    );
+    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 17, 59)).english).toBe(
+      'Good afternoon'
+    );
+    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 18, 0)).english).toBe(
+      'Good evening'
+    );
+  });
+});
+
+describe('quizGenerator (4-option contextual fill-in-the-blank)', () => {
+  it('generates valid deterministic 4-option quizzes for all 102 A0 items', () => {
+    for (const unit of ALL_ACTIVE_UNITS) {
+      for (const item of unit.items) {
+        const quiz = buildFillBlankQuiz(unit, item);
+        expect(quiz.sentenceCyrillic).toContain('______');
+        expect(quiz.sentenceLatin).toContain('______');
+        expect(quiz.sentenceEnglish.trim().length).toBeGreaterThan(0);
+        expect(quiz.options).toHaveLength(4);
+        expect(quiz.options.filter((o) => o.isCorrect)).toHaveLength(1);
+        expect(quiz.options[quiz.correctIndex]?.isCorrect).toBe(true);
+
+        // All 4 options must be distinct
+        const uniqueLabels = new Set(
+          quiz.options.map((o) => o.cyrillic.toLowerCase())
+        );
+        expect(uniqueLabels.size).toBe(4);
+
+        // Deterministic across repeated calls
+        const quiz2 = buildFillBlankQuiz(unit, item);
+        expect(quiz2.options.map((o) => o.cyrillic)).toEqual(
+          quiz.options.map((o) => o.cyrillic)
+        );
       }
     }
   });

@@ -1,194 +1,327 @@
 import { useMemo } from 'react';
-import type { SyllabusIndex } from '../types/curriculum';
+import type { ScriptMode, SyllabusIndex } from '../types/curriculum';
 import {
   computeLevelPercentages,
+  getTodayXp,
   type UserProgressState,
 } from '../lib/storageService';
-import { LevelProgressChart } from '../components/LevelProgressChart';
-import { UnitMap } from '../components/UnitMap';
+import {
+  formatBilingual,
+  formatScriptCopy,
+  getTimeOfDayGreeting,
+} from '../lib/serbian/scriptFormat';
 
 interface HomeProps {
   syllabus: SyllabusIndex;
   progress: UserProgressState;
+  scriptMode: ScriptMode;
   userEmail: string | null;
   userDisplayName?: string | null;
   isGuest: boolean;
-  syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
   onSelectUnit: (unitId: string, resumeFromItemIndex?: number) => void;
+  onOpenRoadmap: () => void;
   onOpenAuthModal: () => void;
-  onOpenKeyboardModal: () => void;
-}
-
-function getSerbianGreeting(): { serbian: string; english: string } {
-  const hour = new Date().getHours();
-  if (hour >= 5 && hour < 11) {
-    return { serbian: 'Добро јутро', english: 'Good morning' };
-  }
-  if (hour >= 11 && hour < 18) {
-    return { serbian: 'Добар дан', english: 'Good afternoon' };
-  }
-  if (hour >= 18 && hour < 23) {
-    return { serbian: 'Добро вече', english: 'Good evening' };
-  }
-  return { serbian: 'Лаку ноћ', english: 'Quiet night for practice' };
 }
 
 export function Home({
   syllabus,
   progress,
+  scriptMode,
   userEmail,
   userDisplayName,
   isGuest,
-  syncStatus,
   onSelectUnit,
+  onOpenRoadmap,
   onOpenAuthModal,
-  onOpenKeyboardModal,
 }: HomeProps) {
-  const activeA0Units = syllabus.units.filter((u) => u.status === 'active');
-  const completedA0 = activeA0Units.filter((u) =>
-    Boolean(progress.completedUnits[u.unit_id])
-  ).length;
-  const weakCount = Object.keys(progress.weakItems).length;
+  const a0Units = useMemo(
+    () => syllabus.units.filter((u) => u.level === 'A0' && u.status === 'active'),
+    [syllabus.units]
+  );
 
-  const { levels, overallPercentage } = useMemo(
+  const completedA0Count = useMemo(
+    () => a0Units.filter((u) => Boolean(progress.completedUnits[u.unit_id])).length,
+    [a0Units, progress.completedUnits]
+  );
+
+  const { levels } = useMemo(
     () => computeLevelPercentages(syllabus, progress),
     [syllabus, progress]
   );
 
-  const resumeUnit = progress.lastUnitId
-    ? syllabus.units.find(
-        (u) => u.unit_id === progress.lastUnitId && u.status === 'active'
-      )
-    : null;
+  const a0Summary = levels.find((l) => l.level === 'A0');
+  const a0Percentage = a0Summary?.percentage ?? 0;
+  const todayXp = getTodayXp(progress);
 
-  const greeting = getSerbianGreeting();
+  // Determine the single "Up Next" active unit for calm daily focus
+  const upNextUnit = useMemo(() => {
+    if (progress.lastUnitId) {
+      const last = a0Units.find((u) => u.unit_id === progress.lastUnitId);
+      if (last && (!progress.completedUnits[last.unit_id] || progress.lastItemIndex > 0)) {
+        return last;
+      }
+    }
+    const firstIncomplete = a0Units.find((u) => !progress.completedUnits[u.unit_id]);
+    return firstIncomplete ?? a0Units[0];
+  }, [a0Units, progress.completedUnits, progress.lastItemIndex, progress.lastUnitId]);
+
+  const upNextTotal = upNextUnit?.item_count ?? 18;
+  const upNextPrefix = upNextUnit ? `${upNextUnit.unit_id}-` : '';
+  const upNextCompletedItems = useMemo(() => {
+    if (!upNextUnit) return 0;
+    if (progress.completedUnits[upNextUnit.unit_id]) return upNextTotal;
+    const uniqueDone = Object.keys(progress.completedItems).filter((id) =>
+      id.startsWith(upNextPrefix)
+    ).length;
+    return Math.min(upNextTotal, uniqueDone);
+  }, [
+    progress.completedItems,
+    progress.completedUnits,
+    upNextPrefix,
+    upNextTotal,
+    upNextUnit,
+  ]);
+
+  const resumeIndex =
+    upNextUnit && progress.lastUnitId === upNextUnit.unit_id
+      ? Math.min(progress.lastItemIndex, Math.max(0, upNextTotal - 1))
+      : 0;
+
+  const isStarted =
+    upNextCompletedItems > 0 ||
+    (upNextUnit && progress.lastUnitId === upNextUnit.unit_id && resumeIndex > 0);
+  const currentStepDisplay = Math.min(
+    upNextTotal,
+    Math.max(upNextCompletedItems, resumeIndex)
+  );
+  const upNextPercent =
+    upNextTotal > 0 ? Math.round((currentStepDisplay / upNextTotal) * 100) : 0;
+  const estimatedMinutes = Math.max(
+    2,
+    Math.round(((upNextTotal - currentStepDisplay) / 5) || 4)
+  );
+
+  const greeting = getTimeOfDayGreeting();
+  const serbianGreeting = formatBilingual(
+    greeting.cyrillic,
+    greeting.latin,
+    scriptMode
+  );
   const firstName = userDisplayName?.trim().split(/\s+/)[0] ?? null;
 
   return (
-    <main className="slovo-fade-up mx-auto max-w-3xl space-y-6 px-4 py-7 sm:py-8">
+    <main className="slovo-fade-up mx-auto max-w-4xl space-y-6 px-4 py-6 pb-24 sm:py-8 sm:pb-12">
       {isGuest && !userEmail && (
-        <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#D9A14A]/35 bg-[#D9A14A]/8 p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] p-4 sm:flex-row sm:items-center">
           <div className="space-y-0.5 text-xs">
-            <p className="font-semibold text-[#E8C078]">
-              Guest session — progress is not saved
+            <p className="font-semibold text-[#F59E0B]">
+              Guest mode — progress is not saved
             </p>
-            <p className="text-[#A89F94]">
-              Log in or verify an account to keep your XP, streak, and unit checkpoints across devices.
+            <p className="text-[#B3B3B3]">
+              Log in or verify an account to sync XP, streaks, and checkpoints across devices.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenAuthModal}
-            className="shrink-0 rounded-xl bg-[#F3EFEA] px-4 py-2 text-xs font-semibold text-[#0B0A09] transition-colors active:scale-[0.985] hover:bg-white"
+            className="min-h-[44px] w-full shrink-0 rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-[#000000] transition-colors hover:bg-[#FBBF24] sm:w-auto"
           >
             Log In / Sign Up
           </button>
         </div>
       )}
 
-      {userEmail && resumeUnit && (
-        <section className="group flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#6FB587]/40 bg-[#141210] p-5 transition-colors hover:border-[#6FB587]/70 sm:flex-row sm:items-center">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2.5 text-xs">
-              <span className="font-medium text-[#6FB587]">
-                Continue where you left off
-              </span>
-              <span className="font-mono text-[#A89F94]">
-                {resumeUnit.unit_id}
-                {progress.lastItemIndex > 0
-                  ? `, item ${progress.lastItemIndex + 1}`
-                  : ''}
-              </span>
-            </div>
-            <h2 className="font-serif text-lg font-semibold text-[#F3EFEA]">
-              {resumeUnit.title}
-            </h2>
-            <p className="text-xs text-[#A89F94]">
-              Synced for {userDisplayName || userEmail}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              onSelectUnit(resumeUnit.unit_id, progress.lastItemIndex)
-            }
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#F3EFEA] px-5 py-2.5 text-xs font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
-          >
-            <span>Resume lesson</span>
-            <span className="transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
-          </button>
-        </section>
-      )}
-
-      <section className="rounded-2xl border border-[#26221E] bg-[#141210] p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-[#D4714A]">
-              {greeting.english}
-              {firstName ? `, ${firstName}` : ''}
-            </p>
-            <h1 className="font-serif text-2xl font-semibold tracking-tight text-[#F3EFEA] sm:text-[28px] sm:leading-snug">
-              {greeting.serbian}. Listen, speak, and write Serbian by hand.
-            </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-[#A89F94]">
-              Native recordings at full and 0.7x speed, spoken check-ins, and real Serbian Cyrillic and Latin typing on your own keyboard.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenKeyboardModal}
-            className="shrink-0 rounded-xl border border-[#26221E] bg-[#0B0A09] px-4 py-2.5 text-xs font-medium text-[#F3EFEA] transition-colors active:scale-[0.985] hover:border-[#3D362F] hover:bg-[#1B1815]"
-          >
-            Keyboard guide
-          </button>
+      {/* Compact Greeting + Minimal Daily Pills */}
+      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-1">
+          <p className="text-xs font-semibold text-[#F59E0B]">
+            {greeting.english}
+            {firstName ? `, ${firstName}` : ''}
+          </p>
+          <h1 className="font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF] sm:text-3xl">
+            {serbianGreeting}
+          </h1>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[#26221E] pt-4 text-center sm:text-left">
-          <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5">
-            <p className="text-[11px] font-medium text-[#736B62]">A0 units</p>
-            <p className="mt-0.5 text-base font-semibold text-[#F3EFEA]">
-              {completedA0} of {activeA0Units.length} done
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5">
-            <p className="text-[11px] font-medium text-[#736B62]">
-              Streak and XP
-            </p>
-            <p className="mt-0.5 text-base font-semibold text-[#F3EFEA]">
-              {progress.streakDays}d, {progress.xp} XP
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-3.5 py-2.5">
-            <p className="text-[11px] font-medium text-[#736B62]">
-              Review queue
-            </p>
-            <p className="mt-0.5 text-base font-semibold text-[#F3EFEA]">
-              {weakCount} {weakCount === 1 ? 'item' : 'items'}
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span
+            className="rounded-xl border border-[#262626] bg-[#0D0D0D] px-3 py-1.5 font-medium text-[#FFFFFF]"
+            title="Current practice streak"
+          >
+            {progress.streakDays}d streak
+          </span>
+          <span
+            className="rounded-xl border border-[#262626] bg-[#0D0D0D] px-3 py-1.5 font-medium text-[#FFFFFF]"
+            title={`Total XP: ${progress.xp}`}
+          >
+            {todayXp} XP today
+          </span>
+          <span
+            className="rounded-xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-3 py-1.5 font-mono font-semibold text-[#F59E0B]"
+            title="A0 Foundations mastery"
+          >
+            A0 {a0Percentage}%
+          </span>
         </div>
       </section>
 
-      <LevelProgressChart
-        levels={levels}
-        overallPercentage={overallPercentage}
-        isGuest={isGuest && !userEmail}
-        syncStatus={syncStatus}
-      />
+      {/* Single-Focus "Up Next" Hero Card */}
+      {upNextUnit && (
+        <section
+          aria-label="Up Next Lesson"
+          className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-7"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="rounded-md bg-[#F59E0B] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#000000]">
+                Up Next
+              </span>
+              <span className="font-mono text-xs font-semibold text-[#FFFFFF]">
+                {upNextUnit.unit_id}
+              </span>
+            </div>
+            <span className="font-mono text-xs text-[#B3B3B3]">
+              ~{isStarted ? estimatedMinutes : 4} min
+            </span>
+          </div>
 
-      <UnitMap
-        syllabus={syllabus}
-        progress={progress}
-        onSelectUnit={(id) => onSelectUnit(id, 0)}
-      />
+          <h2 className="mt-4 font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF] sm:text-[26px]">
+            {formatScriptCopy(upNextUnit.title, scriptMode)}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#B3B3B3]">
+            {formatScriptCopy(upNextUnit.subtitle, scriptMode)}
+          </p>
 
-      <footer className="border-t border-[#26221E] pt-4 text-center text-[11px] text-[#736B62]">
-        Audio via ElevenLabs
-      </footer>
+          {/* Step progress bar */}
+          <div className="mt-5 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[#B3B3B3]">
+              <span>
+                Step {currentStepDisplay} of {upNextTotal}
+              </span>
+              <span className="font-mono text-[#FFFFFF]">{upNextPercent}%</span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#161616] ring-1 ring-[#262626]">
+              <div
+                className="h-full rounded-full bg-[#F59E0B] transition-all duration-500 ease-out"
+                style={{ width: `${Math.max(upNextPercent, isStarted ? 4 : 0)}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={() => onSelectUnit(upNextUnit.unit_id, resumeIndex)}
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-6 text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24] sm:w-auto"
+            >
+              <span>{isStarted ? 'Resume Lesson →' : 'Start Lesson →'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenRoadmap}
+              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl border border-[#262626] bg-[#161616] px-5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#1F1F1F] sm:w-auto"
+            >
+              View Full A0–C1 Roadmap
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* Linear Current-Level Path (A0 Foundations) */}
+      <section aria-label="A0 Foundations Path" className="space-y-3">
+        <div className="flex items-baseline justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-lg font-semibold tracking-tight text-[#FFFFFF]">
+              A0 Foundations
+            </h2>
+            <p className="text-xs text-[#B3B3B3]">
+              5 guided units — complete in order at your own pace
+            </p>
+          </div>
+          <span className="font-mono text-xs text-[#B3B3B3]">
+            {completedA0Count}/{a0Units.length} done
+          </span>
+        </div>
+
+        <ol className="space-y-2.5">
+          {a0Units.map((unit, idx) => {
+            const completion = progress.completedUnits[unit.unit_id];
+            const isCurrent = upNextUnit?.unit_id === unit.unit_id;
+            const itemLabel =
+              unit.unit_id === 'A0-U01'
+                ? `${unit.item_count ?? 30} letters`
+                : `${unit.item_count ?? 18} words`;
+
+            return (
+              <li key={unit.unit_id}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSelectUnit(
+                      unit.unit_id,
+                      unit.unit_id === progress.lastUnitId
+                        ? progress.lastItemIndex
+                        : 0
+                    )
+                  }
+                  className={`group flex min-h-[72px] w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all active:scale-[0.995] ${
+                    completion
+                      ? 'border-[#10B981]/45 bg-[#0D0D0D] hover:border-[#10B981]'
+                      : isCurrent
+                        ? 'border-[#F59E0B]/60 bg-[#0D0D0D] hover:border-[#F59E0B] hover:bg-[#161616]'
+                        : 'border-[#262626] bg-[#0D0D0D] hover:border-[#404040] hover:bg-[#161616]'
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border font-mono text-xs font-bold ${
+                      completion
+                        ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#34D399]'
+                        : isCurrent
+                          ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
+                          : 'border-[#262626] bg-[#161616] text-[#B3B3B3]'
+                    }`}
+                  >
+                    {completion ? '✓' : idx + 1}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[11px] font-medium text-[#B3B3B3]">
+                        {unit.unit_id}
+                      </span>
+                      {isCurrent && !completion && (
+                        <span className="rounded bg-[#F59E0B]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#F59E0B]">
+                          Current
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-0.5 font-serif text-base font-semibold text-[#FFFFFF]">
+                      {formatScriptCopy(unit.title, scriptMode)}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#B3B3B3]">
+                      {formatScriptCopy(unit.subtitle, scriptMode)}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 flex-col items-end gap-1 text-right">
+                    {completion ? (
+                      <span className="text-xs font-semibold text-[#34D399]">
+                        {completion.bestAccuracy}%
+                      </span>
+                    ) : (
+                      <span className="text-xs text-[#B3B3B3]">{itemLabel}</span>
+                    )}
+                    <span className="text-sm font-semibold text-[#B3B3B3] transition-transform group-hover:translate-x-0.5 group-hover:text-[#F59E0B]">
+                      →
+                    </span>
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     </main>
   );
 }

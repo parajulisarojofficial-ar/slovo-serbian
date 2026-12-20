@@ -17,9 +17,13 @@ export interface UnitProgressRecord {
 export interface UserProgressState {
   version: number;
   xp: number;
+  todayXp?: number;
+  todayXpDate?: string | null;
   streakDays: number;
   lastPracticeDate: string | null;
   scriptMode: ScriptMode;
+  quietMode?: boolean;
+  defaultSlowAudio?: boolean;
   lastUnitId: string | null;
   lastItemIndex: number;
   completedUnits: Record<string, UnitProgressRecord>;
@@ -52,14 +56,34 @@ export function createDefaultState(): UserProgressState {
   return {
     version: 2,
     xp: 0,
+    todayXp: 0,
+    todayXpDate: null,
     streakDays: 0,
     lastPracticeDate: null,
     scriptMode: 'dual',
+    quietMode: false,
+    defaultSlowAudio: false,
     lastUnitId: null,
     lastItemIndex: 0,
     completedUnits: {},
     completedItems: {},
     weakItems: {},
+  };
+}
+
+export function getTodayXp(state: UserProgressState): number {
+  const today = getTodayIso();
+  if (state.todayXpDate !== today) return 0;
+  return state.todayXp ?? 0;
+}
+
+export function applyPreferences(
+  state: UserProgressState,
+  patch: { quietMode?: boolean; defaultSlowAudio?: boolean }
+): UserProgressState {
+  return {
+    ...state,
+    ...patch,
   };
 }
 
@@ -113,9 +137,14 @@ export function applyDrillPass(
     }
   }
 
+  const today = getTodayIso();
+  const baseTodayXp = nextState.todayXpDate === today ? (nextState.todayXp ?? 0) : 0;
+
   return {
     ...nextState,
     xp: nextState.xp + xpEarned,
+    todayXp: baseTodayXp + xpEarned,
+    todayXpDate: today,
     completedItems: {
       ...nextState.completedItems,
       [itemId]: (nextState.completedItems[itemId] ?? 0) + 1,
@@ -153,9 +182,14 @@ export function applyUnitCompletion(
 ): UserProgressState {
   const nextState = touchStreak(state);
   const prev = nextState.completedUnits[unitId];
+  const today = getTodayIso();
+  const baseTodayXp = nextState.todayXpDate === today ? (nextState.todayXp ?? 0) : 0;
+
   return {
     ...nextState,
     xp: nextState.xp + bonusXp,
+    todayXp: baseTodayXp + bonusXp,
+    todayXpDate: today,
     lastUnitId: unitId,
     lastItemIndex: 0,
     completedUnits: {

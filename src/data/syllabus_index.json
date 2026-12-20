@@ -4,7 +4,7 @@
     {
       "level": "A0",
       "name": "Foundations & Dual Script",
-      "description": "Master all 30 Serbian sounds, Cyrillic & Latin keyboards, minimal-pair sound traps, and essential greetings."
+      "description": "Master all 30 Serbian sounds, Cyrillic & Latin reading, minimal-pair sound traps, and essential greetings."
     },
     {
       "level": "A1",
@@ -37,7 +37,7 @@
     { "unit_id": "A0-U02", "level": "A0", "order": 2, "title": "Visual False Friends", "subtitle": "В, Н, Р, С, Х, У — beat the Latin look-alike trap", "status": "active", "item_count": 18 },
     { "unit_id": "A0-U03", "level": "A0", "order": 3, "title": "Unique Cyrillic & Digraphs", "subtitle": "Distinct Cyrillic letters + Љ/Lj, Њ/Nj, Џ/Dž", "status": "active", "item_count": 18 },
     { "unit_id": "A0-U04", "level": "A0", "order": 4, "title": "Sound Traps (Minimal Pairs)", "subtitle": "Č vs. Ć, Dž vs. Đ, Š vs. S, Ž vs. Z, syllabic R", "status": "active", "item_count": 18 },
-    { "unit_id": "A0-U05", "level": "A0", "order": 5, "title": "Script Flip & Essential Greetings", "subtitle": "Instant keyboard flip drills & 18 daily essentials", "status": "active", "item_count": 18 },
+    { "unit_id": "A0-U05", "level": "A0", "order": 5, "title": "Script Flip & Essential Greetings", "subtitle": "Dual-script reading practice & 18 daily essentials", "status": "active", "item_count": 18 },
 
     { "unit_id": "A1-U01", "level": "A1", "order": 6, "title": "Identity & Verb Biti (To Be)", "subtitle": "Pronouns, clitics, and introducing yourself", "status": "coming_soon" },
     { "unit_id": "A1-U02", "level": "A1", "order": 7, "title": "Grammatical Gender & Plurals", "subtitle": "Masculine, feminine, and neuter noun patterns", "status": "coming_soon" },

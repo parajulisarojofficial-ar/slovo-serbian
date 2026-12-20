@@ -1,13 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface KeyboardSetupModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-type PlatformKey = 'windows' | 'macos' | 'android' | 'ios';
+type PlatformKey = 'windows' | 'macos' | 'linux' | 'android' | 'ios';
 
-const PLATFORM_TABS: Array<{ id: PlatformKey; label: string; steps: string[]; shortcut: string }> = [
+const PLATFORM_TABS: Array<{
+  id: PlatformKey;
+  label: string;
+  steps: string[];
+  shortcut: string;
+}> = [
   {
     id: 'windows',
     label: 'Windows 11/10',
@@ -27,6 +32,16 @@ const PLATFORM_TABS: Array<{ id: PlatformKey; label: string; steps: string[]; sh
       'Enable "Show Input menu in menu bar" to see the active layout.',
     ],
     shortcut: 'Switch anytime with Control + Space (or Globe / Fn key).',
+  },
+  {
+    id: 'linux',
+    label: 'Linux (GNOME / KDE / IBus)',
+    steps: [
+      'GNOME: Open Settings → Keyboard → Input Sources → click "+" → select Serbian (Cyrillic) and Serbian (Latin).',
+      'KDE Plasma: Open System Settings → Input Devices → Keyboard → Layouts → enable "Configure layouts" and add Serbian (sr) + Serbian Latin.',
+      'IBus / terminal: Run "ibus-setup" (or "setxkbmap -layout us,rs,rs -variant ,cyrillic,latin -option grp:alt_shift_toggle").',
+    ],
+    shortcut: 'Switch anytime with Super + Space (GNOME / IBus) or Alt + Shift (KDE / X11).',
   },
   {
     id: 'android',
@@ -58,6 +73,15 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
   const [cyrTest, setCyrTest] = useState('');
   const [latTest, setLatTest] = useState('');
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const activePlatform =
@@ -67,40 +91,54 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0A09]/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#000000]/85 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="keyboard-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="slovo-modal-in w-full max-w-xl rounded-2xl border border-[#26221E] bg-[#141210] p-5 text-[#F3EFEA] shadow-2xl sm:p-6">
+      <div className="slovo-modal-in max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-[#262626] bg-[#0D0D0D] p-5 text-[#FFFFFF] shadow-2xl sm:rounded-2xl sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id="keyboard-modal-title" className="font-serif text-lg font-semibold">
+            <p className="text-xs font-semibold text-[#F59E0B]">Optional Guide</p>
+            <h2
+              id="keyboard-modal-title"
+              className="mt-1 font-serif text-lg font-semibold text-[#FFFFFF]"
+            >
               Serbian OS Keyboard Setup
             </h2>
-            <p className="mt-1 text-xs text-[#A89F94]">
-              Slovo uses your native OS Serbian Cyrillic &amp; Serbian Latin keyboards for real muscle memory.
+            <p className="mt-1 text-xs text-[#B3B3B3]">
+              Lessons do not require a Serbian keyboard, but installing native layouts is great for writing messages outside Slovo.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#26221E] px-2.5 py-1 text-xs text-[#A89F94] hover:border-[#3D362F] hover:text-[#F3EFEA]"
+            aria-label="Close keyboard guide"
+            className="min-h-[40px] rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-medium text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]"
           >
             Close
           </button>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-1.5 border-b border-[#26221E] pb-3">
+        <div
+          role="tablist"
+          aria-label="Operating system keyboard instructions"
+          className="mt-4 flex flex-wrap gap-1.5 border-b border-[#262626] pb-3"
+        >
           {PLATFORM_TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={platform === tab.id}
               onClick={() => setPlatform(tab.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+              className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold transition-colors ${
                 platform === tab.id
-                  ? 'bg-[#F3EFEA] text-[#0B0A09]'
-                  : 'border border-[#26221E] bg-[#0B0A09] text-[#A89F94] hover:text-[#F3EFEA]'
+                  ? 'bg-[#F59E0B] text-[#000000]'
+                  : 'border border-[#262626] bg-[#161616] text-[#B3B3B3] hover:text-[#FFFFFF]'
               }`}
             >
               {tab.label}
@@ -108,24 +146,24 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
           ))}
         </div>
 
-        <ol className="mt-4 space-y-2.5 text-sm text-[#F3EFEA]">
+        <ol className="mt-4 space-y-2.5 text-sm text-[#FFFFFF]">
           {activePlatform.steps.map((step, idx) => (
             <li key={step} className="flex gap-2.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#26221E] bg-[#0B0A09] font-mono text-[11px] font-medium text-[#D4714A]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#161616] font-mono text-[11px] font-bold text-[#F59E0B]">
                 {idx + 1}
               </span>
-              <span className="text-xs leading-relaxed text-[#E5DFD7]">{step}</span>
+              <span className="text-xs leading-relaxed text-[#FFFFFF]">{step}</span>
             </li>
           ))}
         </ol>
 
-        <p className="mt-3.5 rounded-lg border border-[#26221E] bg-[#0B0A09] px-3 py-2 text-xs text-[#A89F94]">
-          <span className="font-medium text-[#F3EFEA]">Quick switch:</span>{' '}
+        <p className="mt-4 rounded-xl border border-[#262626] bg-[#161616] px-3.5 py-2.5 text-xs text-[#B3B3B3]">
+          <span className="font-semibold text-[#FFFFFF]">Quick switch:</span>{' '}
           {activePlatform.shortcut}
         </p>
 
-        <div className="mt-5 border-t border-[#26221E] pt-4">
-          <p className="text-xs font-semibold text-[#A89F94]">
+        <div className="mt-5 border-t border-[#262626] pt-4">
+          <p className="text-xs font-semibold text-[#B3B3B3]">
             Live layout tester
           </p>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -134,9 +172,9 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 htmlFor="cyrillic-live-test"
                 className="mb-1 flex items-center justify-between text-xs"
               >
-                <span className="text-[#A89F94]">1. Type Serbian Cyrillic</span>
+                <span className="text-[#B3B3B3]">1. Type Serbian Cyrillic</span>
                 {cyrOk && (
-                  <span className="font-medium text-[#6FB587]">Ready</span>
+                  <span className="font-semibold text-[#34D399]">Ready</span>
                 )}
               </label>
               <input
@@ -145,10 +183,10 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 value={cyrTest}
                 onChange={(e) => setCyrTest(e.target.value)}
                 placeholder="e.g. здраво, љубав"
-                className={`w-full rounded-xl border bg-[#0B0A09] px-3 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:outline-none ${
+                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-sm text-[#FFFFFF] placeholder-[#737373] ${
                   cyrOk
-                    ? 'border-[#6FB587]'
-                    : 'border-[#26221E] focus:border-[#D4714A]'
+                    ? 'border-[#10B981]'
+                    : 'border-[#262626] focus:border-[#F59E0B]'
                 }`}
               />
             </div>
@@ -158,9 +196,9 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 htmlFor="latin-live-test"
                 className="mb-1 flex items-center justify-between text-xs"
               >
-                <span className="text-[#A89F94]">2. Type č / ć / đ / š / ž</span>
+                <span className="text-[#B3B3B3]">2. Type č / ć / đ / š / ž</span>
                 {latOk && (
-                  <span className="font-medium text-[#6FB587]">Ready</span>
+                  <span className="font-semibold text-[#34D399]">Ready</span>
                 )}
               </label>
               <input
@@ -169,10 +207,10 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 value={latTest}
                 onChange={(e) => setLatTest(e.target.value)}
                 placeholder="e.g. čaj, ćao, đak"
-                className={`w-full rounded-xl border bg-[#0B0A09] px-3 py-2.5 text-sm text-[#F3EFEA] placeholder-[#736B62] focus:outline-none ${
+                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-sm text-[#FFFFFF] placeholder-[#737373] ${
                   latOk
-                    ? 'border-[#6FB587]'
-                    : 'border-[#26221E] focus:border-[#D4714A]'
+                    ? 'border-[#10B981]'
+                    : 'border-[#262626] focus:border-[#F59E0B]'
                 }`}
               />
             </div>

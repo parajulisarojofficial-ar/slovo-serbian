@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { LessonItem, ScriptMode } from '../types/curriculum';
 import {
   playFailChime,
   playItemAudio,
   playPassChime,
+  type AudioSpeed,
 } from '../lib/audioPlayer';
 import { AudioBar } from './AudioBar';
 
 interface SoundTrapQuizProps {
   item: LessonItem;
   scriptMode: ScriptMode;
+  defaultSpeed?: AudioSpeed;
   onPass: (hadMistake: boolean) => void;
   onMiss: () => void;
 }
@@ -17,6 +19,7 @@ interface SoundTrapQuizProps {
 export function SoundTrapQuiz({
   item,
   scriptMode,
+  defaultSpeed = 'normal',
   onPass,
   onMiss,
 }: SoundTrapQuizProps) {
@@ -31,49 +34,65 @@ export function SoundTrapQuiz({
     setHadMistake(false);
   }, [item.id]);
 
+  const handleSelect = useCallback(
+    (idx: number) => {
+      if (!spec || passed) return;
+      const targetOption = spec.options[spec.correct_index];
+      setSelectedIdx(idx);
+
+      if (idx === spec.correct_index) {
+        playPassChime();
+        setPassed(true);
+      } else {
+        playFailChime();
+        setHadMistake(true);
+        onMiss();
+        window.setTimeout(() => {
+          void playItemAudio(
+            targetOption.audio_key,
+            'slow',
+            targetOption.cyrillic
+          );
+        }, 280);
+      }
+    },
+    [onMiss, passed, spec]
+  );
+
   useEffect(() => {
-    if (!passed) return;
+    if (!spec) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
+      if (passed && e.key === 'Enter') {
         e.preventDefault();
         onPass(hadMistake);
+        return;
+      }
+      if (!passed && (e.key === '1' || e.key === '2')) {
+        const idx = Number(e.key) - 1;
+        if (idx < spec.options.length) {
+          e.preventDefault();
+          handleSelect(idx);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [passed, hadMistake, onPass]);
+  }, [hadMistake, handleSelect, onPass, passed, spec]);
 
   if (!spec) return null;
 
   const targetOption = spec.options[spec.correct_index];
 
-  const handleSelect = (idx: number) => {
-    if (passed) return;
-    setSelectedIdx(idx);
-
-    if (idx === spec.correct_index) {
-      playPassChime();
-      setPassed(true);
-    } else {
-      playFailChime();
-      setHadMistake(true);
-      onMiss();
-      window.setTimeout(() => {
-        playItemAudio(targetOption.audio_key, 'slow', targetOption.cyrillic);
-      }, 280);
-    }
-  };
-
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <p className="text-xs font-medium text-[#D4714A]">
-          Ear training: minimal pair contrast
+        <p className="text-xs font-semibold text-[#F59E0B]">
+          Ear Training · Minimal Pair Contrast
         </p>
-        <h2 className="mt-2 font-serif text-2xl font-semibold text-[#F3EFEA]">
+        <h2 className="mt-2 font-serif text-2xl font-semibold text-[#FFFFFF]">
           Which word did you hear?
         </h2>
-        <p className="mt-1 text-xs text-[#A89F94]">
+        <p className="mt-1 text-xs text-[#B3B3B3]">
           Listen closely to the consonant contrast, then pick the matching card.
         </p>
       </div>
@@ -82,6 +101,7 @@ export function SoundTrapQuiz({
         audioKey={targetOption.audio_key}
         fallbackText={targetOption.cyrillic}
         autoPlay
+        defaultSpeed={defaultSpeed}
         voice={item.voice}
       />
 
@@ -91,11 +111,11 @@ export function SoundTrapQuiz({
           const isCorrect = idx === spec.correct_index;
 
           let cardClass =
-            'border-[#26221E] bg-[#0B0A09] hover:border-[#D4714A]/65 hover:bg-[#1B1815]';
+            'border-[#262626] bg-[#161616] hover:border-[#F59E0B] hover:bg-[#1E1E1E]';
           if (passed && isCorrect) {
-            cardClass = 'border-[#6FB587] bg-[#6FB587]/10';
+            cardClass = 'border-[#10B981] bg-[#10B981]/15';
           } else if (isSelected && !isCorrect) {
-            cardClass = 'border-[#D96B6B] bg-[#D96B6B]/10';
+            cardClass = 'border-[#EF4444] bg-[#EF4444]/15';
           }
 
           return (
@@ -103,26 +123,31 @@ export function SoundTrapQuiz({
               key={`${opt.audio_key}-${idx}`}
               type="button"
               onClick={() => handleSelect(idx)}
-              className={`rounded-2xl border p-5 text-left transition-all active:scale-[0.985] ${cardClass}`}
+              className={`min-h-[84px] rounded-2xl border p-5 text-left transition-all active:scale-[0.985] ${cardClass}`}
             >
-              <div className="space-y-1">
-                {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                  <p className="font-serif text-2xl font-semibold tracking-tight text-[#F3EFEA]">
-                    {opt.cyrillic}
-                  </p>
-                )}
-                {(scriptMode === 'latin' || scriptMode === 'dual') && (
-                  <p
-                    className={
-                      scriptMode === 'dual'
-                        ? 'font-serif text-base text-[#A89F94]'
-                        : 'font-serif text-2xl font-semibold tracking-tight text-[#F3EFEA]'
-                    }
-                  >
-                    {opt.latin}
-                  </p>
-                )}
-                <p className="pt-1 text-xs text-[#A89F94]">{opt.english}</p>
+              <div className="flex items-start gap-3">
+                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#333333] bg-[#000000] font-mono text-xs font-bold text-[#B3B3B3]">
+                  {idx + 1}
+                </span>
+                <div className="space-y-1">
+                  {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
+                    <p className="font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF]">
+                      {opt.cyrillic}
+                    </p>
+                  )}
+                  {(scriptMode === 'latin' || scriptMode === 'dual') && (
+                    <p
+                      className={
+                        scriptMode === 'dual'
+                          ? 'font-serif text-base text-[#B3B3B3]'
+                          : 'font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF]'
+                      }
+                    >
+                      {opt.latin}
+                    </p>
+                  )}
+                  <p className="pt-0.5 text-xs text-[#B3B3B3]">{opt.english}</p>
+                </div>
               </div>
             </button>
           );
@@ -130,14 +155,20 @@ export function SoundTrapQuiz({
       </div>
 
       {selectedIdx !== null && !passed && (
-        <div className="rounded-xl border border-[#D96B6B]/40 bg-[#D96B6B]/10 px-4 py-3 text-center text-xs text-[#E8A0A0]">
-          Not quite — replaying at 0.7x speed. Listen to the consonant and try again.
+        <div
+          role="status"
+          className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-center text-xs text-[#FCA5A5]"
+        >
+          Not quite — replaying at Slow 0.7x. Listen to the consonant and try again.
         </div>
       )}
 
       {passed && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#6FB587]/40 bg-[#6FB587]/10 px-4 py-3 text-center text-sm text-[#6FB587]">
+          <div
+            role="status"
+            className="rounded-xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3 text-center text-sm font-medium text-[#34D399]"
+          >
             Correct. Compare both sounds side by side before continuing.
           </div>
 
@@ -146,8 +177,10 @@ export function SoundTrapQuiz({
               <button
                 key={`compare-${opt.audio_key}`}
                 type="button"
-                onClick={() => playItemAudio(opt.audio_key, 'normal', opt.cyrillic)}
-                className="rounded-lg border border-[#26221E] bg-[#0B0A09] px-3 py-1.5 text-xs text-[#F3EFEA] transition-colors hover:border-[#3D362F]"
+                onClick={() =>
+                  void playItemAudio(opt.audio_key, 'normal', opt.cyrillic)
+                }
+                className="min-h-[44px] rounded-xl border border-[#262626] bg-[#161616] px-3.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#F59E0B]"
               >
                 Hear “{scriptMode === 'latin' ? opt.latin : opt.cyrillic}”
               </button>
@@ -157,9 +190,9 @@ export function SoundTrapQuiz({
           <button
             type="button"
             onClick={() => onPass(hadMistake)}
-            className="w-full rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
+            className="min-h-[52px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
           >
-            Continue <span className="ml-1 text-xs opacity-60">(Enter)</span>
+            Continue → <span className="ml-1 text-xs opacity-75">(Enter)</span>
           </button>
         </div>
       )}

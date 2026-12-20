@@ -1,17 +1,17 @@
 import type { ScriptMode } from '../types/curriculum';
 
+export type ActiveTab = 'today' | 'roadmap';
+
 interface HeaderProps {
+  activeTab: ActiveTab;
+  onNavigateTab: (tab: ActiveTab) => void;
   scriptMode: ScriptMode;
   onChangeScriptMode: (mode: ScriptMode) => void;
-  xp: number;
-  streakDays: number;
   userEmail: string | null;
   isGuest: boolean;
   onOpenAuthModal: () => void;
   onSignOut: () => void;
-  onOpenKeyboardModal: () => void;
-  onGoHome: () => void;
-  inLesson?: boolean;
+  onOpenSettings: () => void;
 }
 
 const SCRIPT_OPTIONS: Array<{ value: ScriptMode; label: string; short: string }> = [
@@ -21,42 +21,142 @@ const SCRIPT_OPTIONS: Array<{ value: ScriptMode; label: string; short: string }>
 ];
 
 export function Header({
+  activeTab,
+  onNavigateTab,
   scriptMode,
   onChangeScriptMode,
-  xp,
-  streakDays,
   userEmail,
   isGuest,
   onOpenAuthModal,
   onSignOut,
-  onOpenKeyboardModal,
-  onGoHome,
-  inLesson = false,
+  onOpenSettings,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#26221E] bg-[#0B0A09]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="group flex items-center gap-2.5 text-left transition-transform active:scale-[0.985] focus:outline-none"
-          aria-label="Go to Slovo home"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4714A]/40 bg-[#141210] font-serif text-base font-semibold text-[#D4714A] transition-colors group-hover:border-[#D4714A]">
-            С
-          </span>
-          <div className="leading-tight">
-            <span className="block font-serif text-[15px] font-semibold tracking-tight text-[#F3EFEA]">
-              Slovo
-            </span>
-            <span className="hidden text-[11px] text-[#A89F94] sm:block">
-              {inLesson ? 'Back to units' : 'Serbian A0 to C1'}
-            </span>
-          </div>
-        </button>
+    <header className="sticky top-0 z-40 border-b border-[#262626] bg-[#000000]/95 backdrop-blur-md">
+      <div className="mx-auto max-w-4xl px-4 py-3">
+        <div className="flex items-center justify-between gap-3">
+          {/* Brand */}
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigateTab('today')}
+              className="group flex min-h-[44px] items-center gap-2.5 rounded-lg pr-1 text-left transition-transform active:scale-[0.98]"
+              aria-label="Slovo — go to Today"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#F59E0B]/50 bg-[#0D0D0D] font-serif text-lg font-bold text-[#F59E0B] transition-colors group-hover:border-[#F59E0B]">
+                {scriptMode === 'latin' ? 'S' : 'С'}
+              </span>
+              <span className="font-serif text-base font-semibold tracking-tight text-[#FFFFFF]">
+                Slovo
+              </span>
+            </button>
 
+            {/* Desktop Primary Navigation */}
+            <nav
+              aria-label="Primary"
+              className="hidden items-center gap-1 rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:flex"
+            >
+              <button
+                type="button"
+                onClick={() => onNavigateTab('today')}
+                aria-current={activeTab === 'today' ? 'page' : undefined}
+                className={`min-h-[36px] rounded-lg px-3.5 text-xs font-semibold transition-colors ${
+                  activeTab === 'today'
+                    ? 'bg-[#FFFFFF] text-[#000000]'
+                    : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                }`}
+              >
+                Today
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateTab('roadmap')}
+                aria-current={activeTab === 'roadmap' ? 'page' : undefined}
+                className={`min-h-[36px] rounded-lg px-3.5 text-xs font-semibold transition-colors ${
+                  activeTab === 'roadmap'
+                    ? 'bg-[#FFFFFF] text-[#000000]'
+                    : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                }`}
+              >
+                Roadmap
+              </button>
+            </nav>
+          </div>
+
+          {/* Desktop Script Switcher */}
+          <div
+            className="hidden items-center rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:flex"
+            role="group"
+            aria-label="Script display mode"
+          >
+            {SCRIPT_OPTIONS.map((opt) => {
+              const active = scriptMode === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => onChangeScriptMode(opt.value)}
+                  aria-pressed={active}
+                  className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold transition-colors ${
+                    active
+                      ? 'bg-[#F59E0B] text-[#000000]'
+                      : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right controls: Settings (desktop) + Account */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              aria-label="Open settings"
+              className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#0D0D0D] px-3 text-xs font-medium text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#161616] sm:inline-flex"
+            >
+              <svg
+                className="h-4 w-4 text-[#B3B3B3]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </button>
+
+            {userEmail ? (
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="min-h-[44px] rounded-xl border border-[#262626] bg-[#0D0D0D] px-3.5 text-xs font-medium text-[#B3B3B3] transition-colors hover:border-[#404040] hover:text-[#FFFFFF]"
+                title={`Signed in as ${userEmail}`}
+              >
+                Log Out
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenAuthModal}
+                className="min-h-[44px] rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-[#000000] transition-colors active:scale-[0.98] hover:bg-[#FBBF24]"
+              >
+                {isGuest ? 'Log In' : 'Sign In'}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Mobile Script Strip */}
         <div
-          className="flex items-center rounded-lg border border-[#26221E] bg-[#141210] p-0.5"
+          className="mt-2.5 grid grid-cols-3 gap-1 rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:hidden"
           role="group"
           aria-label="Script display mode"
         >
@@ -64,61 +164,20 @@ export function Header({
             const active = scriptMode === opt.value;
             return (
               <button
-                key={opt.value}
+                key={`mob-${opt.value}`}
                 type="button"
                 onClick={() => onChangeScriptMode(opt.value)}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-all active:scale-[0.98] ${
+                aria-pressed={active}
+                className={`min-h-[44px] rounded-lg px-2 text-xs font-semibold transition-colors ${
                   active
-                    ? 'bg-[#F3EFEA] text-[#0B0A09] shadow-sm'
-                    : 'text-[#A89F94] hover:text-[#F3EFEA]'
+                    ? 'bg-[#F59E0B] text-[#000000]'
+                    : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
                 }`}
               >
-                <span className="hidden sm:inline">{opt.label}</span>
-                <span className="sm:hidden">{opt.short}</span>
+                {opt.label}
               </button>
             );
           })}
-        </div>
-
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden items-center gap-2.5 rounded-lg border border-[#26221E] bg-[#141210] px-3 py-1.5 text-xs md:flex">
-            <span className="text-[#A89F94]" title="Daily streak">
-              {streakDays}d streak
-            </span>
-            <span className="h-3 w-px bg-[#26221E]" aria-hidden="true" />
-            <span className="font-medium text-[#F3EFEA]" title="Total XP">
-              {xp} XP
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenKeyboardModal}
-            className="rounded-lg border border-[#26221E] bg-[#141210] px-2.5 py-1.5 text-xs font-medium text-[#F3EFEA] transition-colors active:scale-[0.985] hover:border-[#3D362F] hover:bg-[#1B1815]"
-            title="Serbian OS keyboard setup guide"
-          >
-            <span className="hidden sm:inline">Keyboards</span>
-            <span className="sm:hidden">Keys</span>
-          </button>
-
-          {userEmail ? (
-            <button
-              type="button"
-              onClick={onSignOut}
-              className="rounded-lg border border-[#26221E] bg-[#141210] px-2.5 py-1.5 text-xs font-medium text-[#A89F94] transition-colors active:scale-[0.985] hover:border-[#3D362F] hover:text-[#F3EFEA]"
-              title={`Signed in as ${userEmail} — click to log out`}
-            >
-              Log Out
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onOpenAuthModal}
-              className="rounded-lg bg-[#D4714A] px-3 py-1.5 text-xs font-semibold text-[#0B0A09] transition-colors active:scale-[0.985] hover:bg-[#E0835D]"
-            >
-              {isGuest ? 'Log In' : 'Sign In'}
-            </button>
-          )}
         </div>
       </div>
     </header>

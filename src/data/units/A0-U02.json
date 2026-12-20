@@ -5,7 +5,7 @@
   "grammar_points": [
     "6 Cyrillic look-alikes sound completely different from Latin: В=V, Н=N, Р=R, С=S, Х=H, У=U.",
     "Never guess by Latin shape — rewire your eye directly to the Serbian sound.",
-    "Use Win+Space / Alt+Shift to flip between Serbian Cyrillic and Serbian Latin keyboards."
+    "Use the script toggle (Ћирилица / Latinica / Dual) anytime to test your reading across both alphabets."
   ],
   "items": [
     {

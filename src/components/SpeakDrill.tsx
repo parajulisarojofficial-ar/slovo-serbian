@@ -6,12 +6,14 @@ import {
   playFailChime,
   playItemAudio,
   playPassChime,
+  type AudioSpeed,
 } from '../lib/audioPlayer';
 import {
   gradePronunciation,
   PASS_THRESHOLD_PERCENT,
   type PhoneticGradeResult,
 } from '../lib/serbian/phoneticGrader';
+import { formatScriptCopy } from '../lib/serbian/scriptFormat';
 import {
   isSpeechRecognitionSupported,
   startSpeechCapture,
@@ -22,9 +24,11 @@ import { AudioBar } from './AudioBar';
 interface SpeakDrillProps {
   item: LessonItem;
   scriptMode: ScriptMode;
+  defaultSpeed?: AudioSpeed;
   badgeLabel?: string;
   onPass: (hadMistake: boolean) => void;
   onMiss: () => void;
+  onSkip: () => void;
 }
 
 function PronunciationGauge({
@@ -42,11 +46,11 @@ function PronunciationGauge({
   const passed = clamped >= PASS_THRESHOLD_PERCENT;
   const close = !passed && clamped >= 65;
 
-  const accentColor = passed ? '#6FB587' : close ? '#D9A14A' : '#D96B6B';
+  const accentColor = passed ? '#10B981' : close ? '#F59E0B' : '#EF4444';
   const needed = Math.max(0, PASS_THRESHOLD_PERCENT - clamped);
 
-  // Position the 85% threshold tick along the circle (top = 0%, clockwise)
-  const thresholdAngleRad = ((PASS_THRESHOLD_PERCENT / 100) * 360 - 90) * (Math.PI / 180);
+  const thresholdAngleRad =
+    ((PASS_THRESHOLD_PERCENT / 100) * 360 - 90) * (Math.PI / 180);
   const cx = 56;
   const cy = 56;
   const tickInnerX = cx + (radius - 6) * Math.cos(thresholdAngleRad);
@@ -63,7 +67,7 @@ function PronunciationGauge({
             cy={cy}
             r={radius}
             fill="none"
-            stroke="#26221E"
+            stroke="#262626"
             strokeWidth="7"
           />
           <circle
@@ -79,13 +83,12 @@ function PronunciationGauge({
             transform={`rotate(-90 ${cx} ${cy})`}
             className="transition-all duration-700 ease-out"
           />
-          {/* 85% Pass Threshold Tick */}
           <line
             x1={tickInnerX}
             y1={tickInnerY}
             x2={tickOuterX}
             y2={tickOuterY}
-            stroke="#F3EFEA"
+            stroke="#FFFFFF"
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -97,7 +100,7 @@ function PronunciationGauge({
           >
             {clamped}%
           </span>
-          <span className="mt-0.5 font-mono text-[10px] text-[#736B62]">
+          <span className="mt-0.5 font-mono text-[10px] text-[#B3B3B3]">
             out of 100
           </span>
         </div>
@@ -105,36 +108,33 @@ function PronunciationGauge({
 
       <div className="w-full flex-1 space-y-2.5 text-center sm:text-left">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-between">
-          <span
-            className="text-sm font-semibold"
-            style={{ color: accentColor }}
-          >
+          <span className="text-sm font-semibold" style={{ color: accentColor }}>
             {passed
               ? 'Pronunciation passed'
               : close
-                ? `Close — ${needed}% short of 85%`
-                : `Try again — ${needed}% short of 85%`}
+                ? `Close — ${needed}% short of ${PASS_THRESHOLD_PERCENT}%`
+                : `Try again — ${needed}% short of ${PASS_THRESHOLD_PERCENT}%`}
           </span>
-          <span className="font-mono text-[11px] text-[#A89F94]">
+          <span className="font-mono text-[11px] text-[#B3B3B3]">
             Best: {bestScorePercent}% / Goal: {PASS_THRESHOLD_PERCENT}%
           </span>
         </div>
 
-        <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#0B0A09] ring-1 ring-[#26221E]">
+        <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#000000] ring-1 ring-[#262626]">
           <div
             className="h-full rounded-full transition-all duration-700 ease-out"
             style={{ width: `${clamped}%`, backgroundColor: accentColor }}
           />
           <div
-            className="absolute inset-y-0 w-0.5 bg-[#F3EFEA]/85"
+            className="absolute inset-y-0 w-0.5 bg-[#FFFFFF]/85"
             style={{ left: `${PASS_THRESHOLD_PERCENT}%` }}
-            title={`${PASS_THRESHOLD_PERCENT}% required to advance`}
+            title={`${PASS_THRESHOLD_PERCENT}% target`}
           />
         </div>
 
-        <div className="flex justify-between font-mono text-[10px] text-[#736B62]">
+        <div className="flex justify-between font-mono text-[10px] text-[#B3B3B3]">
           <span>0%</span>
-          <span className="text-[#A89F94]">Pass: {PASS_THRESHOLD_PERCENT}%</span>
+          <span>Goal: {PASS_THRESHOLD_PERCENT}%</span>
           <span>100%</span>
         </div>
       </div>
@@ -145,9 +145,11 @@ function PronunciationGauge({
 export function SpeakDrill({
   item,
   scriptMode,
-  badgeLabel = 'Listen, speak, and score 85%+ to continue',
+  defaultSpeed = 'normal',
+  badgeLabel = 'Step 2 · Optional Speaking Check',
   onPass,
   onMiss,
+  onSkip,
 }: SpeakDrillProps) {
   const target = item.speak_target ?? item.text;
   const [isListening, setIsListening] = useState(false);
@@ -252,11 +254,13 @@ export function SpeakDrill({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <p className="text-xs font-medium text-[#D4714A]">{badgeLabel}</p>
+        <p className="text-xs font-semibold text-[#F59E0B]">
+          {formatScriptCopy(badgeLabel, scriptMode)}
+        </p>
 
         <div className="mt-3 space-y-1.5">
           {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-            <h2 className="font-serif text-4xl font-semibold tracking-tight text-[#F3EFEA]">
+            <h2 className="font-serif text-4xl font-semibold tracking-tight text-[#FFFFFF]">
               {target.cyrillic}
             </h2>
           )}
@@ -264,17 +268,17 @@ export function SpeakDrill({
             <p
               className={
                 scriptMode === 'dual'
-                  ? 'font-serif text-xl text-[#A89F94]'
-                  : 'font-serif text-4xl font-semibold tracking-tight text-[#F3EFEA]'
+                  ? 'font-serif text-xl text-[#B3B3B3]'
+                  : 'font-serif text-4xl font-semibold tracking-tight text-[#FFFFFF]'
               }
             >
               {target.latin}
             </p>
           )}
-          <p className="text-sm text-[#A89F94]">
+          <p className="text-sm text-[#B3B3B3]">
             {target.english}
             {item.text.ipa_hint && (
-              <span className="ml-2 font-mono text-xs text-[#736B62]">
+              <span className="ml-2 font-mono text-xs text-[#B3B3B3]">
                 {item.text.ipa_hint}
               </span>
             )}
@@ -282,8 +286,8 @@ export function SpeakDrill({
         </div>
 
         {item.note && (
-          <p className="mx-auto mt-3.5 max-w-lg rounded-xl border border-[#26221E] bg-[#0B0A09] px-4 py-2.5 text-xs leading-relaxed text-[#A89F94]">
-            {item.note}
+          <p className="mx-auto mt-3.5 max-w-lg rounded-xl border border-[#262626] bg-[#000000] px-4 py-2.5 text-xs leading-relaxed text-[#B3B3B3]">
+            {formatScriptCopy(item.note, scriptMode)}
           </p>
         )}
       </div>
@@ -292,6 +296,7 @@ export function SpeakDrill({
         audioKey={item.audio_key}
         fallbackText={target.cyrillic}
         autoPlay
+        defaultSpeed={defaultSpeed}
         voice={item.voice}
       />
 
@@ -299,25 +304,25 @@ export function SpeakDrill({
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
-            onClick={handleToggleMic}
+            onClick={() => void handleToggleMic()}
             disabled={!speechSupported}
-            className={`flex w-full items-center justify-center gap-2.5 rounded-xl py-3.5 text-sm font-semibold transition-all active:scale-[0.985] sm:max-w-xs ${
+            className={`flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl px-5 text-sm font-bold transition-all active:scale-[0.985] sm:max-w-xs ${
               isListening
-                ? 'border border-[#D96B6B] bg-[#D96B6B]/15 text-[#E8A0A0]'
+                ? 'border border-[#EF4444] bg-[#EF4444]/15 text-[#FCA5A5]'
                 : speechSupported
-                  ? 'bg-[#F3EFEA] text-[#0B0A09] hover:bg-white'
-                  : 'cursor-not-allowed border border-[#26221E] bg-[#141210] text-[#736B62]'
+                  ? 'bg-[#F59E0B] text-[#000000] hover:bg-[#FBBF24]'
+                  : 'cursor-not-allowed border border-[#262626] bg-[#161616] text-[#B3B3B3]'
             }`}
           >
             {isListening ? (
-              <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
-                <span className="slovo-wave-bar h-3 w-[2px] rounded-full bg-current" />
+              <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
+                <span className="slovo-wave-bar h-3.5 w-[2.5px] rounded-full bg-current" />
                 <span
-                  className="slovo-wave-bar h-3 w-[2px] rounded-full bg-current"
+                  className="slovo-wave-bar h-3.5 w-[2.5px] rounded-full bg-current"
                   style={{ animationDelay: '150ms' }}
                 />
                 <span
-                  className="slovo-wave-bar h-3 w-[2px] rounded-full bg-current"
+                  className="slovo-wave-bar h-3.5 w-[2.5px] rounded-full bg-current"
                   style={{ animationDelay: '300ms' }}
                 />
               </span>
@@ -327,7 +332,7 @@ export function SpeakDrill({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -347,13 +352,13 @@ export function SpeakDrill({
           </button>
 
           {isListening && interimText && (
-            <p className="font-mono text-xs text-[#A89F94]">
+            <p className="font-mono text-xs text-[#B3B3B3]">
               Hearing: “{interimText}”
             </p>
           )}
 
           {errorMsg && (
-            <p className="text-center text-xs text-[#E8C078]">{errorMsg}</p>
+            <p className="text-center text-xs text-[#F59E0B]">{errorMsg}</p>
           )}
         </div>
       )}
@@ -362,10 +367,10 @@ export function SpeakDrill({
         <div
           className={`slovo-fade-up space-y-4 rounded-2xl border p-4 sm:p-5 ${
             gradeResult.canAdvance
-              ? 'border-[#6FB587]/45 bg-[#6FB587]/10'
+              ? 'border-[#10B981]/50 bg-[#10B981]/10'
               : gradeResult.grade === 'close'
-                ? 'border-[#D9A14A]/45 bg-[#D9A14A]/10'
-                : 'border-[#D96B6B]/45 bg-[#D96B6B]/10'
+                ? 'border-[#F59E0B]/50 bg-[#F59E0B]/10'
+                : 'border-[#EF4444]/50 bg-[#EF4444]/10'
           }`}
         >
           <PronunciationGauge
@@ -373,17 +378,17 @@ export function SpeakDrill({
             bestScorePercent={bestScorePercent}
           />
 
-          <p className="border-t border-white/10 pt-3 text-xs leading-relaxed text-[#E5DFD7]">
+          <p className="border-t border-[#262626] pt-3 text-xs leading-relaxed text-[#FFFFFF]">
             {gradeResult.feedbackTip}
           </p>
 
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-xs text-[#A89F94]">Heard:</span>
+            <span className="text-xs text-[#B3B3B3]">Heard:</span>
             <span className="font-mono tracking-wide">
               {gradeResult.diff.map((tok, i) => {
                 if (tok.status === 'match') {
                   return (
-                    <span key={i} className="text-[#6FB587]">
+                    <span key={i} className="text-[#34D399]">
                       {tok.char}
                     </span>
                   );
@@ -392,7 +397,7 @@ export function SpeakDrill({
                   return (
                     <span
                       key={i}
-                      className="rounded bg-[#D9A14A]/25 px-0.5 text-[#E8C078] underline decoration-[#D9A14A]"
+                      className="rounded bg-[#F59E0B]/25 px-0.5 text-[#FBBF24] underline decoration-[#F59E0B]"
                       title={`Expected "${tok.expected}"`}
                     >
                       {tok.char}
@@ -403,7 +408,7 @@ export function SpeakDrill({
                   return (
                     <span
                       key={i}
-                      className="rounded bg-[#D96B6B]/20 px-0.5 text-[#E8A0A0]"
+                      className="rounded bg-[#EF4444]/20 px-0.5 text-[#FCA5A5]"
                       title={`Missing "${tok.expected}"`}
                     >
                       [{tok.char}]
@@ -411,16 +416,16 @@ export function SpeakDrill({
                   );
                 }
                 return (
-                  <span key={i} className="text-[#E8A0A0] line-through">
+                  <span key={i} className="text-[#FCA5A5] line-through">
                     {tok.char}
                   </span>
                 );
               })}
             </span>
             {!gradeResult.canAdvance && (
-              <span className="text-xs text-[#A89F94]">
+              <span className="text-xs text-[#B3B3B3]">
                 → Target:{' '}
-                <strong className="font-mono text-[#F3EFEA]">
+                <strong className="font-mono text-[#FFFFFF]">
                   {gradeResult.normalizedTarget}
                 </strong>
               </span>
@@ -428,28 +433,32 @@ export function SpeakDrill({
           </div>
 
           {recordedUrl && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
-              <span className="text-xs text-[#A89F94]">Compare:</span>
+            <div className="flex flex-wrap items-center gap-2 border-t border-[#262626] pt-3">
+              <span className="text-xs text-[#B3B3B3]">Compare:</span>
               <button
                 type="button"
-                onClick={() => playAudioUrl(recordedUrl)}
-                className="rounded-lg border border-[#26221E] bg-[#0B0A09] px-3 py-1.5 text-xs font-medium text-[#F3EFEA] hover:border-[#3D362F]"
+                onClick={() => void playAudioUrl(recordedUrl)}
+                className="min-h-[40px] rounded-lg border border-[#262626] bg-[#000000] px-3 text-xs font-medium text-[#FFFFFF] hover:border-[#404040]"
               >
                 Play My Voice
               </button>
               <button
                 type="button"
-                onClick={() => playItemAudio(item.audio_key, 'normal', target.cyrillic)}
-                className="rounded-lg border border-[#26221E] bg-[#0B0A09] px-3 py-1.5 text-xs font-medium text-[#F3EFEA] hover:border-[#3D362F]"
+                onClick={() =>
+                  void playItemAudio(item.audio_key, 'normal', target.cyrillic)
+                }
+                className="min-h-[40px] rounded-lg border border-[#262626] bg-[#000000] px-3 text-xs font-medium text-[#FFFFFF] hover:border-[#404040]"
               >
-                Play Native 1.0x
+                Play 1.0x
               </button>
               <button
                 type="button"
-                onClick={() => playItemAudio(item.audio_key, 'slow', target.cyrillic)}
-                className="rounded-lg border border-[#26221E] bg-[#0B0A09] px-3 py-1.5 text-xs font-medium text-[#F3EFEA] hover:border-[#3D362F]"
+                onClick={() =>
+                  void playItemAudio(item.audio_key, 'slow', target.cyrillic)
+                }
+                className="min-h-[40px] rounded-lg border border-[#262626] bg-[#000000] px-3 text-xs font-medium text-[#FFFFFF] hover:border-[#404040]"
               >
-                Play Slow 0.78x
+                Slow 0.7x
               </button>
             </div>
           )}
@@ -461,27 +470,35 @@ export function SpeakDrill({
           <button
             type="button"
             onClick={() => onPass(failedAttempts > 0)}
-            className="flex-1 rounded-xl bg-[#F3EFEA] py-3.5 text-sm font-semibold text-[#0B0A09] transition-all active:scale-[0.985] hover:bg-white"
+            className="min-h-[52px] flex-1 rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
           >
-            Continue <span className="ml-1 text-xs opacity-60">(Enter)</span>
+            Continue → <span className="ml-1 text-xs opacity-75">(Enter)</span>
           </button>
           <button
             type="button"
-            onClick={handleToggleMic}
+            onClick={() => void handleToggleMic()}
             disabled={!speechSupported || isListening}
-            className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-4 py-3.5 text-xs font-medium text-[#A89F94] transition-colors hover:border-[#3D362F] hover:text-[#F3EFEA] disabled:opacity-40"
+            className="min-h-[52px] rounded-xl border border-[#262626] bg-[#161616] px-4 text-xs font-semibold text-[#B3B3B3] transition-colors hover:border-[#404040] hover:text-[#FFFFFF] disabled:opacity-40"
           >
             Speak Again
           </button>
         </div>
       ) : (
-        <p className="rounded-xl border border-[#26221E] bg-[#0B0A09] px-4 py-2.5 text-center text-xs text-[#A89F94]">
-          Score at least{' '}
-          <strong className="font-mono text-[#F3EFEA]">
-            {PASS_THRESHOLD_PERCENT}%
-          </strong>{' '}
-          pronunciation accuracy to unlock the next step.
-        </p>
+        <div className="flex flex-col items-center gap-2 border-t border-[#262626] pt-4">
+          <button
+            type="button"
+            onClick={() => {
+              captureRef.current?.stop();
+              onSkip();
+            }}
+            className="min-h-[48px] w-full rounded-xl border border-[#262626] bg-[#161616] px-4 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#F59E0B]/70 hover:text-[#F59E0B] sm:w-auto sm:min-w-[240px]"
+          >
+            Can&apos;t speak now? Skip →
+          </button>
+          <p className="text-center text-[11px] text-[#B3B3B3]">
+            You can also turn on Quiet Mode in Settings to skip speaking checks automatically.
+          </p>
+        </div>
       )}
     </div>
   );

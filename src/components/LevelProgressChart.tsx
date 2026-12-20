@@ -21,12 +21,12 @@ function CircularRing({
 
   const strokeColor =
     clamped >= 100
-      ? '#6FB587'
+      ? '#10B981'
       : clamped > 0
-        ? '#D4714A'
+        ? '#F59E0B'
         : isActiveLevel
-          ? '#4D453E'
-          : '#26221E';
+          ? '#404040'
+          : '#262626';
 
   return (
     <div className="relative flex h-14 w-14 items-center justify-center">
@@ -36,7 +36,7 @@ function CircularRing({
           cy="28"
           r={radius}
           fill="none"
-          stroke="#26221E"
+          stroke="#262626"
           strokeWidth="3.5"
         />
         <circle
@@ -52,7 +52,7 @@ function CircularRing({
           className="transition-all duration-700 ease-out"
         />
       </svg>
-      <span className="absolute font-mono text-[11px] font-medium text-[#F3EFEA]">
+      <span className="absolute font-mono text-[11px] font-semibold text-[#FFFFFF]">
         {clamped}%
       </span>
     </div>
@@ -66,31 +66,34 @@ export function LevelProgressChart({
   syncStatus,
 }: LevelProgressChartProps) {
   return (
-    <section className="rounded-2xl border border-[#26221E] bg-[#141210] p-5">
+    <section
+      aria-label="CEFR Progress Overview"
+      className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-serif text-base font-semibold tracking-tight text-[#F3EFEA]">
-            Your Progress
+          <h2 className="font-serif text-lg font-semibold tracking-tight text-[#FFFFFF]">
+            CEFR Mastery (A0–C1)
           </h2>
-          <p className="text-xs text-[#A89F94]">
-            Mastery across CEFR levels A0 through C1
+          <p className="text-xs text-[#B3B3B3]">
+            Progress across all 6 Serbian proficiency levels
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className="rounded-lg border border-[#26221E] bg-[#0B0A09] px-2.5 py-1 font-mono text-[11px] text-[#F3EFEA]">
+          <span className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-1 font-mono text-[11px] font-medium text-[#FFFFFF]">
             {overallPercentage}% total
           </span>
           {isGuest ? (
-            <span className="rounded-lg border border-[#D9A14A]/35 bg-[#D9A14A]/10 px-2.5 py-1 text-[11px] font-medium text-[#E8C078]">
+            <span className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-medium text-[#F59E0B]">
               Guest mode (unsaved)
             </span>
           ) : (
             <span
               className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
                 syncStatus === 'error'
-                  ? 'border-[#D96B6B]/40 bg-[#D96B6B]/10 text-[#E8A0A0]'
-                  : 'border-[#6FB587]/35 bg-[#6FB587]/10 text-[#6FB587]'
+                  ? 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#F87171]'
+                  : 'border-[#10B981]/40 bg-[#10B981]/10 text-[#34D399]'
               }`}
             >
               {syncStatus === 'syncing'
@@ -104,9 +107,9 @@ export function LevelProgressChart({
       </div>
 
       <div className="mt-4">
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0B0A09] ring-1 ring-[#26221E]">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#161616] ring-1 ring-[#262626]">
           <div
-            className="h-full rounded-full bg-[#D4714A] transition-all duration-700 ease-out"
+            className="h-full rounded-full bg-[#F59E0B] transition-all duration-700 ease-out"
             style={{ width: `${overallPercentage}%` }}
           />
         </div>
@@ -120,11 +123,11 @@ export function LevelProgressChart({
               key={lvl.level}
               className={`flex flex-col items-center rounded-xl border p-3 text-center transition-colors ${
                 isActiveLevel
-                  ? 'border-[#26221E] bg-[#0B0A09]'
-                  : 'border-[#1E1A17] bg-[#0F0E0C] opacity-65'
+                  ? 'border-[#262626] bg-[#161616]'
+                  : 'border-[#1A1A1A] bg-[#080808] opacity-70'
               }`}
             >
-              <span className="font-mono text-xs font-medium text-[#F3EFEA]">
+              <span className="font-mono text-xs font-semibold text-[#FFFFFF]">
                 {lvl.level}
               </span>
 
@@ -135,7 +138,7 @@ export function LevelProgressChart({
                 />
               </div>
 
-              <span className="text-[11px] text-[#A89F94]">
+              <span className="text-[11px] text-[#B3B3B3]">
                 {lvl.completedUnits}/{lvl.totalUnits} units
               </span>
             </div>

@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import type { CEFRLevel, SyllabusIndex } from '../types/curriculum';
+import type { CEFRLevel, ScriptMode, SyllabusIndex } from '../types/curriculum';
 import type { UserProgressState } from '../lib/storageService';
 import { isUnitAvailable } from '../data/curriculumLoader';
+import { formatScriptCopy } from '../lib/serbian/scriptFormat';
 
 interface UnitMapProps {
   syllabus: SyllabusIndex;
   progress: UserProgressState;
+  scriptMode: ScriptMode;
   onSelectUnit: (unitId: string) => void;
 }
 
@@ -19,7 +21,12 @@ const FILTER_OPTIONS: Array<CEFRLevel | 'ALL'> = [
   'C1',
 ];
 
-export function UnitMap({ syllabus, progress, onSelectUnit }: UnitMapProps) {
+export function UnitMap({
+  syllabus,
+  progress,
+  scriptMode,
+  onSelectUnit,
+}: UnitMapProps) {
   const [selectedLevel, setSelectedLevel] = useState<CEFRLevel | 'ALL'>('ALL');
 
   const visibleLevels =
@@ -28,27 +35,32 @@ export function UnitMap({ syllabus, progress, onSelectUnit }: UnitMapProps) {
       : syllabus.levels.filter((lvl) => lvl.level === selectedLevel);
 
   return (
-    <section className="space-y-6">
+    <section aria-label="Full A0 to C1 Syllabus" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-serif text-xl font-semibold tracking-tight text-[#F3EFEA]">
-            Curriculum
+          <h2 className="font-serif text-xl font-semibold tracking-tight text-[#FFFFFF]">
+            Full Syllabus
           </h2>
-          <p className="text-xs text-[#A89F94]">
-            48 units from first sounds to fluency — A0 unlocked with all 30 letters and 102 guided items
+          <p className="text-xs text-[#B3B3B3]">
+            48 units from first sounds to fluency — A0 unlocked with 102 guided items
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div
+          className="flex flex-wrap gap-1.5"
+          role="group"
+          aria-label="Filter syllabus by CEFR level"
+        >
           {FILTER_OPTIONS.map((lvl) => (
             <button
               key={lvl}
               type="button"
               onClick={() => setSelectedLevel(lvl)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all active:scale-[0.98] ${
+              aria-pressed={selectedLevel === lvl}
+              className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold transition-colors ${
                 selectedLevel === lvl
-                  ? 'bg-[#F3EFEA] text-[#0B0A09]'
-                  : 'border border-[#26221E] bg-[#141210] text-[#A89F94] hover:border-[#3D362F] hover:text-[#F3EFEA]'
+                  ? 'bg-[#F59E0B] text-[#000000]'
+                  : 'border border-[#262626] bg-[#0D0D0D] text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]'
               }`}
             >
               {lvl === 'ALL' ? 'All levels' : lvl}
@@ -60,26 +72,26 @@ export function UnitMap({ syllabus, progress, onSelectUnit }: UnitMapProps) {
       <div className="space-y-8">
         {visibleLevels.map((lvl) => {
           const levelUnits = syllabus.units.filter((u) => u.level === lvl.level);
-          const completedCount = levelUnits.filter(
-            (u) => Boolean(progress.completedUnits[u.unit_id])
+          const completedCount = levelUnits.filter((u) =>
+            Boolean(progress.completedUnits[u.unit_id])
           ).length;
 
           return (
             <div key={lvl.level} className="space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#26221E] pb-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#262626] pb-2.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="rounded-md border border-[#26221E] bg-[#141210] px-2 py-0.5 font-mono text-xs font-medium text-[#D4714A]">
+                  <span className="rounded-md border border-[#262626] bg-[#161616] px-2 py-0.5 font-mono text-xs font-semibold text-[#F59E0B]">
                     {lvl.level}
                   </span>
-                  <h3 className="font-serif text-base font-semibold text-[#F3EFEA]">
+                  <h3 className="font-serif text-base font-semibold text-[#FFFFFF]">
                     {lvl.name}
                   </h3>
                 </div>
-                <span className="text-xs text-[#A89F94]">
+                <span className="text-xs text-[#B3B3B3]">
                   {completedCount} of {levelUnits.length} completed
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-[#A89F94]">
+              <p className="text-xs leading-relaxed text-[#B3B3B3]">
                 {lvl.description}
               </p>
 
@@ -95,48 +107,48 @@ export function UnitMap({ syllabus, progress, onSelectUnit }: UnitMapProps) {
                       type="button"
                       disabled={!playable}
                       onClick={() => playable && onSelectUnit(unit.unit_id)}
-                      className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
+                      className={`group flex min-h-[124px] flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
                         playable
                           ? completion
-                            ? 'border-[#6FB587]/45 bg-[#141210] active:scale-[0.99] hover:border-[#6FB587]'
-                            : 'border-[#26221E] bg-[#141210] active:scale-[0.99] hover:border-[#D4714A]/65 hover:bg-[#1B1815]'
-                          : 'cursor-not-allowed border-[#1D1A17] bg-[#0F0E0C] opacity-60'
+                            ? 'border-[#10B981]/50 bg-[#0D0D0D] active:scale-[0.99] hover:border-[#10B981]'
+                            : 'border-[#262626] bg-[#0D0D0D] active:scale-[0.99] hover:border-[#F59E0B]/70 hover:bg-[#161616]'
+                          : 'cursor-not-allowed border-[#1A1A1A] bg-[#080808] opacity-65'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-medium text-[#736B62]">
+                          <span className="font-mono text-[11px] font-medium text-[#B3B3B3]">
                             {unit.unit_id}
                           </span>
                           {playable ? (
                             completion ? (
-                              <span className="text-[11px] font-medium text-[#6FB587]">
-                                Completed, {completion.bestAccuracy}%
+                              <span className="text-[11px] font-semibold text-[#34D399]">
+                                Completed · {completion.bestAccuracy}%
                               </span>
                             ) : (
-                              <span className="text-[11px] text-[#A89F94]">
+                              <span className="text-[11px] text-[#B3B3B3]">
                                 {unit.unit_id === 'A0-U01'
                                   ? `${unit.item_count ?? 30} letters`
                                   : `${unit.item_count ?? 18} words`}
                               </span>
                             )
                           ) : (
-                            <span className="text-[11px] text-[#736B62]">
+                            <span className="text-[11px] text-[#8A8A8A]">
                               Planned
                             </span>
                           )}
                         </div>
-                        <h4 className="mt-2 font-serif text-[15px] font-semibold text-[#F3EFEA]">
-                          {unit.title}
+                        <h4 className="mt-2 font-serif text-[15px] font-semibold text-[#FFFFFF]">
+                          {formatScriptCopy(unit.title, scriptMode)}
                         </h4>
-                        <p className="mt-1 text-xs leading-relaxed text-[#A89F94]">
-                          {unit.subtitle}
+                        <p className="mt-1 text-xs leading-relaxed text-[#B3B3B3]">
+                          {formatScriptCopy(unit.subtitle, scriptMode)}
                         </p>
                       </div>
 
                       {playable && (
-                        <div className="mt-4 flex items-center justify-between border-t border-[#26221E] pt-3 text-xs">
-                          <span className="inline-flex items-center gap-1 font-medium text-[#F3EFEA] group-hover:text-[#D4714A]">
+                        <div className="mt-4 flex items-center justify-between border-t border-[#262626] pt-3 text-xs">
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#FFFFFF] group-hover:text-[#F59E0B]">
                             <span>
                               {completion ? 'Practice again' : 'Open unit'}
                             </span>
@@ -144,8 +156,8 @@ export function UnitMap({ syllabus, progress, onSelectUnit }: UnitMapProps) {
                               →
                             </span>
                           </span>
-                          <span className="text-[11px] text-[#736B62]">
-                            Listen, speak, type
+                          <span className="text-[11px] text-[#B3B3B3]">
+                            Listen · Speak · Quiz
                           </span>
                         </div>
                       )}
