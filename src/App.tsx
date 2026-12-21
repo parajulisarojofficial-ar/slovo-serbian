@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ScriptMode } from './types/curriculum';
-import { isUnitAvailable, syllabusIndex } from './data/curriculumLoader';
+import type { ScriptMode, UnitData } from './types/curriculum';
+import {
+  isUnitAvailable,
+  loadAllActiveUnits,
+  syllabusIndex,
+} from './data/curriculumLoader';
 import {
   authService,
   type AuthSessionSnapshot,
@@ -17,7 +21,10 @@ import {
   storageService,
   type UserProgressState,
 } from './lib/storageService';
-import { countLearnedItems } from './lib/serbian/learnedVocabulary';
+import {
+  countLearnedItems,
+  extractLearnedVocabulary,
+} from './lib/serbian/learnedVocabulary';
 import { Header, type ActiveTab } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
@@ -146,6 +153,18 @@ export function App() {
   const userEmail = user?.email ?? null;
   const userDisplayName = user?.displayName ?? null;
 
+  const [activeUnits, setActiveUnits] = useState<UnitData[]>([]);
+
+  useEffect(() => {
+    let mounted = true;
+    loadAllActiveUnits().then((loaded) => {
+      if (mounted) setActiveUnits(loaded);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const unitItemCounts = useMemo(() => {
     const map: Record<string, number> = {};
     for (const u of syllabusIndex.units) {
@@ -154,10 +173,13 @@ export function App() {
     return map;
   }, []);
 
-  const learnedCount = useMemo(
-    () => countLearnedItems(progress, unitItemCounts),
-    [progress, unitItemCounts]
-  );
+  // Match the exact unique learned word count shown in My Words (1..N)
+  const learnedCount = useMemo(() => {
+    if (activeUnits.length > 0) {
+      return extractLearnedVocabulary(activeUnits, progress).words.length;
+    }
+    return countLearnedItems(progress, unitItemCounts);
+  }, [activeUnits, progress, unitItemCounts]);
 
   const navigate = useCallback((next: AppRoute, replace = false) => {
     const url =

@@ -14,6 +14,7 @@ import {
   type PhoneticGradeResult,
 } from '../lib/serbian/phoneticGrader';
 import { formatScriptCopy } from '../lib/serbian/scriptFormat';
+import { getWordVisual } from '../lib/serbian/wordVisuals';
 import {
   isSpeechRecognitionSupported,
   startSpeechCapture,
@@ -254,13 +255,18 @@ export function SpeakDrill({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <p className="text-xs font-semibold text-[#F59E0B]">
-          {formatScriptCopy(badgeLabel, scriptMode)}
-        </p>
+        <div className="flex items-center justify-center gap-2">
+          <span className="text-2xl" aria-hidden="true">
+            {getWordVisual(target.cyrillic)}
+          </span>
+          <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
+            {formatScriptCopy(badgeLabel, scriptMode)}
+          </p>
+        </div>
 
         <div className="mt-3 space-y-1.5">
           {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-            <h2 className="font-serif text-4xl font-semibold tracking-tight text-[#FFFFFF]">
+            <h2 className="font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]">
               {target.cyrillic}
             </h2>
           )}
@@ -268,28 +274,15 @@ export function SpeakDrill({
             <p
               className={
                 scriptMode === 'dual'
-                  ? 'font-serif text-xl text-[#B3B3B3]'
-                  : 'font-serif text-4xl font-semibold tracking-tight text-[#FFFFFF]'
+                  ? 'font-display text-xl font-semibold text-[#B3B3B3]'
+                  : 'font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]'
               }
             >
               {target.latin}
             </p>
           )}
-          <p className="text-sm text-[#B3B3B3]">
-            {target.english}
-            {item.text.ipa_hint && (
-              <span className="ml-2 font-mono text-xs text-[#B3B3B3]">
-                {item.text.ipa_hint}
-              </span>
-            )}
-          </p>
+          <p className="text-sm font-medium text-[#B3B3B3]">{target.english}</p>
         </div>
-
-        {item.note && (
-          <p className="mx-auto mt-3.5 max-w-lg rounded-xl border border-[#262626] bg-[#000000] px-4 py-2.5 text-xs leading-relaxed text-[#B3B3B3]">
-            {formatScriptCopy(item.note, scriptMode)}
-          </p>
-        )}
       </div>
 
       <AudioBar

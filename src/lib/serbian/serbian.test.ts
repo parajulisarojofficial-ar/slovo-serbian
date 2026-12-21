@@ -341,36 +341,52 @@ describe('quizGenerator (4-option contextual fill-in-the-blank)', () => {
 });
 
 describe('learnedVocabulary', () => {
-  it('extracts learned Azbuka letters and deduplicated words with Cyrillic, Latin, English, and audio keys', () => {
+  it('extracts learned Azbuka letters and strictly unique serial-numbered words with Cyrillic, Latin, English, visuals, and audio keys', () => {
     let state = createDefaultState();
     state = applyDrillPass(state, 'A0-U01-01', 15); // А: мама, тата
     state = applyDrillPass(state, 'A0-U01-02', 15); // Б: Београд, брат
-    state = applyDrillPass(state, 'A0-U03-01', 15); // брат (duplicate of A0-U01-02 example)
-    state = applyDrillPass(state, 'A0-U05-01', 15); // Здраво
+    state = applyDrillPass(state, 'A0-U03-01', 15); // брат (duplicate across units)
+    state = applyDrillPass(state, 'A0-U04-02', 15); // ћао
+    state = applyDrillPass(state, 'A0-U05-02', 15); // Ћао (case-variant duplicate)
 
     const vocab = extractLearnedVocabulary(ALL_ACTIVE_UNITS, state);
     expect(vocab.letters.map((l) => l.letter.upper_cyrillic)).toEqual(['А', 'Б']);
+    expect(vocab.allLetters).toHaveLength(30);
     expect(vocab.letters[0].primaryAudioKey).toBe('a0_u01_01_mama');
     expect(vocab.letters[1].primaryAudioKey).toBe('a0_u01_l02_beograd');
 
-    // мама, тата, Београд, брат (deduplicated!), Здраво => 5 unique words
+    // мама, тата, Београд, брат (deduped!), ћао (deduped!) => 5 strictly unique words numbered 1..5
     expect(vocab.words).toHaveLength(5);
+    expect(vocab.words.map((w) => w.serial)).toEqual([1, 2, 3, 4, 5]);
+    const lowerWords = new Set(vocab.words.map((w) => w.cyrillic.toLowerCase()));
+    expect(lowerWords.size).toBe(vocab.words.length);
+
     for (const w of vocab.words) {
       expect(w.cyrillic.length).toBeGreaterThan(0);
       expect(w.latin.length).toBeGreaterThan(0);
       expect(w.english.length).toBeGreaterThan(0);
+      expect(w.visual.length).toBeGreaterThan(0);
       expect(w.audioKey.length).toBeGreaterThan(0);
     }
 
     const counts = { 'A0-U01': 30, 'A0-U02': 18, 'A0-U03': 18, 'A0-U04': 18, 'A0-U05': 18 };
-    expect(countLearnedItems(state, counts)).toBe(4);
+    expect(countLearnedItems(state, counts)).toBe(5);
 
-    // Completing A0-U01 marks all 30 Azbuka letters learned
-    const fullA01 = applyUnitCompletion(createDefaultState(), 'A0-U01', 96);
-    const fullVocab = extractLearnedVocabulary(ALL_ACTIVE_UNITS, fullA01);
+    // Completing all 5 units yields zero duplicate words and consecutive serials 1..N
+    let allDone = createDefaultState();
+    for (const uid of ['A0-U01', 'A0-U02', 'A0-U03', 'A0-U04', 'A0-U05']) {
+      allDone = applyUnitCompletion(allDone, uid, 96);
+    }
+    const fullVocab = extractLearnedVocabulary(ALL_ACTIVE_UNITS, allDone);
     expect(fullVocab.letters).toHaveLength(30);
-    expect(fullVocab.words.length).toBeGreaterThanOrEqual(55);
-    expect(countLearnedItems(fullA01, counts)).toBe(30);
+    const uniqueFull = new Set(
+      fullVocab.words.map((w) => w.cyrillic.trim().toLowerCase().replace(/[.?!]+$/, ''))
+    );
+    expect(uniqueFull.size).toBe(fullVocab.words.length);
+    expect(fullVocab.words[0].serial).toBe(1);
+    expect(fullVocab.words[fullVocab.words.length - 1].serial).toBe(
+      fullVocab.words.length
+    );
   });
 
   it('matches search queries across Cyrillic, Latin (diacritic-insensitive), and English', () => {

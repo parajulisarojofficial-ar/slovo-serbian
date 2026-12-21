@@ -1,37 +1,39 @@
 import type { LetterSpec, UnitData } from '../../types/curriculum';
 import type { UserProgressState } from '../storageService';
 import { cyrillicToLatin } from './transliterate';
+import { getWordVisual } from './wordVisuals';
 
 export interface LearnedLetterEntry {
   id: string;
   unitId: string;
   letter: LetterSpec;
-  note?: string;
+  learned: boolean;
   primaryAudioKey: string;
   primaryWordCyrillic: string;
+  primaryWordLatin: string;
+  primaryWordEnglish: string;
   primaryVoice: 'male' | 'female';
   practiceCount: number;
 }
 
 export interface LearnedWordEntry {
+  serial: number;
   id: string;
   unitId: string;
-  unitTitle: string;
   cyrillic: string;
   latin: string;
   english: string;
-  ipaHint?: string;
+  visual: string;
   audioKey: string;
   voice: 'male' | 'female';
-  letterTag?: string;
   practiceCount: number;
 }
 
 export interface LearnedVocabularyResult {
   letters: LearnedLetterEntry[];
+  allLetters: LearnedLetterEntry[];
   words: LearnedWordEntry[];
   totalAzbukaLetters: number;
-  learnedUnitIds: string[];
 }
 
 function stripDiacritics(input: string): string {
@@ -46,79 +48,90 @@ function stripDiacritics(input: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+function normalizeWordKey(cyrillic: string): string {
+  return cyrillic
+    .trim()
+    .toLowerCase()
+    .replace(/[.?!,;:]+$/g, '');
+}
+
 /**
- * Extracts every letter and word a learner has practiced across all unlocked
- * units (from `completedItems` and `completedUnits`), deduplicating repeated
- * words while keeping canonical Azbuka order for letters.
+ * Extracts every unique learned Serbian word (with 1-based serial numbers,
+ * zero duplicates) and the full 30-letter Azbuka progress state.
  */
 export function extractLearnedVocabulary(
   units: UnitData[],
   progress: UserProgressState
 ): LearnedVocabularyResult {
-  const letters: LearnedLetterEntry[] = [];
-  const wordMap = new Map<string, LearnedWordEntry>();
-  const learnedUnitSet = new Set<string>();
+  const allLetters: LearnedLetterEntry[] = [];
+  const wordMap = new Map<string, Omit<LearnedWordEntry, 'serial'>>();
 
   for (const unit of units) {
     const unitCompleted = Boolean(progress.completedUnits[unit.unit_id]);
 
     for (const item of unit.items) {
       const recordedCount = progress.completedItems[item.id] ?? 0;
-      const practiceCount = recordedCount > 0 ? recordedCount : unitCompleted ? 1 : 0;
-      if (practiceCount <= 0) continue;
-
-      learnedUnitSet.add(unit.unit_id);
+      const practiceCount =
+        recordedCount > 0 ? recordedCount : unitCompleted ? 1 : 0;
+      const learned = practiceCount > 0;
 
       if (item.letter) {
         const firstEx = item.letter.examples[0];
-        letters.push({
+        allLetters.push({
           id: item.id,
           unitId: unit.unit_id,
           letter: item.letter,
-          note: item.note,
+          learned,
           primaryAudioKey: firstEx?.audio_key ?? item.audio_key,
           primaryWordCyrillic: firstEx?.cyrillic ?? item.text.cyrillic,
+          primaryWordLatin: firstEx?.latin ?? item.text.latin,
+          primaryWordEnglish: firstEx?.english ?? item.text.english,
           primaryVoice: firstEx?.voice ?? item.voice,
           practiceCount,
         });
+      }
 
-        const letterTag = `${item.letter.upper_cyrillic} / ${item.letter.upper_latin}`;
+      if (!learned) continue;
+
+      if (item.letter) {
         for (const ex of item.letter.examples) {
-          const dedupeKey = ex.cyrillic.trim().toLowerCase();
+          const dedupeKey = normalizeWordKey(ex.cyrillic);
           const existing = wordMap.get(dedupeKey);
           if (existing) {
-            existing.practiceCount = Math.max(existing.practiceCount, practiceCount);
-            if (!existing.letterTag) existing.letterTag = letterTag;
+            existing.practiceCount = Math.max(
+              existing.practiceCount,
+              practiceCount
+            );
           } else {
             wordMap.set(dedupeKey, {
               id: `${item.id}-${ex.audio_key}`,
               unitId: unit.unit_id,
-              unitTitle: unit.title,
               cyrillic: ex.cyrillic,
               latin: ex.latin,
               english: ex.english,
-              ipaHint: ex.ipa_hint,
+              visual: getWordVisual(ex.cyrillic),
               audioKey: ex.audio_key,
               voice: ex.voice,
-              letterTag,
               practiceCount,
             });
           }
         }
       } else {
-        const dedupeKey = item.text.cyrillic.trim().toLowerCase();
+        const dedupeKey = normalizeWordKey(item.text.cyrillic);
         const existing = wordMap.get(dedupeKey);
         if (existing) {
-          existing.practiceCount = Math.max(existing.practiceCount, practiceCount);
+          existing.practiceCount = Math.max(
+            existing.practiceCount,
+            practiceCount
+          );
         } else {
           wordMap.set(dedupeKey, {
             id: item.id,
             unitId: unit.unit_id,
-            unitTitle: unit.title,
             cyrillic: item.text.cyrillic,
             latin: item.text.latin,
             english: item.text.english,
-            ipaHint: item.text.ipa_hint,
+            visual: getWordVisual(item.text.cyrillic),
             audioKey: item.audio_key,
             voice: item.voice,
             practiceCount,
@@ -128,13 +141,22 @@ export function extractLearnedVocabulary(
     }
   }
 
-  letters.sort((a, b) => a.letter.index - b.letter.index);
+  allLetters.sort((a, b) => a.letter.index - b.letter.index);
+  const letters = allLetters.filter((l) => l.learned);
+
+  // Assign strict 1..N serial numbers — one unique number per unique word
+  const words: LearnedWordEntry[] = Array.from(wordMap.values()).map(
+    (entry, idx) => ({
+      ...entry,
+      serial: idx + 1,
+    })
+  );
 
   return {
     letters,
-    words: Array.from(wordMap.values()),
+    allLetters,
+    words,
     totalAzbukaLetters: 30,
-    learnedUnitIds: Array.from(learnedUnitSet),
   };
 }
 

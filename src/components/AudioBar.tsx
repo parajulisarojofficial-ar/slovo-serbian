@@ -33,7 +33,6 @@ export function AudioBar({
   fallbackText,
   autoPlay = false,
   defaultSpeed = 'normal',
-  voice,
   disableHotkeys = false,
 }: AudioBarProps) {
   const [playingSpeed, setPlayingSpeed] = useState<AudioSpeed | null>(null);
@@ -85,53 +84,51 @@ export function AudioBar({
         type="button"
         onClick={() => void handlePlay('normal')}
         aria-pressed={playingSpeed === 'normal'}
-        className={`flex min-h-[46px] items-center gap-2 rounded-xl border px-4 py-2.5 text-sm transition-all active:scale-[0.985] ${
+        className={`slovo-tactile flex min-h-[48px] items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm ${
           playingSpeed === 'normal'
-            ? 'border-[#F59E0B] bg-[#F59E0B] font-bold text-[#000000]'
-            : 'border-[#262626] bg-[#161616] font-semibold text-[#FFFFFF] hover:border-[#F59E0B]/70 hover:bg-[#1F1F1F]'
+            ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+            : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#FFFFFF] hover:border-[#F59E0B]/70 hover:bg-[#1F1F1F]'
         }`}
       >
-        <SoundWave active={playingSpeed === 'normal'} />
+        {playingSpeed === 'normal' ? (
+          <SoundWave active />
+        ) : (
+          <svg
+            className="h-4 w-4 text-[#F59E0B]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+        )}
         <span>{playingSpeed === 'normal' ? 'Playing 1.0x' : 'Play 1.0x'}</span>
-        <kbd
-          className={`hidden rounded border px-1.5 py-0.5 font-mono text-[10px] sm:inline ${
-            playingSpeed === 'normal'
-              ? 'border-[#000000]/35 text-[#000000]'
-              : 'border-[#333333] text-[#B3B3B3]'
-          }`}
-        >
-          P
-        </kbd>
       </button>
 
       <button
         type="button"
         onClick={() => void handlePlay('slow')}
         aria-pressed={playingSpeed === 'slow'}
-        className={`flex min-h-[46px] items-center gap-2 rounded-xl border px-4 py-2.5 text-sm transition-all active:scale-[0.985] ${
+        className={`slovo-tactile flex min-h-[48px] items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm ${
           playingSpeed === 'slow'
-            ? 'border-[#F59E0B] bg-[#F59E0B] font-bold text-[#000000]'
-            : 'border-[#262626] bg-[#161616] font-semibold text-[#FFFFFF] hover:border-[#F59E0B]/70 hover:bg-[#1F1F1F]'
+            ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+            : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#FFFFFF] hover:border-[#F59E0B]/70 hover:bg-[#1F1F1F]'
         }`}
       >
-        <SoundWave active={playingSpeed === 'slow'} />
+        {playingSpeed === 'slow' ? (
+          <SoundWave active />
+        ) : (
+          <span aria-hidden="true" className="text-base leading-none">
+            🐢
+          </span>
+        )}
         <span>{playingSpeed === 'slow' ? 'Playing 0.7x' : 'Slow 0.7x'}</span>
-        <kbd
-          className={`hidden rounded border px-1.5 py-0.5 font-mono text-[10px] sm:inline ${
-            playingSpeed === 'slow'
-              ? 'border-[#000000]/35 text-[#000000]'
-              : 'border-[#333333] text-[#B3B3B3]'
-          }`}
-        >
-          S
-        </kbd>
       </button>
-
-      {voice && (
-        <span className="px-1.5 text-xs text-[#B3B3B3]">
-          {voice === 'male' ? 'Brian' : 'Alice'}
-        </span>
-      )}
     </div>
   );
 }

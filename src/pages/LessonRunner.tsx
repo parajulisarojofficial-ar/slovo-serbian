@@ -14,6 +14,7 @@ import {
   type AudioSpeed,
 } from '../lib/audioPlayer';
 import { formatScriptCopy } from '../lib/serbian/scriptFormat';
+import { getUnitVisual, getWordVisual } from '../lib/serbian/wordVisuals';
 import { AudioBar, SoundWave } from '../components/AudioBar';
 import { SpeakDrill } from '../components/SpeakDrill';
 import { FillBlankDrill } from '../components/FillBlankDrill';
@@ -165,13 +166,17 @@ function LetterWordCards({
             className="flex flex-col justify-between rounded-2xl border border-[#262626] bg-[#000000] p-4 text-left"
           >
             <div>
-              <div className="flex items-center justify-between text-[11px] text-[#B3B3B3]">
-                <span className="font-mono">Word {idx + 1}</span>
-                <span>{ex.voice === 'male' ? 'Brian' : 'Alice'}</span>
+              <div className="flex items-center justify-between">
+                <span className="text-2xl" aria-hidden="true">
+                  {getWordVisual(ex.cyrillic)}
+                </span>
+                <span className="text-[11px] font-bold text-[#737373] tabular-nums">
+                  {idx + 1} / {examples.length}
+                </span>
               </div>
 
               {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                <p className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#FFFFFF]">
+                <p className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF]">
                   {renderHighlightedWord(ex.cyrillic, ex.highlight_cyrillic)}
                 </p>
               )}
@@ -179,20 +184,17 @@ function LetterWordCards({
                 <p
                   className={
                     scriptMode === 'dual'
-                      ? 'font-serif text-lg text-[#B3B3B3]'
-                      : 'mt-2 font-serif text-3xl font-semibold tracking-tight text-[#FFFFFF]'
+                      ? 'font-display text-lg font-semibold text-[#B3B3B3]'
+                      : 'mt-2 font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF]'
                   }
                 >
                   {renderHighlightedWord(ex.latin, ex.highlight_latin)}
                 </p>
               )}
 
-              <p className="mt-1.5 text-sm text-[#FFFFFF]">{ex.english}</p>
-              {ex.ipa_hint && (
-                <p className="font-mono text-[11px] text-[#B3B3B3]">
-                  {ex.ipa_hint}
-                </p>
-              )}
+              <p className="mt-1 text-sm font-medium text-[#B3B3B3]">
+                {ex.english}
+              </p>
             </div>
 
             <div className="mt-4 flex items-center gap-2">
@@ -200,10 +202,10 @@ function LetterWordCards({
                 type="button"
                 onClick={() => void playWord(ex, 'normal')}
                 aria-pressed={normalActive}
-                className={`flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs transition-all active:scale-[0.985] ${
+                className={`slovo-tactile flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs ${
                   normalActive
-                    ? 'border-[#F59E0B] bg-[#F59E0B] font-bold text-[#000000]'
-                    : 'border-[#262626] bg-[#161616] font-semibold text-[#FFFFFF] hover:border-[#F59E0B]/70'
+                    ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+                    : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#FFFFFF] hover:border-[#F59E0B]/70'
                 }`}
               >
                 <SoundWave active={normalActive} />
@@ -213,13 +215,18 @@ function LetterWordCards({
                 type="button"
                 onClick={() => void playWord(ex, 'slow')}
                 aria-pressed={slowActive}
-                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs transition-all active:scale-[0.985] ${
+                aria-label={`Slow 0.7x for ${ex.cyrillic}`}
+                className={`slovo-tactile flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs ${
                   slowActive
-                    ? 'border-[#F59E0B] bg-[#F59E0B] font-bold text-[#000000]'
-                    : 'border-[#262626] bg-[#161616] font-semibold text-[#B3B3B3] hover:border-[#F59E0B]/70 hover:text-[#FFFFFF]'
+                    ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+                    : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#B3B3B3] hover:border-[#F59E0B]/70 hover:text-[#FFFFFF]'
                 }`}
               >
-                <SoundWave active={slowActive} />
+                {slowActive ? (
+                  <SoundWave active />
+                ) : (
+                  <span aria-hidden="true">🐢</span>
+                )}
                 <span>{slowActive ? 'Playing' : 'Slow 0.7x'}</span>
               </button>
             </div>
@@ -286,14 +293,6 @@ export function LessonRunner({
     () => Boolean(unit?.items.some((item) => Boolean(item.letter))),
     [unit]
   );
-
-  const totalExampleWords = useMemo(() => {
-    if (!unit) return 0;
-    return unit.items.reduce(
-      (sum, item) => sum + (item.letter?.examples.length ?? 0),
-      0
-    );
-  }, [unit]);
 
   const steps: DrillStep[] = useMemo(() => {
     if (!unit) return [];
@@ -467,6 +466,13 @@ export function LessonRunner({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [advanceStep, currentStep, onExit, phase, resumeStepIndex, startDrills, unit]);
 
+  const [showBriefingTips, setShowBriefingTips] = useState(false);
+  const [showStudyTip, setShowStudyTip] = useState(false);
+
+  useEffect(() => {
+    setShowStudyTip(false);
+  }, [stepIdx]);
+
   const progressPct =
     phase === 'summary'
       ? 100
@@ -576,47 +582,61 @@ export function LessonRunner({
             </div>
           )}
 
-          <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="rounded-md border border-[#262626] bg-[#161616] px-2.5 py-1 font-mono text-xs font-semibold text-[#F59E0B]">
-                  {unit.unit_id}
-                </span>
-                {quietMode && (
-                  <span className="rounded-md border border-[#262626] bg-[#161616] px-2 py-1 text-[11px] font-medium text-[#B3B3B3]">
-                    Quiet Mode ON
+          <div className="rounded-3xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-8">
+            <div className="flex items-start gap-4">
+              <span
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-3xl"
+                aria-hidden="true"
+              >
+                {getUnitVisual(unit.unit_id).icon}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg bg-[#161616] px-2 py-0.5 text-[11px] font-bold text-[#F59E0B]">
+                    {isAlphabetUnit
+                      ? `${unit.items.length} letters`
+                      : `${unit.items.length} words`}
                   </span>
+                  {quietMode && (
+                    <span className="rounded-lg border border-[#262626] bg-[#161616] px-2 py-0.5 text-[11px] font-semibold text-[#B3B3B3]">
+                      🔇 Quiet Mode
+                    </span>
+                  )}
+                </div>
+                <h1 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-3xl">
+                  {formatScriptCopy(unit.title, scriptMode)}
+                </h1>
+              </div>
+            </div>
+
+            {unit.grammar_points.length > 0 && (
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => setShowBriefingTips((v) => !v)}
+                  aria-expanded={showBriefingTips}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-semibold text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]"
+                >
+                  <span aria-hidden="true">💡</span>
+                  <span>{showBriefingTips ? 'Hide tips' : 'Lesson tips'}</span>
+                </button>
+                {showBriefingTips && (
+                  <ul className="mt-2.5 space-y-2">
+                    {unit.grammar_points.map((point, idx) => (
+                      <li
+                        key={point}
+                        className="flex gap-3 rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-xs leading-relaxed text-[#FFFFFF]"
+                      >
+                        <span className="font-bold text-[#F59E0B] tabular-nums">
+                          {idx + 1}.
+                        </span>
+                        <span>{formatScriptCopy(point, scriptMode)}</span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
-              <span className="text-xs text-[#B3B3B3]">
-                {isAlphabetUnit
-                  ? `${unit.items.length} letters · ${totalExampleWords} words · ${steps.length} steps`
-                  : `${unit.items.length} words · ${steps.length} steps`}
-              </span>
-            </div>
-
-            <h1 className="mt-4 font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF] sm:text-3xl">
-              {formatScriptCopy(unit.title, scriptMode)}
-            </h1>
-
-            <div className="mt-6 space-y-2.5">
-              <p className="text-xs font-semibold text-[#B3B3B3]">
-                What you will practice
-              </p>
-              <ul className="space-y-2">
-                {unit.grammar_points.map((point, idx) => (
-                  <li
-                    key={point}
-                    className="flex gap-3 rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-3 text-xs leading-relaxed text-[#FFFFFF]"
-                  >
-                    <span className="font-mono text-[11px] font-semibold text-[#F59E0B]">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span>{formatScriptCopy(point, scriptMode)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            )}
 
             {isAlphabetUnit && (
               <div className="mt-6 space-y-2.5">
@@ -687,10 +707,9 @@ export function LessonRunner({
                 <button
                   type="button"
                   onClick={() => startDrills(false)}
-                  className="min-h-[52px] flex-1 rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+                  className="slovo-tactile min-h-[54px] flex-1 rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
                 >
-                  Start Lesson →{' '}
-                  <span className="ml-1 text-xs opacity-75">(Enter)</span>
+                  Start Lesson →
                 </button>
               )}
             </div>
@@ -783,12 +802,11 @@ export function LessonRunner({
                 return (
                   <div className="space-y-6 text-center">
                     <div className="flex flex-wrap items-center justify-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#F59E0B]">
-                        Step 1 · Listen &amp; Absorb · Letter {letter.index} of{' '}
-                        {letter.total}
+                      <span className="rounded-lg bg-[#161616] px-2.5 py-1 text-xs font-extrabold text-[#F59E0B] tabular-nums">
+                        {letter.index} / {letter.total}
                       </span>
                       <span
-                        className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}
+                        className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${meta.badgeClass}`}
                       >
                         {meta.label}
                       </span>
@@ -796,7 +814,7 @@ export function LessonRunner({
 
                     <div className="space-y-2">
                       {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                        <h2 className="font-serif text-6xl font-semibold tracking-tight text-[#FFFFFF] sm:text-7xl">
+                        <h2 className="font-display text-6xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-7xl">
                           {letter.upper_cyrillic}{' '}
                           <span className="text-[#B3B3B3]">
                             {letter.lower_cyrillic}
@@ -807,8 +825,8 @@ export function LessonRunner({
                         <p
                           className={
                             scriptMode === 'dual'
-                              ? 'font-serif text-2xl text-[#B3B3B3]'
-                              : 'font-serif text-6xl font-semibold tracking-tight text-[#FFFFFF] sm:text-7xl'
+                              ? 'font-display text-2xl font-bold text-[#B3B3B3]'
+                              : 'font-display text-6xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-7xl'
                           }
                         >
                           {letter.upper_latin}{' '}
@@ -817,40 +835,42 @@ export function LessonRunner({
                           </span>
                         </p>
                       )}
-                      <p className="pt-1 text-sm text-[#FFFFFF]">
-                        <span className="mr-2 font-mono text-xs font-semibold text-[#F59E0B]">
-                          {letter.sound_ipa}
-                        </span>
+                      <p className="pt-1 text-sm font-medium text-[#B3B3B3]">
                         {letter.english_cue}
                       </p>
                     </div>
 
-                    {currentStep.item.note && (
-                      <p className="mx-auto max-w-lg rounded-xl border border-[#262626] bg-[#000000] px-4 py-3 text-xs leading-relaxed text-[#B3B3B3]">
-                        {formatScriptCopy(currentStep.item.note, scriptMode)}
-                      </p>
-                    )}
+                    <LetterWordCards
+                      examples={letter.examples}
+                      scriptMode={scriptMode}
+                      defaultSpeed={defaultSpeed}
+                    />
 
-                    <div className="space-y-2.5 text-left">
-                      <p className="text-center text-xs font-medium text-[#B3B3B3]">
-                        Listen to both example words
-                      </p>
-                      <LetterWordCards
-                        examples={letter.examples}
-                        scriptMode={scriptMode}
-                        defaultSpeed={defaultSpeed}
-                      />
-                    </div>
+                    {currentStep.item.note && (
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => setShowStudyTip((v) => !v)}
+                          aria-expanded={showStudyTip}
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
+                        >
+                          <span aria-hidden="true">💡</span>
+                          <span>{showStudyTip ? 'Hide tip' : 'Sound tip'}</span>
+                        </button>
+                        {showStudyTip && (
+                          <p className="mx-auto mt-2.5 max-w-lg rounded-xl border border-[#262626] bg-[#000000] px-4 py-3 text-xs leading-relaxed text-[#B3B3B3]">
+                            {formatScriptCopy(currentStep.item.note, scriptMode)}
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     <button
                       type="button"
                       onClick={() => advanceStep(false, 5)}
-                      className="min-h-[52px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+                      className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
                     >
-                      {quietMode
-                        ? 'Continue to Quiz →'
-                        : 'Continue to Speaking Check →'}{' '}
-                      <span className="ml-1 text-xs opacity-75">(Enter)</span>
+                      Continue →
                     </button>
                   </div>
                 );
@@ -858,13 +878,16 @@ export function LessonRunner({
 
             {currentStep.drill === 'study' && !currentStep.item.letter && (
               <div className="space-y-6 text-center">
-                <p className="text-xs font-semibold text-[#F59E0B]">
-                  Step 1 · Listen &amp; Absorb
-                </p>
+                <div
+                  className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-[#262626] bg-[#000000] text-4xl"
+                  aria-hidden="true"
+                >
+                  {getWordVisual(currentStep.item.text.cyrillic)}
+                </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                    <h2 className="font-serif text-4xl font-semibold tracking-tight text-[#FFFFFF]">
+                    <h2 className="font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]">
                       {currentStep.item.text.cyrillic}
                     </h2>
                   )}
@@ -872,21 +895,16 @@ export function LessonRunner({
                     <p
                       className={
                         scriptMode === 'dual'
-                          ? 'font-serif text-2xl text-[#B3B3B3]'
-                          : 'font-serif text-4xl font-semibold tracking-tight text-[#FFFFFF]'
+                          ? 'font-display text-2xl font-semibold text-[#B3B3B3]'
+                          : 'font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]'
                       }
                     >
                       {currentStep.item.text.latin}
                     </p>
                   )}
-                  <p className="pt-1 text-base text-[#FFFFFF]">
+                  <p className="pt-1 text-base font-medium text-[#B3B3B3]">
                     {currentStep.item.text.english}
                   </p>
-                  {currentStep.item.text.ipa_hint && (
-                    <p className="font-mono text-xs text-[#B3B3B3]">
-                      {currentStep.item.text.ipa_hint}
-                    </p>
-                  )}
                 </div>
 
                 <AudioBar
@@ -901,18 +919,30 @@ export function LessonRunner({
                 />
 
                 {currentStep.item.note && (
-                  <p className="mx-auto max-w-lg rounded-xl border border-[#262626] bg-[#000000] px-4 py-3 text-xs leading-relaxed text-[#B3B3B3]">
-                    {formatScriptCopy(currentStep.item.note, scriptMode)}
-                  </p>
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setShowStudyTip((v) => !v)}
+                      aria-expanded={showStudyTip}
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
+                    >
+                      <span aria-hidden="true">💡</span>
+                      <span>{showStudyTip ? 'Hide tip' : 'Sound tip'}</span>
+                    </button>
+                    {showStudyTip && (
+                      <p className="mx-auto mt-2.5 max-w-lg rounded-xl border border-[#262626] bg-[#000000] px-4 py-3 text-xs leading-relaxed text-[#B3B3B3]">
+                        {formatScriptCopy(currentStep.item.note, scriptMode)}
+                      </p>
+                    )}
+                  </div>
                 )}
 
                 <button
                   type="button"
                   onClick={() => advanceStep(false, 5)}
-                  className="min-h-[52px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+                  className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
                 >
-                  Continue →{' '}
-                  <span className="ml-1 text-xs opacity-75">(Enter)</span>
+                  Continue →
                 </button>
               </div>
             )}

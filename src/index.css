@@ -20,7 +20,7 @@
     color: #ffffff;
     overflow-x: hidden;
     font-family:
-      'IBM Plex Sans',
+      'Inter',
       system-ui,
       -apple-system,
       BlinkMacSystemFont,
@@ -29,6 +29,16 @@
     -webkit-tap-highlight-color: transparent;
     scrollbar-color: #2a2a2a #000000;
     scrollbar-width: thin;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family:
+      'Nunito',
+      'Inter',
+      system-ui,
+      sans-serif;
   }
 
   *::-webkit-scrollbar {
@@ -59,6 +69,16 @@
     outline: 2px solid #f59e0b;
     outline-offset: 2px;
   }
+}
+
+.slovo-tactile {
+  border-bottom-width: 3px;
+  transition: transform 100ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.slovo-tactile:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
 }
 
 @keyframes slovoFadeUp {
@@ -94,16 +114,16 @@
 }
 
 .slovo-fade-up {
-  animation: slovoFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slovoFadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .slovo-modal-in {
-  animation: slovoModalIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slovoModalIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .slovo-wave-bar {
   transform-origin: bottom;
-  animation: slovoWave 780ms ease-in-out infinite;
+  animation: slovoWave 760ms ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

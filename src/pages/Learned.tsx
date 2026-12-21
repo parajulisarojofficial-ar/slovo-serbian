@@ -10,7 +10,9 @@ import {
 import {
   extractLearnedVocabulary,
   matchesVocabQuery,
+  type LearnedLetterEntry,
 } from '../lib/serbian/learnedVocabulary';
+import { getWordVisual } from '../lib/serbian/wordVisuals';
 import { SoundWave } from '../components/AudioBar';
 
 interface LearnedProps {
@@ -22,7 +24,7 @@ interface LearnedProps {
   onOpenAuthModal: () => void;
 }
 
-type VocabTab = 'all' | 'letters' | 'words';
+type LearnedTab = 'words' | 'azbuka';
 
 function SpeakerIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -31,7 +33,7 @@ function SpeakerIcon({ className = 'h-4 w-4' }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.1"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -43,14 +45,6 @@ function SpeakerIcon({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-const CATEGORY_LABEL: Record<string, string> = {
-  vowel: 'Vowel',
-  false_friend: 'False friend',
-  shared: 'Shared',
-  digraph: 'Digraph',
-  unique: 'Unique',
-};
-
 export function Learned({
   progress,
   userEmail,
@@ -61,9 +55,12 @@ export function Learned({
 }: LearnedProps) {
   const [units, setUnits] = useState<UnitData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeFilter, setActiveFilter] = useState<VocabTab>('all');
+  const [activeTab, setActiveTab] = useState<LearnedTab>('words');
   const [searchQuery, setSearchQuery] = useState('');
   const [playingTag, setPlayingTag] = useState<string | null>(null);
+  const [selectedLetter, setSelectedLetter] = useState<LearnedLetterEntry | null>(
+    null
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -83,30 +80,24 @@ export function Learned({
     [units, progress]
   );
 
-  const filteredLetters = useMemo(() => {
-    return vocab.letters.filter((entry) =>
-      matchesVocabQuery(searchQuery, {
-        cyrillic: `${entry.letter.upper_cyrillic} ${entry.letter.lower_cyrillic} ${entry.letter.examples.map((e) => e.cyrillic).join(' ')}`,
-        latin: `${entry.letter.upper_latin} ${entry.letter.lower_latin} ${entry.letter.examples.map((e) => e.latin).join(' ')}`,
-        english: `${entry.letter.english_cue} ${entry.letter.examples.map((e) => e.english).join(' ')}`,
-        extra: entry.letter.sound_ipa,
-      })
-    );
-  }, [searchQuery, vocab.letters]);
-
   const filteredWords = useMemo(() => {
     return vocab.words.filter((w) =>
       matchesVocabQuery(searchQuery, {
         cyrillic: w.cyrillic,
         latin: w.latin,
         english: w.english,
-        extra: `${w.unitId} ${w.letterTag ?? ''}`,
+        extra: String(w.serial),
       })
     );
   }, [searchQuery, vocab.words]);
 
   const handlePlay = useCallback(
-    async (tag: string, audioKey: string, speed: AudioSpeed, fallbackText: string) => {
+    async (
+      tag: string,
+      audioKey: string,
+      speed: AudioSpeed,
+      fallbackText: string
+    ) => {
       setPlayingTag(tag);
       await playItemAudio(audioKey, speed, fallbackText);
       setPlayingTag((curr) => (curr === tag ? null : curr));
@@ -114,28 +105,48 @@ export function Learned({
     []
   );
 
-  const hasAnyLearned = vocab.letters.length > 0 || vocab.words.length > 0;
+  const handleTapLetterTile = (entry: LearnedLetterEntry) => {
+    if (!entry.learned) return;
+    setSelectedLetter(entry);
+    void handlePlay(
+      `tile:${entry.id}:normal`,
+      entry.primaryAudioKey,
+      'normal',
+      entry.primaryWordCyrillic
+    );
+  };
+
+  const hasAnyLearned = vocab.words.length > 0 || vocab.letters.length > 0;
   const letterPct = Math.round(
     (vocab.letters.length / Math.max(1, vocab.totalAzbukaLetters)) * 100
   );
 
-  const showLetters = activeFilter === 'all' || activeFilter === 'letters';
-  const showWords = activeFilter === 'all' || activeFilter === 'words';
-
   return (
-    <main className="slovo-fade-up mx-auto max-w-4xl space-y-6 px-4 py-6 pb-24 sm:py-8 sm:pb-12">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold text-[#F59E0B]">
-            Personal Vocabulary Bank
-          </p>
-          <h1 className="mt-0.5 font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF] sm:text-3xl">
-            Learned Letters &amp; Words
-          </h1>
-          <p className="mt-1 text-xs leading-relaxed text-[#B3B3B3]">
-            Every letter and word you have practiced — displayed in Cyrillic, Latin, and English with authentic Serbian audio.
-          </p>
+    <main className="slovo-fade-up mx-auto max-w-4xl space-y-5 px-4 py-6 pb-24 sm:py-8 sm:pb-12">
+      {/* Compact Visual Header */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-2xl"
+            aria-hidden="true"
+          >
+            📚
+          </span>
+          <div>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#FFFFFF]">
+              My Words
+            </h1>
+            <p className="text-xs text-[#B3B3B3]">
+              <span className="font-semibold text-[#FFFFFF] tabular-nums">
+                {vocab.words.length}
+              </span>{' '}
+              words ·{' '}
+              <span className="font-semibold text-[#F59E0B] tabular-nums">
+                {vocab.letters.length}/{vocab.totalAzbukaLetters}
+              </span>{' '}
+              letters
+            </p>
+          </div>
         </div>
 
         <button
@@ -143,410 +154,396 @@ export function Learned({
           onClick={onBackToToday}
           className="min-h-[44px] shrink-0 rounded-xl border border-[#262626] bg-[#0D0D0D] px-4 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#161616]"
         >
-          ← Back to Today
+          ← Back
         </button>
       </div>
 
       {isGuest && !userEmail && hasAnyLearned && (
-        <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] p-4 sm:flex-row sm:items-center">
-          <p className="text-xs leading-relaxed text-[#B3B3B3]">
-            <strong className="text-[#F59E0B]">Guest session:</strong> Log in or create an account to save these {vocab.letters.length} letters and {vocab.words.length} words permanently.
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-4 py-3">
+          <p className="text-xs text-[#B3B3B3]">
+            <span className="font-semibold text-[#F59E0B]">Guest mode</span> — save your words with an account
           </p>
           <button
             type="button"
             onClick={onOpenAuthModal}
-            className="min-h-[42px] w-full shrink-0 rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-[#000000] transition-colors hover:bg-[#FBBF24] sm:w-auto"
+            className="min-h-[40px] shrink-0 rounded-xl bg-[#F59E0B] px-3.5 text-xs font-bold text-[#000000] hover:bg-[#FBBF24]"
           >
-            Log In to Save
+            Save
           </button>
         </div>
       )}
 
-      {/* Summary Stats */}
-      <section
-        aria-label="Learned vocabulary summary"
-        className="grid grid-cols-2 gap-3 sm:grid-cols-3"
-      >
-        <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-4">
-          <p className="text-[11px] font-medium text-[#B3B3B3]">Azbuka letters</p>
-          <div className="mt-1 flex items-baseline justify-between gap-2">
-            <p className="font-serif text-2xl font-semibold text-[#FFFFFF]">
-              {vocab.letters.length}
-              <span className="text-sm font-normal text-[#B3B3B3]">
-                /{vocab.totalAzbukaLetters}
-              </span>
-            </p>
-            <span className="font-mono text-xs font-semibold text-[#F59E0B]">
-              {letterPct}%
-            </span>
-          </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#161616]">
-            <div
-              className="h-full rounded-full bg-[#F59E0B] transition-all duration-500"
-              style={{ width: `${letterPct}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-4">
-          <p className="text-[11px] font-medium text-[#B3B3B3]">
-            Words &amp; phrases
-          </p>
-          <p className="mt-1 font-serif text-2xl font-semibold text-[#FFFFFF]">
-            {vocab.words.length}
-          </p>
-          <p className="mt-2 text-[11px] text-[#B3B3B3]">
-            Cyrillic · Latin · English
-          </p>
-        </div>
-
-        <div className="col-span-2 rounded-2xl border border-[#262626] bg-[#0D0D0D] p-4 sm:col-span-1">
-          <p className="text-[11px] font-medium text-[#B3B3B3]">
-            Native pronunciation
-          </p>
-          <p className="mt-1 flex items-center gap-2 font-serif text-lg font-semibold text-[#FFFFFF]">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F59E0B]/15 text-[#F59E0B]">
-              <SpeakerIcon className="h-4 w-4" />
-            </span>
-            <span>1.0x &amp; Slow 0.7x</span>
-          </p>
-          <p className="mt-2 text-[11px] text-[#B3B3B3]">
-            Tap any speaker icon to listen
-          </p>
-        </div>
-      </section>
-
       {loading ? (
         <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-10 text-center text-sm text-[#B3B3B3]">
-          Loading your learned vocabulary...
+          Loading...
         </div>
       ) : !hasAnyLearned ? (
-        <section className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-8 text-center sm:p-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]">
-            <SpeakerIcon className="h-6 w-6" />
+        <section className="rounded-3xl border border-[#262626] bg-[#0D0D0D] p-8 text-center sm:p-10">
+          <div
+            className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-3xl"
+            aria-hidden="true"
+          >
+            🔤
           </div>
-          <h2 className="mt-4 font-serif text-xl font-semibold text-[#FFFFFF]">
-            No learned letters or words yet
+          <h2 className="mt-4 font-display text-xl font-extrabold text-[#FFFFFF]">
+            Start your first word
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#B3B3B3]">
-            Complete your first letter or word in A0-U01 and it will appear here automatically — with Cyrillic, Latin, English, and authentic Serbian audio ready to replay anytime.
+          <p className="mx-auto mt-1.5 max-w-sm text-sm text-[#B3B3B3]">
+            Every letter and word you learn shows up here with Serbian audio.
           </p>
           <button
             type="button"
             onClick={() => onStartUnit('A0-U01')}
-            className="mt-6 inline-flex min-h-[50px] items-center justify-center rounded-xl bg-[#F59E0B] px-6 text-sm font-bold text-[#000000] transition-colors hover:bg-[#FBBF24]"
+            className="slovo-tactile mt-6 inline-flex min-h-[52px] items-center justify-center rounded-2xl border-b-[#B45309] bg-[#F59E0B] px-7 text-sm font-extrabold text-[#000000] hover:bg-[#FBBF24]"
           >
-            Start A0-U01: The Serbian Azbuka →
+            Start Lesson →
           </button>
         </section>
       ) : (
         <>
-          {/* Filter Tabs & Search */}
+          {/* Clean 2-Tab Switcher (Words vs Azbuka — ZERO duplication!) */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div
               role="tablist"
-              aria-label="Filter learned items"
-              className="grid grid-cols-3 gap-1 rounded-xl border border-[#262626] bg-[#0D0D0D] p-1 sm:inline-flex"
+              aria-label="Learned view"
+              className="grid grid-cols-2 gap-1 rounded-2xl border border-[#262626] bg-[#0D0D0D] p-1 sm:inline-grid sm:w-auto"
             >
-              {(
-                [
-                  { id: 'all', label: `All (${vocab.letters.length + vocab.words.length})` },
-                  { id: 'letters', label: `Letters (${vocab.letters.length})` },
-                  { id: 'words', label: `Words (${vocab.words.length})` },
-                ] as Array<{ id: VocabTab; label: string }>
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeFilter === tab.id}
-                  onClick={() => setActiveFilter(tab.id)}
-                  className={`min-h-[40px] whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
-                    activeFilter === tab.id
-                      ? 'bg-[#F59E0B] text-[#000000]'
-                      : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'words'}
+                onClick={() => setActiveTab('words')}
+                className={`min-h-[44px] rounded-xl px-5 text-sm font-bold transition-colors ${
+                  activeTab === 'words'
+                    ? 'bg-[#F59E0B] text-[#000000]'
+                    : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                }`}
+              >
+                Words ({vocab.words.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'azbuka'}
+                onClick={() => setActiveTab('azbuka')}
+                className={`min-h-[44px] rounded-xl px-5 text-sm font-bold transition-colors ${
+                  activeTab === 'azbuka'
+                    ? 'bg-[#F59E0B] text-[#000000]'
+                    : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                }`}
+              >
+                А–Ш ({vocab.letters.length}/30)
+              </button>
             </div>
 
-            <div className="relative flex-1 sm:max-w-xs">
-              <label htmlFor="learned-search" className="sr-only">
-                Search learned letters and words
-              </label>
-              <input
-                id="learned-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Cyrillic, Latin, or English..."
-                className="min-h-[44px] w-full rounded-xl border border-[#262626] bg-[#0D0D0D] pl-3.5 pr-9 text-xs text-[#FFFFFF] placeholder-[#8A8A8A] focus:border-[#F59E0B]"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  className="absolute inset-y-0 right-1.5 my-auto flex h-8 w-8 items-center justify-center rounded-lg text-xs text-[#B3B3B3] hover:text-[#FFFFFF]"
+            {activeTab === 'words' && (
+              <div className="relative flex-1 sm:max-w-xs">
+                <label htmlFor="learned-search" className="sr-only">
+                  Search words
+                </label>
+                <span
+                  className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm text-[#8A8A8A]"
+                  aria-hidden="true"
                 >
-                  ×
-                </button>
-              )}
-            </div>
+                  🔍
+                </span>
+                <input
+                  id="learned-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search word..."
+                  className="min-h-[46px] w-full rounded-2xl border border-[#262626] bg-[#0D0D0D] pl-10 pr-9 text-sm text-[#FFFFFF] placeholder-[#8A8A8A] focus:border-[#F59E0B]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute inset-y-0 right-1.5 my-auto flex h-8 w-8 items-center justify-center rounded-lg text-sm text-[#B3B3B3] hover:text-[#FFFFFF]"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
-          {/* Learned Letters Section */}
-          {showLetters && filteredLetters.length > 0 && (
-            <section aria-label="Learned Azbuka Letters" className="space-y-3">
-              <div className="flex items-baseline justify-between">
-                <h2 className="font-serif text-lg font-semibold text-[#FFFFFF]">
-                  Learned Letters
-                </h2>
-                <span className="font-mono text-xs text-[#B3B3B3]">
-                  {filteredLetters.length} shown
-                </span>
-              </div>
+          {/* TAB 1: Clutter-Free Serial-Numbered Unique Words List (1 word = 1 row) */}
+          {activeTab === 'words' && (
+            <section aria-label="Learned Words List">
+              {filteredWords.length === 0 ? (
+                <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-8 text-center text-sm text-[#B3B3B3]">
+                  No words found for “{searchQuery}”.
+                </div>
+              ) : (
+                <ol className="divide-y divide-[#1E1E1E] overflow-hidden rounded-3xl border border-[#262626] bg-[#0D0D0D]">
+                  {filteredWords.map((word) => {
+                    const normTag = `word:${word.id}:normal`;
+                    const slowTag = `word:${word.id}:slow`;
+                    const isNormPlaying = playingTag === normTag;
+                    const isSlowPlaying = playingTag === slowTag;
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredLetters.map((entry) => {
-                  const { letter } = entry;
-                  const mainTag = `letter:${entry.id}:normal`;
-                  const isMainPlaying = playingTag === mainTag;
+                    return (
+                      <li
+                        key={word.id}
+                        className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-[#141414] sm:gap-4 sm:px-5"
+                      >
+                        {/* Proper Serial Number (1, 2, 3...) */}
+                        <span
+                          className="w-7 shrink-0 text-right text-xs font-bold text-[#8A8A8A] tabular-nums"
+                          aria-label={`Word ${word.serial}`}
+                        >
+                          {word.serial}
+                        </span>
 
-                  return (
-                    <article
-                      key={entry.id}
-                      className="flex flex-col justify-between rounded-2xl border border-[#262626] bg-[#0D0D0D] p-4 transition-colors hover:border-[#404040]"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-serif text-3xl font-semibold leading-none text-[#FFFFFF]">
-                              {letter.upper_cyrillic}{' '}
-                              <span className="text-[#B3B3B3]">
-                                {letter.lower_cyrillic}
-                              </span>
+                        {/* Visual Picture Icon */}
+                        <span
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#161616] text-xl"
+                          aria-hidden="true"
+                        >
+                          {word.visual}
+                        </span>
+
+                        {/* Cyrillic + Latin + English (Clean, Clutter-Free) */}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                            <span className="font-display text-lg font-extrabold leading-tight text-[#FFFFFF] sm:text-xl">
+                              {word.cyrillic}
                             </span>
-                            <span className="rounded-md border border-[#262626] bg-[#161616] px-2 py-0.5 font-serif text-sm font-medium text-[#F59E0B]">
-                              {letter.upper_latin} {letter.lower_latin}
+                            <span className="text-sm font-semibold text-[#D4D4D4]">
+                              {word.latin}
                             </span>
                           </div>
-                          <p className="mt-2 text-xs text-[#B3B3B3]">
-                            <span className="mr-1.5 font-mono font-semibold text-[#FFFFFF]">
-                              {letter.sound_ipa}
-                            </span>
-                            {letter.english_cue}
+                          <p className="mt-0.5 text-xs text-[#9E9E9E]">
+                            {word.english}
                           </p>
-                          <span className="mt-1.5 inline-block rounded border border-[#262626] bg-[#161616] px-1.5 py-0.5 text-[10px] font-medium text-[#B3B3B3]">
-                            {CATEGORY_LABEL[letter.category] ?? letter.category}
-                          </span>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() =>
-                            void handlePlay(
-                              mainTag,
-                              entry.primaryAudioKey,
-                              'normal',
-                              entry.primaryWordCyrillic
-                            )
-                          }
-                          aria-label={`Play Serbian pronunciation for letter ${letter.upper_cyrillic} / ${letter.upper_latin}`}
-                          aria-pressed={isMainPlaying}
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-all active:scale-95 ${
-                            isMainPlaying
-                              ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
-                              : 'border-[#262626] bg-[#161616] text-[#F59E0B] hover:border-[#F59E0B]'
-                          }`}
-                        >
-                          {isMainPlaying ? (
-                            <SoundWave active />
-                          ) : (
-                            <SpeakerIcon className="h-4 w-4" />
-                          )}
-                        </button>
-                      </div>
+                        {/* Authentic Serbian Audio Controls (Speaker + Turtle Slow) */}
+                        <div className="flex shrink-0 items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handlePlay(
+                                normTag,
+                                word.audioKey,
+                                'normal',
+                                word.cyrillic
+                              )
+                            }
+                            aria-label={`Listen to ${word.cyrillic} (${word.latin})`}
+                            aria-pressed={isNormPlaying}
+                            className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all active:scale-95 ${
+                              isNormPlaying
+                                ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
+                                : 'border-[#262626] bg-[#161616] text-[#F59E0B] hover:border-[#F59E0B]'
+                            }`}
+                          >
+                            {isNormPlaying ? (
+                              <SoundWave active />
+                            ) : (
+                              <SpeakerIcon className="h-4 w-4" />
+                            )}
+                          </button>
 
-                      {/* Example words inside letter card */}
-                      <div className="mt-3.5 space-y-1.5 border-t border-[#262626] pt-3">
-                        {letter.examples.map((ex) => {
-                          const exTag = `lex:${entry.id}:${ex.audio_key}:normal`;
-                          const isExPlaying = playingTag === exTag;
-                          return (
-                            <div
-                              key={ex.audio_key}
-                              className="flex items-center justify-between gap-2 rounded-xl border border-[#1E1E1E] bg-[#000000] px-2.5 py-1.5"
-                            >
-                              <div className="min-w-0">
-                                <p className="truncate text-xs text-[#FFFFFF]">
-                                  <span className="font-serif font-semibold">
-                                    {ex.cyrillic}
-                                  </span>
-                                  <span className="mx-1.5 text-[#525252]">·</span>
-                                  <span className="font-serif text-[#E5E5E5]">
-                                    {ex.latin}
-                                  </span>
-                                </p>
-                                <p className="truncate text-[11px] text-[#B3B3B3]">
-                                  {ex.english}
-                                </p>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  void handlePlay(
-                                    exTag,
-                                    ex.audio_key,
-                                    'normal',
-                                    ex.cyrillic
-                                  )
-                                }
-                                aria-label={`Play pronunciation for ${ex.cyrillic} (${ex.latin})`}
-                                aria-pressed={isExPlaying}
-                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-                                  isExPlaying
-                                    ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
-                                    : 'border-[#262626] bg-[#161616] text-[#FFFFFF] hover:border-[#F59E0B] hover:text-[#F59E0B]'
-                                }`}
-                              >
-                                {isExPlaying ? (
-                                  <SoundWave active />
-                                ) : (
-                                  <SpeakerIcon className="h-3.5 w-3.5" />
-                                )}
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handlePlay(
+                                slowTag,
+                                word.audioKey,
+                                'slow',
+                                word.cyrillic
+                              )
+                            }
+                            aria-label={`Listen slowly (0.7x) to ${word.cyrillic}`}
+                            aria-pressed={isSlowPlaying}
+                            title="Slow 0.7x"
+                            className={`flex h-11 w-11 items-center justify-center rounded-2xl border text-base transition-all active:scale-95 ${
+                              isSlowPlaying
+                                ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
+                                : 'border-[#262626] bg-[#161616] text-[#B3B3B3] hover:border-[#F59E0B]/70'
+                            }`}
+                          >
+                            {isSlowPlaying ? (
+                              <SoundWave active />
+                            ) : (
+                              <span aria-hidden="true">🐢</span>
+                            )}
+                          </button>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
             </section>
           )}
 
-          {/* Learned Words & Phrases Section */}
-          {showWords && filteredWords.length > 0 && (
-            <section aria-label="Learned Serbian Words and Phrases" className="space-y-3">
-              <div className="flex items-baseline justify-between">
-                <h2 className="font-serif text-lg font-semibold text-[#FFFFFF]">
-                  Learned Words &amp; Phrases
-                </h2>
-                <span className="font-mono text-xs text-[#B3B3B3]">
-                  {filteredWords.length} shown
-                </span>
+          {/* TAB 2: Clean Visual 30-Letter Azbuka Soundboard (1–30, zero repeated cards!) */}
+          {activeTab === 'azbuka' && (
+            <section aria-label="Serbian Azbuka Soundboard" className="space-y-4">
+              {/* Progress Bar */}
+              <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-4">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#FFFFFF]">
+                    Azbuka Progress
+                  </span>
+                  <span className="font-bold text-[#F59E0B] tabular-nums">
+                    {vocab.letters.length} / {vocab.totalAzbukaLetters} ({letterPct}%)
+                  </span>
+                </div>
+                <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#161616]">
+                  <div
+                    className="h-full rounded-full bg-[#F59E0B] transition-all duration-500"
+                    style={{ width: `${letterPct}%` }}
+                  />
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {filteredWords.map((word) => {
-                  const normTag = `word:${word.id}:normal`;
-                  const slowTag = `word:${word.id}:slow`;
-                  const isNormPlaying = playingTag === normTag;
-                  const isSlowPlaying = playingTag === slowTag;
-
-                  return (
-                    <article
-                      key={word.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#262626] bg-[#0D0D0D] p-4 transition-colors hover:border-[#404040] hover:bg-[#121212]"
+              {/* Compact Audio Spotlight when a letter tile is tapped */}
+              {selectedLetter && (
+                <div className="slovo-fade-up flex items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/50 bg-[#0D0D0D] px-4 py-3">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F59E0B]/15 text-xl">
+                      {getWordVisual(selectedLetter.primaryWordCyrillic)}
+                    </span>
+                    <div>
+                      <p className="font-display text-lg font-extrabold text-[#FFFFFF]">
+                        {selectedLetter.letter.upper_cyrillic}{' '}
+                        {selectedLetter.letter.lower_cyrillic}{' '}
+                        <span className="text-[#F59E0B]">
+                          · {selectedLetter.letter.upper_latin}
+                        </span>
+                      </p>
+                      <p className="text-xs text-[#B3B3B3]">
+                        {selectedLetter.primaryWordCyrillic} ·{' '}
+                        {selectedLetter.primaryWordLatin} ·{' '}
+                        {selectedLetter.primaryWordEnglish}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handlePlay(
+                          `spot:${selectedLetter.id}:normal`,
+                          selectedLetter.primaryAudioKey,
+                          'normal',
+                          selectedLetter.primaryWordCyrillic
+                        )
+                      }
+                      aria-label={`Play ${selectedLetter.primaryWordCyrillic}`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
+                        playingTag === `spot:${selectedLetter.id}:normal`
+                          ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
+                          : 'border-[#262626] bg-[#161616] text-[#F59E0B]'
+                      }`}
                     >
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded bg-[#161616] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#F59E0B]">
-                            {word.unitId}
-                          </span>
-                          {word.letterTag && (
-                            <span className="rounded border border-[#262626] px-1.5 py-0.5 font-mono text-[10px] text-[#B3B3B3]">
-                              {word.letterTag}
-                            </span>
-                          )}
-                          {word.ipaHint && (
-                            <span className="font-mono text-[11px] text-[#8A8A8A]">
-                              {word.ipaHint}
-                            </span>
-                          )}
-                        </div>
+                      {playingTag === `spot:${selectedLetter.id}:normal` ? (
+                        <SoundWave active />
+                      ) : (
+                        <SpeakerIcon className="h-4 w-4" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handlePlay(
+                          `spot:${selectedLetter.id}:slow`,
+                          selectedLetter.primaryAudioKey,
+                          'slow',
+                          selectedLetter.primaryWordCyrillic
+                        )
+                      }
+                      aria-label={`Play ${selectedLetter.primaryWordCyrillic} slowly`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl border text-base ${
+                        playingTag === `spot:${selectedLetter.id}:slow`
+                          ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
+                          : 'border-[#262626] bg-[#161616] text-[#B3B3B3]'
+                      }`}
+                    >
+                      {playingTag === `spot:${selectedLetter.id}:slow` ? (
+                        <SoundWave active />
+                      ) : (
+                        <span aria-hidden="true">🐢</span>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
 
-                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                          <h3 className="font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF]">
-                            {word.cyrillic}
-                          </h3>
-                          <span className="font-serif text-base text-[#E5E5E5]">
-                            {word.latin}
-                          </span>
-                        </div>
+              {/* 30-Letter Visual Numbered Tile Grid */}
+              <div className="grid grid-cols-5 gap-2.5 sm:grid-cols-6">
+                {vocab.allLetters.map((entry) => {
+                  const isPlaying = playingTag === `tile:${entry.id}:normal`;
+                  const isSelected = selectedLetter?.id === entry.id;
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      disabled={!entry.learned}
+                      onClick={() => handleTapLetterTile(entry)}
+                      aria-label={
+                        entry.learned
+                          ? `${entry.letter.index}. ${entry.letter.upper_cyrillic} (${entry.letter.upper_latin}) — tap to listen`
+                          : `${entry.letter.index}. ${entry.letter.upper_cyrillic} — not learned yet`
+                      }
+                      className={`relative flex min-h-[76px] flex-col items-center justify-center rounded-2xl border p-2 transition-all ${
+                        entry.learned
+                          ? isPlaying
+                            ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
+                            : isSelected
+                              ? 'border-[#F59E0B] bg-[#161616] text-[#FFFFFF]'
+                              : 'border-[#262626] bg-[#0D0D0D] text-[#FFFFFF] hover:border-[#F59E0B]/70 active:scale-95'
+                          : 'cursor-not-allowed border-[#171717] bg-[#060606] text-[#404040]'
+                      }`}
+                    >
+                      <span
+                        className={`absolute left-2 top-1.5 text-[10px] font-bold tabular-nums ${
+                          isPlaying
+                            ? 'text-[#000000]/70'
+                            : entry.learned
+                              ? 'text-[#737373]'
+                              : 'text-[#333333]'
+                        }`}
+                      >
+                        {entry.letter.index}
+                      </span>
 
-                        <p className="text-xs font-medium text-[#B3B3B3]">
-                          {word.english}
-                        </p>
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            void handlePlay(
-                              normTag,
-                              word.audioKey,
-                              'normal',
-                              word.cyrillic
-                            )
-                          }
-                          aria-label={`Play 1.0x Serbian pronunciation for ${word.cyrillic} (${word.latin})`}
-                          aria-pressed={isNormPlaying}
-                          className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-all active:scale-95 ${
-                            isNormPlaying
-                              ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
-                              : 'border-[#262626] bg-[#161616] text-[#F59E0B] hover:border-[#F59E0B]'
+                      {entry.learned && (
+                        <span
+                          className={`absolute right-2 top-1.5 ${
+                            isPlaying ? 'text-[#000000]' : 'text-[#F59E0B]'
                           }`}
+                          aria-hidden="true"
                         >
-                          {isNormPlaying ? (
-                            <SoundWave active />
-                          ) : (
-                            <SpeakerIcon className="h-4 w-4" />
-                          )}
-                        </button>
+                          <SpeakerIcon className="h-3 w-3" />
+                        </span>
+                      )}
 
-                        <button
-                          type="button"
-                          onClick={() =>
-                            void handlePlay(
-                              slowTag,
-                              word.audioKey,
-                              'slow',
-                              word.cyrillic
-                            )
-                          }
-                          aria-label={`Play slow 0.7x pronunciation for ${word.cyrillic} (${word.latin})`}
-                          aria-pressed={isSlowPlaying}
-                          className={`flex h-11 items-center justify-center rounded-xl border px-2.5 font-mono text-xs transition-all active:scale-95 ${
-                            isSlowPlaying
-                              ? 'border-[#F59E0B] bg-[#F59E0B] font-bold text-[#000000]'
-                              : 'border-[#262626] bg-[#161616] font-semibold text-[#B3B3B3] hover:border-[#F59E0B]/70 hover:text-[#FFFFFF]'
-                          }`}
-                        >
-                          0.7x
-                        </button>
-                      </div>
-                    </article>
+                      <span className="mt-2 font-display text-2xl font-extrabold leading-none">
+                        {entry.letter.upper_cyrillic}
+                      </span>
+                      <span
+                        className={`mt-1 text-[11px] font-semibold ${
+                          isPlaying
+                            ? 'text-[#000000]/80'
+                            : entry.learned
+                              ? 'text-[#B3B3B3]'
+                              : 'text-[#333333]'
+                        }`}
+                      >
+                        {entry.letter.upper_latin}
+                      </span>
+                    </button>
                   );
                 })}
               </div>
             </section>
           )}
-
-          {/* No search matches */}
-          {((showLetters && filteredLetters.length === 0) &&
-            (showWords && filteredWords.length === 0)) ||
-          (activeFilter === 'letters' && filteredLetters.length === 0) ||
-          (activeFilter === 'words' && filteredWords.length === 0) ? (
-            <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-8 text-center text-sm text-[#B3B3B3]">
-              No learned items match “{searchQuery}”.
-            </div>
-          ) : null}
         </>
       )}
     </main>

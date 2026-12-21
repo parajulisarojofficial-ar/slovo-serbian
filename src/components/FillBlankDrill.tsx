@@ -8,6 +8,7 @@ import {
 } from '../lib/audioPlayer';
 import { buildFillBlankQuiz } from '../lib/serbian/quizGenerator';
 import { formatScriptCopy } from '../lib/serbian/scriptFormat';
+import { getWordVisual } from '../lib/serbian/wordVisuals';
 import { AudioBar } from './AudioBar';
 
 interface FillBlankDrillProps {
@@ -116,14 +117,19 @@ export function FillBlankDrill({
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2 text-center">
-        <p className="text-xs font-semibold text-[#F59E0B]">
-          Step 3 · Fill in the Blank
-        </p>
+      <div className="space-y-3 text-center">
+        <div className="flex items-center justify-center gap-2">
+          <span className="text-2xl" aria-hidden="true">
+            {getWordVisual(item.text.cyrillic)}
+          </span>
+          <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
+            Choose the word
+          </p>
+        </div>
 
-        <div className="rounded-2xl border border-[#262626] bg-[#000000] px-4 py-5 sm:px-6">
+        <div className="rounded-3xl border border-[#262626] bg-[#000000] px-4 py-5 sm:px-6">
           {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-            <p className="font-serif text-2xl font-semibold leading-relaxed text-[#FFFFFF] sm:text-[26px]">
+            <p className="font-display text-2xl font-extrabold leading-relaxed text-[#FFFFFF] sm:text-[26px]">
               {renderSentenceWithBlank(
                 quiz.sentenceCyrillic,
                 passed ? quiz.correctCyrillic : null
@@ -134,8 +140,8 @@ export function FillBlankDrill({
             <p
               className={
                 scriptMode === 'dual'
-                  ? 'mt-2 font-serif text-lg leading-relaxed text-[#B3B3B3]'
-                  : 'font-serif text-2xl font-semibold leading-relaxed text-[#FFFFFF] sm:text-[26px]'
+                  ? 'mt-2 font-display text-lg font-semibold leading-relaxed text-[#B3B3B3]'
+                  : 'font-display text-2xl font-extrabold leading-relaxed text-[#FFFFFF] sm:text-[26px]'
               }
             >
               {renderSentenceWithBlank(
@@ -243,10 +249,9 @@ export function FillBlankDrill({
           <button
             type="button"
             onClick={() => onPass(hadMistake)}
-            className="min-h-[52px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+            className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
           >
-            {isLastStep ? 'Finish Lesson →' : 'Continue →'}{' '}
-            <span className="ml-1 text-xs opacity-75">(Enter)</span>
+            {isLastStep ? 'Finish →' : 'Continue →'}
           </button>
         </div>
       )}
