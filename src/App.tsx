@@ -1,8 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type { ScriptMode, UnitData } from './types/curriculum';
 import {
   isUnitAvailable,
-  loadAllActiveUnits,
+  loadUnitData,
   syllabusIndex,
 } from './data/curriculumLoader';
 import {
@@ -28,14 +36,44 @@ import {
 import { Header, type ActiveTab } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
-import { LegalModal, type LegalDocType } from './components/LegalModal';
-import { SettingsModal } from './components/SettingsModal';
-import { KeyboardSetupModal } from './components/KeyboardSetupModal';
+import type { LegalDocType } from './components/LegalModal';
 import { AuthModal } from './components/AuthModal';
 import { Home } from './pages/Home';
-import { Learned } from './pages/Learned';
-import { Roadmap } from './pages/Roadmap';
-import { LessonRunner } from './pages/LessonRunner';
+
+const Learned = lazy(() =>
+  import('./pages/Learned').then((m) => ({ default: m.Learned }))
+);
+const Roadmap = lazy(() =>
+  import('./pages/Roadmap').then((m) => ({ default: m.Roadmap }))
+);
+const LessonRunner = lazy(() =>
+  import('./pages/LessonRunner').then((m) => ({ default: m.LessonRunner }))
+);
+const SettingsModal = lazy(() =>
+  import('./components/SettingsModal').then((m) => ({
+    default: m.SettingsModal,
+  }))
+);
+const KeyboardSetupModal = lazy(() =>
+  import('./components/KeyboardSetupModal').then((m) => ({
+    default: m.KeyboardSetupModal,
+  }))
+);
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[50vh] items-center justify-center bg-[#000000] text-xs text-[#B3B3B3]"
+    >
+      Loading...
+    </div>
+  );
+}
 
 type AppRoute =
   | { view: 'today' }
@@ -153,17 +191,39 @@ export function App() {
   const userEmail = user?.email ?? null;
   const userDisplayName = user?.displayName ?? null;
 
-  const [activeUnits, setActiveUnits] = useState<UnitData[]>([]);
+  const [loadedUnits, setLoadedUnits] = useState<UnitData[]>([]);
+
+  // Dynamically load ONLY units that the learner has actually practiced so initial
+  // page load stays fast and never eagerly downloads all curriculum JSONs.
+  const touchedUnitIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const unitId of Object.keys(progress.completedUnits ?? {})) {
+      if (isUnitAvailable(unitId)) ids.add(unitId);
+    }
+    for (const itemId of Object.keys(progress.completedItems ?? {})) {
+      const m = /^([A-Z]\d-U\d{2})-/.exec(itemId);
+      if (m && isUnitAvailable(m[1])) ids.add(m[1]);
+    }
+    return Array.from(ids).sort();
+  }, [progress.completedItems, progress.completedUnits]);
+
+  const touchedUnitKey = touchedUnitIds.join(',');
 
   useEffect(() => {
+    if (!touchedUnitKey) {
+      setLoadedUnits([]);
+      return;
+    }
     let mounted = true;
-    loadAllActiveUnits().then((loaded) => {
-      if (mounted) setActiveUnits(loaded);
+    const ids = touchedUnitKey.split(',');
+    Promise.all(ids.map((id) => loadUnitData(id))).then((loaded) => {
+      if (!mounted) return;
+      setLoadedUnits(loaded.filter((u): u is UnitData => u !== null));
     });
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [touchedUnitKey]);
 
   const unitItemCounts = useMemo(() => {
     const map: Record<string, number> = {};
@@ -175,11 +235,12 @@ export function App() {
 
   // Match the exact unique learned word count shown in My Words (1..N)
   const learnedCount = useMemo(() => {
-    if (activeUnits.length > 0) {
-      return extractLearnedVocabulary(activeUnits, progress).words.length;
+    if (!touchedUnitKey) return 0;
+    if (loadedUnits.length > 0) {
+      return extractLearnedVocabulary(loadedUnits, progress).words.length;
     }
     return countLearnedItems(progress, unitItemCounts);
-  }, [activeUnits, progress, unitItemCounts]);
+  }, [loadedUnits, progress, touchedUnitKey, unitItemCounts]);
 
   const navigate = useCallback((next: AppRoute, replace = false) => {
     const url =
@@ -507,58 +568,61 @@ export function App() {
       )}
 
       <div className="flex-1">
-        {route.view === 'unit' ? (
-          <LessonRunner
-            unitId={route.unitId}
-            initialItemIndex={route.itemIndex}
-            autoStart={Boolean(route.autoStart)}
-            scriptMode={progress.scriptMode}
-            quietMode={Boolean(progress.quietMode)}
-            defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
-            isGuest={isGuest && !userEmail}
-            onChangeScriptMode={handleScriptModeChange}
-            onCheckpoint={handleCheckpoint}
-            onDrillPass={handleDrillPass}
-            onDrillMiss={handleDrillMiss}
-            onUnitComplete={handleUnitComplete}
-            onExit={handleExitLesson}
-            onOpenAuthModal={() => setAuthModalOpen(true)}
-          />
-        ) : route.view === 'learned' ? (
-          <Learned
-            progress={progress}
-            userEmail={userEmail}
-            isGuest={isGuest}
-            onStartUnit={(id) => handleSelectUnit(id, 0, false)}
-            onBackToToday={() => handleNavigateTab('today')}
-            onOpenAuthModal={() => setAuthModalOpen(true)}
-          />
-        ) : route.view === 'roadmap' ? (
-          <Roadmap
-            syllabus={syllabusIndex}
-            progress={progress}
-            scriptMode={progress.scriptMode}
-            isGuest={isGuest && !userEmail}
-            syncStatus={syncStatus}
-            onSelectUnit={(id) => handleSelectUnit(id, 0, false)}
-            onBackToToday={() => handleNavigateTab('today')}
-          />
-        ) : (
-          <Home
-            syllabus={syllabusIndex}
-            progress={progress}
-            scriptMode={progress.scriptMode}
-            learnedCount={learnedCount}
-            userEmail={userEmail}
-            userDisplayName={userDisplayName}
-            isGuest={isGuest}
-            syncStatus={syncStatus}
-            onSelectUnit={handleSelectUnit}
-            onOpenLearned={() => handleNavigateTab('learned')}
-            onOpenRoadmap={() => handleNavigateTab('roadmap')}
-            onOpenAuthModal={() => setAuthModalOpen(true)}
-          />
-        )}
+        <Suspense fallback={<RouteLoadingFallback />}>
+          {route.view === 'unit' ? (
+            <LessonRunner
+              unitId={route.unitId}
+              initialItemIndex={route.itemIndex}
+              autoStart={Boolean(route.autoStart)}
+              scriptMode={progress.scriptMode}
+              quietMode={Boolean(progress.quietMode)}
+              defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
+              isGuest={isGuest && !userEmail}
+              onChangeScriptMode={handleScriptModeChange}
+              onCheckpoint={handleCheckpoint}
+              onDrillPass={handleDrillPass}
+              onDrillMiss={handleDrillMiss}
+              onUnitComplete={handleUnitComplete}
+              onEnableQuietMode={() => handleToggleQuietMode(true)}
+              onExit={handleExitLesson}
+              onOpenAuthModal={() => setAuthModalOpen(true)}
+            />
+          ) : route.view === 'learned' ? (
+            <Learned
+              progress={progress}
+              userEmail={userEmail}
+              isGuest={isGuest}
+              onStartUnit={(id) => handleSelectUnit(id, 0, false)}
+              onBackToToday={() => handleNavigateTab('today')}
+              onOpenAuthModal={() => setAuthModalOpen(true)}
+            />
+          ) : route.view === 'roadmap' ? (
+            <Roadmap
+              syllabus={syllabusIndex}
+              progress={progress}
+              scriptMode={progress.scriptMode}
+              isGuest={isGuest && !userEmail}
+              syncStatus={syncStatus}
+              onSelectUnit={(id) => handleSelectUnit(id, 0, false)}
+              onBackToToday={() => handleNavigateTab('today')}
+            />
+          ) : (
+            <Home
+              syllabus={syllabusIndex}
+              progress={progress}
+              scriptMode={progress.scriptMode}
+              learnedCount={learnedCount}
+              userEmail={userEmail}
+              userDisplayName={userDisplayName}
+              isGuest={isGuest}
+              syncStatus={syncStatus}
+              onSelectUnit={handleSelectUnit}
+              onOpenLearned={() => handleNavigateTab('learned')}
+              onOpenRoadmap={() => handleNavigateTab('roadmap')}
+              onOpenAuthModal={() => setAuthModalOpen(true)}
+            />
+          )}
+        </Suspense>
       </div>
 
       {!inLesson && <Footer onOpenLegal={(doc) => setLegalDoc(doc)} />}
@@ -573,20 +637,24 @@ export function App() {
         />
       )}
 
-      <SettingsModal
-        isOpen={settingsModalOpen}
-        quietMode={Boolean(progress.quietMode)}
-        defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
-        userEmail={userEmail}
-        userDisplayName={userDisplayName}
-        isGuest={isGuest}
-        onClose={() => setSettingsModalOpen(false)}
-        onToggleQuietMode={handleToggleQuietMode}
-        onToggleDefaultSlowAudio={handleToggleDefaultSlowAudio}
-        onOpenAuthModal={() => setAuthModalOpen(true)}
-        onSignOut={handleSignOut}
-        onOpenKeyboardGuide={() => setKeyboardModalOpen(true)}
-      />
+      {settingsModalOpen && (
+        <Suspense fallback={null}>
+          <SettingsModal
+            isOpen={settingsModalOpen}
+            quietMode={Boolean(progress.quietMode)}
+            defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
+            userEmail={userEmail}
+            userDisplayName={userDisplayName}
+            isGuest={isGuest}
+            onClose={() => setSettingsModalOpen(false)}
+            onToggleQuietMode={handleToggleQuietMode}
+            onToggleDefaultSlowAudio={handleToggleDefaultSlowAudio}
+            onOpenAuthModal={() => setAuthModalOpen(true)}
+            onSignOut={handleSignOut}
+            onOpenKeyboardGuide={() => setKeyboardModalOpen(true)}
+          />
+        </Suspense>
+      )}
 
       <AuthModal
         isOpen={authModalOpen}
@@ -599,12 +667,20 @@ export function App() {
         onAuthSuccess={handleAuthSuccess}
       />
 
-      <KeyboardSetupModal
-        isOpen={keyboardModalOpen}
-        onClose={() => setKeyboardModalOpen(false)}
-      />
+      {keyboardModalOpen && (
+        <Suspense fallback={null}>
+          <KeyboardSetupModal
+            isOpen={keyboardModalOpen}
+            onClose={() => setKeyboardModalOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
+      {legalDoc && (
+        <Suspense fallback={null}>
+          <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -104,7 +104,7 @@ function PronunciationGauge({
           >
             {clamped}%
           </span>
-          <span className="mt-0.5 text-[10px] font-medium text-[#B3B3B3]">
+          <span className="mt-0.5 text-xs font-medium text-[#B3B3B3]">
             out of 100
           </span>
         </div>
@@ -119,7 +119,7 @@ function PronunciationGauge({
                 ? `Close — ${needed}% short of ${PASS_THRESHOLD_PERCENT}%`
                 : `Try again — ${needed}% short of ${PASS_THRESHOLD_PERCENT}%`}
           </span>
-          <span className="text-[11px] font-semibold text-[#B3B3B3] tabular-nums">
+          <span className="text-xs font-semibold text-[#B3B3B3] tabular-nums">
             Best: {bestScorePercent}% / Goal: {PASS_THRESHOLD_PERCENT}%
           </span>
         </div>
@@ -136,7 +136,7 @@ function PronunciationGauge({
           />
         </div>
 
-        <div className="flex justify-between text-[10px] font-semibold text-[#B3B3B3] tabular-nums">
+        <div className="flex justify-between text-xs font-semibold text-[#B3B3B3] tabular-nums">
           <span>0%</span>
           <span>Goal: {PASS_THRESHOLD_PERCENT}%</span>
           <span>100%</span>
@@ -438,7 +438,7 @@ export function SpeakDrill({
                 <button
                   type="button"
                   onClick={handleManualRecordFallback}
-                  className="min-h-[42px] rounded-xl border border-[#262626] bg-[#161616] px-4 text-xs font-semibold text-[#FFFFFF] hover:border-[#F59E0B]"
+                  className="min-h-[44px] rounded-xl border border-[#262626] bg-[#161616] px-4 text-xs font-semibold text-[#FFFFFF] hover:border-[#F59E0B]"
                 >
                   Use Voice Recorder Instead
                 </button>
@@ -586,7 +586,7 @@ export function SpeakDrill({
       )}
 
       {canContinue ? (
-        <div className="flex flex-col gap-2.5 sm:flex-row">
+        <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2.5 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:flex-row sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
           <button
             type="button"
             onClick={() => onPass(failedAttempts > 0)}

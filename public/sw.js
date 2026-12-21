@@ -1,5 +1,7 @@
-const SHELL_CACHE = 'slovo-shell-v5';
+const SHELL_CACHE = 'slovo-shell-v6';
+const ASSETS_CACHE = 'slovo-assets-v6';
 const AUDIO_CACHE = 'slovo-audio-v6';
+const FONT_CACHE = 'slovo-fonts-v6';
 
 const SHELL_ASSETS = [
   '/',
@@ -18,7 +20,12 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const validCaches = new Set([SHELL_CACHE, AUDIO_CACHE]);
+  const validCaches = new Set([
+    SHELL_CACHE,
+    ASSETS_CACHE,
+    AUDIO_CACHE,
+    FONT_CACHE,
+  ]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
@@ -39,7 +46,46 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Cache-first for any external Google Fonts requests (fallback resilience)
+  if (
+    url.origin === 'https://fonts.googleapis.com' ||
+    url.origin === 'https://fonts.gstatic.com'
+  ) {
+    event.respondWith(
+      caches.open(FONT_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response.ok) {
+          cache.put(request, response.clone());
+        }
+        return response;
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
+
+  // Never intercept API calls
+  if (url.pathname.startsWith('/api/')) return;
+
+  // Cache-first for Vite content-hashed immutable assets (/assets/* — JS, CSS, WOFF2 fonts)
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.open(ASSETS_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response.ok) {
+          cache.put(request, response.clone());
+        }
+        return response;
+      })
+    );
+    return;
+  }
 
   // Cache-first for played /audio/*.mp3 files so lessons work offline
   if (url.pathname.startsWith('/audio/') && url.pathname.endsWith('.mp3')) {
@@ -73,7 +119,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static app shell & Vite-hashed assets
+  // Stale-while-revalidate for remaining static shell files (manifest, icons, favicon)
   event.respondWith(
     caches.open(SHELL_CACHE).then(async (cache) => {
       const cached = await cache.match(request);

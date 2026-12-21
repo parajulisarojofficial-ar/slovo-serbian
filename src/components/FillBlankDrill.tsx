@@ -21,26 +21,55 @@ interface FillBlankDrillProps {
   onMiss: () => void;
 }
 
+export function splitBlankSentence(sentence: string): {
+  before: string;
+  after: string;
+  startsWithPunctuation: boolean;
+} | null {
+  const parts = sentence.split('______');
+  if (parts.length < 2) return null;
+  const before = parts[0];
+  const rawAfter = parts.slice(1).join('______');
+  const trimmedAfter = /^\s*[.,?!:;]/.test(rawAfter)
+    ? rawAfter.replace(/^\s+/, '')
+    : rawAfter;
+  return {
+    before,
+    after: trimmedAfter,
+    startsWithPunctuation: /^[.,?!:;]/.test(trimmedAfter),
+  };
+}
+
 function renderSentenceWithBlank(
   sentence: string,
   solvedText: string | null
 ) {
-  const parts = sentence.split('______');
-  if (parts.length < 2) return sentence;
+  const segments = splitBlankSentence(sentence);
+  if (!segments) return sentence;
+
+  const { before, after, startsWithPunctuation } = segments;
+  const beforeHasText = before.trim().length > 0;
+  const pillMargin = `${beforeHasText ? 'ml-0.5' : ''} ${
+    startsWithPunctuation || !after ? 'mr-0' : 'mr-0.5'
+  }`.trim();
 
   return (
     <>
-      {parts[0]}
+      {before}
       {solvedText ? (
-        <span className="mx-1 inline-block rounded-lg border border-[#10B981]/50 bg-[#10B981]/15 px-2.5 py-0.5 font-semibold text-[#34D399]">
+        <span
+          className={`${pillMargin} inline-block rounded-lg border border-[#10B981]/50 bg-[#10B981]/15 px-2.5 py-0.5 font-semibold text-[#34D399]`}
+        >
           {solvedText}
         </span>
       ) : (
-        <span className="mx-1 inline-block min-w-[84px] rounded-lg border border-dashed border-[#F59E0B] bg-[#F59E0B]/10 px-2.5 py-0.5 font-mono text-[#F59E0B]">
+        <span
+          className={`${pillMargin} inline-block min-w-[84px] rounded-lg border border-dashed border-[#F59E0B] bg-[#F59E0B]/10 px-2.5 py-0.5 font-mono text-[#F59E0B]`}
+        >
           ______
         </span>
       )}
-      {parts.slice(1).join('______')}
+      {after}
     </>
   );
 }
@@ -246,13 +275,15 @@ export function FillBlankDrill({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onPass(hadMistake)}
-            className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
-          >
-            {isLastStep ? 'Finish →' : 'Continue →'}
-          </button>
+          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+            <button
+              type="button"
+              onClick={() => onPass(hadMistake)}
+              className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+            >
+              {isLastStep ? 'Finish →' : 'Continue →'}
+            </button>
+          </div>
         </div>
       )}
     </div>

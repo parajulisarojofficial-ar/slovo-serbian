@@ -8,32 +8,44 @@ export interface TimeGreeting {
 }
 
 /**
- * Decouples English and Serbian time-of-day cutoffs:
- * - English strictly shows "Good morning" before 12:00 local time,
- *   "Good afternoon" from 12:00 to 17:59, and "Good evening" from 18:00 onward.
- * - Serbian follows authentic daily greeting conventions.
+ * Derives both English and Serbian time-of-day greetings from the exact same
+ * local-hour branches so they never contradict one another:
+ * - 05:00–11:59: Good morning / Добро јутро / Dobro jutro
+ * - 12:00–17:59: Good afternoon / Добар дан / Dobar dan
+ * - 18:00–21:59: Good evening / Добро вече / Dobro veče
+ * - 22:00–04:59: Good night / Лаку ноћ / Laku noć
  */
-export function getTimeOfDayGreeting(now: Date = new Date()): TimeGreeting {
-  const hour = now.getHours();
-
-  const english =
-    hour < 12
-      ? 'Good morning'
-      : hour < 18
-        ? 'Good afternoon'
-        : 'Good evening';
-
-  if (hour >= 5 && hour < 11) {
-    return { english, cyrillic: 'Добро јутро', latin: 'Dobro jutro' };
+export function getTimeGreeting(date: Date = new Date()): TimeGreeting {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) {
+    return {
+      english: 'Good morning',
+      cyrillic: 'Добро јутро',
+      latin: 'Dobro jutro',
+    };
   }
-  if (hour >= 11 && hour < 18) {
-    return { english, cyrillic: 'Добар дан', latin: 'Dobar dan' };
+  if (hour >= 12 && hour < 18) {
+    return {
+      english: 'Good afternoon',
+      cyrillic: 'Добар дан',
+      latin: 'Dobar dan',
+    };
   }
-  if (hour >= 18 && hour < 23) {
-    return { english, cyrillic: 'Добро вече', latin: 'Dobro veče' };
+  if (hour >= 18 && hour < 22) {
+    return {
+      english: 'Good evening',
+      cyrillic: 'Добро вече',
+      latin: 'Dobro veče',
+    };
   }
-  return { english, cyrillic: 'Лаку ноћ', latin: 'Laku noć' };
+  return {
+    english: 'Good night',
+    cyrillic: 'Лаку ноћ',
+    latin: 'Laku noć',
+  };
 }
+
+export const getTimeOfDayGreeting = getTimeGreeting;
 
 export function formatBilingual(
   cyrillic: string,

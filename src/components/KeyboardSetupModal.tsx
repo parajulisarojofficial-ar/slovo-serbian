@@ -117,7 +117,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
             type="button"
             onClick={onClose}
             aria-label="Close keyboard guide"
-            className="min-h-[40px] rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-medium text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]"
+            className="min-h-[44px] min-w-[44px] rounded-xl border border-[#262626] bg-[#161616] px-3.5 text-xs font-medium text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]"
           >
             Close
           </button>
@@ -135,7 +135,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
               role="tab"
               aria-selected={platform === tab.id}
               onClick={() => setPlatform(tab.id)}
-              className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold transition-colors ${
+              className={`min-h-[44px] min-w-[44px] rounded-xl px-3 text-xs font-semibold transition-colors ${
                 platform === tab.id
                   ? 'bg-[#F59E0B] text-[#000000]'
                   : 'border border-[#262626] bg-[#161616] text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -149,7 +149,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
         <ol className="mt-4 space-y-2.5 text-sm text-[#FFFFFF]">
           {activePlatform.steps.map((step, idx) => (
             <li key={step} className="flex gap-2.5">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#161616] font-mono text-[11px] font-bold text-[#F59E0B]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#262626] bg-[#161616] font-mono text-xs font-bold text-[#F59E0B]">
                 {idx + 1}
               </span>
               <span className="text-xs leading-relaxed text-[#FFFFFF]">{step}</span>
@@ -183,7 +183,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 value={cyrTest}
                 onChange={(e) => setCyrTest(e.target.value)}
                 placeholder="e.g. здраво, љубав"
-                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-base text-[#FFFFFF] placeholder-[#737373] sm:text-sm ${
+                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-base text-[#FFFFFF] placeholder-[#A3A3A3] sm:text-sm ${
                   cyrOk
                     ? 'border-[#10B981]'
                     : 'border-[#262626] focus:border-[#F59E0B]'
@@ -207,7 +207,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 value={latTest}
                 onChange={(e) => setLatTest(e.target.value)}
                 placeholder="e.g. čaj, ćao, đak"
-                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-base text-[#FFFFFF] placeholder-[#737373] sm:text-sm ${
+                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-base text-[#FFFFFF] placeholder-[#A3A3A3] sm:text-sm ${
                   latOk
                     ? 'border-[#10B981]'
                     : 'border-[#262626] focus:border-[#F59E0B]'

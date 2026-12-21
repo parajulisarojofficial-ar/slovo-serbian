@@ -51,7 +51,7 @@ export function Header({
                 <span className="block font-display text-base font-extrabold tracking-tight text-[#FFFFFF]">
                   Slovo
                 </span>
-                <span className="hidden text-[10px] font-medium text-[#B3B3B3] lg:block">
+                <span className="hidden text-xs font-medium text-[#B3B3B3] lg:block">
                   Learn Serbian With Ease
                 </span>
               </div>
@@ -87,7 +87,7 @@ export function Header({
                 <span>Learned</span>
                 {learnedCount > 0 && (
                   <span
-                    className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none ${
+                    className={`rounded-md px-1.5 py-0.5 font-mono text-xs font-bold leading-none ${
                       activeTab === 'learned'
                         ? 'bg-[#000000] text-[#F59E0B]'
                         : 'bg-[#F59E0B]/20 text-[#F59E0B]'

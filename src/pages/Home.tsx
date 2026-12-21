@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { ScriptMode, SyllabusIndex } from '../types/curriculum';
 import {
   computeLevelPercentages,
@@ -8,7 +8,7 @@ import {
 import {
   formatBilingual,
   formatScriptCopy,
-  getTimeOfDayGreeting,
+  getTimeGreeting,
 } from '../lib/serbian/scriptFormat';
 import { getUnitVisual } from '../lib/serbian/wordVisuals';
 
@@ -92,6 +92,8 @@ export function Home({
   onOpenRoadmap,
   onOpenAuthModal,
 }: HomeProps) {
+  const [guestBannerDismissed, setGuestBannerDismissed] = useState(false);
+
   const a0Units = useMemo(
     () => syllabus.units.filter((u) => u.level === 'A0' && u.status === 'active'),
     [syllabus.units]
@@ -166,7 +168,7 @@ export function Home({
   const upNextPercent =
     upNextTotal > 0 ? Math.round((currentStepDisplay / upNextTotal) * 100) : 0;
 
-  const greeting = getTimeOfDayGreeting();
+  const greeting = getTimeGreeting();
   const serbianGreeting = formatBilingual(
     greeting.cyrillic,
     greeting.latin,
@@ -186,17 +188,25 @@ export function Home({
 
   return (
     <main className="slovo-fade-up mx-auto max-w-4xl space-y-5 px-4 py-6 pb-24 sm:py-8 sm:pb-12">
-      {isGuest && !userEmail && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-4 py-3">
+      {isGuest && !userEmail && !guestBannerDismissed && (
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-4 py-2">
           <p className="text-xs text-[#B3B3B3]">
-            <span className="font-bold text-[#F59E0B]">Guest mode</span> — log in to save progress
+            <span className="font-bold text-[#F59E0B]">Guest mode</span> — progress is not saved.{' '}
+            <button
+              type="button"
+              onClick={onOpenAuthModal}
+              className="inline-flex min-h-[44px] items-center font-semibold text-[#F59E0B] underline underline-offset-4 transition-colors hover:text-[#FBBF24]"
+            >
+              Log in to save
+            </button>
           </p>
           <button
             type="button"
-            onClick={onOpenAuthModal}
-            className="min-h-[40px] shrink-0 rounded-xl bg-[#F59E0B] px-4 text-xs font-extrabold text-[#000000] transition-colors hover:bg-[#FBBF24]"
+            onClick={() => setGuestBannerDismissed(true)}
+            aria-label="Dismiss guest notice"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-base font-semibold text-[#B3B3B3] transition-colors hover:bg-[#161616] hover:text-[#FFFFFF]"
           >
-            Log In
+            ×
           </button>
         </div>
       )}
@@ -256,11 +266,11 @@ export function Home({
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-lg bg-[#F59E0B] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#000000]">
+                <span className="rounded-lg bg-[#F59E0B] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#000000]">
                   {userEmail ? 'Continue' : 'Up Next'}
                 </span>
                 {userEmail && (
-                  <span className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-2 py-0.5 text-[11px] font-semibold text-[#34D399]">
+                  <span className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-2 py-0.5 text-xs font-semibold text-[#34D399]">
                     {syncStatus === 'syncing' ? 'Saving...' : 'Saved ✓'}
                   </span>
                 )}
@@ -409,7 +419,7 @@ export function Home({
                   >
                     {visual.icon}
                     <span
-                      className={`absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                      className={`absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold ${
                         completion
                           ? 'bg-[#10B981] text-[#000000]'
                           : isCurrent

@@ -52,7 +52,7 @@ function CircularRing({
           className="transition-all duration-700 ease-out"
         />
       </svg>
-      <span className="absolute font-mono text-[11px] font-semibold text-[#FFFFFF]">
+      <span className="absolute font-mono text-xs font-semibold text-[#FFFFFF]">
         {clamped}%
       </span>
     </div>
@@ -81,16 +81,16 @@ export function LevelProgressChart({
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-1 font-mono text-[11px] font-medium text-[#FFFFFF]">
+          <span className="rounded-lg border border-[#262626] bg-[#161616] px-2.5 py-1 font-mono text-xs font-medium text-[#FFFFFF]">
             {overallPercentage}% total
           </span>
           {isGuest ? (
-            <span className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-medium text-[#F59E0B]">
+            <span className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1 text-xs font-medium text-[#F59E0B]">
               Guest mode (unsaved)
             </span>
           ) : (
             <span
-              className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
+              className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
                 syncStatus === 'error'
                   ? 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#F87171]'
                   : 'border-[#10B981]/40 bg-[#10B981]/10 text-[#34D399]'
@@ -138,7 +138,7 @@ export function LevelProgressChart({
                 />
               </div>
 
-              <span className="text-[11px] text-[#B3B3B3]">
+              <span className="text-xs text-[#B3B3B3]">
                 {lvl.completedUnits}/{lvl.totalUnits} units
               </span>
             </div>

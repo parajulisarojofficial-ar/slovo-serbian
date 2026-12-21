@@ -18,15 +18,14 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Primary mobile"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#262626] bg-[#000000]/95 backdrop-blur-md sm:hidden"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#262626] bg-[#000000]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-1.5">
         <button
           type="button"
           onClick={() => onNavigateTab('today')}
           aria-current={!settingsOpen && activeTab === 'today' ? 'page' : undefined}
-          className={`flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition-colors ${
+          className={`flex min-h-[52px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold transition-colors ${
             !settingsOpen && activeTab === 'today'
               ? 'text-[#F59E0B]'
               : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -52,7 +51,7 @@ export function MobileBottomNav({
           type="button"
           onClick={() => onNavigateTab('learned')}
           aria-current={!settingsOpen && activeTab === 'learned' ? 'page' : undefined}
-          className={`relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition-colors ${
+          className={`relative flex min-h-[52px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold transition-colors ${
             !settingsOpen && activeTab === 'learned'
               ? 'text-[#F59E0B]'
               : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -72,7 +71,7 @@ export function MobileBottomNav({
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
             </svg>
             {learnedCount > 0 && (
-              <span className="absolute -right-2.5 -top-1.5 min-w-[16px] rounded-full bg-[#F59E0B] px-1 text-center font-mono text-[9px] font-bold leading-4 text-[#000000]">
+              <span className="absolute -right-3.5 -top-2 min-w-[18px] rounded-full bg-[#F59E0B] px-1 text-center font-mono text-xs font-bold leading-tight text-[#000000]">
                 {learnedCount}
               </span>
             )}
@@ -84,7 +83,7 @@ export function MobileBottomNav({
           type="button"
           onClick={() => onNavigateTab('roadmap')}
           aria-current={!settingsOpen && activeTab === 'roadmap' ? 'page' : undefined}
-          className={`flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition-colors ${
+          className={`flex min-h-[52px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold transition-colors ${
             !settingsOpen && activeTab === 'roadmap'
               ? 'text-[#F59E0B]'
               : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -111,7 +110,7 @@ export function MobileBottomNav({
           type="button"
           onClick={onOpenSettings}
           aria-expanded={settingsOpen}
-          className={`flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition-colors ${
+          className={`flex min-h-[52px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold transition-colors ${
             settingsOpen
               ? 'text-[#F59E0B]'
               : 'text-[#B3B3B3] hover:text-[#FFFFFF]'

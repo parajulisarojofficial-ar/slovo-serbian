@@ -11,8 +11,9 @@ import {
 import {
   formatBilingual,
   formatScriptCopy,
-  getTimeOfDayGreeting,
+  getTimeGreeting,
 } from './scriptFormat';
+import { splitBlankSentence } from '../../components/FillBlankDrill';
 import { buildFillBlankQuiz } from './quizGenerator';
 import {
   countLearnedItems,
@@ -293,22 +294,53 @@ describe('scriptFormat & greetings', () => {
     );
   });
 
-  it('decouples English morning/afternoon cutoffs strictly at 12:00 and 18:00', () => {
-    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 9, 30)).english).toBe(
-      'Good morning'
-    );
-    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 11, 59)).english).toBe(
-      'Good morning'
-    );
-    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 12, 0)).english).toBe(
-      'Good afternoon'
-    );
-    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 17, 59)).english).toBe(
-      'Good afternoon'
-    );
-    expect(getTimeOfDayGreeting(new Date(2026, 5, 1, 18, 0)).english).toBe(
-      'Good evening'
-    );
+  it('aligns English and Serbian greetings across all 24 hours (05-11, 12-17, 18-21, 22-04)', () => {
+    for (let hour = 0; hour < 24; hour++) {
+      const g = getTimeGreeting(new Date(2026, 5, 1, hour, 15));
+      if (hour >= 5 && hour < 12) {
+        expect(g).toEqual({
+          english: 'Good morning',
+          cyrillic: 'Добро јутро',
+          latin: 'Dobro jutro',
+        });
+      } else if (hour >= 12 && hour < 18) {
+        expect(g).toEqual({
+          english: 'Good afternoon',
+          cyrillic: 'Добар дан',
+          latin: 'Dobar dan',
+        });
+      } else if (hour >= 18 && hour < 22) {
+        expect(g).toEqual({
+          english: 'Good evening',
+          cyrillic: 'Добро вече',
+          latin: 'Dobro veče',
+        });
+      } else {
+        expect(g).toEqual({
+          english: 'Good night',
+          cyrillic: 'Лаку ноћ',
+          latin: 'Laku noć',
+        });
+      }
+    }
+  });
+
+  it('trims leading spaces before punctuation in fill-in-the-blank segments', () => {
+    expect(splitBlankSentence('Ово је моја ______.')).toEqual({
+      before: 'Ово је моја ',
+      after: '.',
+      startsWithPunctuation: true,
+    });
+    expect(splitBlankSentence('Како си ______ ?')).toEqual({
+      before: 'Како си ',
+      after: '?',
+      startsWithPunctuation: true,
+    });
+    expect(splitBlankSentence('______ је супер!')).toEqual({
+      before: '',
+      after: ' је супер!',
+      startsWithPunctuation: false,
+    });
   });
 });
 

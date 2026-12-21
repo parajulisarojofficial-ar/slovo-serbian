@@ -159,17 +159,17 @@ export function Learned({
       </div>
 
       {isGuest && !userEmail && hasAnyLearned && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-4 py-3">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-4 py-2">
           <p className="text-xs text-[#B3B3B3]">
-            <span className="font-semibold text-[#F59E0B]">Guest mode</span> — save your words with an account
+            <span className="font-semibold text-[#F59E0B]">Guest mode</span> — your words are not saved.{' '}
+            <button
+              type="button"
+              onClick={onOpenAuthModal}
+              className="inline-flex min-h-[44px] items-center font-semibold text-[#F59E0B] underline underline-offset-4 hover:text-[#FBBF24]"
+            >
+              Log in to save
+            </button>
           </p>
-          <button
-            type="button"
-            onClick={onOpenAuthModal}
-            className="min-h-[40px] shrink-0 rounded-xl bg-[#F59E0B] px-3.5 text-xs font-bold text-[#000000] hover:bg-[#FBBF24]"
-          >
-            Save
-          </button>
         </div>
       )}
 
@@ -242,7 +242,7 @@ export function Learned({
                   Search words
                 </label>
                 <span
-                  className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm text-[#8A8A8A]"
+                  className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm text-[#A3A3A3]"
                   aria-hidden="true"
                 >
                   🔍
@@ -253,14 +253,14 @@ export function Learned({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search word..."
-                  className="min-h-[46px] w-full rounded-2xl border border-[#262626] bg-[#0D0D0D] pl-10 pr-9 text-base text-[#FFFFFF] placeholder-[#8A8A8A] focus:border-[#F59E0B] sm:text-sm"
+                  className="min-h-[46px] w-full rounded-2xl border border-[#262626] bg-[#0D0D0D] pl-10 pr-11 text-base text-[#FFFFFF] placeholder-[#A3A3A3] focus:border-[#F59E0B] sm:text-sm"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute inset-y-0 right-1.5 my-auto flex h-8 w-8 items-center justify-center rounded-lg text-sm text-[#B3B3B3] hover:text-[#FFFFFF]"
+                    className="absolute inset-y-0 right-0.5 my-auto flex h-11 w-11 items-center justify-center rounded-xl text-sm text-[#B3B3B3] hover:text-[#FFFFFF]"
                   >
                     ×
                   </button>
@@ -291,7 +291,7 @@ export function Learned({
                       >
                         {/* Proper Serial Number (1, 2, 3...) */}
                         <span
-                          className="w-7 shrink-0 text-right text-xs font-bold text-[#8A8A8A] tabular-nums"
+                          className="w-7 shrink-0 text-right text-xs font-bold text-[#A3A3A3] tabular-nums"
                           aria-label={`Word ${word.serial}`}
                         >
                           {word.serial}
@@ -315,7 +315,7 @@ export function Learned({
                               {word.latin}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs text-[#9E9E9E]">
+                          <p className="mt-0.5 text-xs text-[#B3B3B3]">
                             {word.english}
                           </p>
                         </div>
@@ -502,12 +502,12 @@ export function Learned({
                       }`}
                     >
                       <span
-                        className={`absolute left-2 top-1.5 text-[10px] font-bold tabular-nums ${
+                        className={`absolute left-2 top-1.5 text-xs font-bold tabular-nums ${
                           isPlaying
-                            ? 'text-[#000000]/70'
+                            ? 'text-[#000000]/75'
                             : entry.learned
-                              ? 'text-[#737373]'
-                              : 'text-[#333333]'
+                              ? 'text-[#A3A3A3]'
+                              : 'text-[#666666]'
                         }`}
                       >
                         {entry.letter.index}
@@ -520,20 +520,20 @@ export function Learned({
                           }`}
                           aria-hidden="true"
                         >
-                          <SpeakerIcon className="h-3 w-3" />
+                          <SpeakerIcon className="h-3.5 w-3.5" />
                         </span>
                       )}
 
-                      <span className="mt-2 font-display text-2xl font-extrabold leading-none">
+                      <span className="mt-3 font-display text-2xl font-extrabold leading-none">
                         {entry.letter.upper_cyrillic}
                       </span>
                       <span
-                        className={`mt-1 text-[11px] font-semibold ${
+                        className={`mt-1 text-xs font-semibold ${
                           isPlaying
                             ? 'text-[#000000]/80'
                             : entry.learned
                               ? 'text-[#B3B3B3]'
-                              : 'text-[#333333]'
+                              : 'text-[#666666]'
                         }`}
                       >
                         {entry.letter.upper_latin}

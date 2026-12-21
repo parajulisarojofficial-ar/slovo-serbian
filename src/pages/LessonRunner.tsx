@@ -33,6 +33,7 @@ interface LessonRunnerProps {
   onDrillPass: (itemId: string, xpEarned: number) => void;
   onDrillMiss: (unitId: string, itemId: string) => void;
   onUnitComplete: (unitId: string, accuracyPercent: number) => void;
+  onEnableQuietMode?: () => void;
   onExit: () => void;
   onOpenAuthModal: () => void;
 }
@@ -54,37 +55,47 @@ const COMPACT_SCRIPTS: Array<{ value: ScriptMode; short: string; label: string }
 
 const CATEGORY_META: Record<
   LetterSpec['category'],
-  { label: string; tileClass: string; badgeClass: string }
+  { label: string; cue: string; tileClass: string; badgeClass: string; cueClass: string }
 > = {
   vowel: {
     label: 'Pure vowel',
+    cue: '●',
     tileClass:
-      'border-[#F59E0B]/55 bg-[#F59E0B]/10 text-[#FFFFFF] hover:border-[#F59E0B]',
-    badgeClass: 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#F59E0B]',
+      'border-[#F59E0B]/60 bg-[#F59E0B]/12 text-[#FFFFFF] hover:border-[#F59E0B]',
+    badgeClass: 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#F59E0B]',
+    cueClass: 'text-[#F59E0B]',
   },
   false_friend: {
     label: 'False friend',
+    cue: '▲',
     tileClass:
-      'border-[#FBBF24]/45 bg-[#161616] text-[#FFFFFF] hover:border-[#F59E0B]',
-    badgeClass: 'border-[#FBBF24]/40 bg-[#FBBF24]/10 text-[#FCD34D]',
+      'border-dashed border-[#FB7185]/70 bg-[#FB7185]/10 text-[#FFFFFF] hover:border-[#FB7185]',
+    badgeClass: 'border-dashed border-[#FB7185]/60 bg-[#FB7185]/15 text-[#FB7185]',
+    cueClass: 'text-[#FB7185]',
   },
   shared: {
     label: 'Shared shape',
+    cue: '',
     tileClass:
       'border-[#262626] bg-[#161616] text-[#FFFFFF] hover:border-[#F59E0B]/70',
     badgeClass: 'border-[#262626] bg-[#161616] text-[#B3B3B3]',
+    cueClass: 'text-[#B3B3B3]',
   },
   digraph: {
     label: 'Serbian digraph',
+    cue: '◆',
     tileClass:
-      'border-[#10B981]/45 bg-[#10B981]/10 text-[#FFFFFF] hover:border-[#10B981]',
-    badgeClass: 'border-[#10B981]/45 bg-[#10B981]/15 text-[#34D399]',
+      'border-[#10B981]/55 bg-[#10B981]/10 text-[#FFFFFF] hover:border-[#10B981]',
+    badgeClass: 'border-[#10B981]/50 bg-[#10B981]/15 text-[#34D399]',
+    cueClass: 'text-[#34D399]',
   },
   unique: {
     label: 'Unique letter',
+    cue: '',
     tileClass:
       'border-[#262626] bg-[#161616] text-[#FFFFFF] hover:border-[#F59E0B]/70',
     badgeClass: 'border-[#262626] bg-[#161616] text-[#B3B3B3]',
+    cueClass: 'text-[#B3B3B3]',
   },
 };
 
@@ -170,7 +181,7 @@ function LetterWordCards({
                 <span className="text-2xl" aria-hidden="true">
                   {getWordVisual(ex.cyrillic)}
                 </span>
-                <span className="text-[11px] font-bold text-[#737373] tabular-nums">
+                <span className="text-xs font-bold text-[#B3B3B3] tabular-nums">
                   {idx + 1} / {examples.length}
                 </span>
               </div>
@@ -250,6 +261,7 @@ export function LessonRunner({
   onDrillPass,
   onDrillMiss,
   onUnitComplete,
+  onEnableQuietMode,
   onExit,
   onOpenAuthModal,
 }: LessonRunnerProps) {
@@ -262,10 +274,19 @@ export function LessonRunner({
   const [cleanSteps, setCleanSteps] = useState(0);
   const [missedSteps, setMissedSteps] = useState(0);
   const [sessionXp, setSessionXp] = useState(0);
+  const [initialQuietMode] = useState(quietMode);
+  const [sessionSkipSpeak, setSessionSkipSpeak] = useState(quietMode);
+  const [skipToast, setSkipToast] = useState<string | null>(null);
 
   const defaultSpeed: AudioSpeed = defaultSlowAudio ? 'slow' : 'normal';
 
   const [autoStartedUnit, setAutoStartedUnit] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!skipToast) return;
+    const timer = window.setTimeout(() => setSkipToast(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [skipToast]);
 
   useEffect(() => {
     let active = true;
@@ -299,7 +320,7 @@ export function LessonRunner({
     const list: DrillStep[] = [];
     unit.items.forEach((item, itemIndex) => {
       for (const drill of item.drills) {
-        if (drill === 'speak' && quietMode) continue;
+        if (drill === 'speak' && initialQuietMode) continue;
         if (drill === 'sound_trap' && !item.sound_trap) continue;
         if (drill === 'speak' && item.letter && item.letter.examples.length > 0) {
           item.letter.examples.forEach((example, exampleIndex) => {
@@ -318,7 +339,7 @@ export function LessonRunner({
       }
     });
     return list;
-  }, [quietMode, unit]);
+  }, [initialQuietMode, unit]);
 
   const resumeStepIndex = useMemo(() => {
     if (!initialItemIndex || initialItemIndex <= 0) return 0;
@@ -355,14 +376,15 @@ export function LessonRunner({
   const skipSpeakingForCurrentItem = useCallback(() => {
     stopCurrentAudio();
     if (!currentStep || !unit) return;
-    // Skip all remaining consecutive speak steps for this item so learners
-    // go straight to Step 3 (Fill-in-the-Blank) with a single tap.
+    setSessionSkipSpeak(true);
+    onEnableQuietMode?.();
+    setSkipToast(
+      'Speaking checks skipped for this session — re-enable anytime in Settings.'
+    );
+
+    // Skip all remaining consecutive speak steps so learners jump cleanly to the next drill.
     let nextIdx = stepIdx + 1;
-    while (
-      nextIdx < steps.length &&
-      steps[nextIdx]?.itemIndex === currentStep.itemIndex &&
-      steps[nextIdx]?.drill === 'speak'
-    ) {
+    while (nextIdx < steps.length && steps[nextIdx]?.drill === 'speak') {
       nextIdx += 1;
     }
 
@@ -383,6 +405,7 @@ export function LessonRunner({
     currentStep,
     missedSteps,
     onCheckpoint,
+    onEnableQuietMode,
     onUnitComplete,
     stepIdx,
     steps,
@@ -417,13 +440,19 @@ export function LessonRunner({
         onDrillPass(currentStep.item.id, xpReward);
       }
 
-      if (stepIdx + 1 >= steps.length) {
+      let nextIdx = stepIdx + 1;
+      if (sessionSkipSpeak) {
+        while (nextIdx < steps.length && steps[nextIdx]?.drill === 'speak') {
+          nextIdx += 1;
+        }
+      }
+
+      if (nextIdx >= steps.length) {
         const total = Math.max(1, nextClean + nextMissed);
         const accuracy = Math.round((nextClean / total) * 100);
         onUnitComplete(unit.unit_id, accuracy);
         setPhase('summary');
       } else {
-        const nextIdx = stepIdx + 1;
         setStepIdx(nextIdx);
         const nextItemIndex = steps[nextIdx]?.itemIndex ?? currentStep.itemIndex;
         if (nextItemIndex !== currentStep.itemIndex) {
@@ -438,6 +467,7 @@ export function LessonRunner({
       onCheckpoint,
       onDrillPass,
       onUnitComplete,
+      sessionSkipSpeak,
       sessionXp,
       stepIdx,
       steps,
@@ -499,7 +529,7 @@ export function LessonRunner({
           </button>
 
           <div className="min-w-0 flex-1 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-[11px] text-[#B3B3B3]">
+            <div className="flex items-center justify-between gap-2 text-xs text-[#B3B3B3]">
               <span className="truncate font-mono font-semibold text-[#FFFFFF]">
                 {unitId}
                 {phase === 'drills' && unit && currentStep
@@ -522,7 +552,7 @@ export function LessonRunner({
             </div>
           </div>
 
-          {/* Compact Script Toggle */}
+          {/* Compact Script Toggle — >= 44x44px touch targets */}
           <div
             className="flex shrink-0 items-center rounded-xl border border-[#262626] bg-[#0D0D0D] p-0.5"
             role="group"
@@ -537,7 +567,7 @@ export function LessonRunner({
                   onClick={() => onChangeScriptMode(opt.value)}
                   aria-label={opt.label}
                   aria-pressed={active}
-                  className={`min-h-[36px] rounded-lg px-2 text-[11px] font-bold transition-colors sm:px-2.5 ${
+                  className={`min-h-[44px] min-w-[44px] rounded-lg px-2 text-xs font-bold transition-colors sm:px-2.5 ${
                     active
                       ? 'bg-[#F59E0B] text-[#000000]'
                       : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -550,6 +580,27 @@ export function LessonRunner({
           </div>
         </div>
       </header>
+
+      {/* Accessible Speaking-Skip Status Toast */}
+      {skipToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="slovo-fade-up mx-auto max-w-3xl px-4 pt-3"
+        >
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/50 bg-[#0D0D0D] px-4 py-2.5 text-xs text-[#FCD34D]">
+            <span>{skipToast}</span>
+            <button
+              type="button"
+              onClick={() => setSkipToast(null)}
+              aria-label="Dismiss notification"
+              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-sm font-bold text-[#B3B3B3] hover:text-[#FFFFFF]"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
 
       {loading ? (
         <main className="mx-auto max-w-3xl px-4 py-16 text-center text-sm text-[#B3B3B3]">
@@ -569,14 +620,14 @@ export function LessonRunner({
           </button>
         </main>
       ) : phase === 'briefing' ? (
-        <main className="slovo-fade-up mx-auto max-w-3xl space-y-4 px-4 py-6 sm:py-8">
+        <main className="slovo-fade-up mx-auto max-w-3xl space-y-4 px-4 py-6 pb-28 sm:py-8 sm:pb-10">
           {isGuest && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-4 py-3 text-xs text-[#F59E0B]">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-4 py-2 text-xs text-[#F59E0B]">
               <span>Guest mode: progress in this unit will not be saved.</span>
               <button
                 type="button"
                 onClick={onOpenAuthModal}
-                className="shrink-0 font-bold underline hover:text-[#FFFFFF]"
+                className="min-h-[44px] min-w-[44px] shrink-0 rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-3.5 text-xs font-bold text-[#F59E0B] transition-colors hover:bg-[#F59E0B] hover:text-[#000000]"
               >
                 Log In
               </button>
@@ -593,13 +644,13 @@ export function LessonRunner({
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-[#161616] px-2 py-0.5 text-[11px] font-bold text-[#F59E0B]">
+                  <span className="rounded-lg bg-[#161616] px-2 py-0.5 text-xs font-bold text-[#F59E0B]">
                     {isAlphabetUnit
                       ? `${unit.items.length} letters`
                       : `${unit.items.length} words`}
                   </span>
                   {quietMode && (
-                    <span className="rounded-lg border border-[#262626] bg-[#161616] px-2 py-0.5 text-[11px] font-semibold text-[#B3B3B3]">
+                    <span className="rounded-lg border border-[#262626] bg-[#161616] px-2 py-0.5 text-xs font-semibold text-[#B3B3B3]">
                       🔇 Quiet Mode
                     </span>
                   )}
@@ -616,7 +667,7 @@ export function LessonRunner({
                   type="button"
                   onClick={() => setShowBriefingTips((v) => !v)}
                   aria-expanded={showBriefingTips}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-semibold text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3.5 text-xs font-semibold text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]"
                 >
                   <span aria-hidden="true">💡</span>
                   <span>{showBriefingTips ? 'Hide tips' : 'Lesson tips'}</span>
@@ -648,10 +699,16 @@ export function LessonRunner({
                       scriptMode
                     )}
                   </span>
-                  <span className="flex flex-wrap items-center gap-3 text-[11px]">
-                    <span className="text-[#F59E0B]">Vowels</span>
-                    <span className="text-[#FCD34D]">False friends</span>
-                    <span className="text-[#34D399]">Digraphs</span>
+                  <span className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 text-[#F59E0B]">
+                      <span aria-hidden="true">●</span> Vowels
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[#FB7185]">
+                      <span aria-hidden="true">▲</span> False friends
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[#34D399]">
+                      <span aria-hidden="true">◆</span> Digraphs
+                    </span>
                   </span>
                 </div>
                 <div className="grid grid-cols-5 gap-2 sm:grid-cols-6 md:grid-cols-10">
@@ -664,16 +721,24 @@ export function LessonRunner({
                         key={item.id}
                         type="button"
                         onClick={() => startAtItem(idx)}
-                        title={`${letter.upper_cyrillic} / ${letter.upper_latin} (${letter.sound_ipa}) — ${letter.english_cue}`}
-                        className={`flex min-h-[54px] flex-col items-center justify-center rounded-xl border py-2 transition-all active:scale-[0.96] ${meta.tileClass}`}
+                        title={`${letter.upper_cyrillic} / ${letter.upper_latin} (${letter.sound_ipa}) — ${meta.label}: ${letter.english_cue}`}
+                        className={`relative flex min-h-[58px] flex-col items-center justify-center rounded-xl border py-2 transition-all active:scale-[0.96] ${meta.tileClass}`}
                       >
+                        {meta.cue && (
+                          <span
+                            aria-hidden="true"
+                            className={`absolute right-1.5 top-1 text-xs leading-none ${meta.cueClass}`}
+                          >
+                            {meta.cue}
+                          </span>
+                        )}
                         <span className="font-display text-lg font-extrabold leading-none">
                           {scriptMode === 'latin'
                             ? letter.upper_latin
                             : letter.upper_cyrillic}
                         </span>
                         {scriptMode === 'dual' && (
-                          <span className="mt-1 font-mono text-[10px] opacity-75">
+                          <span className="mt-1 font-mono text-xs text-[#B3B3B3]">
                             {letter.upper_latin}
                           </span>
                         )}
@@ -684,7 +749,7 @@ export function LessonRunner({
               </div>
             )}
 
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+            <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2.5 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:mt-6 sm:flex-row sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
               {resumeStepIndex > 0 ? (
                 <>
                   <button
@@ -742,7 +807,7 @@ export function LessonRunner({
 
             <div className="mt-6 grid grid-cols-3 gap-3">
               <div className="rounded-xl border border-[#262626] bg-[#161616] p-4">
-                <p className="text-[11px] font-medium text-[#B3B3B3]">Accuracy</p>
+                <p className="text-xs font-medium text-[#B3B3B3]">Accuracy</p>
                 <p className="mt-1 text-2xl font-bold text-[#34D399]">
                   {Math.round(
                     (cleanSteps / Math.max(1, cleanSteps + missedSteps)) * 100
@@ -751,13 +816,13 @@ export function LessonRunner({
                 </p>
               </div>
               <div className="rounded-xl border border-[#262626] bg-[#161616] p-4">
-                <p className="text-[11px] font-medium text-[#B3B3B3]">XP earned</p>
+                <p className="text-xs font-medium text-[#B3B3B3]">XP earned</p>
                 <p className="mt-1 text-2xl font-bold text-[#F59E0B]">
                   +{sessionXp + 50}
                 </p>
               </div>
               <div className="rounded-xl border border-[#262626] bg-[#161616] p-4">
-                <p className="text-[11px] font-medium text-[#B3B3B3]">
+                <p className="text-xs font-medium text-[#B3B3B3]">
                   {isAlphabetUnit ? 'Letters' : 'Words'}
                 </p>
                 <p className="mt-1 text-2xl font-bold text-[#FFFFFF]">
@@ -790,7 +855,7 @@ export function LessonRunner({
           </div>
         </main>
       ) : currentStep ? (
-        <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
+        <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 pb-28 sm:pb-10">
           <div
             key={`${currentStep.item.id}-${currentStep.drill}-${stepIdx}`}
             className="slovo-fade-up rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-7"
@@ -807,9 +872,10 @@ export function LessonRunner({
                         {letter.index} / {letter.total}
                       </span>
                       <span
-                        className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${meta.badgeClass}`}
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${meta.badgeClass}`}
                       >
-                        {meta.label}
+                        {meta.cue && <span aria-hidden="true">{meta.cue}</span>}
+                        <span>{meta.label}</span>
                       </span>
                     </div>
 
@@ -853,7 +919,7 @@ export function LessonRunner({
                           type="button"
                           onClick={() => setShowStudyTip((v) => !v)}
                           aria-expanded={showStudyTip}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3.5 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
                         >
                           <span aria-hidden="true">💡</span>
                           <span>{showStudyTip ? 'Hide tip' : 'Sound tip'}</span>
@@ -866,13 +932,15 @@ export function LessonRunner({
                       </div>
                     )}
 
-                    <button
-                      type="button"
-                      onClick={() => advanceStep(false, 5)}
-                      className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
-                    >
-                      Continue →
-                    </button>
+                    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+                      <button
+                        type="button"
+                        onClick={() => advanceStep(false, 5)}
+                        className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+                      >
+                        Continue →
+                      </button>
+                    </div>
                   </div>
                 );
               })()}
@@ -925,7 +993,7 @@ export function LessonRunner({
                       type="button"
                       onClick={() => setShowStudyTip((v) => !v)}
                       aria-expanded={showStudyTip}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3.5 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
                     >
                       <span aria-hidden="true">💡</span>
                       <span>{showStudyTip ? 'Hide tip' : 'Sound tip'}</span>
@@ -938,13 +1006,15 @@ export function LessonRunner({
                   </div>
                 )}
 
-                <button
-                  type="button"
-                  onClick={() => advanceStep(false, 5)}
-                  className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
-                >
-                  Continue →
-                </button>
+                <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+                  <button
+                    type="button"
+                    onClick={() => advanceStep(false, 5)}
+                    className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+                  >
+                    Continue →
+                  </button>
+                </div>
               </div>
             )}
 
@@ -1016,34 +1086,34 @@ export function LessonRunner({
           </div>
 
           {/* Desktop Keyboard Shortcut Legend */}
-          <div className="hidden items-center justify-between text-[11px] text-[#B3B3B3] sm:flex">
+          <div className="hidden items-center justify-between text-xs text-[#B3B3B3] sm:flex">
             <span className="flex flex-wrap items-center gap-3">
               <span>
-                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#FFFFFF]">
+                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-xs text-[#FFFFFF]">
                   P
                 </kbd>{' '}
                 Play 1.0x
               </span>
               <span>
-                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#FFFFFF]">
+                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-xs text-[#FFFFFF]">
                   S
                 </kbd>{' '}
                 Slow 0.7x
               </span>
               <span>
-                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#FFFFFF]">
+                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-xs text-[#FFFFFF]">
                   1–4
                 </kbd>{' '}
                 Pick option
               </span>
               <span>
-                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#FFFFFF]">
+                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-xs text-[#FFFFFF]">
                   Enter
                 </kbd>{' '}
                 Continue
               </span>
               <span>
-                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-[10px] text-[#FFFFFF]">
+                <kbd className="rounded border border-[#262626] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-xs text-[#FFFFFF]">
                   Esc
                 </kbd>{' '}
                 Exit

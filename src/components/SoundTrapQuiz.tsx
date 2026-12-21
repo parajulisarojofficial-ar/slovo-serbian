@@ -187,13 +187,15 @@ export function SoundTrapQuiz({
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => onPass(hadMistake)}
-            className="min-h-[52px] w-full rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
-          >
-            Continue → <span className="ml-1 text-xs opacity-75">(Enter)</span>
-          </button>
+          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+            <button
+              type="button"
+              onClick={() => onPass(hadMistake)}
+              className="slovo-tactile min-h-[54px] w-full rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+            >
+              Continue → <span className="ml-1 text-xs opacity-75">(Enter)</span>
+            </button>
+          </div>
         </div>
       )}
     </div>
