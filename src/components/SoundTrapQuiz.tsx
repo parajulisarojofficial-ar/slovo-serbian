@@ -7,6 +7,7 @@ import {
   type AudioSpeed,
 } from '../lib/audioPlayer';
 import { AudioBar } from './AudioBar';
+import { WordImage } from './WordImage';
 
 interface SoundTrapQuizProps {
   item: LessonItem;
@@ -167,9 +168,16 @@ export function SoundTrapQuiz({
         <div className="space-y-4">
           <div
             role="status"
-            className="rounded-xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3 text-center text-sm font-medium text-[#34D399]"
+            className="flex items-center justify-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3 text-left text-sm font-medium text-[#34D399]"
           >
-            Correct. Compare both sounds side by side before continuing.
+            <WordImage
+              audioKey={targetOption.audio_key}
+              alt={targetOption.english}
+              size="sm"
+            />
+            <span>
+              Correct. Compare both sounds side by side before continuing.
+            </span>
           </div>
 
           <div className="flex flex-wrap justify-center gap-2">

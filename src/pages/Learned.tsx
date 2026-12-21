@@ -14,6 +14,7 @@ import {
 } from '../lib/serbian/learnedVocabulary';
 import { getWordVisual } from '../lib/serbian/wordVisuals';
 import { SoundWave } from '../components/AudioBar';
+import { WordImage } from '../components/WordImage';
 
 interface LearnedProps {
   progress: UserProgressState;
@@ -297,13 +298,20 @@ export function Learned({
                           {word.serial}
                         </span>
 
-                        {/* Visual Picture Icon */}
-                        <span
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#161616] text-xl"
-                          aria-hidden="true"
-                        >
-                          {word.visual}
-                        </span>
+                        {/* Visual Word Artwork (256x256 WebP with emoji fallback) */}
+                        <WordImage
+                          audioKey={word.audioKey}
+                          alt={word.english}
+                          size="sm"
+                          fallback={
+                            <span
+                              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#000000] text-xl"
+                              aria-hidden="true"
+                            >
+                              {word.visual}
+                            </span>
+                          }
+                        />
 
                         {/* Cyrillic + Latin + English (Clean, Clutter-Free) */}
                         <div className="min-w-0 flex-1">
@@ -406,9 +414,19 @@ export function Learned({
               {selectedLetter && (
                 <div className="slovo-fade-up flex items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/50 bg-[#0D0D0D] px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F59E0B]/15 text-xl">
-                      {getWordVisual(selectedLetter.primaryWordCyrillic)}
-                    </span>
+                    <WordImage
+                      audioKey={selectedLetter.primaryAudioKey}
+                      alt={selectedLetter.primaryWordEnglish}
+                      size="sm"
+                      fallback={
+                        <span
+                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#000000] text-xl"
+                          aria-hidden="true"
+                        >
+                          {getWordVisual(selectedLetter.primaryWordCyrillic)}
+                        </span>
+                      }
+                    />
                     <div>
                       <p className="font-display text-lg font-extrabold text-[#FFFFFF]">
                         {selectedLetter.letter.upper_cyrillic}{' '}

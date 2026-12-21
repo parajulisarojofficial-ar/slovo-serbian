@@ -19,6 +19,7 @@ import { AudioBar, SoundWave } from '../components/AudioBar';
 import { SpeakDrill } from '../components/SpeakDrill';
 import { FillBlankDrill } from '../components/FillBlankDrill';
 import { SoundTrapQuiz } from '../components/SoundTrapQuiz';
+import { WordImage } from '../components/WordImage';
 
 interface LessonRunnerProps {
   unitId: string;
@@ -177,10 +178,20 @@ function LetterWordCards({
             className="flex flex-col justify-between rounded-2xl border border-[#262626] bg-[#000000] p-4 text-left"
           >
             <div>
-              <div className="flex items-center justify-between">
-                <span className="text-2xl" aria-hidden="true">
-                  {getWordVisual(ex.cyrillic)}
-                </span>
+              <div className="flex items-start justify-between gap-2">
+                <WordImage
+                  audioKey={ex.audio_key}
+                  alt={ex.english}
+                  size="sm"
+                  fallback={
+                    <span
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#000000] text-2xl"
+                      aria-hidden="true"
+                    >
+                      {getWordVisual(ex.cyrillic)}
+                    </span>
+                  }
+                />
                 <span className="text-xs font-bold text-[#B3B3B3] tabular-nums">
                   {idx + 1} / {examples.length}
                 </span>
@@ -946,12 +957,21 @@ export function LessonRunner({
               })()}
 
             {currentStep.drill === 'study' && !currentStep.item.letter && (
-              <div className="space-y-6 text-center">
-                <div
-                  className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-[#262626] bg-[#000000] text-4xl"
-                  aria-hidden="true"
-                >
-                  {getWordVisual(currentStep.item.text.cyrillic)}
+              <div className="space-y-4 text-center sm:space-y-6">
+                <div className="flex justify-center">
+                  <WordImage
+                    audioKey={currentStep.item.audio_key}
+                    alt={currentStep.item.text.english}
+                    size="md"
+                    fallback={
+                      <div
+                        className="flex h-24 w-24 items-center justify-center rounded-2xl border border-[#262626] bg-[#000000] text-4xl sm:h-28 sm:w-28"
+                        aria-hidden="true"
+                      >
+                        {getWordVisual(currentStep.item.text.cyrillic)}
+                      </div>
+                    }
+                  />
                 </div>
 
                 <div className="space-y-1.5">

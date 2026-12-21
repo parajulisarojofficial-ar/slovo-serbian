@@ -1,7 +1,8 @@
-const SHELL_CACHE = 'slovo-shell-v6';
-const ASSETS_CACHE = 'slovo-assets-v6';
+const SHELL_CACHE = 'slovo-shell-v7';
+const ASSETS_CACHE = 'slovo-assets-v7';
+const IMAGES_CACHE = 'slovo-images-v7';
 const AUDIO_CACHE = 'slovo-audio-v6';
-const FONT_CACHE = 'slovo-fonts-v6';
+const FONT_CACHE = 'slovo-fonts-v7';
 
 const SHELL_ASSETS = [
   '/',
@@ -23,6 +24,7 @@ self.addEventListener('activate', (event) => {
   const validCaches = new Set([
     SHELL_CACHE,
     ASSETS_CACHE,
+    IMAGES_CACHE,
     AUDIO_CACHE,
     FONT_CACHE,
   ]);
@@ -75,6 +77,22 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
       caches.open(ASSETS_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response.ok) {
+          cache.put(request, response.clone());
+        }
+        return response;
+      })
+    );
+    return;
+  }
+
+  // Cache-first for visual word flashcard artwork (/images/words/*)
+  if (url.pathname.startsWith('/images/words/')) {
+    event.respondWith(
+      caches.open(IMAGES_CACHE).then(async (cache) => {
         const cached = await cache.match(request);
         if (cached) return cached;
         const response = await fetch(request);

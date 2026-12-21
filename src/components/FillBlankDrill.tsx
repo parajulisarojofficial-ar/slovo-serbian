@@ -8,8 +8,8 @@ import {
 } from '../lib/audioPlayer';
 import { buildFillBlankQuiz } from '../lib/serbian/quizGenerator';
 import { formatScriptCopy } from '../lib/serbian/scriptFormat';
-import { getWordVisual } from '../lib/serbian/wordVisuals';
 import { AudioBar } from './AudioBar';
+import { WordImage } from './WordImage';
 
 interface FillBlankDrillProps {
   unit: UnitData;
@@ -147,14 +147,9 @@ export function FillBlankDrill({
   return (
     <div className="space-y-6">
       <div className="space-y-3 text-center">
-        <div className="flex items-center justify-center gap-2">
-          <span className="text-2xl" aria-hidden="true">
-            {getWordVisual(item.text.cyrillic)}
-          </span>
-          <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
-            Choose the word
-          </p>
-        </div>
+        <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
+          Choose the word
+        </p>
 
         <div className="rounded-3xl border border-[#262626] bg-[#000000] px-4 py-5 sm:px-6">
           {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
@@ -267,12 +262,19 @@ export function FillBlankDrill({
         <div className="slovo-fade-up space-y-4">
           <div
             role="status"
-            className="rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3.5 text-xs leading-relaxed text-[#D1FAE5]"
+            className="flex items-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3.5 text-left text-xs leading-relaxed text-[#D1FAE5]"
           >
-            <p className="font-semibold text-[#34D399]">Correct!</p>
-            <p className="mt-1 text-[#FFFFFF]">
-              {formatScriptCopy(quiz.explanation, scriptMode)}
-            </p>
+            <WordImage
+              audioKey={item.audio_key}
+              alt={item.text.english}
+              size="sm"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-[#34D399]">Correct!</p>
+              <p className="mt-1 text-[#FFFFFF]">
+                {formatScriptCopy(quiz.explanation, scriptMode)}
+              </p>
+            </div>
           </div>
 
           <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">

@@ -24,6 +24,7 @@ import {
   type SpeechCaptureHandle,
 } from '../lib/speechEngine';
 import { AudioBar } from './AudioBar';
+import { WordImage } from './WordImage';
 
 interface SpeakDrillProps {
   item: LessonItem;
@@ -337,20 +338,31 @@ export function SpeakDrill({
               : 'Microphone Unavailable';
 
   return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <div className="flex items-center justify-center gap-2">
-          <span className="text-2xl" aria-hidden="true">
-            {getWordVisual(target.cyrillic)}
-          </span>
-          <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
-            {formatScriptCopy(badgeLabel, scriptMode)}
-          </p>
+    <div className="space-y-4 sm:space-y-5">
+      <div className="space-y-3 text-center">
+        <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
+          {formatScriptCopy(badgeLabel, scriptMode)}
+        </p>
+
+        <div className="flex justify-center">
+          <WordImage
+            audioKey={item.audio_key}
+            alt={target.english}
+            size="md"
+            fallback={
+              <div
+                className="flex h-24 w-24 items-center justify-center rounded-2xl border border-[#262626] bg-[#000000] text-4xl sm:h-28 sm:w-28"
+                aria-hidden="true"
+              >
+                {getWordVisual(target.cyrillic)}
+              </div>
+            }
+          />
         </div>
 
-        <div className="mt-3 space-y-1.5">
+        <div className="space-y-1">
           {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-            <h2 className="font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-4xl">
               {target.cyrillic}
             </h2>
           )}
@@ -358,8 +370,8 @@ export function SpeakDrill({
             <p
               className={
                 scriptMode === 'dual'
-                  ? 'font-display text-xl font-semibold text-[#B3B3B3]'
-                  : 'font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]'
+                  ? 'font-display text-lg font-semibold text-[#B3B3B3] sm:text-xl'
+                  : 'font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-4xl'
               }
             >
               {target.latin}
