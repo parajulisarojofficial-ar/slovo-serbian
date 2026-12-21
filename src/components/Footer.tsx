@@ -18,25 +18,30 @@ export function Footer({ onOpenLegal }: FooterProps) {
           Learn Serbian With Ease
         </p>
 
-        {/* Right: Contact Email + Legal */}
+        {/* Right: Contact Email + Crawlable Trust Links */}
         <div className="order-2 flex flex-wrap items-center justify-center gap-x-1 gap-y-1 sm:order-3 sm:flex-nowrap sm:justify-end">
           <a
             href="mailto:info@sarojparajuli.com.np"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-lg px-2 font-medium text-[#F59E0B] transition-colors hover:text-[#FBBF24]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-lg px-1.5 font-medium text-[#F59E0B] transition-colors hover:text-[#FBBF24]"
           >
             info@sarojparajuli.com.np
           </a>
-          <button
-            type="button"
-            onClick={() => onOpenLegal('privacy')}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-lg px-2 text-[#B3B3B3] transition-colors hover:text-[#FFFFFF]"
+          <a
+            href="/about"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-lg px-1.5 text-[#B3B3B3] transition-colors hover:text-[#FFFFFF]"
+          >
+            About
+          </a>
+          <a
+            href="/privacy"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-lg px-1.5 text-[#B3B3B3] transition-colors hover:text-[#FFFFFF]"
           >
             Privacy
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => onOpenLegal('terms')}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-lg px-2 text-[#B3B3B3] transition-colors hover:text-[#FFFFFF]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-lg px-1.5 text-[#B3B3B3] transition-colors hover:text-[#FFFFFF]"
           >
             Terms
           </button>

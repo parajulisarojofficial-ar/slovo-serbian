@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'slovo-shell-v8';
+const SHELL_CACHE = 'slovo-shell-v9';
 const ASSETS_CACHE = 'slovo-assets-v7';
 const IMAGES_CACHE = 'slovo-images-v7';
 const AUDIO_CACHE = 'slovo-audio-v6';
@@ -123,16 +123,20 @@ self.addEventListener('fetch', (event) => {
 
   // Network-first with offline fallback for SPA navigation requests
   if (request.mode === 'navigate') {
+    const isStaticDoc =
+      url.pathname === '/about' ||
+      url.pathname === '/contact' ||
+      url.pathname === '/privacy';
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && !isStaticDoc) {
             const copy = response.clone();
             caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy));
           }
           return response;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match(isStaticDoc ? request : '/index.html'))
     );
     return;
   }

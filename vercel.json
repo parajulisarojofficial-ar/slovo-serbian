@@ -1,11 +1,55 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|audio/|images/|icons/|assets/|manifest\\.json|sw\\.js|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|7c4e9b2a1d8f6035a2e7c9b4d1f8063e\\.txt|BingSiteAuth\\.xml|og-image\\.png|favicon\\.svg).*)",
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "destination": "/api/markdown-home"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/learned",
       "destination": "/index.html"
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/unit/:unitId([A-C][0-2]-U[0-9]{2})",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!api/|audio/|images/|icons/|assets/|manifest\\.json|sw\\.js|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|7c4e9b2a1d8f6035a2e7c9b4d1f8063e\\.txt|BingSiteAuth\\.xml|og-image\\.png|favicon\\.svg|about\\.html|contact\\.html|privacy\\.html|index\\.html).+)",
+      "destination": "/api/not-found"
     }
   ],
   "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
