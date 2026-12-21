@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|audio/|images/|icons/|assets/|manifest\\.json|sw\\.js|robots\\.txt|sitemap\\.xml|og-image\\.png|favicon\\.svg).*)",
+      "source": "/((?!api/|audio/|images/|icons/|assets/|manifest\\.json|sw\\.js|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|7c4e9b2a1d8f6035a2e7c9b4d1f8063e\\.txt|og-image\\.png|favicon\\.svg).*)",
       "destination": "/index.html"
     }
   ],
@@ -39,6 +39,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(llms\\.txt|llms-full\\.txt)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
     },

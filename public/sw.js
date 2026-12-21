@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'slovo-shell-v7';
+const SHELL_CACHE = 'slovo-shell-v8';
 const ASSETS_CACHE = 'slovo-assets-v7';
 const IMAGES_CACHE = 'slovo-images-v7';
 const AUDIO_CACHE = 'slovo-audio-v6';

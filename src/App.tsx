@@ -272,32 +272,60 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Keep page <title> and <link rel="canonical"> in sync for SEO & sharing
+  // Keep page <title>, meta description, Open Graph, and <link rel="canonical"> in sync per route
   useEffect(() => {
     const base = 'https://serbian.sarojparajuli.com.np';
-    let title = 'Learn Serbian With Ease';
+    let title =
+      'Learn Serbian With Ease — Free Serbian Cyrillic, Audio & Lessons | Slovo';
+    let ogTitle = 'Learn Serbian With Ease';
+    let description =
+      'Learn Serbian free online with Slovo (Learn Serbian With Ease). Master all 30 Serbian Cyrillic (Azbuka) and Latin letters, 92 visual flashcards, native Serbian audio (1.0x & 0.7x), speaking practice, and A0–C1 lessons.';
     let canonicalPath = '/';
 
     if (route.view === 'learned') {
-      title = 'My Learned Words — Learn Serbian With Ease';
+      title = 'My Learned Serbian Words & Azbuka Soundboard — Learn Serbian With Ease';
+      ogTitle = 'My Learned Serbian Words — Learn Serbian With Ease';
+      description =
+        'Review every Serbian word and Cyrillic letter you have learned with Cyrillic, Latin, English translations, custom illustrations, and native 1.0x/0.7x Serbian audio.';
       canonicalPath = '/learned';
     } else if (route.view === 'roadmap') {
-      title = 'Serbian A0–C1 Roadmap — Learn Serbian With Ease';
+      title = 'Serbian A0–C1 Learning Roadmap (48 Units) — Learn Serbian With Ease';
+      ogTitle = 'Serbian A0–C1 Roadmap — Learn Serbian With Ease';
+      description =
+        'Explore the complete 48-unit CEFR A0 to C1 Serbian curriculum covering the 30-letter Cyrillic Azbuka, visual false friends, sound traps, greetings, and advanced fluency.';
       canonicalPath = '/roadmap';
     } else if (route.view === 'unit') {
       const meta = syllabusIndex.units.find((u) => u.unit_id === route.unitId);
       title = meta
         ? `${meta.title} (${route.unitId}) — Learn Serbian With Ease`
         : `${route.unitId} — Learn Serbian With Ease`;
+      ogTitle = title;
+      description = meta
+        ? `Practice ${meta.title} (${route.unitId}): ${meta.subtitle} — interactive Serbian flashcards, native 1.0x & 0.7x audio, speaking checks, and quizzes.`
+        : `Interactive Serbian lesson ${route.unitId} with native audio, speaking practice, and contextual quizzes.`;
       canonicalPath = `/unit/${route.unitId}`;
     }
 
+    const fullUrl = `${base}${canonicalPath}`;
     document.title = title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.content = content;
+    };
+
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', ogTitle);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', fullUrl);
+    setMeta('meta[name="twitter:title"]', ogTitle);
+    setMeta('meta[name="twitter:description"]', description);
+
     const canonicalEl = document.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]'
     );
     if (canonicalEl) {
-      canonicalEl.href = `${base}${canonicalPath}`;
+      canonicalEl.href = fullUrl;
     }
   }, [route]);
 

@@ -11,6 +11,7 @@ import {
   getTimeGreeting,
 } from '../lib/serbian/scriptFormat';
 import { getUnitVisual } from '../lib/serbian/wordVisuals';
+import { SERBIAN_SEO_FAQ } from '../data/seoFaq';
 
 interface HomeProps {
   syllabus: SyllabusIndex;
@@ -93,6 +94,7 @@ export function Home({
   onOpenAuthModal,
 }: HomeProps) {
   const [guestBannerDismissed, setGuestBannerDismissed] = useState(false);
+  const [faqOpen, setFaqOpen] = useState(false);
 
   const a0Units = useMemo(
     () => syllabus.units.filter((u) => u.level === 'A0' && u.status === 'active'),
@@ -454,6 +456,70 @@ export function Home({
             );
           })}
         </ol>
+      </section>
+
+      {/* Collapsible Serbian Learning Guide & FAQ (matches FAQPage schema, zero clutter) */}
+      <section
+        aria-label="About Learn Serbian With Ease and FAQ"
+        className="overflow-hidden rounded-3xl border border-[#262626] bg-[#0D0D0D]"
+      >
+        <button
+          type="button"
+          onClick={() => setFaqOpen((prev) => !prev)}
+          aria-expanded={faqOpen}
+          aria-controls="slovo-faq-panel"
+          className="flex min-h-[60px] w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-[#141414]"
+        >
+          <div>
+            <h2 className="font-display text-base font-extrabold text-[#FFFFFF]">
+              About Slovo &amp; Serbian FAQ
+            </h2>
+            <p className="mt-0.5 text-xs text-[#B3B3B3]">
+              30-letter Azbuka · Cyrillic &amp; Latin · Free native audio · Offline PWA
+            </p>
+          </div>
+          <svg
+            className={`h-4 w-4 shrink-0 text-[#B3B3B3] transition-transform duration-200 ${
+              faqOpen ? 'rotate-180' : 'rotate-0'
+            }`}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        {faqOpen && (
+          <div
+            id="slovo-faq-panel"
+            className="space-y-3 border-t border-[#262626] bg-[#000000]/40 p-4 sm:p-5"
+          >
+            {SERBIAN_SEO_FAQ.map((entry) => (
+              <details
+                key={entry.question}
+                className="group rounded-2xl border border-[#262626] bg-[#0D0D0D] px-4 py-3"
+              >
+                <summary className="flex min-h-[36px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[#FFFFFF]">
+                  <span>{entry.question}</span>
+                  <span
+                    className="shrink-0 text-xs font-bold text-[#F59E0B] transition-transform group-open:rotate-45"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 border-t border-[#262626] pt-2.5 text-xs leading-relaxed text-[#B3B3B3]">
+                  {entry.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );

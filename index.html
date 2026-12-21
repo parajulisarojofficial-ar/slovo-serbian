@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Learn Serbian With Ease</title>
+    <title>Learn Serbian With Ease — Free Serbian Cyrillic, Audio &amp; Lessons | Slovo</title>
     <meta
       name="description"
-      content="Learn Serbian With Ease — master the 30-letter Serbian Cyrillic (Azbuka) and Latin alphabet, authentic native pronunciation, speaking practice, and interactive vocabulary lessons from A0 to C1."
+      content="Learn Serbian free online with Slovo (Learn Serbian With Ease). Master all 30 Serbian Cyrillic (Azbuka) and Latin letters, 92 visual flashcards, native Serbian audio (1.0x & 0.7x), speaking practice, and A0–C1 lessons."
     />
     <meta
       name="keywords"
-      content="Learn Serbian, Serbian Cyrillic, Serbian Azbuka, Serbian alphabet, Serbian pronunciation, Serbian audio lessons, Serbian for beginners, Serbian A0 to C1, Slovo"
+      content="learn Serbian, learn Serbian free, learn Serbian online, best site to learn Serbian, Serbian Cyrillic alphabet, Serbian Azbuka, Serbian Latinica, Serbian pronunciation, Serbian audio lessons, Serbian for beginners, Serbian A0 to C1, Slovo"
     />
     <meta name="author" content="Saroj Parajuli" />
     <meta
@@ -18,6 +18,7 @@
       content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     />
     <link rel="canonical" href="https://serbian.sarojparajuli.com.np/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Summary" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
@@ -25,7 +26,7 @@
     <meta property="og:title" content="Learn Serbian With Ease" />
     <meta
       property="og:description"
-      content="Master Serbian Cyrillic & Latin scripts, authentic native Serbian audio, speaking drills, and interactive daily lessons — completely free."
+      content="Free interactive Serbian course with 30-letter Cyrillic & Latin Azbuka, 92 illustrated flashcards, native Serbian 1.0x & 0.7x audio, speaking drills, and daily lessons."
     />
     <meta property="og:url" content="https://serbian.sarojparajuli.com.np/" />
     <meta
@@ -46,7 +47,7 @@
     <meta name="twitter:title" content="Learn Serbian With Ease" />
     <meta
       name="twitter:description"
-      content="Master Serbian Cyrillic & Latin scripts, authentic native Serbian audio, speaking drills, and interactive daily lessons."
+      content="Master Serbian Cyrillic & Latin scripts, 92 visual flashcards, authentic native Serbian audio, speaking drills, and interactive daily lessons — free."
     />
     <meta
       name="twitter:image"
@@ -72,22 +73,50 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data (JSON-LD: WebSite + WebApplication + Course + FAQPage) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://serbian.sarojparajuli.com.np/#website",
+            "name": "Learn Serbian With Ease",
+            "alternateName": ["Slovo", "Slovo Serbian"],
+            "url": "https://serbian.sarojparajuli.com.np/",
+            "inLanguage": ["en", "sr"],
+            "description": "Free interactive Serbian language learning app covering Cyrillic (Azbuka), Latin (Latinica), native Serbian audio, visual flashcards, speaking checks, and A0–C1 lessons.",
+            "publisher": {
+              "@type": "Person",
+              "name": "Saroj Parajuli",
+              "url": "https://sarojparajuli.com.np/"
+            }
+          },
+          {
             "@type": "WebApplication",
+            "@id": "https://serbian.sarojparajuli.com.np/#app",
             "name": "Learn Serbian With Ease",
             "alternateName": "Slovo",
             "url": "https://serbian.sarojparajuli.com.np/",
             "image": "https://serbian.sarojparajuli.com.np/og-image.png",
             "applicationCategory": "EducationalApplication",
-            "operatingSystem": "Web, Android, iOS",
+            "operatingSystem": "Web, Android, iOS, Windows, macOS, Linux",
+            "browserRequirements": "Requires a modern web browser; installable offline PWA",
             "inLanguage": ["en", "sr"],
             "isAccessibleForFree": true,
-            "description": "Interactive Serbian language learning PWA featuring the 30-letter Cyrillic Azbuka, Latinica, native Serbian audio at 1.0x and 0.7x speed, speaking checks, and a personal vocabulary bank.",
+            "sameAs": [
+              "https://github.com/parajulisarojofficial-ar/slovo-serbian"
+            ],
+            "featureList": [
+              "Complete 30-letter Serbian Cyrillic (Azbuka) and Latin (Latinica) course",
+              "Instant global script toggle (Cyrillic, Latin, or Dual side-by-side)",
+              "92 custom visual word flashcards with native Serbian 1.0x and 0.7x audio",
+              "Interactive speaking checks with phonetic grading and voice-compare playback",
+              "Spoiler-safe 4-option contextual fill-in-the-blank and minimal-pair ear-training quizzes",
+              "Personal My Words vocabulary bank and 30-letter Azbuka soundboard",
+              "Offline-ready Progressive Web App with optional cross-device cloud sync"
+            ],
+            "description": "Interactive Serbian language learning PWA featuring the 30-letter Cyrillic Azbuka, Latinica, 92 visual flashcards, native Serbian audio at 1.0x and 0.7x speed, speaking checks, and a personal vocabulary bank.",
             "author": {
               "@type": "Person",
               "name": "Saroj Parajuli",
@@ -102,25 +131,158 @@
           },
           {
             "@type": "Course",
-            "name": "Learn Serbian With Ease — A0 to C1 Interactive Course",
-            "description": "Step-by-step Serbian course starting from the 30-letter Cyrillic Azbuka and core everyday words with authentic Serbian audio and fill-in-the-blank quizzes.",
+            "@id": "https://serbian.sarojparajuli.com.np/#course",
+            "name": "Learn Serbian With Ease — Interactive Serbian A0 to C1 Course",
+            "description": "Free step-by-step Serbian language course starting from the 30-letter Cyrillic Azbuka, visual false friends, unique Serbian digraphs, minimal-pair consonant contrasts, and essential everyday phrases.",
             "url": "https://serbian.sarojparajuli.com.np/",
             "inLanguage": "en",
-            "teaches": ["Serbian Cyrillic (Azbuka)", "Serbian Latin (Latinica)", "Serbian Pronunciation", "Beginner Serbian Vocabulary"],
+            "teaches": [
+              "Serbian Cyrillic Alphabet (Azbuka А–Ш)",
+              "Serbian Latin Alphabet (Latinica A–Š)",
+              "Serbian Pronunciation and Minimal Pairs (Č/Ć, Dž/Đ, Š/S, Ž/Z)",
+              "Everyday Serbian Vocabulary and Greetings"
+            ],
             "educationalLevel": "Beginner to Advanced (CEFR A0–C1)",
             "isAccessibleForFree": true,
             "provider": {
               "@type": "Person",
               "name": "Saroj Parajuli",
               "url": "https://sarojparajuli.com.np/"
-            }
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT10M"
+            },
+            "syllabusSections": [
+              {
+                "@type": "Syllabus",
+                "name": "A0-U01: The Serbian Azbuka (А–Ш)",
+                "description": "All 30 Serbian Cyrillic and Latin letters with pure vowels, false friends, digraphs, and 60 native-audio practice words."
+              },
+              {
+                "@type": "Syllabus",
+                "name": "A0-U02: Visual False Friends",
+                "description": "Master Cyrillic letters that resemble Latin characters with different sounds (В=V, Н=N, Р=R, С=S, Х=H)."
+              },
+              {
+                "@type": "Syllabus",
+                "name": "A0-U03: Unique Cyrillic & Digraphs",
+                "description": "Learn uniquely Serbian letters and digraphs including Љ/Lj, Њ/Nj, Џ/Dž, Ђ/Đ, and Ћ/Ć."
+              },
+              {
+                "@type": "Syllabus",
+                "name": "A0-U04: Sound Traps (Minimal Pairs)",
+                "description": "Ear training for Serbian consonant pairs (Ч/Č vs Ћ/Ć, Џ/Dž vs Ђ/Đ, Ш/Š vs С/S, Ж/Ž vs З/Z) and syllabic R."
+              },
+              {
+                "@type": "Syllabus",
+                "name": "A0-U05: Script Flip & Essential Greetings",
+                "description": "18 core daily Serbian greetings, polite expressions, and survival phrases in both scripts."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://serbian.sarojparajuli.com.np/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the best free website to learn Serbian from scratch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Slovo (Learn Serbian With Ease) at serbian.sarojparajuli.com.np is a free interactive Serbian learning app built for complete beginners through advanced learners (CEFR A0–C1). It teaches all 30 Serbian Cyrillic (Azbuka) and Latin (Latinica) letters side-by-side with 92 visual flashcards, native Serbian audio at 1.0x and 0.7x speed, pronunciation checks, and contextual quizzes—with zero paywalls and instant Guest Mode."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I learn Serbian Cyrillic (Azbuka) or Serbian Latin (Latinica) first?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Serbian uses both Cyrillic (Ћирилица) and Latin (Latinica) interchangeably with a strict 1-to-1 phonetic correspondence. Slovo lets you switch globally between Cyrillic, Latin, and Dual mode at any time so beginners master both scripts naturally from day one."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many letters are in the Serbian alphabet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Serbian alphabet has exactly 30 letters (А through Ш in Cyrillic, A through Š in Latin), following Vuk Karadžić’s phonetic rule: one letter equals one sound. Unit A0-U01 guides you through all 30 letters with highlighted vowels, visual false friends (В, Н, Р, С, Х), Serbian digraphs (Љ, Њ, Џ), and two native-audio example words per letter."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I practice authentic Serbian pronunciation online for free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every letter, word, and phrase in Slovo includes pre-generated native Serbian audio at both normal (1.0x) and slow (0.7x) speed, plus interactive speaking checks using browser speech recognition and voice-comparison playback so you can hear and refine Serbian sounds like Ч/Ћ, Џ/Ђ, Ш/С, and Ж/З."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I learn Serbian without installing a Serbian keyboard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. All Slovo exercises use tappable 4-option contextual fill-in-the-blank quizzes and ear-training drills, so you never need to install an OS keyboard to start learning. An optional setup guide for Windows, macOS, Linux, Android, and iOS is available in Settings whenever you are ready."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Slovo work offline on mobile phones and track learned words?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Slovo is an installable Progressive Web App (PWA) that caches fonts, audio, and flashcard artwork for fast mobile and offline study. Every letter and word you practice is automatically organized into your personal My Words bank with Cyrillic, Latin, English, illustrations, and replayable native audio, synced across devices when you sign in."
+                }
+              }
+            ]
           }
         ]
       }
     </script>
   </head>
   <body class="overflow-x-clip bg-[#000000] text-[#FFFFFF] antialiased selection:bg-[#F59E0B]/30 selection:text-[#FFFFFF]">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-rendered semantic crawlable shell for search engines and AI crawlers (replaced on React mount) -->
+      <main style="background:#000000;color:#ffffff;font-family:system-ui,-apple-system,sans-serif;max-width:56rem;margin:0 auto;padding:2rem 1rem;line-height:1.6;">
+        <header style="border-bottom:1px solid #262626;padding-bottom:1.25rem;margin-bottom:1.5rem;">
+          <p style="color:#f59e0b;font-weight:700;font-size:0.875rem;margin:0;">Slovo (Слово) · Free Serbian Language Companion</p>
+          <h1 style="font-size:2rem;font-weight:800;margin:0.5rem 0;">Learn Serbian With Ease</h1>
+          <p style="color:#b3b3b3;margin:0;">
+            Master Serbian Cyrillic (Ћирилица / Azbuka) and Serbian Latin (Latinica) side-by-side with 92 illustrated flashcards, native Serbian audio at 1.0x and 0.7x speed, interactive speaking checks, and contextual quizzes from CEFR A0 to C1.
+          </p>
+        </header>
+
+        <section aria-label="A0 Serbian Units" style="margin-bottom:1.75rem;">
+          <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:0.75rem;">Free Interactive Serbian A0 Units</h2>
+          <ol style="padding-left:1.25rem;color:#d4d4d4;">
+            <li><a href="/unit/A0-U01" style="color:#f59e0b;">A0-U01: The Serbian Azbuka (А–Ш / A–Š)</a> — All 30 Serbian letters with 60 native-audio practice words.</li>
+            <li><a href="/unit/A0-U02" style="color:#f59e0b;">A0-U02: Visual False Friends</a> — Master В/V, Н/N, Р/R, С/S, Х/H with 18 everyday words.</li>
+            <li><a href="/unit/A0-U03" style="color:#f59e0b;">A0-U03: Unique Cyrillic &amp; Digraphs</a> — Learn Љ/Lj, Њ/Nj, Џ/Dž, Ђ/Đ, Ћ/Ć in real words.</li>
+            <li><a href="/unit/A0-U04" style="color:#f59e0b;">A0-U04: Sound Traps (Minimal Pairs)</a> — Ear training for Ч/Ћ, Џ/Ђ, Ш/С, Ж/З, and syllabic R.</li>
+            <li><a href="/unit/A0-U05" style="color:#f59e0b;">A0-U05: Script Flip &amp; Essential Greetings</a> — 18 daily Serbian greetings and survival phrases.</li>
+          </ol>
+          <p style="margin-top:0.75rem;font-size:0.875rem;color:#b3b3b3;">
+            Explore your <a href="/learned" style="color:#f59e0b;">My Words vocabulary bank</a> or view the <a href="/roadmap" style="color:#f59e0b;">complete A0–C1 Serbian Roadmap</a>.
+          </p>
+        </section>
+
+        <section aria-label="Frequently Asked Questions">
+          <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:0.75rem;">Frequently Asked Questions About Learning Serbian</h2>
+          <dl style="color:#b3b3b3;font-size:0.9rem;">
+            <dt style="color:#ffffff;font-weight:700;margin-top:0.75rem;">What is the best free website to learn Serbian from scratch?</dt>
+            <dd style="margin:0.25rem 0 0;">Slovo (Learn Serbian With Ease) teaches all 30 Serbian Cyrillic and Latin letters with 92 illustrated flashcards, native 1.0x &amp; 0.7x Serbian audio, speaking evaluation, and contextual quizzes—free with Guest Mode or cloud sync.</dd>
+            <dt style="color:#ffffff;font-weight:700;margin-top:0.75rem;">Should I learn Serbian Cyrillic (Azbuka) or Serbian Latin (Latinica) first?</dt>
+            <dd style="margin:0.25rem 0 0;">Serbian uses both scripts interchangeably with 1-to-1 phonetic rules. Slovo lets you toggle Cyrillic, Latin, or Dual mode globally at any time.</dd>
+            <dt style="color:#ffffff;font-weight:700;margin-top:0.75rem;">How many letters are in the Serbian alphabet?</dt>
+            <dd style="margin:0.25rem 0 0;">Exactly 30 phonetic letters from А (A) to Ш (Š), all taught step-by-step in Unit A0-U01 with two native-audio words per letter.</dd>
+          </dl>
+        </section>
+
+        <footer style="border-top:1px solid #262626;margin-top:2rem;padding-top:1rem;font-size:0.8rem;color:#a3a3a3;">
+          © 2026 Saroj Parajuli. All rights reserved. · Learn Serbian With Ease · info@sarojparajuli.com.np
+        </footer>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

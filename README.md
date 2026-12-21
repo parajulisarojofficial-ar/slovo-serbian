@@ -1,87 +1,50 @@
-# Slovo (Слово) — Pure-Black Audio-First Serbian Learning PWA
+# Learn Serbian With Ease — Slovo (Слово)
 
-A zero-cost, pure-black (`#000000`) Progressive Web App for learning Serbian from **A0 to C1**, built with **Vite + React 18 + TypeScript + Tailwind CSS**, **Supabase Auth + Postgres cloud sync**, **Zoho Mail custom SMTP (`alert@sarojparajuli.com.np`)**, and a Python `edge-tts` audio pipeline.
+**Live App:** [https://serbian.sarojparajuli.com.np/](https://serbian.sarojparajuli.com.np/) · **AI / LLM Summary:** [llms.txt](https://serbian.sarojparajuli.com.np/llms.txt)
 
-- **Zero paid APIs:** Static hosting on Vercel, free Supabase Postgres & Auth, custom Zoho Mail SMTP verification, free neural Serbian audio via `edge-tts`, and browser Web Speech API (`sr-RS`) + `MediaRecorder` A/B playback.
-- **Cross-Device Login + Guest Mode:** Learners are prompted to log in or sign up (with email verification via `alert@sarojparajuli.com.np`) so their progress, checkpoints, XP, streaks, and per-level percentages sync across devices. A **Guest Mode** option lets visitors try lessons immediately with an explicit warning that progress is not saved.
-- **Graphical Level Progress Tracker:** Circular SVG progress rings and mastery bars display real-time completion percentages for every CEFR level (`A0`, `A1`, `A2`, `B1`, `B2`, `C1`).
-- **Native OS Keyboards:** No handwriting canvas—every written drill trains real Serbian Cyrillic & Serbian Latin muscle memory with a real-time script-mismatch & diacritic detector.
+A free, pure-black (`#000000`) interactive **Serbian language learning Progressive Web App (CEFR A0–C1)** designed for complete beginners through advanced learners. Learn **Serbian Cyrillic (Ћирилица / Azbuka)** and **Serbian Latin (Latinica)** simultaneously with authentic native Serbian audio (`1.0x` and `0.7x`), 92 illustrated word flashcards, real-time pronunciation checks, spoiler-safe contextual quizzes, and a personal vocabulary bank.
+
+## Key Features
+
+- **Dual-Script Learning from Day 1:** Switch globally between **Ћирилица (Cyrillic)**, **Latinica (Latin)**, and **Dual** mode across every greeting, lesson, flashcard, quiz, and vocabulary entry.
+- **Complete 30-Letter Serbian Azbuka (A0-U01):** Covers all 30 letters (`А–Ш` / `A–Š`) with highlighted pure vowels, visual false friends (`В`, `Н`, `Р`, `С`, `Х`), Serbian digraphs (`Љ`, `Њ`, `Џ`), IPA cues, and two native-audio practice words per letter.
+- **92 Custom Illustrated Flashcards (WebP):** Optimized `256×256` dark-canvas illustrations across `A0-U01` through `A0-U05` and **My Words**, cached offline via Service Worker.
+- **Authentic Native Serbian Audio (`1.0x` & `0.7x`):** Pre-generated native Serbian pronunciation for every letter, word, and phrase—zero robotic browser TTS fallback needed.
+- **Interactive Speaking Practice + Mobile Fallback:** Real-time Serbian speech recognition scoring (`sr-RS`) with mobile-friendly voice record-and-compare fallback and **Quiet Mode** for silent study.
+- **Spoiler-Safe 4-Option Contextual Quizzes & Sound Traps:** Practice real Serbian sentences and minimal pairs (`Ч/Ћ`, `Џ/Ђ`, `Ш/С`, `Ж/З`) without installing an OS keyboard (optional OS keyboard guide for Windows, macOS, Linux, Android, and iOS built into Settings).
+- **My Words Vocabulary Bank:** Deduplicated, serial-numbered list of every learned word in Cyrillic, Latin, and English with `1.0x`/`0.7x` audio plus a 30-letter interactive Azbuka soundboard.
+- **100% Free with Guest Mode & Cloud Sync:** Start learning immediately in Guest Mode, or create a free verified account to sync progress, streaks, XP, and checkpoints across mobile and desktop.
 
 ---
 
-## 1. Local Development
+## Live A0 Curriculum Units
+
+1. **[A0-U01: The Serbian Azbuka (А–Ш)](https://serbian.sarojparajuli.com.np/unit/A0-U01)** — All 30 Serbian letters & 60 guided practice words
+2. **[A0-U02: Visual False Friends](https://serbian.sarojparajuli.com.np/unit/A0-U02)** — `В=V`, `Н=N`, `Р=R`, `С=S`, `Х=H` in 18 everyday words
+3. **[A0-U03: Unique Cyrillic & Digraphs](https://serbian.sarojparajuli.com.np/unit/A0-U03)** — `Љ/Lj`, `Њ/Nj`, `Џ/Dž`, `Ђ/Đ`, `Ћ/Ć` and unique letters
+4. **[A0-U04: Sound Traps (Minimal Pairs)](https://serbian.sarojparajuli.com.np/unit/A0-U04)** — `Ч vs Ћ`, `Џ vs Ђ`, `Ш vs С`, `Ж vs З`, and syllabic R
+5. **[A0-U05: Script Flip & Essential Greetings](https://serbian.sarojparajuli.com.np/unit/A0-U05)** — 18 daily Serbian greetings and survival phrases
+
+Full 48-unit progression: **[A0–C1 Roadmap](https://serbian.sarojparajuli.com.np/roadmap)**
+
+---
+
+## Local Development
 
 ```bash
-cp .env.example .env
-# Fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env
-
 npm install
-npm run dev
+npm test         # Vitest suite
+npm run dev      # Local dev server (http://localhost:5173)
+npm run build    # TypeScript check + code-split production Vite bundle
+npm run preview  # Local production preview
 ```
 
-### Run Unit Tests & Production Build
+## Architecture & Tech Stack
 
-```bash
-npm test         # Vitest suite (Serbian engine + progress/level % tracker)
-npm run build    # TypeScript check + production Vite bundle
-npm run preview  # Preview production build locally
-```
+- **Frontend:** Vite 5, React 18, TypeScript, Tailwind CSS, self-hosted Latin/Cyrillic `@fontsource/inter` & `@fontsource/nunito` WOFF2 fonts, offline Service Worker PWA
+- **Auth & Sync:** Vercel Serverless Functions (`/api/slovo-auth`, `/api/slovo-progress`), Supabase Postgres with strict RLS, Zoho Mail OAuth 2.0 REST API (`alert@sarojparajuli.com.np`)
+- **Hosting:** Vercel (`https://serbian.sarojparajuli.com.np/`)
 
----
+## Contact
 
-## 2. Hardened Auth, Supabase & Zoho Mail REST API Setup (`alert@sarojparajuli.com.np`)
-
-Slovo uses the same hardened serverless architecture as Super Typist (`/api/slovo-auth`, `/api/slovo-progress`, `scrypt` password hashing, 6-digit HMAC OTP codes, `HttpOnly` `SameSite=Lax; Secure` `slovo_session` cookies, Postgres rate-limit RPC, and **Zoho Mail OAuth 2.0 REST API** — compatible with Zoho Mail Forever Free with zero paid SMTP required).
-
-### A. Create Supabase Tables & Strict RLS Lockdown
-1. Open **SQL Editor → New Query** in Supabase, paste the full contents of `supabase/schema.sql`, and click **Run**.
-   - Creates `public.slovo_users`, `public.slovo_verification_codes`, `public.slovo_sessions`, `public.slovo_progress`, `public.slovo_rate_limits`, and `public.slovo_check_rate_limit`.
-   - Revokes all `PUBLIC`/`anon`/`authenticated` privileges so only Vercel Serverless Functions using `SUPABASE_SERVICE_ROLE_KEY` can read/write.
-
-### B. Configure Vercel Environment Variables
-In **Vercel → `slovo-serbian` → Settings → Environment Variables**, configure:
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY` (Sensitive)
-- `SLOVO_SESSION_SECRET` (Sensitive, 64-char random hex)
-- `ZOHO_CLIENT_ID` (Sensitive)
-- `ZOHO_CLIENT_SECRET` (Sensitive)
-- `ZOHO_REFRESH_TOKEN` (Sensitive)
-- `ZOHO_REGION` (`com` or your Zoho region)
-- `ZOHO_FROM_EMAIL` (`alert@sarojparajuli.com.np`)
-- `VITE_AUTH_SENDER_EMAIL` (`alert@sarojparajuli.com.np`)
-
----
-
-## 3. Generate Native Serbian Audio (ElevenLabs + `ffmpeg`)
-
-The Python audio pipeline reads every JSON unit in `src/data/units/` and uses **ElevenLabs (`eleven_multilingual_v2`)** (`Brian` for male, `Alice` for female) for **1 API call per item** (`_normal.mp3`, padded with `120ms` leading silence), then derives **`_slow.mp3`** locally for free using `ffmpeg` (`atempo=0.78,adelay=120|120`) while preserving pitch.
-
-### Setup & Generation
-1. Install Python dependencies and confirm `ffmpeg` is available on `PATH`:
-   ```bash
-   pip install -r scripts/requirements.txt
-   ```
-2. Set `ELEVENLABS_API_KEY` in your shell (or local gitignored `.env` — **never commit it**), test 1 word with `--sample --force`, then generate all 90 A0 items (180 MP3s):
-   ```bash
-   export ELEVENLABS_API_KEY="sk_your_key_here"
-   python3 scripts/generate_audio.py --sample --force
-   python3 scripts/generate_audio.py --force
-   ```
-   *(On Windows PowerShell: `$env:ELEVENLABS_API_KEY = "sk_your_key_here"`)*
-
-Useful flags:
-- `python3 scripts/generate_audio.py --dry-run` — preview all 90 normal + 90 slow targets without API calls
-- `python3 scripts/generate_audio.py --unit A0-U01 --force` — regenerate a single unit
-- `python3 scripts/generate_audio.py --engine edge --force` — optional `edge-tts` fallback (`sr-RS-NicholasNeural` / `sr-RS-SophieNeural`)
-
----
-
-## 4. Deploy to Vercel Subdomain (`serbian.sarojparajuli.com.np`)
-
-1. Push `slovo-serbian/` (including your generated `public/audio/*.mp3` files) to a GitHub repository.
-2. Import the repository in **Vercel** → Framework Preset: **Vite** → add the `VITE_SUPABASE_*` environment variables → Deploy.
-3. In **Vercel → Domains**, add `serbian.sarojparajuli.com.np`.
-4. In **Cloudflare DNS** for `sarojparajuli.com.np`, add a `CNAME` record:
-   - **Name:** `serbian`
-   - **Target:** `cname.vercel-dns.com`
-   - **Proxy status:** **DNS only (grey cloud)**
+Created and maintained by **Saroj Parajuli** ([sarojparajuli.com.np](https://sarojparajuli.com.np/)) — [info@sarojparajuli.com.np](mailto:info@sarojparajuli.com.np).
