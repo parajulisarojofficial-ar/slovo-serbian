@@ -1,10 +1,11 @@
-const SHELL_CACHE = 'slovo-shell-v4';
+const SHELL_CACHE = 'slovo-shell-v5';
 const AUDIO_CACHE = 'slovo-audio-v6';
 
 const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
 ];

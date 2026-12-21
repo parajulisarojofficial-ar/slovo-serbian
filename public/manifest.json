@@ -1,7 +1,7 @@
 {
-  "name": "Slovo — Serbian A0–C1",
+  "name": "Learn Serbian With Ease",
   "short_name": "Slovo",
-  "description": "Pure-black audio-first Serbian learning PWA from A0 to C1.",
+  "description": "Learn Serbian With Ease — interactive Serbian Cyrillic & Latin alphabet, native audio, speaking practice, and vocabulary bank.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -246,7 +246,7 @@ export function AuthModal({
             </p>
             <h2
               id="auth-modal-title"
-              className="mt-1 font-serif text-xl font-semibold text-[#FFFFFF]"
+              className="mt-1 font-display text-xl font-extrabold text-[#FFFFFF]"
             >
               {awaitingVerification
                 ? 'Verify your email'
@@ -416,7 +416,7 @@ export function AuthModal({
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Your full name"
-                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
+                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B] sm:text-sm"
                   />
                 </div>
               )}
@@ -436,7 +436,7 @@ export function AuthModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
+                  className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B] sm:text-sm"
                 />
               </div>
 
@@ -490,7 +490,7 @@ export function AuthModal({
                           ? 'Enter your password'
                           : 'Min 8 chars, include a letter & number'
                       }
-                      className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] pl-3.5 pr-16 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
+                      className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] py-2.5 pl-3.5 pr-16 text-base text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B] sm:text-sm"
                     />
                     <button
                       type="button"
@@ -521,7 +521,7 @@ export function AuthModal({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B]"
+                    className="min-h-[46px] w-full rounded-xl border border-[#262626] bg-[#000000] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder-[#737373] focus:border-[#F59E0B] sm:text-sm"
                   />
                 </div>
               )}

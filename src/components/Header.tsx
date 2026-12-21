@@ -1,4 +1,5 @@
 import type { ScriptMode } from '../types/curriculum';
+import { SlovoLogo } from './SlovoLogo';
 
 export type ActiveTab = 'today' | 'learned' | 'roadmap';
 
@@ -45,12 +46,15 @@ export function Header({
               className="group flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-lg pr-1 text-left transition-transform active:scale-[0.98]"
               aria-label="Slovo — go to Today"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#F59E0B]/50 bg-[#0D0D0D] font-serif text-lg font-bold text-[#F59E0B] transition-colors group-hover:border-[#F59E0B]">
-                {scriptMode === 'latin' ? 'S' : 'С'}
-              </span>
-              <span className="font-serif text-base font-semibold tracking-tight text-[#FFFFFF]">
-                Slovo
-              </span>
+              <SlovoLogo size={38} className="shrink-0" />
+              <div className="leading-tight">
+                <span className="block font-display text-base font-extrabold tracking-tight text-[#FFFFFF]">
+                  Slovo
+                </span>
+                <span className="hidden text-[10px] font-medium text-[#B3B3B3] lg:block">
+                  Learn Serbian With Ease
+                </span>
+              </div>
             </button>
 
             <nav

@@ -211,6 +211,35 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  // Keep page <title> and <link rel="canonical"> in sync for SEO & sharing
+  useEffect(() => {
+    const base = 'https://serbian.sarojparajuli.com.np';
+    let title = 'Learn Serbian With Ease';
+    let canonicalPath = '/';
+
+    if (route.view === 'learned') {
+      title = 'My Learned Words — Learn Serbian With Ease';
+      canonicalPath = '/learned';
+    } else if (route.view === 'roadmap') {
+      title = 'Serbian A0–C1 Roadmap — Learn Serbian With Ease';
+      canonicalPath = '/roadmap';
+    } else if (route.view === 'unit') {
+      const meta = syllabusIndex.units.find((u) => u.unit_id === route.unitId);
+      title = meta
+        ? `${meta.title} (${route.unitId}) — Learn Serbian With Ease`
+        : `${route.unitId} — Learn Serbian With Ease`;
+      canonicalPath = `/unit/${route.unitId}`;
+    }
+
+    document.title = title;
+    const canonicalEl = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]'
+    );
+    if (canonicalEl) {
+      canonicalEl.href = `${base}${canonicalPath}`;
+    }
+  }, [route]);
+
   const loadForSnapshot = useCallback(async (snapshot: AuthSessionSnapshot) => {
     setUser(snapshot.user);
     setMailConfigured(snapshot.mailConfigured);

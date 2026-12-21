@@ -69,10 +69,10 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
               <p>
                 To request account deletion or ask a privacy question, email{' '}
                 <a
-                  href="mailto:contact@sarojparajuli.com.np"
+                  href="mailto:info@sarojparajuli.com.np"
                   className="font-medium text-[#F59E0B] underline hover:text-[#FBBF24]"
                 >
-                  contact@sarojparajuli.com.np
+                  info@sarojparajuli.com.np
                 </a>
                 .
               </p>
@@ -91,10 +91,10 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
               <p>
                 Questions or feedback? Contact{' '}
                 <a
-                  href="mailto:contact@sarojparajuli.com.np"
+                  href="mailto:info@sarojparajuli.com.np"
                   className="font-medium text-[#F59E0B] underline hover:text-[#FBBF24]"
                 >
-                  contact@sarojparajuli.com.np
+                  info@sarojparajuli.com.np
                 </a>
                 .
               </p>

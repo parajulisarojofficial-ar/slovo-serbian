@@ -19,6 +19,7 @@
     background-color: #000000;
     color: #ffffff;
     overflow-x: hidden;
+    overscroll-behavior-y: none;
     font-family:
       'Inter',
       system-ui,
@@ -58,6 +59,12 @@
 
   *::-webkit-scrollbar-thumb:hover {
     background-color: #3f3f3f;
+  }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
   }
 
   button:focus-visible,

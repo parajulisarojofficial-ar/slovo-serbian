@@ -6,6 +6,7 @@ import {
   playFailChime,
   playItemAudio,
   playPassChime,
+  stopCurrentAudio,
   type AudioSpeed,
 } from '../lib/audioPlayer';
 import {
@@ -16,8 +17,10 @@ import {
 import { formatScriptCopy } from '../lib/serbian/scriptFormat';
 import { getWordVisual } from '../lib/serbian/wordVisuals';
 import {
+  isMediaRecorderSupported,
   isSpeechRecognitionSupported,
   startSpeechCapture,
+  startVoiceRecordingOnly,
   type SpeechCaptureHandle,
 } from '../lib/speechEngine';
 import { AudioBar } from './AudioBar';
@@ -96,12 +99,12 @@ function PronunciationGauge({
         </svg>
         <div className="absolute flex flex-col items-center leading-none">
           <span
-            className="font-serif text-2xl font-semibold"
+            className="font-display text-2xl font-extrabold tabular-nums"
             style={{ color: accentColor }}
           >
             {clamped}%
           </span>
-          <span className="mt-0.5 font-mono text-[10px] text-[#B3B3B3]">
+          <span className="mt-0.5 text-[10px] font-medium text-[#B3B3B3]">
             out of 100
           </span>
         </div>
@@ -109,14 +112,14 @@ function PronunciationGauge({
 
       <div className="w-full flex-1 space-y-2.5 text-center sm:text-left">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-between">
-          <span className="text-sm font-semibold" style={{ color: accentColor }}>
+          <span className="text-sm font-bold" style={{ color: accentColor }}>
             {passed
               ? 'Pronunciation passed'
               : close
                 ? `Close — ${needed}% short of ${PASS_THRESHOLD_PERCENT}%`
                 : `Try again — ${needed}% short of ${PASS_THRESHOLD_PERCENT}%`}
           </span>
-          <span className="font-mono text-[11px] text-[#B3B3B3]">
+          <span className="text-[11px] font-semibold text-[#B3B3B3] tabular-nums">
             Best: {bestScorePercent}% / Goal: {PASS_THRESHOLD_PERCENT}%
           </span>
         </div>
@@ -133,7 +136,7 @@ function PronunciationGauge({
           />
         </div>
 
-        <div className="flex justify-between font-mono text-[10px] text-[#B3B3B3]">
+        <div className="flex justify-between text-[10px] font-semibold text-[#B3B3B3] tabular-nums">
           <span>0%</span>
           <span>Goal: {PASS_THRESHOLD_PERCENT}%</span>
           <span>100%</span>
@@ -147,23 +150,31 @@ export function SpeakDrill({
   item,
   scriptMode,
   defaultSpeed = 'normal',
-  badgeLabel = 'Step 2 · Optional Speaking Check',
+  badgeLabel = 'Speak aloud',
   onPass,
   onMiss,
   onSkip,
 }: SpeakDrillProps) {
   const target = item.speak_target ?? item.text;
-  const [isListening, setIsListening] = useState(false);
+  const [micState, setMicState] = useState<'idle' | 'starting' | 'ready' | 'hearing'>(
+    'idle'
+  );
   const [interimText, setInterimText] = useState('');
   const [gradeResult, setGradeResult] = useState<PhoneticGradeResult | null>(null);
   const [bestScorePercent, setBestScorePercent] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
+  const [usedFallbackRecorder, setUsedFallbackRecorder] = useState(false);
+
   const captureRef = useRef<SpeechCaptureHandle | null>(null);
   const speechSupported = isSpeechRecognitionSupported();
+  const recorderSupported = isMediaRecorderSupported();
+  const isListening = micState !== 'idle';
 
-  const canContinue = bestScorePercent >= PASS_THRESHOLD_PERCENT;
+  const canContinue =
+    bestScorePercent >= PASS_THRESHOLD_PERCENT ||
+    (usedFallbackRecorder && Boolean(recordedUrl));
 
   const cleanupRecording = useCallback((prevUrl: string | null) => {
     if (prevUrl) {
@@ -172,12 +183,13 @@ export function SpeakDrill({
   }, []);
 
   useEffect(() => {
-    setIsListening(false);
+    setMicState('idle');
     setInterimText('');
     setGradeResult(null);
     setBestScorePercent(0);
     setErrorMsg(null);
     setFailedAttempts(0);
+    setUsedFallbackRecorder(false);
     setRecordedUrl((prev) => {
       cleanupRecording(prev);
       return null;
@@ -199,58 +211,130 @@ export function SpeakDrill({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [canContinue, failedAttempts, onPass]);
 
-  const handleToggleMic = async () => {
+  // Must remain synchronous (no async/await before startSpeechCapture)
+  // so iOS Safari and Android Chrome preserve the user-gesture activation!
+  const handleToggleMic = () => {
     if (isListening) {
       captureRef.current?.stop();
-      setIsListening(false);
+      setMicState('idle');
       return;
     }
 
+    stopCurrentAudio();
     setErrorMsg(null);
     setInterimText('');
-    setIsListening(true);
 
-    captureRef.current = await startSpeechCapture({
-      onInterim: (partial) => {
-        setInterimText(partial);
-      },
-      onTranscripts: (alternatives) => {
-        setInterimText('');
-        const result = gradePronunciation(target.latin, alternatives);
-        setGradeResult(result);
-        setBestScorePercent((prev) => Math.max(prev, result.scorePercent));
+    if (speechSupported) {
+      setMicState('starting');
+      captureRef.current = startSpeechCapture({
+        onReady: () => setMicState('ready'),
+        onSpeechStart: () => setMicState('hearing'),
+        onInterim: (partial) => {
+          setMicState('hearing');
+          setInterimText(partial);
+        },
+        onTranscripts: (alternatives) => {
+          setInterimText('');
+          const result = gradePronunciation(target.latin, alternatives);
+          setGradeResult(result);
+          setBestScorePercent((prev) => Math.max(prev, result.scorePercent));
 
-        if (result.canAdvance) {
+          if (result.canAdvance) {
+            playPassChime();
+          } else if (result.grade === 'close') {
+            playCloseChime();
+            setFailedAttempts((n) => n + 1);
+            onMiss();
+          } else {
+            playFailChime();
+            setFailedAttempts((n) => n + 1);
+            onMiss();
+            window.setTimeout(() => {
+              void playItemAudio(item.audio_key, 'slow', target.cyrillic);
+            }, 300);
+          }
+        },
+        onAudioRecorded: (url) => {
+          setRecordedUrl((prev) => {
+            cleanupRecording(prev);
+            return url;
+          });
+        },
+        onError: (msg) => {
+          setInterimText('');
+          setErrorMsg(msg);
+          setFailedAttempts((n) => n + 1);
+        },
+        onEnd: () => {
+          setMicState('idle');
+        },
+      });
+      return;
+    }
+
+    // Fallback for mobile browsers without Web Speech API (e.g. Chrome on iOS, Firefox Android)
+    if (recorderSupported) {
+      setMicState('starting');
+      setUsedFallbackRecorder(true);
+      captureRef.current = startVoiceRecordingOnly({
+        onReady: () => setMicState('ready'),
+        onRecorded: (url) => {
           playPassChime();
-        } else if (result.grade === 'close') {
-          playCloseChime();
-          setFailedAttempts((n) => n + 1);
-          onMiss();
-        } else {
-          playFailChime();
-          setFailedAttempts((n) => n + 1);
-          onMiss();
-          window.setTimeout(() => {
-            playItemAudio(item.audio_key, 'slow', target.cyrillic);
-          }, 300);
-        }
-      },
-      onAudioRecorded: (url) => {
+          setRecordedUrl((prev) => {
+            cleanupRecording(prev);
+            return url;
+          });
+        },
+        onError: (msg) => {
+          setErrorMsg(msg);
+        },
+        onEnd: () => {
+          setMicState('idle');
+        },
+      });
+    }
+  };
+
+  const handleManualRecordFallback = () => {
+    if (isListening) {
+      captureRef.current?.stop();
+      setMicState('idle');
+      return;
+    }
+    stopCurrentAudio();
+    setErrorMsg(null);
+    setMicState('starting');
+    setUsedFallbackRecorder(true);
+    captureRef.current = startVoiceRecordingOnly({
+      onReady: () => setMicState('ready'),
+      onRecorded: (url) => {
+        playPassChime();
         setRecordedUrl((prev) => {
           cleanupRecording(prev);
           return url;
         });
       },
-      onError: (msg) => {
-        setInterimText('');
-        setErrorMsg(msg);
-        setFailedAttempts((n) => n + 1);
-      },
-      onEnd: () => {
-        setIsListening(false);
-      },
+      onError: (msg) => setErrorMsg(msg),
+      onEnd: () => setMicState('idle'),
     });
   };
+
+  const micLabel =
+    micState === 'starting'
+      ? 'Opening mic...'
+      : micState === 'ready'
+        ? speechSupported && !usedFallbackRecorder
+          ? 'Speak now... Tap to stop'
+          : 'Recording... Tap to stop'
+        : micState === 'hearing'
+          ? 'Hearing you... Tap to stop'
+          : speechSupported
+            ? gradeResult
+              ? 'Try Speaking Again'
+              : 'Speak Now'
+            : recorderSupported
+              ? 'Record & Compare Voice'
+              : 'Microphone Unavailable';
 
   return (
     <div className="space-y-6">
@@ -297,18 +381,21 @@ export function SpeakDrill({
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
-            onClick={() => void handleToggleMic()}
-            disabled={!speechSupported}
-            className={`flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl px-5 text-sm font-bold transition-all active:scale-[0.985] sm:max-w-xs ${
+            onClick={handleToggleMic}
+            disabled={!speechSupported && !recorderSupported}
+            className={`slovo-tactile flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl border px-5 font-display text-base font-extrabold sm:max-w-xs ${
               isListening
-                ? 'border border-[#EF4444] bg-[#EF4444]/15 text-[#FCA5A5]'
-                : speechSupported
-                  ? 'bg-[#F59E0B] text-[#000000] hover:bg-[#FBBF24]'
-                  : 'cursor-not-allowed border border-[#262626] bg-[#161616] text-[#B3B3B3]'
+                ? 'border-[#EF4444] border-b-[#991B1B] bg-[#EF4444]/20 text-[#FCA5A5]'
+                : speechSupported || recorderSupported
+                  ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] text-[#000000] hover:bg-[#FBBF24]'
+                  : 'cursor-not-allowed border-[#262626] bg-[#161616] text-[#B3B3B3]'
             }`}
           >
             {isListening ? (
-              <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
+              <span
+                className="inline-flex h-3.5 items-end gap-[2px]"
+                aria-hidden="true"
+              >
                 <span className="slovo-wave-bar h-3.5 w-[2.5px] rounded-full bg-current" />
                 <span
                   className="slovo-wave-bar h-3.5 w-[2.5px] rounded-full bg-current"
@@ -321,11 +408,11 @@ export function SpeakDrill({
               </span>
             ) : (
               <svg
-                className="h-4 w-4"
+                className="h-5 w-5"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.2"
+                strokeWidth="2.3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -335,24 +422,64 @@ export function SpeakDrill({
                 <line x1="12" x2="12" y1="19" y2="22" />
               </svg>
             )}
-            <span>
-              {isListening
-                ? 'Listening (sr-RS)... Tap to stop'
-                : gradeResult
-                  ? 'Try Speaking Again'
-                  : 'Speak Now (sr-RS)'}
-            </span>
+            <span>{micLabel}</span>
           </button>
 
           {isListening && interimText && (
-            <p className="font-mono text-xs text-[#B3B3B3]">
+            <p className="text-xs font-medium text-[#B3B3B3]">
               Hearing: “{interimText}”
             </p>
           )}
 
-          {errorMsg && (
-            <p className="text-center text-xs text-[#F59E0B]">{errorMsg}</p>
+          {(errorMsg || (failedAttempts >= 1 && speechSupported && recorderSupported && !isListening)) && (
+            <div className="space-y-2 text-center">
+              {errorMsg && <p className="text-xs text-[#F59E0B]">{errorMsg}</p>}
+              {speechSupported && recorderSupported && !isListening && (
+                <button
+                  type="button"
+                  onClick={handleManualRecordFallback}
+                  className="min-h-[42px] rounded-xl border border-[#262626] bg-[#161616] px-4 text-xs font-semibold text-[#FFFFFF] hover:border-[#F59E0B]"
+                >
+                  Use Voice Recorder Instead
+                </button>
+              )}
+            </div>
           )}
+        </div>
+      )}
+
+      {usedFallbackRecorder && recordedUrl && !gradeResult && (
+        <div className="slovo-fade-up space-y-3 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 p-4 text-center">
+          <p className="text-sm font-bold text-[#34D399]">
+            Voice recorded — compare with native Serbian
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => void playAudioUrl(recordedUrl)}
+              className="min-h-[44px] rounded-xl bg-[#F59E0B] px-4 text-xs font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+            >
+              ▶ Play My Voice
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                void playItemAudio(item.audio_key, 'normal', target.cyrillic)
+              }
+              className="min-h-[44px] rounded-xl border border-[#262626] bg-[#000000] px-4 text-xs font-semibold text-[#FFFFFF] hover:border-[#404040]"
+            >
+              Play 1.0x
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                void playItemAudio(item.audio_key, 'slow', target.cyrillic)
+              }
+              className="min-h-[44px] rounded-xl border border-[#262626] bg-[#000000] px-4 text-xs font-semibold text-[#FFFFFF] hover:border-[#404040]"
+            >
+              🐢 Slow 0.7x
+            </button>
+          </div>
         </div>
       )}
 
@@ -377,7 +504,7 @@ export function SpeakDrill({
 
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-xs text-[#B3B3B3]">Heard:</span>
-            <span className="font-mono tracking-wide">
+            <span className="font-semibold tracking-wide">
               {gradeResult.diff.map((tok, i) => {
                 if (tok.status === 'match') {
                   return (
@@ -418,7 +545,7 @@ export function SpeakDrill({
             {!gradeResult.canAdvance && (
               <span className="text-xs text-[#B3B3B3]">
                 → Target:{' '}
-                <strong className="font-mono text-[#FFFFFF]">
+                <strong className="text-[#FFFFFF]">
                   {gradeResult.normalizedTarget}
                 </strong>
               </span>
@@ -431,7 +558,7 @@ export function SpeakDrill({
               <button
                 type="button"
                 onClick={() => void playAudioUrl(recordedUrl)}
-                className="min-h-[40px] rounded-lg border border-[#262626] bg-[#000000] px-3 text-xs font-medium text-[#FFFFFF] hover:border-[#404040]"
+                className="min-h-[40px] rounded-xl border border-[#262626] bg-[#000000] px-3 text-xs font-semibold text-[#FFFFFF] hover:border-[#404040]"
               >
                 Play My Voice
               </button>
@@ -440,7 +567,7 @@ export function SpeakDrill({
                 onClick={() =>
                   void playItemAudio(item.audio_key, 'normal', target.cyrillic)
                 }
-                className="min-h-[40px] rounded-lg border border-[#262626] bg-[#000000] px-3 text-xs font-medium text-[#FFFFFF] hover:border-[#404040]"
+                className="min-h-[40px] rounded-xl border border-[#262626] bg-[#000000] px-3 text-xs font-semibold text-[#FFFFFF] hover:border-[#404040]"
               >
                 Play 1.0x
               </button>
@@ -449,7 +576,7 @@ export function SpeakDrill({
                 onClick={() =>
                   void playItemAudio(item.audio_key, 'slow', target.cyrillic)
                 }
-                className="min-h-[40px] rounded-lg border border-[#262626] bg-[#000000] px-3 text-xs font-medium text-[#FFFFFF] hover:border-[#404040]"
+                className="min-h-[40px] rounded-xl border border-[#262626] bg-[#000000] px-3 text-xs font-semibold text-[#FFFFFF] hover:border-[#404040]"
               >
                 Slow 0.7x
               </button>
@@ -463,15 +590,15 @@ export function SpeakDrill({
           <button
             type="button"
             onClick={() => onPass(failedAttempts > 0)}
-            className="min-h-[52px] flex-1 rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+            className="slovo-tactile min-h-[54px] flex-1 rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
           >
-            Continue → <span className="ml-1 text-xs opacity-75">(Enter)</span>
+            Continue →
           </button>
           <button
             type="button"
-            onClick={() => void handleToggleMic()}
-            disabled={!speechSupported || isListening}
-            className="min-h-[52px] rounded-xl border border-[#262626] bg-[#161616] px-4 text-xs font-semibold text-[#B3B3B3] transition-colors hover:border-[#404040] hover:text-[#FFFFFF] disabled:opacity-40"
+            onClick={handleToggleMic}
+            disabled={(!speechSupported && !recorderSupported) || isListening}
+            className="min-h-[54px] rounded-2xl border border-[#262626] bg-[#161616] px-4 text-xs font-bold text-[#B3B3B3] transition-colors hover:border-[#404040] hover:text-[#FFFFFF] disabled:opacity-40"
           >
             Speak Again
           </button>
@@ -484,13 +611,10 @@ export function SpeakDrill({
               captureRef.current?.stop();
               onSkip();
             }}
-            className="min-h-[48px] w-full rounded-xl border border-[#262626] bg-[#161616] px-4 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#F59E0B]/70 hover:text-[#F59E0B] sm:w-auto sm:min-w-[240px]"
+            className="min-h-[48px] w-full rounded-2xl border border-[#262626] bg-[#161616] px-5 text-sm font-bold text-[#FFFFFF] transition-colors hover:border-[#F59E0B]/70 hover:text-[#F59E0B] sm:w-auto sm:min-w-[240px]"
           >
             Can&apos;t speak now? Skip →
           </button>
-          <p className="text-center text-[11px] text-[#B3B3B3]">
-            You can also turn on Quiet Mode in Settings to skip speaking checks automatically.
-          </p>
         </div>
       )}
     </div>

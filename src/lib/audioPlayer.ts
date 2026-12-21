@@ -1,6 +1,7 @@
 export type AudioSpeed = 'normal' | 'slow';
 
 let currentAudio: HTMLAudioElement | null = null;
+let currentResolve: (() => void) | null = null;
 let sharedAudioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
@@ -21,9 +22,22 @@ function getAudioContext(): AudioContext | null {
 
 export function stopCurrentAudio(): void {
   if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
+    try {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio.removeAttribute('src');
+      currentAudio.load();
+    } catch {
+      // Ignore cleanup errors on mobile WebKit
+    }
     currentAudio = null;
+  }
+  if (currentResolve) {
+    const settle = currentResolve;
+    currentResolve = null;
+    settle();
   }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
@@ -49,7 +63,7 @@ function speakWithBrowserFallback(text: string, speed: AudioSpeed): Promise<void
 /**
  * Plays pre-generated static MP3 at /audio/{audioKey}_{speed}.mp3.
  * Falls back gracefully to browser sr-RS SpeechSynthesis if the MP3 has not
- * yet been generated locally.
+ * yet been generated locally, while never hijacking mobile autoplay blocks.
  */
 export async function playItemAudio(
   audioKey: string,
@@ -61,15 +75,22 @@ export async function playItemAudio(
 
   return new Promise((resolve) => {
     const audio = new Audio(src);
+    audio.setAttribute('playsinline', 'true');
     currentAudio = audio;
+    currentResolve = resolve;
 
-    audio.onended = () => {
+    const finish = () => {
       if (currentAudio === audio) currentAudio = null;
+      if (currentResolve === resolve) currentResolve = null;
       resolve();
     };
 
+    audio.onended = finish;
+
     audio.onerror = () => {
-      if (currentAudio === audio) currentAudio = null;
+      if (currentAudio !== audio) return;
+      currentAudio = null;
+      currentResolve = null;
       if (import.meta.env.DEV) {
         console.warn(
           `[Slovo] Audio file ${src} failed to load (404 or decode error); falling back to browser speechSynthesis.`
@@ -83,7 +104,19 @@ export async function playItemAudio(
     };
 
     audio.play().catch((err: unknown) => {
-      if (currentAudio === audio) currentAudio = null;
+      if (currentAudio !== audio) return;
+      currentAudio = null;
+      currentResolve = null;
+      const errName =
+        err && typeof err === 'object' && 'name' in err
+          ? String((err as { name?: unknown }).name)
+          : '';
+      // Mobile browsers block uninitiated autoPlay with NotAllowedError.
+      // Never fall back to robotic speechSynthesis on autoplay blocks or aborts.
+      if (errName === 'NotAllowedError' || errName === 'AbortError') {
+        resolve();
+        return;
+      }
       if (import.meta.env.DEV) {
         console.warn(
           `[Slovo] Audio playback failed for ${src}; falling back to browser speechSynthesis.`,
@@ -103,16 +136,17 @@ export function playAudioUrl(url: string): Promise<void> {
   stopCurrentAudio();
   return new Promise((resolve) => {
     const audio = new Audio(url);
+    audio.setAttribute('playsinline', 'true');
     currentAudio = audio;
-    audio.onended = () => {
+    currentResolve = resolve;
+    const finish = () => {
       if (currentAudio === audio) currentAudio = null;
+      if (currentResolve === resolve) currentResolve = null;
       resolve();
     };
-    audio.onerror = () => {
-      if (currentAudio === audio) currentAudio = null;
-      resolve();
-    };
-    audio.play().catch(() => resolve());
+    audio.onended = finish;
+    audio.onerror = finish;
+    audio.play().catch(finish);
   });
 }
 

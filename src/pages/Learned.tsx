@@ -253,7 +253,7 @@ export function Learned({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search word..."
-                  className="min-h-[46px] w-full rounded-2xl border border-[#262626] bg-[#0D0D0D] pl-10 pr-9 text-sm text-[#FFFFFF] placeholder-[#8A8A8A] focus:border-[#F59E0B]"
+                  className="min-h-[46px] w-full rounded-2xl border border-[#262626] bg-[#0D0D0D] pl-10 pr-9 text-base text-[#FFFFFF] placeholder-[#8A8A8A] focus:border-[#F59E0B] sm:text-sm"
                 />
                 {searchQuery && (
                   <button

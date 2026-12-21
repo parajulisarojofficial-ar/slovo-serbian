@@ -484,7 +484,7 @@ export function LessonRunner({
     <div className="min-h-screen bg-[#000000] text-[#FFFFFF]">
       {/* Minimal Distraction-Free Lesson Top Bar */}
       <header className="sticky top-0 z-40 border-b border-[#262626] bg-[#000000]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
           <button
             type="button"
             onClick={() => {
@@ -492,9 +492,10 @@ export function LessonRunner({
               onExit();
             }}
             aria-label="Exit lesson"
-            className="min-h-[44px] shrink-0 rounded-xl border border-[#262626] bg-[#0D0D0D] px-3 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#161616]"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#0D0D0D] px-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040] hover:bg-[#161616] sm:px-3"
           >
-            ← Exit
+            <span aria-hidden="true">←</span>
+            <span className="ml-1 hidden sm:inline">Exit</span>
           </button>
 
           <div className="min-w-0 flex-1 space-y-1.5">
@@ -666,7 +667,7 @@ export function LessonRunner({
                         title={`${letter.upper_cyrillic} / ${letter.upper_latin} (${letter.sound_ipa}) — ${letter.english_cue}`}
                         className={`flex min-h-[54px] flex-col items-center justify-center rounded-xl border py-2 transition-all active:scale-[0.96] ${meta.tileClass}`}
                       >
-                        <span className="font-serif text-lg font-semibold leading-none">
+                        <span className="font-display text-lg font-extrabold leading-none">
                           {scriptMode === 'latin'
                             ? letter.upper_latin
                             : letter.upper_cyrillic}
@@ -721,7 +722,7 @@ export function LessonRunner({
             <p className="text-xs font-semibold uppercase tracking-wide text-[#34D399]">
               Unit completed
             </p>
-            <h1 className="mt-2 font-serif text-2xl font-semibold text-[#FFFFFF]">
+            <h1 className="mt-2 font-display text-2xl font-extrabold text-[#FFFFFF]">
               {unit.unit_id}: {formatScriptCopy(unit.title, scriptMode)}
             </h1>
 

@@ -183,7 +183,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 value={cyrTest}
                 onChange={(e) => setCyrTest(e.target.value)}
                 placeholder="e.g. здраво, љубав"
-                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-sm text-[#FFFFFF] placeholder-[#737373] ${
+                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-base text-[#FFFFFF] placeholder-[#737373] sm:text-sm ${
                   cyrOk
                     ? 'border-[#10B981]'
                     : 'border-[#262626] focus:border-[#F59E0B]'
@@ -207,7 +207,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
                 value={latTest}
                 onChange={(e) => setLatTest(e.target.value)}
                 placeholder="e.g. čaj, ćao, đak"
-                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-sm text-[#FFFFFF] placeholder-[#737373] ${
+                className={`min-h-[44px] w-full rounded-xl border bg-[#000000] px-3 py-2 text-base text-[#FFFFFF] placeholder-[#737373] sm:text-sm ${
                   latOk
                     ? 'border-[#10B981]'
                     : 'border-[#262626] focus:border-[#F59E0B]'
