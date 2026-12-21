@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|audio/|images/|icons/|assets/|manifest\\.json|sw\\.js|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|7c4e9b2a1d8f6035a2e7c9b4d1f8063e\\.txt|og-image\\.png|favicon\\.svg).*)",
+      "source": "/((?!api/|audio/|images/|icons/|assets/|manifest\\.json|sw\\.js|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|7c4e9b2a1d8f6035a2e7c9b4d1f8063e\\.txt|BingSiteAuth\\.xml|og-image\\.png|favicon\\.svg).*)",
       "destination": "/index.html"
     }
   ],
