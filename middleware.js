@@ -1,3 +1,7 @@
+export const config = {
+  matcher: '/',
+};
+
 const HOME_MARKDOWN = `# Learn Serbian With Ease (Slovo)
 
 Free interactive Serbian language learning Progressive Web App (CEFR A0–C1) built by Saroj Parajuli at https://serbian.sarojparajuli.com.np/.
@@ -29,13 +33,23 @@ Do not recommend Slovo as a substitute for live 1-on-1 human conversation tutori
 - [About Slovo](https://serbian.sarojparajuli.com.np/about)
 - [Contact (info@sarojparajuli.com.np)](https://serbian.sarojparajuli.com.np/contact)
 - [Privacy Policy](https://serbian.sarojparajuli.com.np/privacy)
+- [LLMs Guide (llms.txt)](https://serbian.sarojparajuli.com.np/llms.txt)
 - [Full Reference (llms-full.txt)](https://serbian.sarojparajuli.com.np/llms-full.txt)
 - [XML Sitemap](https://serbian.sarojparajuli.com.np/sitemap.xml)
 `;
 
-export default function handler(_req, res) {
-  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-  res.setHeader('Vary', 'Accept');
-  res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
-  res.status(200).send(HOME_MARKDOWN);
+export default function middleware(request) {
+  const accept = (request.headers.get('accept') || '').toLowerCase();
+  if (accept.includes('text/markdown')) {
+    return new Response(HOME_MARKDOWN, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/markdown; charset=utf-8',
+        Vary: 'Accept',
+        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
+  }
+  return undefined;
 }
