@@ -1,0 +1,912 @@
+{
+  "unit_id": "A1-U05",
+  "level": "A1",
+  "title": "At the Kafana, Bakery & Market",
+  "grammar_points": [
+    "Polite ordering formulas: Молим једну кафу/Molim jednu kafu, Желим чај/Želim čaj, Рачун, молим/Račun, molim.",
+    "Feminine food & drink nouns take -у/-u when ordered (кафа/kafa → кафу/kafu, вода/voda → воду/vodu, супа/supa → супу/supu) — this is the Accusative case.",
+    "Customize orders easily with без/bez + Genitive (без шећера/bez šećera) and са/sa + Instrumental (са млеком/sa mlekom, са сиром/sa sirom)."
+  ],
+  "items": [
+    {
+      "id": "A1-U05-01",
+      "audio_key": "a1_u05_01_izvolite_sta_zelite",
+      "image_key": "a1_v_dzezva",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Изволите, шта желите?",
+        "latin": "Izvolite, šta želite?",
+        "english": "Here you go, what would you like?"
+      },
+      "speak_target": {
+        "cyrillic": "Изволите, шта желите?",
+        "latin": "Izvolite, šta želite?",
+        "english": "Here you go, what would you like?"
+      },
+      "note": "Изволите/Izvolite is used by hosts and servers to mean 'please / go ahead / here you are'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Добар дан! Изволите, шта ______?",
+        "prompt_latin": "Dobar dan! Izvolite, šta ______?",
+        "answer_cyrillic": "желите",
+        "answer_latin": "želite",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Here you go, what would you like?",
+        "options": [
+          {
+            "cyrillic": "желите",
+            "latin": "želite"
+          },
+          {
+            "cyrillic": "желим",
+            "latin": "želim"
+          },
+          {
+            "cyrillic": "желиш",
+            "latin": "želiš"
+          },
+          {
+            "cyrillic": "желе",
+            "latin": "žele"
+          }
+        ],
+        "explanation": "Waiters address guests politely with Ви/Vi: шта желите?/šta želite?"
+      }
+    },
+    {
+      "id": "A1-U05-02",
+      "audio_key": "a1_u05_02_jednu_domacu_kafu_molim",
+      "image_key": "a1_v_dzezva",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Једну домаћу кафу, молим",
+        "latin": "Jednu domaću kafu, molim",
+        "english": "One domestic coffee, please"
+      },
+      "speak_target": {
+        "cyrillic": "Једну домаћу кафу, молим",
+        "latin": "Jednu domaću kafu, molim",
+        "english": "One domestic coffee, please"
+      },
+      "note": "Домаћа кафа/Domaća kafa is traditional Serbian brewed coffee; ordered in Accusative (-у/-u).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Једну домаћу ______, молим.",
+        "prompt_latin": "Jednu domaću ______, molim.",
+        "answer_cyrillic": "кафу",
+        "answer_latin": "kafu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "One domestic coffee, please",
+        "options": [
+          {
+            "cyrillic": "кафу",
+            "latin": "kafu"
+          },
+          {
+            "cyrillic": "кафа",
+            "latin": "kafa"
+          },
+          {
+            "cyrillic": "кафе",
+            "latin": "kafe"
+          },
+          {
+            "cyrillic": "кафи",
+            "latin": "kafi"
+          }
+        ],
+        "explanation": "Feminine кафа/kafa changes to кафу/kafu when ordered."
+      }
+    },
+    {
+      "id": "A1-U05-03",
+      "audio_key": "a1_u05_03_kafu_sa_mlekom",
+      "image_key": "a0_u01_04_kafa",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Кафу са млеком",
+        "latin": "Kafu sa mlekom",
+        "english": "Coffee with milk"
+      },
+      "speak_target": {
+        "cyrillic": "Кафу са млеком",
+        "latin": "Kafu sa mlekom",
+        "english": "Coffee with milk"
+      },
+      "note": "Са млеком/Sa mlekom uses Ekavica млеко/mleko + Instrumental -ом/-om.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Желим кафу са ______.",
+        "prompt_latin": "Želim kafu sa ______.",
+        "answer_cyrillic": "млеком",
+        "answer_latin": "mlekom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Coffee with milk",
+        "options": [
+          {
+            "cyrillic": "млеком",
+            "latin": "mlekom"
+          },
+          {
+            "cyrillic": "млеко",
+            "latin": "mleko"
+          },
+          {
+            "cyrillic": "млека",
+            "latin": "mleka"
+          },
+          {
+            "cyrillic": "млеку",
+            "latin": "mleku"
+          }
+        ],
+        "explanation": "After са/sa ('with'), млеко/mleko becomes млеком/mlekom."
+      }
+    },
+    {
+      "id": "A1-U05-04",
+      "audio_key": "a1_u05_04_caj_bez_secera",
+      "image_key": "a0_u04_01_caj",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Чај без шећера",
+        "latin": "Čaj bez šećera",
+        "english": "Tea without sugar"
+      },
+      "speak_target": {
+        "cyrillic": "Чај без шећера",
+        "latin": "Čaj bez šećera",
+        "english": "Tea without sugar"
+      },
+      "note": "Без/Bez ('without') always triggers Genitive: шећер/šećer → без шећера/bez šećera.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Молим чај без ______.",
+        "prompt_latin": "Molim čaj bez ______.",
+        "answer_cyrillic": "шећера",
+        "answer_latin": "šećera",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Tea without sugar",
+        "options": [
+          {
+            "cyrillic": "шећера",
+            "latin": "šećera"
+          },
+          {
+            "cyrillic": "шећер",
+            "latin": "šećer"
+          },
+          {
+            "cyrillic": "шећеру",
+            "latin": "šećeru"
+          },
+          {
+            "cyrillic": "шећером",
+            "latin": "šećerom"
+          }
+        ],
+        "explanation": "Preposition без/bez requires Genitive: без шећера/bez šećera."
+      }
+    },
+    {
+      "id": "A1-U05-05",
+      "audio_key": "a1_u05_05_casu_obicne_vode",
+      "image_key": "a0_u02_01_voda",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Чашу обичне воде",
+        "latin": "Čašu obične vode",
+        "english": "A glass of still water"
+      },
+      "speak_target": {
+        "cyrillic": "Чашу обичне воде",
+        "latin": "Čašu obične vode",
+        "english": "A glass of still water"
+      },
+      "note": "Обична вода/Obična voda = still (non-sparkling) water.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Молим ______ обичне воде.",
+        "prompt_latin": "Molim ______ obične vode.",
+        "answer_cyrillic": "чашу",
+        "answer_latin": "čašu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A glass of still water",
+        "options": [
+          {
+            "cyrillic": "чашу",
+            "latin": "čašu"
+          },
+          {
+            "cyrillic": "чаша",
+            "latin": "čaša"
+          },
+          {
+            "cyrillic": "чаше",
+            "latin": "čaše"
+          },
+          {
+            "cyrillic": "чаши",
+            "latin": "čaši"
+          }
+        ],
+        "explanation": "Feminine чаша/čaša ('glass') takes Accusative чашу/čašu when ordered."
+      }
+    },
+    {
+      "id": "A1-U05-06",
+      "audio_key": "a1_u05_06_kiselu_vodu_molim",
+      "image_key": "a0_u02_01_voda",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Киселу воду, молим",
+        "latin": "Kiselu vodu, molim",
+        "english": "Sparkling water, please"
+      },
+      "speak_target": {
+        "cyrillic": "Киселу воду, молим",
+        "latin": "Kiselu vodu, molim",
+        "english": "Sparkling water, please"
+      },
+      "note": "In Serbia, sparkling water is naturally called кисела вода/kisela voda (lit. 'sour/mineral water').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Киселу ______, молим.",
+        "prompt_latin": "Kiselu ______, molim.",
+        "answer_cyrillic": "воду",
+        "answer_latin": "vodu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Sparkling water, please",
+        "options": [
+          {
+            "cyrillic": "воду",
+            "latin": "vodu"
+          },
+          {
+            "cyrillic": "вода",
+            "latin": "voda"
+          },
+          {
+            "cyrillic": "воде",
+            "latin": "vode"
+          },
+          {
+            "cyrillic": "води",
+            "latin": "vodi"
+          }
+        ],
+        "explanation": "Ordered feminine вода/voda becomes воду/vodu."
+      }
+    },
+    {
+      "id": "A1-U05-07",
+      "audio_key": "a1_u05_07_jedan_burek_sa_sirom",
+      "image_key": "a1_v_burek",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Један бурек са сиром",
+        "latin": "Jedan burek sa sirom",
+        "english": "One cheese burek"
+      },
+      "speak_target": {
+        "cyrillic": "Један бурек са сиром",
+        "latin": "Jedan burek sa sirom",
+        "english": "One cheese burek"
+      },
+      "note": "Classic Serbian bakery (пекара/pekara) staple: бурек/burek (masc) + са сиром/sa sirom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ бурек са сиром, молим.",
+        "prompt_latin": "______ burek sa sirom, molim.",
+        "answer_cyrillic": "Један",
+        "answer_latin": "Jedan",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "One cheese burek",
+        "options": [
+          {
+            "cyrillic": "Један",
+            "latin": "Jedan"
+          },
+          {
+            "cyrillic": "Једна",
+            "latin": "Jedna"
+          },
+          {
+            "cyrillic": "Једну",
+            "latin": "Jednu"
+          },
+          {
+            "cyrillic": "Једно",
+            "latin": "Jedno"
+          }
+        ],
+        "explanation": "Бурек/Burek is masculine inanimate, so 'one' is Један/Jedan."
+      }
+    },
+    {
+      "id": "A1-U05-08",
+      "audio_key": "a1_u05_08_jogurt_molim",
+      "image_key": "a1_v_burek",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Јогурт, молим",
+        "latin": "Jogurt, molim",
+        "english": "Yogurt, please"
+      },
+      "speak_target": {
+        "cyrillic": "Јогурт, молим",
+        "latin": "Jogurt, molim",
+        "english": "Yogurt, please"
+      },
+      "note": "Serbian drinkable yogurt is the classic pairing with burek at any bakery.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Један бурек и ______, молим.",
+        "prompt_latin": "Jedan burek i ______, molim.",
+        "answer_cyrillic": "јогурт",
+        "answer_latin": "jogurt",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Yogurt, please",
+        "options": [
+          {
+            "cyrillic": "јогурт",
+            "latin": "jogurt"
+          },
+          {
+            "cyrillic": "јогурта",
+            "latin": "jogurta"
+          },
+          {
+            "cyrillic": "јогурту",
+            "latin": "jogurtu"
+          },
+          {
+            "cyrillic": "јогурте",
+            "latin": "jogurte"
+          }
+        ],
+        "explanation": "Masculine inanimate јогурт/jogurt stays unchanged in Accusative."
+      }
+    },
+    {
+      "id": "A1-U05-09",
+      "audio_key": "a1_u05_09_imate_li_jelovnik",
+      "image_key": "a1_v_receipt_card",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имате ли јеловник?",
+        "latin": "Imate li jelovnik?",
+        "english": "Do you have a menu?"
+      },
+      "speak_target": {
+        "cyrillic": "Имате ли јеловник?",
+        "latin": "Imate li jelovnik?",
+        "english": "Do you have a menu?"
+      },
+      "note": "Verb + ли/li is a sleek, natural way to form polite questions in Serbian.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извините, имате ли ______?",
+        "prompt_latin": "Izvinite, imate li ______?",
+        "answer_cyrillic": "јеловник",
+        "answer_latin": "jelovnik",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you have a menu?",
+        "options": [
+          {
+            "cyrillic": "јеловник",
+            "latin": "jelovnik"
+          },
+          {
+            "cyrillic": "рачун",
+            "latin": "račun"
+          },
+          {
+            "cyrillic": "шећер",
+            "latin": "šećer"
+          },
+          {
+            "cyrillic": "вода",
+            "latin": "voda"
+          }
+        ],
+        "explanation": "Јеловник/Jelovnik means 'menu'."
+      }
+    },
+    {
+      "id": "A1-U05-10",
+      "audio_key": "a1_u05_10_zelim_supu_i_salatu",
+      "image_key": "a1_v_soup_salad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Желим супу и салату",
+        "latin": "Želim supu i salatu",
+        "english": "I would like soup and salad"
+      },
+      "speak_target": {
+        "cyrillic": "Желим супу и салату",
+        "latin": "Želim supu i salatu",
+        "english": "I would like soup and salad"
+      },
+      "note": "Both супа/supa and салата/salata are feminine, so both end in -у/-u when ordered.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Желим супу и ______.",
+        "prompt_latin": "Želim supu i ______.",
+        "answer_cyrillic": "салату",
+        "answer_latin": "salatu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I would like soup and salad",
+        "options": [
+          {
+            "cyrillic": "салату",
+            "latin": "salatu"
+          },
+          {
+            "cyrillic": "салата",
+            "latin": "salata"
+          },
+          {
+            "cyrillic": "салате",
+            "latin": "salate"
+          },
+          {
+            "cyrillic": "салати",
+            "latin": "salati"
+          }
+        ],
+        "explanation": "Feminine салата/salata becomes салату/salatu after Желим/Želim."
+      }
+    },
+    {
+      "id": "A1-U05-11",
+      "audio_key": "a1_u05_11_hleb_i_meso",
+      "image_key": "a0_u02_05_hleb",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Хлеб и месо",
+        "latin": "Hleb i meso",
+        "english": "Bread and meat"
+      },
+      "speak_target": {
+        "cyrillic": "Хлеб и месо",
+        "latin": "Hleb i meso",
+        "english": "Bread and meat"
+      },
+      "note": "Ekavica хлеб/hleb (masc) and месо/meso (neut) stay unchanged when ordered.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "На столу су ______ и месо.",
+        "prompt_latin": "Na stolu su ______ i meso.",
+        "answer_cyrillic": "хлеб",
+        "answer_latin": "hleb",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Bread and meat",
+        "options": [
+          {
+            "cyrillic": "хлеб",
+            "latin": "hleb"
+          },
+          {
+            "cyrillic": "хлебу",
+            "latin": "hlebu"
+          },
+          {
+            "cyrillic": "хлеба",
+            "latin": "hleba"
+          },
+          {
+            "cyrillic": "хлебом",
+            "latin": "hlebom"
+          }
+        ],
+        "explanation": "In Ekavica, 'bread' is хлеб/hleb."
+      }
+    },
+    {
+      "id": "A1-U05-12",
+      "audio_key": "a1_u05_12_pivo_ili_vino",
+      "image_key": "a0_u01_l19_pivo",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Пиво или вино?",
+        "latin": "Pivo ili vino?",
+        "english": "Beer or wine?"
+      },
+      "speak_target": {
+        "cyrillic": "Пиво или вино?",
+        "latin": "Pivo ili vino?",
+        "english": "Beer or wine?"
+      },
+      "note": "Или/Ili means 'or'. Both пиво/pivo and вино/vino are neuter nouns.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Желите ли пиво ______ вино?",
+        "prompt_latin": "Želite li pivo ______ vino?",
+        "answer_cyrillic": "или",
+        "answer_latin": "ili",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Beer or wine?",
+        "options": [
+          {
+            "cyrillic": "или",
+            "latin": "ili"
+          },
+          {
+            "cyrillic": "али",
+            "latin": "ali"
+          },
+          {
+            "cyrillic": "јер",
+            "latin": "jer"
+          },
+          {
+            "cyrillic": "без",
+            "latin": "bez"
+          }
+        ],
+        "explanation": "Use или/ili to offer choices ('or')."
+      }
+    },
+    {
+      "id": "A1-U05-13",
+      "audio_key": "a1_u05_13_za_poneti_molim",
+      "image_key": "a1_v_shop",
+      "voice": "female",
+      "text": {
+        "cyrillic": "За понети, молим",
+        "latin": "Za poneti, molim",
+        "english": "To go, please"
+      },
+      "speak_target": {
+        "cyrillic": "За понети, молим",
+        "latin": "Za poneti, molim",
+        "english": "To go, please"
+      },
+      "note": "Essential bakery and coffee-shop phrase: овде/ovde (here) vs. за понети/za poneti (takeaway).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Кафа је ______ понети, молим.",
+        "prompt_latin": "Kafa je ______ poneti, molim.",
+        "answer_cyrillic": "за",
+        "answer_latin": "za",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "To go, please",
+        "options": [
+          {
+            "cyrillic": "за",
+            "latin": "za"
+          },
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          },
+          {
+            "cyrillic": "у",
+            "latin": "u"
+          },
+          {
+            "cyrillic": "из",
+            "latin": "iz"
+          }
+        ],
+        "explanation": "Takeaway / to go is always за понети/za poneti."
+      }
+    },
+    {
+      "id": "A1-U05-14",
+      "audio_key": "a1_u05_14_sve_je_jako_ukusno",
+      "image_key": "a1_v_soup_salad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Све је јако укусно",
+        "latin": "Sve je jako ukusno",
+        "english": "Everything is very delicious"
+      },
+      "speak_target": {
+        "cyrillic": "Све је јако укусно",
+        "latin": "Sve je jako ukusno",
+        "english": "Everything is very delicious"
+      },
+      "note": "Све/Sve ('everything') takes neuter singular agreement: укусно/ukusno.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Хвала, све је јако ______!",
+        "prompt_latin": "Hvala, sve je jako ______!",
+        "answer_cyrillic": "укусно",
+        "answer_latin": "ukusno",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Everything is very delicious",
+        "options": [
+          {
+            "cyrillic": "укусно",
+            "latin": "ukusno"
+          },
+          {
+            "cyrillic": "укусан",
+            "latin": "ukusan"
+          },
+          {
+            "cyrillic": "укусна",
+            "latin": "ukusna"
+          },
+          {
+            "cyrillic": "укусни",
+            "latin": "ukusni"
+          }
+        ],
+        "explanation": "Све/Sve agrees with neuter singular укусно/ukusno."
+      }
+    },
+    {
+      "id": "A1-U05-15",
+      "audio_key": "a1_u05_15_prijatno",
+      "image_key": "a0_u05_16_prijatno",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Пријатно!",
+        "latin": "Prijatno!",
+        "english": "Enjoy your meal!"
+      },
+      "speak_target": {
+        "cyrillic": "Пријатно!",
+        "latin": "Prijatno!",
+        "english": "Enjoy your meal!"
+      },
+      "note": "Said before eating or politely when leaving a bakery or café.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ручак је спреман. ______!",
+        "prompt_latin": "Ručak je spreman. ______!",
+        "answer_cyrillic": "Пријатно",
+        "answer_latin": "Prijatno",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Enjoy your meal!",
+        "options": [
+          {
+            "cyrillic": "Пријатно",
+            "latin": "Prijatno"
+          },
+          {
+            "cyrillic": "Рачун",
+            "latin": "Račun"
+          },
+          {
+            "cyrillic": "Одакле",
+            "latin": "Odakle"
+          },
+          {
+            "cyrillic": "Колико",
+            "latin": "Koliko"
+          }
+        ],
+        "explanation": "Пријатно!/Prijatno! means 'Enjoy your meal!'."
+      }
+    },
+    {
+      "id": "A1-U05-16",
+      "audio_key": "a1_u05_16_ziveli",
+      "image_key": "a0_u05_17_ziveli",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Живели!",
+        "latin": "Živeli!",
+        "english": "Cheers!"
+      },
+      "speak_target": {
+        "cyrillic": "Живели!",
+        "latin": "Živeli!",
+        "english": "Cheers!"
+      },
+      "note": "Literally 'May you live!'. Make eye contact when clinking glasses in Serbia.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Подигнимо чаше — ______!",
+        "prompt_latin": "Podignimo čaše — ______!",
+        "answer_cyrillic": "Живели",
+        "answer_latin": "Živeli",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Cheers!",
+        "options": [
+          {
+            "cyrillic": "Живели",
+            "latin": "Živeli"
+          },
+          {
+            "cyrillic": "Изволите",
+            "latin": "Izvolite"
+          },
+          {
+            "cyrillic": "Јеловник",
+            "latin": "Jelovnik"
+          },
+          {
+            "cyrillic": "Пола",
+            "latin": "Pola"
+          }
+        ],
+        "explanation": "Живели!/Živeli! is the universal Serbian toast."
+      }
+    },
+    {
+      "id": "A1-U05-17",
+      "audio_key": "a1_u05_17_racun_molim",
+      "image_key": "a1_v_receipt_card",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Рачун, молим",
+        "latin": "Račun, molim",
+        "english": "The bill, please"
+      },
+      "speak_target": {
+        "cyrillic": "Рачун, молим",
+        "latin": "Račun, molim",
+        "english": "The bill, please"
+      },
+      "note": "Short, polite, and universal across every kafana and restaurant.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извините, ______, молим.",
+        "prompt_latin": "Izvinite, ______, molim.",
+        "answer_cyrillic": "рачун",
+        "answer_latin": "račun",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The bill, please",
+        "options": [
+          {
+            "cyrillic": "рачун",
+            "latin": "račun"
+          },
+          {
+            "cyrillic": "јеловник",
+            "latin": "jelovnik"
+          },
+          {
+            "cyrillic": "пријатно",
+            "latin": "prijatno"
+          },
+          {
+            "cyrillic": "живели",
+            "latin": "živeli"
+          }
+        ],
+        "explanation": "Рачун/Račun means 'bill / receipt'."
+      }
+    },
+    {
+      "id": "A1-U05-18",
+      "audio_key": "a1_u05_18_mogu_li_da_platim_karticom",
+      "image_key": "a1_v_receipt_card",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Могу ли да платим картицом?",
+        "latin": "Mogu li da platim karticom?",
+        "english": "Can I pay by card?"
+      },
+      "speak_target": {
+        "cyrillic": "Могу ли да платим картицом?",
+        "latin": "Mogu li da platim karticom?",
+        "english": "Can I pay by card?"
+      },
+      "note": "Standard Serbian modal pattern: Могу ли да/Mogu li da + present verb (платим/platim).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Могу ли ______ платим картицом?",
+        "prompt_latin": "Mogu li ______ platim karticom?",
+        "answer_cyrillic": "да",
+        "answer_latin": "da",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Can I pay by card?",
+        "options": [
+          {
+            "cyrillic": "да",
+            "latin": "da"
+          },
+          {
+            "cyrillic": "ли",
+            "latin": "li"
+          },
+          {
+            "cyrillic": "за",
+            "latin": "za"
+          },
+          {
+            "cyrillic": "са",
+            "latin": "sa"
+          }
+        ],
+        "explanation": "Serbian modals connect to the next verb with да/da: Могу ли да платим?/Mogu li da platim?"
+      }
+    }
+  ]
+}

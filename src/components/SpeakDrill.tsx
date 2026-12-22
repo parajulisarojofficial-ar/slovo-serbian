@@ -338,15 +338,15 @@ export function SpeakDrill({
               : 'Microphone Unavailable';
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <div className="space-y-3 text-center">
+    <div className="space-y-3.5 sm:space-y-4">
+      <div className="space-y-2.5 text-center">
         <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
           {formatScriptCopy(badgeLabel, scriptMode)}
         </p>
 
         <div className="flex justify-center">
           <WordImage
-            audioKey={item.audio_key}
+            audioKey={item.image_key ?? item.audio_key}
             alt={target.english}
             size="md"
             fallback={
@@ -362,7 +362,13 @@ export function SpeakDrill({
 
         <div className="space-y-1">
           {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-4xl">
+            <h2
+              className={`font-display font-extrabold tracking-tight text-[#FFFFFF] ${
+                target.cyrillic.length > 16
+                  ? 'text-2xl leading-snug sm:text-3xl'
+                  : 'text-3xl sm:text-4xl'
+              }`}
+            >
               {target.cyrillic}
             </h2>
           )}
@@ -370,8 +376,12 @@ export function SpeakDrill({
             <p
               className={
                 scriptMode === 'dual'
-                  ? 'font-display text-lg font-semibold text-[#B3B3B3] sm:text-xl'
-                  : 'font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-4xl'
+                  ? target.latin.length > 16
+                    ? 'font-display text-base font-semibold leading-snug text-[#B3B3B3] sm:text-lg'
+                    : 'font-display text-lg font-semibold text-[#B3B3B3] sm:text-xl'
+                  : target.latin.length > 16
+                    ? 'font-display text-2xl font-extrabold leading-snug tracking-tight text-[#FFFFFF] sm:text-3xl'
+                    : 'font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-4xl'
               }
             >
               {target.latin}
@@ -463,33 +473,22 @@ export function SpeakDrill({
       {usedFallbackRecorder && recordedUrl && !gradeResult && (
         <div className="slovo-fade-up space-y-3 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 p-4 text-center">
           <p className="text-sm font-bold text-[#34D399]">
-            Voice recorded — compare with native Serbian
+            Voice recorded — compare with the native audio above
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => void playAudioUrl(recordedUrl)}
-              className="min-h-[44px] rounded-xl bg-[#F59E0B] px-4 text-xs font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+              className="min-h-[44px] rounded-xl bg-[#F59E0B] px-5 text-xs font-extrabold text-[#000000] hover:bg-[#FBBF24]"
             >
               ▶ Play My Voice
             </button>
             <button
               type="button"
-              onClick={() =>
-                void playItemAudio(item.audio_key, 'normal', target.cyrillic)
-              }
+              onClick={handleManualRecordFallback}
               className="min-h-[44px] rounded-xl border border-[#262626] bg-[#000000] px-4 text-xs font-semibold text-[#FFFFFF] hover:border-[#404040]"
             >
-              Play 1.0x
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                void playItemAudio(item.audio_key, 'slow', target.cyrillic)
-              }
-              className="min-h-[44px] rounded-xl border border-[#262626] bg-[#000000] px-4 text-xs font-semibold text-[#FFFFFF] hover:border-[#404040]"
-            >
-              🐢 Slow 0.7x
+              Record Again
             </button>
           </div>
         </div>

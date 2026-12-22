@@ -20,11 +20,13 @@ export interface LearnedWordEntry {
   serial: number;
   id: string;
   unitId: string;
+  level: string;
   cyrillic: string;
   latin: string;
   english: string;
   visual: string;
   audioKey: string;
+  imageKey: string;
   voice: 'male' | 'female';
   practiceCount: number;
 }
@@ -106,11 +108,13 @@ export function extractLearnedVocabulary(
             wordMap.set(dedupeKey, {
               id: `${item.id}-${ex.audio_key}`,
               unitId: unit.unit_id,
+              level: unit.level,
               cyrillic: ex.cyrillic,
               latin: ex.latin,
               english: ex.english,
               visual: getWordVisual(ex.cyrillic),
               audioKey: ex.audio_key,
+              imageKey: ex.audio_key,
               voice: ex.voice,
               practiceCount,
             });
@@ -128,11 +132,13 @@ export function extractLearnedVocabulary(
           wordMap.set(dedupeKey, {
             id: item.id,
             unitId: unit.unit_id,
+            level: unit.level,
             cyrillic: item.text.cyrillic,
             latin: item.text.latin,
             english: item.text.english,
             visual: getWordVisual(item.text.cyrillic),
             audioKey: item.audio_key,
+            imageKey: item.image_key ?? item.audio_key,
             voice: item.voice,
             practiceCount,
           });

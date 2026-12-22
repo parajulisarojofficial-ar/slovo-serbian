@@ -30,9 +30,32 @@ import u02 from '../../data/units/A0-U02.json';
 import u03 from '../../data/units/A0-U03.json';
 import u04 from '../../data/units/A0-U04.json';
 import u05 from '../../data/units/A0-U05.json';
+import a1u01 from '../../data/units/A1-U01.json';
+import a1u02 from '../../data/units/A1-U02.json';
+import a1u03 from '../../data/units/A1-U03.json';
+import a1u04 from '../../data/units/A1-U04.json';
+import a1u05 from '../../data/units/A1-U05.json';
+import a1u06 from '../../data/units/A1-U06.json';
+import a1u07 from '../../data/units/A1-U07.json';
+import a1u08 from '../../data/units/A1-U08.json';
+import a1u09 from '../../data/units/A1-U09.json';
+import a1u10 from '../../data/units/A1-U10.json';
 import type { UnitData } from '../../types/curriculum';
 
-const ALL_ACTIVE_UNITS: UnitData[] = [u01, u02, u03, u04, u05] as UnitData[];
+const A0_UNITS: UnitData[] = [u01, u02, u03, u04, u05] as UnitData[];
+const A1_UNITS: UnitData[] = [
+  a1u01,
+  a1u02,
+  a1u03,
+  a1u04,
+  a1u05,
+  a1u06,
+  a1u07,
+  a1u08,
+  a1u09,
+  a1u10,
+] as UnitData[];
+const ALL_ACTIVE_UNITS: UnitData[] = [...A0_UNITS, ...A1_UNITS];
 
 describe('transliterate', () => {
   it('converts Serbian Cyrillic to Latin including digraphs and casing', () => {
@@ -155,6 +178,12 @@ describe('phoneticGrader', () => {
     expect(djDovidjenja.scorePercent).toBe(100);
     expect(djDovidjenja.canAdvance).toBe(true);
 
+    // A1 numeric speech recognition transcriptions ("2 sata", "7 sati", "1 2 3")
+    expect(gradePronunciation('Sada je dva sata', ['sada je 2 sata']).scorePercent).toBe(100);
+    expect(gradePronunciation('Budim se u sedam sati', ['budim se u 7 sati']).scorePercent).toBe(100);
+    expect(gradePronunciation('Jedan, dva, tri', ['1 2 3']).scorePercent).toBe(100);
+    expect(gradePronunciation('Dve kafe', ['2 kafe']).scorePercent).toBe(100);
+
     // Minimal pairs with missing diacritics remain strictly below 85%
     expect(gradePronunciation('čaj', ['caj']).canAdvance).toBe(false);
     expect(gradePronunciation('šala', ['sala']).canAdvance).toBe(false);
@@ -228,16 +257,38 @@ describe('phoneticGrader', () => {
     });
   });
 
-  it('grades all 102 items across A0-U01..A0-U05 cleanly at 100% pass and <85% reject', () => {
-    expect(ALL_ACTIVE_UNITS).toHaveLength(5);
+  it('grades all 282 items across A0-U01..A0-U05 and A1-U01..A1-U10 cleanly at 100% pass and <85% reject', () => {
+    expect(ALL_ACTIVE_UNITS).toHaveLength(15);
+
+    const seenIds = new Set<string>();
+    const seenA1AudioKeys = new Set<string>();
 
     for (const unit of ALL_ACTIVE_UNITS) {
       expect(unit.items).toHaveLength(unit.unit_id === 'A0-U01' ? 30 : 18);
 
       for (const item of unit.items) {
+        expect(seenIds.has(item.id)).toBe(false);
+        seenIds.add(item.id);
+        if (unit.level === 'A1') {
+          expect(seenA1AudioKeys.has(item.audio_key)).toBe(false);
+          seenA1AudioKeys.add(item.audio_key);
+        }
+
         const target = item.speak_target ?? item.text;
         expect(target.cyrillic.trim().length).toBeGreaterThan(0);
         expect(target.latin.trim().length).toBeGreaterThan(0);
+        expect(target.cyrillic).not.toMatch(/[\/()]/);
+        expect(target.latin).not.toMatch(/[\/()]/);
+
+        // Enforce exact Cyrillic <-> Latin parity across all A1 units
+        if (unit.level === 'A1') {
+          expect(cyrillicToLatin(item.text.cyrillic)).toBe(item.text.latin);
+          expect(cyrillicToLatin(target.cyrillic)).toBe(target.latin);
+          expect(item.fill_blank?.options).toHaveLength(4);
+          for (const opt of item.fill_blank!.options!) {
+            expect(cyrillicToLatin(opt.cyrillic)).toBe(opt.latin);
+          }
+        }
 
         // Both Cyrillic and Latin STT output must pass at 100%
         const latPass = gradePronunciation(target.latin, [target.latin]);
@@ -292,6 +343,37 @@ describe('scriptFormat & greetings', () => {
     expect(formatBilingual('Добро јутро', 'Dobro jutro', 'dual')).toBe(
       'Добро јутро / Dobro jutro'
     );
+
+    // Multi-word bilingual phrase pairs in A1 tips and explanations must never duplicate or leak scripts
+    const sampleTip =
+      'Short forms sit in 2nd position: Ја сам студент/Ja sam student. Reflexive Како се зовеш?/Kako se zoveš? (informal) vs. Морам да радим/Moram da radim.';
+    expect(formatScriptCopy(sampleTip, 'cyrillic')).toBe(
+      'Short forms sit in 2nd position: Ја сам студент. Reflexive Како се зовеш? (informal) vs. Морам да радим.'
+    );
+    expect(formatScriptCopy(sampleTip, 'latin')).toBe(
+      'Short forms sit in 2nd position: Ja sam student. Reflexive Kako se zoveš? (informal) vs. Moram da radim.'
+    );
+    expect(formatScriptCopy(sampleTip, 'dual')).toBe(
+      'Short forms sit in 2nd position: Ја сам студент / Ja sam student. Reflexive Како се зовеш? / Kako se zoveš? (informal) vs. Морам да радим / Moram da radim.'
+    );
+
+    // Verify zero malformed duplicated tokens across all 15 units' grammar points & explanations
+    for (const unit of ALL_ACTIVE_UNITS) {
+      for (const gp of unit.grammar_points) {
+        const dual = formatScriptCopy(gp, 'dual');
+        const lat = formatScriptCopy(gp, 'latin');
+        expect(dual).not.toMatch(/\/[^/\s]+\/[^/\s]+/);
+        expect(lat.replace(/[\u0400-\u04FF]+=/g, '')).not.toMatch(/[\u0400-\u04FF]/);
+      }
+      for (const item of unit.items) {
+        if (item.fill_blank?.explanation) {
+          const dual = formatScriptCopy(item.fill_blank.explanation, 'dual');
+          const lat = formatScriptCopy(item.fill_blank.explanation, 'latin');
+          expect(dual).not.toMatch(/\/[^/\s]+\/[^/\s]+/);
+          expect(lat.replace(/[\u0400-\u04FF]+=/g, '')).not.toMatch(/[\u0400-\u04FF]/);
+        }
+      }
+    }
   });
 
   it('aligns English and Serbian greetings across all 24 hours (05-11, 12-17, 18-21, 22-04)', () => {
@@ -345,7 +427,7 @@ describe('scriptFormat & greetings', () => {
 });
 
 describe('quizGenerator (4-option contextual fill-in-the-blank)', () => {
-  it('generates valid deterministic 4-option quizzes for all 102 A0 items', () => {
+  it('generates valid deterministic 4-option quizzes for all 282 A0 & A1 items', () => {
     for (const unit of ALL_ACTIVE_UNITS) {
       for (const item of unit.items) {
         const quiz = buildFillBlankQuiz(unit, item);
@@ -404,10 +486,10 @@ describe('learnedVocabulary', () => {
     const counts = { 'A0-U01': 30, 'A0-U02': 18, 'A0-U03': 18, 'A0-U04': 18, 'A0-U05': 18 };
     expect(countLearnedItems(state, counts)).toBe(5);
 
-    // Completing all 5 units yields zero duplicate words and consecutive serials 1..N
+    // Completing all 15 active units (A0 + A1) yields zero duplicate words and consecutive serials 1..N
     let allDone = createDefaultState();
-    for (const uid of ['A0-U01', 'A0-U02', 'A0-U03', 'A0-U04', 'A0-U05']) {
-      allDone = applyUnitCompletion(allDone, uid, 96);
+    for (const u of ALL_ACTIVE_UNITS) {
+      allDone = applyUnitCompletion(allDone, u.unit_id, 96);
     }
     const fullVocab = extractLearnedVocabulary(ALL_ACTIVE_UNITS, allDone);
     expect(fullVocab.letters).toHaveLength(30);

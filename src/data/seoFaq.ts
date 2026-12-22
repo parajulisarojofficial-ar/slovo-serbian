@@ -7,7 +7,7 @@ export const SERBIAN_SEO_FAQ: SeoFaqItem[] = [
   {
     question: 'What is the best free website to learn Serbian from scratch?',
     answer:
-      'Slovo (Learn Serbian With Ease) at serbian.sarojparajuli.com.np is a free interactive Serbian learning app built for complete beginners through advanced learners (CEFR A0–C1). It teaches all 30 Serbian Cyrillic (Azbuka) and Latin (Latinica) letters side-by-side with 92 visual flashcards, native Serbian audio at 1.0x and 0.7x speed, pronunciation checks, and contextual quizzes—with zero paywalls and instant Guest Mode.',
+      'Slovo (Learn Serbian With Ease) at serbian.sarojparajuli.com.np is a free interactive Serbian learning app covering CEFR A0 Foundations and A1 Survival (15 live units, 282 guided items). It teaches all 30 Serbian Cyrillic (Azbuka) and Latin (Latinica) letters plus core A1 grammar, cases, verbs, and everyday Belgrade phrases with custom visual flashcards, 544 native Serbian audio tracks at 1.0x and 0.7x speed, pronunciation checks, and contextual quizzes—with zero paywalls and instant Guest Mode.',
   },
   {
     question: 'Should I learn Serbian Cyrillic (Azbuka) or Serbian Latin (Latinica) first?',

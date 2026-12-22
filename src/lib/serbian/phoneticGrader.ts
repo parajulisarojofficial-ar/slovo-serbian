@@ -113,9 +113,33 @@ export function computeCharDiff(heard: string, target: string): DiffToken[] {
   return tokens.reverse();
 }
 
+const SERBIAN_DIGIT_WORDS: Array<[RegExp, string, RegExp]> = [
+  [/\b1000\b/g, 'hiljadu', /\bhiljadu\b/],
+  [/\b100\b/g, 'sto', /\bsto\b/],
+  [/\b50\b/g, 'pedeset', /\bpedeset\b/],
+  [/\b20\b/g, 'dvadeset', /\bdvadeset\b/],
+  [/\b12\b/g, 'dvanaest', /\bdvanaest\b/],
+  [/\b11\b/g, 'jedanaest', /\bjedanaest\b/],
+  [/\b10\b/g, 'deset', /\bdeset\b/],
+  [/\b9\b/g, 'devet', /\bdevet\b/],
+  [/\b8\b/g, 'osam', /\bosam\b/],
+  [/\b7\b/g, 'sedam', /\bsedam\b/],
+  [/\b6\b/g, 'šest', /\bšest\b/],
+  [/\b5\b/g, 'pet', /\bpet\b/],
+  [/\b4\b/g, 'četiri', /\bčetiri\b/],
+  [/\b3\b/g, 'tri', /\btri\b/],
+  [/\b2\b/g, 'dve', /\bdve\b/],
+  [/\b2\b/g, 'dva', /\bdva\b/],
+  [/\b1\b/g, 'jednu', /\bjednu\b/],
+  [/\b1\b/g, 'jedna', /\bjedna\b/],
+  [/\b1\b/g, 'jedno', /\bjedno\b/],
+  [/\b1\b/g, 'jedan', /\bjedan\b/],
+];
+
 /**
  * Normalizes known sr-RS Web Speech API orthographic variations that are
- * phonetically identical to the Serbian target (e.g., "100" -> "sto", "dj" -> "đ").
+ * phonetically identical to the Serbian target (e.g., "100" -> "sto",
+ * "2" -> "dva"/"dve", "7" -> "sedam", "dj" -> "đ").
  */
 function normalizeCandidateForTarget(
   normCandidate: string,
@@ -123,8 +147,10 @@ function normalizeCandidateForTarget(
 ): string {
   let adjusted = normCandidate;
 
-  if (/\bsto\b/.test(normTarget)) {
-    adjusted = adjusted.replace(/\b100\b/g, 'sto');
+  for (const [digitRe, word, targetWordRe] of SERBIAN_DIGIT_WORDS) {
+    if (targetWordRe.test(normTarget)) {
+      adjusted = adjusted.replace(digitRe, word);
+    }
   }
 
   if (normTarget.includes('đ')) {

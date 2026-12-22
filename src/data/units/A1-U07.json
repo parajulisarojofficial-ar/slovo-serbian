@@ -1,0 +1,948 @@
+{
+  "unit_id": "A1-U07",
+  "level": "A1",
+  "title": "Locative Case (Places, City & Directions)",
+  "grammar_points": [
+    "Locative answers Где?/Gde? (static location) with у/u, на/na, or о/o: Masc/Neut take -у/-u (у граду/u gradu, на послу/na poslu); Fem -а/-a takes -и/-i (у школи/u školi).",
+    "Motion vs. Location contrast: Идем у град/Idem u grad (motion → Accusative) vs. У граду сам/U gradu sam (location → Locative).",
+    "Sibilarization before -и/-i: к/k → ц/c in everyday places: банка/banka → у банци/u banci, апотека/apoteka → у апотеци/u apoteci, библиотека/biblioteka → у библиотеци/u biblioteci."
+  ],
+  "items": [
+    {
+      "id": "A1-U07-01",
+      "audio_key": "a1_u07_01_gde_se_nalazi_stanica",
+      "image_key": "a1_v_map_pin",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Где се налази станица?",
+        "latin": "Gde se nalazi stanica?",
+        "english": "Where is the station?"
+      },
+      "speak_target": {
+        "cyrillic": "Где се налази станица?",
+        "latin": "Gde se nalazi stanica?",
+        "english": "Where is the station?"
+      },
+      "note": "Налази се/Nalazi se = 'is located'. Clitic се/se stays in 2nd position.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извините, ______ се налази станица?",
+        "prompt_latin": "Izvinite, ______ se nalazi stanica?",
+        "answer_cyrillic": "где",
+        "answer_latin": "gde",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where is the station?",
+        "options": [
+          {
+            "cyrillic": "где",
+            "latin": "gde"
+          },
+          {
+            "cyrillic": "куда",
+            "latin": "kuda"
+          },
+          {
+            "cyrillic": "ко",
+            "latin": "ko"
+          },
+          {
+            "cyrillic": "када",
+            "latin": "kada"
+          }
+        ],
+        "explanation": "Static location uses Где?/Gde? ('where')."
+      }
+    },
+    {
+      "id": "A1-U07-02",
+      "audio_key": "a1_u07_02_zivim_u_beogradu",
+      "image_key": "a0_u01_l02_beograd",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Живим у Београду",
+        "latin": "Živim u Beogradu",
+        "english": "I live in Belgrade"
+      },
+      "speak_target": {
+        "cyrillic": "Живим у Београду",
+        "latin": "Živim u Beogradu",
+        "english": "I live in Belgrade"
+      },
+      "note": "Static location inside a masculine city adds -у/-u: у Београду/u Beogradu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Већ дуго живим у ______.",
+        "prompt_latin": "Već dugo živim u ______.",
+        "answer_cyrillic": "Београду",
+        "answer_latin": "Beogradu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I live in Belgrade",
+        "options": [
+          {
+            "cyrillic": "Београду",
+            "latin": "Beogradu"
+          },
+          {
+            "cyrillic": "Београд",
+            "latin": "Beograd"
+          },
+          {
+            "cyrillic": "Београда",
+            "latin": "Beograda"
+          },
+          {
+            "cyrillic": "Београди",
+            "latin": "Beogradi"
+          }
+        ],
+        "explanation": "Static location with у/u requires Locative -у/-u: у Београду/u Beogradu."
+      }
+    },
+    {
+      "id": "A1-U07-03",
+      "audio_key": "a1_u07_03_radim_u_centru",
+      "image_key": "a0_u03_02_grad",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Радим у центру",
+        "latin": "Radim u centru",
+        "english": "I work in the city center"
+      },
+      "speak_target": {
+        "cyrillic": "Радим у центру",
+        "latin": "Radim u centru",
+        "english": "I work in the city center"
+      },
+      "note": "Центар/Centar drops fleeting 'а' in Locative → у центру/u centru.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Моја фирма је у ______.",
+        "prompt_latin": "Moja firma je u ______.",
+        "answer_cyrillic": "центру",
+        "answer_latin": "centru",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I work in the city center",
+        "options": [
+          {
+            "cyrillic": "центру",
+            "latin": "centru"
+          },
+          {
+            "cyrillic": "центар",
+            "latin": "centar"
+          },
+          {
+            "cyrillic": "центра",
+            "latin": "centra"
+          },
+          {
+            "cyrillic": "центри",
+            "latin": "centri"
+          }
+        ],
+        "explanation": "Static Locative of центар/centar is у центру/u centru."
+      }
+    },
+    {
+      "id": "A1-U07-04",
+      "audio_key": "a1_u07_04_on_je_na_poslu",
+      "image_key": "a1_v_laptop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Он је на послу",
+        "latin": "On je na poslu",
+        "english": "He is at work"
+      },
+      "speak_target": {
+        "cyrillic": "Он је на послу",
+        "latin": "On je na poslu",
+        "english": "He is at work"
+      },
+      "note": "Посао/Posao ('work/job') changes to на послу/na poslu in Locative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Он је сада на ______.",
+        "prompt_latin": "On je sada na ______.",
+        "answer_cyrillic": "послу",
+        "answer_latin": "poslu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He is at work",
+        "options": [
+          {
+            "cyrillic": "послу",
+            "latin": "poslu"
+          },
+          {
+            "cyrillic": "посао",
+            "latin": "posao"
+          },
+          {
+            "cyrillic": "посла",
+            "latin": "posla"
+          },
+          {
+            "cyrillic": "послови",
+            "latin": "poslovi"
+          }
+        ],
+        "explanation": "Static location 'at work' is на послу/na poslu (motion is на посао)."
+      }
+    },
+    {
+      "id": "A1-U07-05",
+      "audio_key": "a1_u07_05_ona_je_u_skoli",
+      "image_key": "a1_v_school",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Она је у школи",
+        "latin": "Ona je u školi",
+        "english": "She is at school"
+      },
+      "speak_target": {
+        "cyrillic": "Она је у школи",
+        "latin": "Ona je u školi",
+        "english": "She is at school"
+      },
+      "note": "Feminine nouns take -и/-i in Locative: школа/škola → у школи/u školi.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Она учи у ______.",
+        "prompt_latin": "Ona uči u ______.",
+        "answer_cyrillic": "школи",
+        "answer_latin": "školi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She is at school",
+        "options": [
+          {
+            "cyrillic": "школи",
+            "latin": "školi"
+          },
+          {
+            "cyrillic": "школу",
+            "latin": "školu"
+          },
+          {
+            "cyrillic": "школа",
+            "latin": "škola"
+          },
+          {
+            "cyrillic": "школе",
+            "latin": "škole"
+          }
+        ],
+        "explanation": "Static location ('at/in school') uses Locative у школи/u školi."
+      }
+    },
+    {
+      "id": "A1-U07-06",
+      "audio_key": "a1_u07_06_knjiga_je_na_stolu",
+      "image_key": "a0_u02_04_sto",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Књига је на столу",
+        "latin": "Knjiga je na stolu",
+        "english": "The book is on the table"
+      },
+      "speak_target": {
+        "cyrillic": "Књига је на столу",
+        "latin": "Knjiga je na stolu",
+        "english": "The book is on the table"
+      },
+      "note": "Сто/Sto recovers its hidden 'л/l' in oblique cases → на столу/na stolu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Књига је на ______.",
+        "prompt_latin": "Knjiga je na ______.",
+        "answer_cyrillic": "столу",
+        "answer_latin": "stolu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The book is on the table",
+        "options": [
+          {
+            "cyrillic": "столу",
+            "latin": "stolu"
+          },
+          {
+            "cyrillic": "сто",
+            "latin": "sto"
+          },
+          {
+            "cyrillic": "стола",
+            "latin": "stola"
+          },
+          {
+            "cyrillic": "столи",
+            "latin": "stoli"
+          }
+        ],
+        "explanation": "Locative of сто/sto ('table') is на столу/na stolu."
+      }
+    },
+    {
+      "id": "A1-U07-07",
+      "audio_key": "a1_u07_07_setamo_u_parku",
+      "image_key": "a0_u03_09_suma",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Шетамо у парку",
+        "latin": "Šetamo u parku",
+        "english": "We are walking in the park"
+      },
+      "speak_target": {
+        "cyrillic": "Шетамо у парку",
+        "latin": "Šetamo u parku",
+        "english": "We are walking in the park"
+      },
+      "note": "Парк/Park (masc) → у парку/u parku. Note: masculine -к does NOT soften before -у!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Увече шетамо у ______.",
+        "prompt_latin": "Uveče šetamo u ______.",
+        "answer_cyrillic": "парку",
+        "answer_latin": "parku",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are walking in the park",
+        "options": [
+          {
+            "cyrillic": "парку",
+            "latin": "parku"
+          },
+          {
+            "cyrillic": "парк",
+            "latin": "park"
+          },
+          {
+            "cyrillic": "парци",
+            "latin": "parci"
+          },
+          {
+            "cyrillic": "парка",
+            "latin": "parka"
+          }
+        ],
+        "explanation": "Masculine Locative ends in -у/-u: у парку/u parku."
+      }
+    },
+    {
+      "id": "A1-U07-08",
+      "audio_key": "a1_u07_08_novac_je_u_banci",
+      "image_key": "a1_v_bank",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Новац је у банци",
+        "latin": "Novac je u banci",
+        "english": "The money is in the bank"
+      },
+      "speak_target": {
+        "cyrillic": "Новац је у банци",
+        "latin": "Novac je u banci",
+        "english": "The money is in the bank"
+      },
+      "note": "Softening rule (sibilarization): к/k → ц/c before -и/-i: банка/banka → у банци/u banci!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Новац је у ______.",
+        "prompt_latin": "Novac je u ______.",
+        "answer_cyrillic": "банци",
+        "answer_latin": "banci",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The money is in the bank",
+        "options": [
+          {
+            "cyrillic": "банци",
+            "latin": "banci"
+          },
+          {
+            "cyrillic": "банки",
+            "latin": "banki"
+          },
+          {
+            "cyrillic": "банку",
+            "latin": "banku"
+          },
+          {
+            "cyrillic": "банка",
+            "latin": "banka"
+          }
+        ],
+        "explanation": "Feminine -ка/-ka softens to -ци/-ci in Locative: у банци/u banci (never *у банки)."
+      }
+    },
+    {
+      "id": "A1-U07-09",
+      "audio_key": "a1_u07_09_lek_je_u_apoteci",
+      "image_key": "a1_v_pharmacy",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Лек је у апотеци",
+        "latin": "Lek je u apoteci",
+        "english": "The medicine is in the pharmacy"
+      },
+      "speak_target": {
+        "cyrillic": "Лек је у апотеци",
+        "latin": "Lek je u apoteci",
+        "english": "The medicine is in the pharmacy"
+      },
+      "note": "Ekavica лек/lek ('medicine'). Апотека/Apoteka → у апотеци/u apoteci (к → ц).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Лек можете купити у ______.",
+        "prompt_latin": "Lek možete kupiti u ______.",
+        "answer_cyrillic": "апотеци",
+        "answer_latin": "apoteci",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The medicine is in the pharmacy",
+        "options": [
+          {
+            "cyrillic": "апотеци",
+            "latin": "apoteci"
+          },
+          {
+            "cyrillic": "апотеки",
+            "latin": "apoteki"
+          },
+          {
+            "cyrillic": "апотеку",
+            "latin": "apoteku"
+          },
+          {
+            "cyrillic": "апотека",
+            "latin": "apoteka"
+          }
+        ],
+        "explanation": "Апотека/Apoteka softens к → ц before -и/-i: у апотеци/u apoteci."
+      }
+    },
+    {
+      "id": "A1-U07-10",
+      "audio_key": "a1_u07_10_ucim_u_biblioteci",
+      "image_key": "a1_v_book",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Учим у библиотеци",
+        "latin": "Učim u biblioteci",
+        "english": "I study in the library"
+      },
+      "speak_target": {
+        "cyrillic": "Учим у библиотеци",
+        "latin": "Učim u biblioteci",
+        "english": "I study in the library"
+      },
+      "note": "Библиотека/Biblioteka → у библиотеци/u biblioteci (same к → ц softening).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Тихо учим у ______.",
+        "prompt_latin": "Tiho učim u ______.",
+        "answer_cyrillic": "библиотеци",
+        "answer_latin": "biblioteci",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I study in the library",
+        "options": [
+          {
+            "cyrillic": "библиотеци",
+            "latin": "biblioteci"
+          },
+          {
+            "cyrillic": "библиотеки",
+            "latin": "biblioteki"
+          },
+          {
+            "cyrillic": "библиотеку",
+            "latin": "biblioteku"
+          },
+          {
+            "cyrillic": "библиотека",
+            "latin": "biblioteka"
+          }
+        ],
+        "explanation": "Библиотека/Biblioteka becomes у библиотеци/u biblioteci in Locative."
+      }
+    },
+    {
+      "id": "A1-U07-11",
+      "audio_key": "a1_u07_11_sedimo_na_trgu",
+      "image_key": "a0_u04_15_trg",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Седимо на тргу",
+        "latin": "Sedimo na trgu",
+        "english": "We are sitting in the square"
+      },
+      "speak_target": {
+        "cyrillic": "Седимо на тргу",
+        "latin": "Sedimo na trgu",
+        "english": "We are sitting in the square"
+      },
+      "note": "Open public squares use на/na: на тргу/na trgu. Ekavica: седимо/sedimo.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Седимо на главном ______.",
+        "prompt_latin": "Sedimo na glavnom ______.",
+        "answer_cyrillic": "тргу",
+        "answer_latin": "trgu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are sitting in the square",
+        "options": [
+          {
+            "cyrillic": "тргу",
+            "latin": "trgu"
+          },
+          {
+            "cyrillic": "трг",
+            "latin": "trg"
+          },
+          {
+            "cyrillic": "трга",
+            "latin": "trga"
+          },
+          {
+            "cyrillic": "трги",
+            "latin": "trgi"
+          }
+        ],
+        "explanation": "Masculine Locative of трг/trg is на тргу/na trgu."
+      }
+    },
+    {
+      "id": "A1-U07-12",
+      "audio_key": "a1_u07_12_idem_u_grad",
+      "image_key": "a0_u03_02_grad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Идем у град",
+        "latin": "Idem u grad",
+        "english": "I am going to the city"
+      },
+      "speak_target": {
+        "cyrillic": "Идем у град",
+        "latin": "Idem u grad",
+        "english": "I am going to the city"
+      },
+      "note": "Motion (Куда?/Kuda?) takes Accusative: Идем у град/Idem u grad.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сада идем ______.",
+        "prompt_latin": "Sada idem ______.",
+        "answer_cyrillic": "у град",
+        "answer_latin": "u grad",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going to the city",
+        "options": [
+          {
+            "cyrillic": "у град",
+            "latin": "u grad"
+          },
+          {
+            "cyrillic": "у граду",
+            "latin": "u gradu"
+          },
+          {
+            "cyrillic": "у града",
+            "latin": "u grada"
+          },
+          {
+            "cyrillic": "на граду",
+            "latin": "na gradu"
+          }
+        ],
+        "explanation": "Motion toward a place takes Accusative: Идем у град/Idem u grad."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Идем у град",
+            "latin": "Idem u grad",
+            "english": "I am going to the city",
+            "audio_key": "a1_u07_12_idem_u_grad"
+          },
+          {
+            "cyrillic": "У граду сам",
+            "latin": "U gradu sam",
+            "english": "I am in the city",
+            "audio_key": "a1_u07_13_u_gradu_sam"
+          }
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "id": "A1-U07-13",
+      "audio_key": "a1_u07_13_u_gradu_sam",
+      "image_key": "a0_u03_02_grad",
+      "voice": "female",
+      "text": {
+        "cyrillic": "У граду сам",
+        "latin": "U gradu sam",
+        "english": "I am in the city"
+      },
+      "speak_target": {
+        "cyrillic": "У граду сам",
+        "latin": "U gradu sam",
+        "english": "I am in the city"
+      },
+      "note": "Static location (Где?/Gde?) takes Locative: У граду сам/U gradu sam.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Већ ______ сам.",
+        "prompt_latin": "Već ______ sam.",
+        "answer_cyrillic": "у граду",
+        "answer_latin": "u gradu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am in the city",
+        "options": [
+          {
+            "cyrillic": "у граду",
+            "latin": "u gradu"
+          },
+          {
+            "cyrillic": "у град",
+            "latin": "u grad"
+          },
+          {
+            "cyrillic": "у града",
+            "latin": "u grada"
+          },
+          {
+            "cyrillic": "на град",
+            "latin": "na grad"
+          }
+        ],
+        "explanation": "Being statically in the city uses Locative: У граду сам/U gradu sam."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Идем у град",
+            "latin": "Idem u grad",
+            "english": "I am going to the city",
+            "audio_key": "a1_u07_12_idem_u_grad"
+          },
+          {
+            "cyrillic": "У граду сам",
+            "latin": "U gradu sam",
+            "english": "I am in the city",
+            "audio_key": "a1_u07_13_u_gradu_sam"
+          }
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "id": "A1-U07-14",
+      "audio_key": "a1_u07_14_idite_pravo",
+      "image_key": "a1_v_directions",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Идите право",
+        "latin": "Idite pravo",
+        "english": "Go straight ahead"
+      },
+      "speak_target": {
+        "cyrillic": "Идите право",
+        "latin": "Idite pravo",
+        "english": "Go straight ahead"
+      },
+      "note": "Polite imperative for giving street directions: Идите/Idite + право/pravo.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Идите ______ до трга.",
+        "prompt_latin": "Idite ______ do trga.",
+        "answer_cyrillic": "право",
+        "answer_latin": "pravo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Go straight ahead",
+        "options": [
+          {
+            "cyrillic": "право",
+            "latin": "pravo"
+          },
+          {
+            "cyrillic": "лево",
+            "latin": "levo"
+          },
+          {
+            "cyrillic": "десно",
+            "latin": "desno"
+          },
+          {
+            "cyrillic": "близу",
+            "latin": "blizu"
+          }
+        ],
+        "explanation": "Право/Pravo means 'straight ahead'."
+      }
+    },
+    {
+      "id": "A1-U07-15",
+      "audio_key": "a1_u07_15_skrenite_levo",
+      "image_key": "a1_v_directions",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Скрените лево",
+        "latin": "Skrenite levo",
+        "english": "Turn left"
+      },
+      "speak_target": {
+        "cyrillic": "Скрените лево",
+        "latin": "Skrenite levo",
+        "english": "Turn left"
+      },
+      "note": "Ekavica лево/levo ('left'). Скрените/Skrenite = polite 'turn'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "На углу скрените ______.",
+        "prompt_latin": "Na uglu skrenite ______.",
+        "answer_cyrillic": "лево",
+        "answer_latin": "levo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Turn left",
+        "options": [
+          {
+            "cyrillic": "лево",
+            "latin": "levo"
+          },
+          {
+            "cyrillic": "право",
+            "latin": "pravo"
+          },
+          {
+            "cyrillic": "далеко",
+            "latin": "daleko"
+          },
+          {
+            "cyrillic": "унутра",
+            "latin": "unutra"
+          }
+        ],
+        "explanation": "Лево/Levo (Ekavica) means 'left'."
+      }
+    },
+    {
+      "id": "A1-U07-16",
+      "audio_key": "a1_u07_16_skrenite_desno",
+      "image_key": "a1_v_directions",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Скрените десно",
+        "latin": "Skrenite desno",
+        "english": "Turn right"
+      },
+      "speak_target": {
+        "cyrillic": "Скрените десно",
+        "latin": "Skrenite desno",
+        "english": "Turn right"
+      },
+      "note": "Десно/Desno means 'right'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "После банке скрените ______.",
+        "prompt_latin": "Posle banke skrenite ______.",
+        "answer_cyrillic": "десно",
+        "answer_latin": "desno",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Turn right",
+        "options": [
+          {
+            "cyrillic": "десно",
+            "latin": "desno"
+          },
+          {
+            "cyrillic": "лево",
+            "latin": "levo"
+          },
+          {
+            "cyrillic": "право",
+            "latin": "pravo"
+          },
+          {
+            "cyrillic": "близу",
+            "latin": "blizu"
+          }
+        ],
+        "explanation": "Десно/Desno means 'right'."
+      }
+    },
+    {
+      "id": "A1-U07-17",
+      "audio_key": "a1_u07_17_stanica_je_blizu",
+      "image_key": "a1_v_map_pin",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Станица је близу",
+        "latin": "Stanica je blizu",
+        "english": "The station is nearby"
+      },
+      "speak_target": {
+        "cyrillic": "Станица је близу",
+        "latin": "Stanica je blizu",
+        "english": "The station is nearby"
+      },
+      "note": "Близу/Blizu ('near/close') vs. далеко/daleko ('far').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Не брини, станица је ______.",
+        "prompt_latin": "Ne brini, stanica je ______.",
+        "answer_cyrillic": "близу",
+        "answer_latin": "blizu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The station is nearby",
+        "options": [
+          {
+            "cyrillic": "близу",
+            "latin": "blizu"
+          },
+          {
+            "cyrillic": "право",
+            "latin": "pravo"
+          },
+          {
+            "cyrillic": "лево",
+            "latin": "levo"
+          },
+          {
+            "cyrillic": "десно",
+            "latin": "desno"
+          }
+        ],
+        "explanation": "Близу/Blizu means 'nearby / close'."
+      }
+    },
+    {
+      "id": "A1-U07-18",
+      "audio_key": "a1_u07_18_pricamo_o_srbiji",
+      "image_key": "a1_v_serbia_flag",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Причамо о Србији",
+        "latin": "Pričamo o Srbiji",
+        "english": "We are talking about Serbia"
+      },
+      "speak_target": {
+        "cyrillic": "Причамо о Србији",
+        "latin": "Pričamo o Srbiji",
+        "english": "We are talking about Serbia"
+      },
+      "note": "Preposition о/o ('about') always triggers Locative: Србија/Srbija → о Србији/o Srbiji.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Често причамо о ______.",
+        "prompt_latin": "Često pričamo o ______.",
+        "answer_cyrillic": "Србији",
+        "answer_latin": "Srbiji",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are talking about Serbia",
+        "options": [
+          {
+            "cyrillic": "Србији",
+            "latin": "Srbiji"
+          },
+          {
+            "cyrillic": "Србија",
+            "latin": "Srbija"
+          },
+          {
+            "cyrillic": "Србију",
+            "latin": "Srbiju"
+          },
+          {
+            "cyrillic": "Србије",
+            "latin": "Srbije"
+          }
+        ],
+        "explanation": "After о/o ('about'), feminine nouns take Locative -и/-i: о Србији/o Srbiji."
+      }
+    }
+  ]
+}

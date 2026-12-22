@@ -105,7 +105,7 @@ export function KeyboardSetupModal({ isOpen, onClose }: KeyboardSetupModalProps)
             <p className="text-xs font-semibold text-[#F59E0B]">Optional Guide</p>
             <h2
               id="keyboard-modal-title"
-              className="mt-1 font-serif text-lg font-semibold text-[#FFFFFF]"
+              className="mt-1 font-display text-lg font-extrabold text-[#FFFFFF]"
             >
               Serbian OS Keyboard Setup
             </h2>

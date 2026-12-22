@@ -37,7 +37,7 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
             <p className="text-xs font-semibold text-[#F59E0B]">Slovo Legal</p>
             <h2
               id="legal-modal-title"
-              className="mt-1 font-serif text-xl font-semibold text-[#FFFFFF]"
+              className="mt-1 font-display text-xl font-extrabold text-[#FFFFFF]"
             >
               {isPrivacy ? 'Privacy Policy' : 'Terms of Service'}
             </h2>

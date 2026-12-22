@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LessonItem, ScriptMode } from '../types/curriculum';
 import {
   playFailChime,
@@ -6,6 +6,7 @@ import {
   playPassChime,
   type AudioSpeed,
 } from '../lib/audioPlayer';
+import { formatBilingual } from '../lib/serbian/scriptFormat';
 import { AudioBar } from './AudioBar';
 import { WordImage } from './WordImage';
 
@@ -28,12 +29,24 @@ export function SoundTrapQuiz({
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [passed, setPassed] = useState(false);
   const [hadMistake, setHadMistake] = useState(false);
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setSelectedIdx(null);
     setPassed(false);
     setHadMistake(false);
   }, [item.id]);
+
+  useEffect(() => {
+    if (!passed) return;
+    const timer = window.setTimeout(() => {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'smooth',
+      });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [passed]);
 
   const handleSelect = useCallback(
     (idx: number) => {
@@ -87,14 +100,14 @@ export function SoundTrapQuiz({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <p className="text-xs font-semibold text-[#F59E0B]">
-          Ear Training · Minimal Pair Contrast
+        <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
+          Ear Training · Listen &amp; Compare
         </p>
-        <h2 className="mt-2 font-serif text-2xl font-semibold text-[#FFFFFF]">
-          Which word did you hear?
+        <h2 className="mt-2 font-display text-2xl font-extrabold text-[#FFFFFF]">
+          Which one did you hear?
         </h2>
         <p className="mt-1 text-xs text-[#B3B3B3]">
-          Listen closely to the consonant contrast, then pick the matching card.
+          Listen closely to the sound difference, then pick the matching card.
         </p>
       </div>
 
@@ -132,7 +145,7 @@ export function SoundTrapQuiz({
                 </span>
                 <div className="space-y-1">
                   {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                    <p className="font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF]">
+                    <p className="font-display text-xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-2xl">
                       {opt.cyrillic}
                     </p>
                   )}
@@ -140,8 +153,8 @@ export function SoundTrapQuiz({
                     <p
                       className={
                         scriptMode === 'dual'
-                          ? 'font-serif text-base text-[#B3B3B3]'
-                          : 'font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF]'
+                          ? 'font-display text-sm font-semibold text-[#B3B3B3] sm:text-base'
+                          : 'font-display text-xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-2xl'
                       }
                     >
                       {opt.latin}
@@ -160,18 +173,18 @@ export function SoundTrapQuiz({
           role="status"
           className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-center text-xs text-[#FCA5A5]"
         >
-          Not quite — replaying at Slow 0.7x. Listen to the consonant and try again.
+          Not quite — replaying at Slow 0.7x. Listen closely and try again.
         </div>
       )}
 
       {passed && (
-        <div className="space-y-4">
+        <div ref={feedbackRef} className="scroll-mb-32 space-y-4">
           <div
             role="status"
             className="flex items-center justify-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3 text-left text-sm font-medium text-[#34D399]"
           >
             <WordImage
-              audioKey={targetOption.audio_key}
+              audioKey={item.image_key ?? targetOption.audio_key}
               alt={targetOption.english}
               size="sm"
             />
@@ -190,7 +203,7 @@ export function SoundTrapQuiz({
                 }
                 className="min-h-[44px] rounded-xl border border-[#262626] bg-[#161616] px-3.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#F59E0B]"
               >
-                Hear “{scriptMode === 'latin' ? opt.latin : opt.cyrillic}”
+                Hear “{formatBilingual(opt.cyrillic, opt.latin, scriptMode)}”
               </button>
             ))}
           </div>

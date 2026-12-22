@@ -34,7 +34,6 @@ interface LessonRunnerProps {
   onDrillPass: (itemId: string, xpEarned: number) => void;
   onDrillMiss: (unitId: string, itemId: string) => void;
   onUnitComplete: (unitId: string, accuracyPercent: number) => void;
-  onEnableQuietMode?: () => void;
   onExit: () => void;
   onOpenAuthModal: () => void;
 }
@@ -224,23 +223,23 @@ function LetterWordCards({
                 type="button"
                 onClick={() => void playWord(ex, 'normal')}
                 aria-pressed={normalActive}
-                className={`slovo-tactile flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs ${
+                className={`slovo-tactile flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs opacity-100 ${
                   normalActive
-                    ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+                    ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000] ring-2 ring-[#F59E0B]/35'
                     : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#FFFFFF] hover:border-[#F59E0B]/70'
                 }`}
               >
                 <SoundWave active={normalActive} />
-                <span>{normalActive ? 'Playing' : 'Play 1.0x'}</span>
+                <span>{normalActive ? 'Playing 1.0x' : 'Play 1.0x'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => void playWord(ex, 'slow')}
                 aria-pressed={slowActive}
                 aria-label={`Slow 0.7x for ${ex.cyrillic}`}
-                className={`slovo-tactile flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs ${
+                className={`slovo-tactile flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs opacity-100 ${
                   slowActive
-                    ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+                    ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000] ring-2 ring-[#F59E0B]/35'
                     : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#B3B3B3] hover:border-[#F59E0B]/70 hover:text-[#FFFFFF]'
                 }`}
               >
@@ -249,7 +248,7 @@ function LetterWordCards({
                 ) : (
                   <span aria-hidden="true">🐢</span>
                 )}
-                <span>{slowActive ? 'Playing' : 'Slow 0.7x'}</span>
+                <span>{slowActive ? 'Playing 0.7x' : 'Slow 0.7x'}</span>
               </button>
             </div>
           </div>
@@ -272,7 +271,6 @@ export function LessonRunner({
   onDrillPass,
   onDrillMiss,
   onUnitComplete,
-  onEnableQuietMode,
   onExit,
   onOpenAuthModal,
 }: LessonRunnerProps) {
@@ -285,9 +283,16 @@ export function LessonRunner({
   const [cleanSteps, setCleanSteps] = useState(0);
   const [missedSteps, setMissedSteps] = useState(0);
   const [sessionXp, setSessionXp] = useState(0);
-  const [initialQuietMode] = useState(quietMode);
   const [sessionSkipSpeak, setSessionSkipSpeak] = useState(quietMode);
   const [skipToast, setSkipToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSessionSkipSpeak(quietMode);
+  }, [quietMode]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [stepIdx, phase]);
 
   const defaultSpeed: AudioSpeed = defaultSlowAudio ? 'slow' : 'normal';
 
@@ -295,7 +300,7 @@ export function LessonRunner({
 
   useEffect(() => {
     if (!skipToast) return;
-    const timer = window.setTimeout(() => setSkipToast(null), 5000);
+    const timer = window.setTimeout(() => setSkipToast(null), 10000);
     return () => window.clearTimeout(timer);
   }, [skipToast]);
 
@@ -331,7 +336,6 @@ export function LessonRunner({
     const list: DrillStep[] = [];
     unit.items.forEach((item, itemIndex) => {
       for (const drill of item.drills) {
-        if (drill === 'speak' && initialQuietMode) continue;
         if (drill === 'sound_trap' && !item.sound_trap) continue;
         if (drill === 'speak' && item.letter && item.letter.examples.length > 0) {
           item.letter.examples.forEach((example, exampleIndex) => {
@@ -350,7 +354,7 @@ export function LessonRunner({
       }
     });
     return list;
-  }, [initialQuietMode, unit]);
+  }, [unit]);
 
   const resumeStepIndex = useMemo(() => {
     if (!initialItemIndex || initialItemIndex <= 0) return 0;
@@ -388,9 +392,8 @@ export function LessonRunner({
     stopCurrentAudio();
     if (!currentStep || !unit) return;
     setSessionSkipSpeak(true);
-    onEnableQuietMode?.();
     setSkipToast(
-      'Speaking checks skipped for this session — re-enable anytime in Settings.'
+      'Speaking checks skipped for this lesson — tap Undo or toggle in Settings.'
     );
 
     // Skip all remaining consecutive speak steps so learners jump cleanly to the next drill.
@@ -416,7 +419,6 @@ export function LessonRunner({
     currentStep,
     missedSteps,
     onCheckpoint,
-    onEnableQuietMode,
     onUnitComplete,
     stepIdx,
     steps,
@@ -514,11 +516,30 @@ export function LessonRunner({
     setShowStudyTip(false);
   }, [stepIdx]);
 
+  const activeVisibleSteps = useMemo(
+    () =>
+      sessionSkipSpeak
+        ? steps.filter((s) => s.drill !== 'speak')
+        : steps,
+    [sessionSkipSpeak, steps]
+  );
+
+  const displayStepNumber = useMemo(() => {
+    if (!currentStep) return stepIdx + 1;
+    if (!sessionSkipSpeak) return stepIdx + 1;
+    const idx = activeVisibleSteps.indexOf(currentStep);
+    return idx >= 0 ? idx + 1 : 1;
+  }, [activeVisibleSteps, currentStep, sessionSkipSpeak, stepIdx]);
+
+  const displayTotalSteps = sessionSkipSpeak
+    ? activeVisibleSteps.length
+    : steps.length;
+
   const progressPct =
     phase === 'summary'
       ? 100
-      : phase === 'drills' && steps.length > 0
-        ? Math.round(((stepIdx + 1) / steps.length) * 100)
+      : phase === 'drills' && displayTotalSteps > 0
+        ? Math.round((displayStepNumber / displayTotalSteps) * 100)
         : 0;
 
   return (
@@ -543,13 +564,19 @@ export function LessonRunner({
             <div className="flex items-center justify-between gap-2 text-xs text-[#B3B3B3]">
               <span className="truncate font-mono font-semibold text-[#FFFFFF]">
                 {unitId}
-                {phase === 'drills' && unit && currentStep
-                  ? ` · ${isAlphabetUnit ? 'Letter' : 'Item'} ${currentStep.itemIndex + 1}/${unit.items.length}`
-                  : ''}
+                {phase === 'drills' && unit && currentStep ? (
+                  <>
+                    {' · '}
+                    <span className="hidden sm:inline">
+                      {isAlphabetUnit ? 'Letter ' : 'Item '}
+                    </span>
+                    {currentStep.itemIndex + 1}/{unit.items.length}
+                  </>
+                ) : null}
               </span>
-              <span className="shrink-0 font-mono">
+              <span className="shrink-0 font-mono tabular-nums">
                 {phase === 'drills'
-                  ? `Step ${stepIdx + 1}/${steps.length}`
+                  ? `${displayStepNumber}/${displayTotalSteps}`
                   : phase === 'summary'
                     ? 'Done'
                     : 'Overview'}
@@ -592,15 +619,25 @@ export function LessonRunner({
         </div>
       </header>
 
-      {/* Accessible Speaking-Skip Status Toast */}
+      {/* Accessible Speaking-Skip Status Toast (always visible cleanly below header) */}
       {skipToast && (
         <div
           role="status"
           aria-live="polite"
-          className="slovo-fade-up mx-auto max-w-3xl px-4 pt-3"
+          className="sticky top-[76px] z-30 mx-auto max-w-3xl px-4 pt-2"
         >
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/50 bg-[#0D0D0D] px-4 py-2.5 text-xs text-[#FCD34D]">
-            <span>{skipToast}</span>
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/60 bg-[#0D0D0D]/95 px-4 py-2 text-xs text-[#FCD34D] shadow-lg backdrop-blur-md">
+            <span className="min-w-0 flex-1">{skipToast}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setSessionSkipSpeak(false);
+                setSkipToast(null);
+              }}
+              className="min-h-[44px] shrink-0 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3 text-xs font-bold text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#000000]"
+            >
+              Undo
+            </button>
             <button
               type="button"
               onClick={() => setSkipToast(null)}
@@ -647,18 +684,38 @@ export function LessonRunner({
 
           <div className="rounded-3xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-8">
             <div className="flex items-start gap-4">
-              <span
-                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-3xl"
-                aria-hidden="true"
-              >
-                {getUnitVisual(unit.unit_id).icon}
-              </span>
+              {(() => {
+                const unitVis = getUnitVisual(unit.unit_id);
+                return (
+                  <span
+                    className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-3xl"
+                    aria-hidden="true"
+                  >
+                    {unitVis.imageKey ? (
+                      <WordImage
+                        audioKey={unitVis.imageKey}
+                        alt=""
+                        size="sm"
+                        className="!h-12 !w-12 !rounded-xl !border-0 !bg-transparent"
+                        fallback={<span>{unitVis.icon}</span>}
+                      />
+                    ) : (
+                      unitVis.icon
+                    )}
+                  </span>
+                );
+              })()}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-[#161616] px-2 py-0.5 text-xs font-bold text-[#F59E0B]">
+                  <span className="rounded-lg bg-[#161616] px-2 py-0.5 font-mono text-xs font-bold text-[#F59E0B]">
+                    {unit.unit_id}
+                  </span>
+                  <span className="rounded-lg bg-[#161616] px-2 py-0.5 text-xs font-bold text-[#B3B3B3]">
                     {isAlphabetUnit
                       ? `${unit.items.length} letters`
-                      : `${unit.items.length} words`}
+                      : unit.level === 'A0'
+                        ? `${unit.items.length} words`
+                        : `${unit.items.length} phrases`}
                   </span>
                   {quietMode && (
                     <span className="rounded-lg border border-[#262626] bg-[#161616] px-2 py-0.5 text-xs font-semibold text-[#B3B3B3]">
@@ -834,7 +891,11 @@ export function LessonRunner({
               </div>
               <div className="rounded-xl border border-[#262626] bg-[#161616] p-4">
                 <p className="text-xs font-medium text-[#B3B3B3]">
-                  {isAlphabetUnit ? 'Letters' : 'Words'}
+                  {isAlphabetUnit
+                    ? 'Letters'
+                    : unit.level === 'A0'
+                      ? 'Words'
+                      : 'Phrases'}
                 </p>
                 <p className="mt-1 text-2xl font-bold text-[#FFFFFF]">
                   {unit.items.length}
@@ -866,7 +927,19 @@ export function LessonRunner({
           </div>
         </main>
       ) : currentStep ? (
-        <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 pb-28 sm:pb-10">
+        <main className="mx-auto max-w-3xl space-y-5 px-4 py-5 pb-36 sm:py-6 sm:pb-12">
+          {sessionSkipSpeak && !quietMode && !skipToast && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#262626] bg-[#0D0D0D] px-3.5 py-1.5 text-xs text-[#B3B3B3]">
+              <span>🔇 Speaking checks skipped for this lesson</span>
+              <button
+                type="button"
+                onClick={() => setSessionSkipSpeak(false)}
+                className="min-h-[44px] shrink-0 rounded-lg px-2.5 text-xs font-bold text-[#F59E0B] hover:text-[#FBBF24]"
+              >
+                Re-enable
+              </button>
+            </div>
+          )}
           <div
             key={`${currentStep.item.id}-${currentStep.drill}-${stepIdx}`}
             className="slovo-fade-up rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-7"
@@ -956,11 +1029,15 @@ export function LessonRunner({
                 );
               })()}
 
-            {currentStep.drill === 'study' && !currentStep.item.letter && (
+            {currentStep.drill === 'study' && !currentStep.item.letter && (() => {
+              const isLongPhrase = currentStep.item.text.cyrillic.length > 16;
+              return (
               <div className="space-y-4 text-center sm:space-y-6">
                 <div className="flex justify-center">
                   <WordImage
-                    audioKey={currentStep.item.audio_key}
+                    audioKey={
+                      currentStep.item.image_key ?? currentStep.item.audio_key
+                    }
                     alt={currentStep.item.text.english}
                     size="md"
                     fallback={
@@ -976,7 +1053,13 @@ export function LessonRunner({
 
                 <div className="space-y-1.5">
                   {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                    <h2 className="font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]">
+                    <h2
+                      className={`font-display font-extrabold tracking-tight text-[#FFFFFF] ${
+                        isLongPhrase
+                          ? 'text-2xl leading-snug sm:text-3xl'
+                          : 'text-3xl sm:text-4xl'
+                      }`}
+                    >
                       {currentStep.item.text.cyrillic}
                     </h2>
                   )}
@@ -984,8 +1067,12 @@ export function LessonRunner({
                     <p
                       className={
                         scriptMode === 'dual'
-                          ? 'font-display text-2xl font-semibold text-[#B3B3B3]'
-                          : 'font-display text-4xl font-extrabold tracking-tight text-[#FFFFFF]'
+                          ? isLongPhrase
+                            ? 'font-display text-lg font-semibold leading-snug text-[#B3B3B3] sm:text-xl'
+                            : 'font-display text-xl font-semibold text-[#B3B3B3] sm:text-2xl'
+                          : isLongPhrase
+                            ? 'font-display text-2xl font-extrabold leading-snug tracking-tight text-[#FFFFFF] sm:text-3xl'
+                            : 'font-display text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-4xl'
                       }
                     >
                       {currentStep.item.text.latin}
@@ -1016,7 +1103,13 @@ export function LessonRunner({
                       className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-3.5 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
                     >
                       <span aria-hidden="true">💡</span>
-                      <span>{showStudyTip ? 'Hide tip' : 'Sound tip'}</span>
+                      <span>
+                        {showStudyTip
+                          ? 'Hide tip'
+                          : unit.level === 'A0'
+                            ? 'Sound tip'
+                            : 'Grammar tip'}
+                      </span>
                     </button>
                     {showStudyTip && (
                       <p className="mx-auto mt-2.5 max-w-lg rounded-xl border border-[#262626] bg-[#000000] px-4 py-3 text-xs leading-relaxed text-[#B3B3B3]">
@@ -1036,7 +1129,8 @@ export function LessonRunner({
                   </button>
                 </div>
               </div>
-            )}
+              );
+            })()}
 
             {currentStep.drill === 'sound_trap' && (
               <SoundTrapQuiz

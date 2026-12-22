@@ -84,9 +84,9 @@ export function AudioBar({
         type="button"
         onClick={() => void handlePlay('normal')}
         aria-pressed={playingSpeed === 'normal'}
-        className={`slovo-tactile flex min-h-[48px] items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm ${
+        className={`slovo-tactile flex min-h-[48px] items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm opacity-100 ${
           playingSpeed === 'normal'
-            ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+            ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000] ring-2 ring-[#F59E0B]/35'
             : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#FFFFFF] hover:border-[#F59E0B]/70 hover:bg-[#1F1F1F]'
         }`}
       >
@@ -114,9 +114,9 @@ export function AudioBar({
         type="button"
         onClick={() => void handlePlay('slow')}
         aria-pressed={playingSpeed === 'slow'}
-        className={`slovo-tactile flex min-h-[48px] items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm ${
+        className={`slovo-tactile flex min-h-[48px] items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm opacity-100 ${
           playingSpeed === 'slow'
-            ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000]'
+            ? 'border-[#F59E0B] border-b-[#B45309] bg-[#F59E0B] font-extrabold text-[#000000] ring-2 ring-[#F59E0B]/35'
             : 'border-[#262626] border-b-[#1A1A1A] bg-[#161616] font-bold text-[#FFFFFF] hover:border-[#F59E0B]/70 hover:bg-[#1F1F1F]'
         }`}
       >

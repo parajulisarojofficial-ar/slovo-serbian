@@ -1,0 +1,948 @@
+{
+  "unit_id": "A1-U10",
+  "level": "A1",
+  "title": "Questions, Connectors & A1 Consolidation",
+  "grammar_points": [
+    "Yes/No questions work universally with Да ли/Da li + verb (Да ли говориш енглески?/Da li govoriš engleski?) or verb + ли/li (Пијеш ли чај?/Piješ li čaj?).",
+    "Key question words: Ко/Ko (who), Шта/Šta (what), Где/Gde (where, static), Куда/Kuda (where to, motion), Када/Kada (when), Зашто/Zašto (why), Колико/Koliko (how much/long), Како/Kako (how).",
+    "Core connectors link full thoughts: и/i (and), али/ali (but), или/ili (or), јер/jer (because)."
+  ],
+  "items": [
+    {
+      "id": "A1-U10-01",
+      "audio_key": "a1_u10_01_da_li_govoris_engleski",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли говориш енглески?",
+        "latin": "Da li govoriš engleski?",
+        "english": "Do you speak English?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли говориш енглески?",
+        "latin": "Da li govoriš engleski?",
+        "english": "Do you speak English?"
+      },
+      "note": "Да ли/Da li starts polite and clear yes/no questions for any verb.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ ли говориш енглески?",
+        "prompt_latin": "______ li govoriš engleski?",
+        "answer_cyrillic": "Да",
+        "answer_latin": "Da",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you speak English?",
+        "options": [
+          {
+            "cyrillic": "Да",
+            "latin": "Da"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Шта",
+            "latin": "Šta"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          }
+        ],
+        "explanation": "Yes/no question marker is Да ли/Da li."
+      }
+    },
+    {
+      "id": "A1-U10-02",
+      "audio_key": "a1_u10_02_da_li_imate_slobodan_sto",
+      "image_key": "a0_u02_04_sto",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Да ли имате слободан сто?",
+        "latin": "Da li imate slobodan sto?",
+        "english": "Do you have a free table?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли имате слободан сто?",
+        "latin": "Da li imate slobodan sto?",
+        "english": "Do you have a free table?"
+      },
+      "note": "Handy café and restaurant phrase combining Ви/Vi (имате/imate) + masc noun сто/sto.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Добро вече! Да ли ______ слободан сто?",
+        "prompt_latin": "Dobro veče! Da li ______ slobodan sto?",
+        "answer_cyrillic": "имате",
+        "answer_latin": "imate",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you have a free table?",
+        "options": [
+          {
+            "cyrillic": "имате",
+            "latin": "imate"
+          },
+          {
+            "cyrillic": "имаш",
+            "latin": "imaš"
+          },
+          {
+            "cyrillic": "имам",
+            "latin": "imam"
+          },
+          {
+            "cyrillic": "имају",
+            "latin": "imaju"
+          }
+        ],
+        "explanation": "Polite Ви/Vi uses имате/imate."
+      }
+    },
+    {
+      "id": "A1-U10-03",
+      "audio_key": "a1_u10_03_ko_je_taj_covek",
+      "image_key": "a0_u04_05_covek",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ко је тај човек?",
+        "latin": "Ko je taj čovek?",
+        "english": "Who is that man?"
+      },
+      "speak_target": {
+        "cyrillic": "Ко је тај човек?",
+        "latin": "Ko je taj čovek?",
+        "english": "Who is that man?"
+      },
+      "note": "Ко/Ko asks about people; тај/taj = 'that' (masculine).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ је тај човек?",
+        "prompt_latin": "______ je taj čovek?",
+        "answer_cyrillic": "Ко",
+        "answer_latin": "Ko",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Who is that man?",
+        "options": [
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Шта",
+            "latin": "Šta"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          }
+        ],
+        "explanation": "Use Ко/Ko to ask 'who'."
+      }
+    },
+    {
+      "id": "A1-U10-04",
+      "audio_key": "a1_u10_04_sta_radis_danas",
+      "image_key": "a1_v_laptop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Шта радиш данас?",
+        "latin": "Šta radiš danas?",
+        "english": "What are you doing today?"
+      },
+      "speak_target": {
+        "cyrillic": "Шта радиш данас?",
+        "latin": "Šta radiš danas?",
+        "english": "What are you doing today?"
+      },
+      "note": "Classic everyday check-in with friends: Шта радиш?/Šta radiš?",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ радиш данас?",
+        "prompt_latin": "______ radiš danas?",
+        "answer_cyrillic": "Шта",
+        "answer_latin": "Šta",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "What are you doing today?",
+        "options": [
+          {
+            "cyrillic": "Шта",
+            "latin": "Šta"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Куда",
+            "latin": "Kuda"
+          },
+          {
+            "cyrillic": "Зашто",
+            "latin": "Zašto"
+          }
+        ],
+        "explanation": "Шта/Šta means 'what'."
+      }
+    },
+    {
+      "id": "A1-U10-05",
+      "audio_key": "a1_u10_05_gde_zivis_i_radis",
+      "image_key": "a1_v_map_pin",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Где живиш и радиш?",
+        "latin": "Gde živiš i radiš?",
+        "english": "Where do you live and work?"
+      },
+      "speak_target": {
+        "cyrillic": "Где живиш и радиш?",
+        "latin": "Gde živiš i radiš?",
+        "english": "Where do you live and work?"
+      },
+      "note": "Где/Gde asks for static location ('where are you / where do you live').",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ живиш и радиш?",
+        "prompt_latin": "______ živiš i radiš?",
+        "answer_cyrillic": "Где",
+        "answer_latin": "Gde",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where do you live and work?",
+        "options": [
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          },
+          {
+            "cyrillic": "Куда",
+            "latin": "Kuda"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          },
+          {
+            "cyrillic": "Зашто",
+            "latin": "Zašto"
+          }
+        ],
+        "explanation": "Static verbs (живети/živeti, радити/raditi) take Где/Gde."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Где живиш и радиш?",
+            "latin": "Gde živiš i radiš?",
+            "english": "Where do you live and work?",
+            "audio_key": "a1_u10_05_gde_zivis_i_radis"
+          },
+          {
+            "cyrillic": "Куда идеш сада?",
+            "latin": "Kuda ideš sada?",
+            "english": "Where are you going now?",
+            "audio_key": "a1_u10_06_kuda_ides_sada"
+          }
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "id": "A1-U10-06",
+      "audio_key": "a1_u10_06_kuda_ides_sada",
+      "image_key": "a1_v_directions",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Куда идеш сада?",
+        "latin": "Kuda ideš sada?",
+        "english": "Where are you going now?"
+      },
+      "speak_target": {
+        "cyrillic": "Куда идеш сада?",
+        "latin": "Kuda ideš sada?",
+        "english": "Where are you going now?"
+      },
+      "note": "Куда/Kuda specifically asks about direction/movement ('where to?').",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ идеш сада?",
+        "prompt_latin": "______ ideš sada?",
+        "answer_cyrillic": "Куда",
+        "answer_latin": "Kuda",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where are you going now?",
+        "options": [
+          {
+            "cyrillic": "Куда",
+            "latin": "Kuda"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          },
+          {
+            "cyrillic": "Колико",
+            "latin": "Koliko"
+          }
+        ],
+        "explanation": "Motion with ићи/ići pairs naturally with Куда?/Kuda? ('where to?')."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Где живиш и радиш?",
+            "latin": "Gde živiš i radiš?",
+            "english": "Where do you live and work?",
+            "audio_key": "a1_u10_05_gde_zivis_i_radis"
+          },
+          {
+            "cyrillic": "Куда идеш сада?",
+            "latin": "Kuda ideš sada?",
+            "english": "Where are you going now?",
+            "audio_key": "a1_u10_06_kuda_ides_sada"
+          }
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "id": "A1-U10-07",
+      "audio_key": "a1_u10_07_kada_pocinje_film",
+      "image_key": "a0_u03_07_film",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Када почиње филм?",
+        "latin": "Kada počinje film?",
+        "english": "When does the movie start?"
+      },
+      "speak_target": {
+        "cyrillic": "Када почиње филм?",
+        "latin": "Kada počinje film?",
+        "english": "When does the movie start?"
+      },
+      "note": "Када/Kada asks about time ('when'). Почињати/Počinjati → почиње/počinje.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ почиње филм?",
+        "prompt_latin": "______ počinje film?",
+        "answer_cyrillic": "Када",
+        "answer_latin": "Kada",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "When does the movie start?",
+        "options": [
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Зашто",
+            "latin": "Zašto"
+          }
+        ],
+        "explanation": "Када/Kada means 'when'."
+      }
+    },
+    {
+      "id": "A1-U10-08",
+      "audio_key": "a1_u10_08_zasto_ucis_srpski",
+      "image_key": "a1_v_book",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Зашто учиш српски?",
+        "latin": "Zašto učiš srpski?",
+        "english": "Why are you learning Serbian?"
+      },
+      "speak_target": {
+        "cyrillic": "Зашто учиш српски?",
+        "latin": "Zašto učiš srpski?",
+        "english": "Why are you learning Serbian?"
+      },
+      "note": "Зашто/Zašto ('why') is answered with јер/jer or зато што/zato što ('because').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ учиш српски?",
+        "prompt_latin": "______ učiš srpski?",
+        "answer_cyrillic": "Зашто",
+        "answer_latin": "Zašto",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Why are you learning Serbian?",
+        "options": [
+          {
+            "cyrillic": "Зашто",
+            "latin": "Zašto"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          }
+        ],
+        "explanation": "Зашто/Zašto means 'why'."
+      }
+    },
+    {
+      "id": "A1-U10-09",
+      "audio_key": "a1_u10_09_ucim_srpski_jer_volim_kulturu",
+      "image_key": "a1_v_serbia_flag",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Учим српски јер волим културу",
+        "latin": "Učim srpski jer volim kulturu",
+        "english": "I learn Serbian because I love the culture"
+      },
+      "speak_target": {
+        "cyrillic": "Учим српски јер волим културу",
+        "latin": "Učim srpski jer volim kulturu",
+        "english": "I learn Serbian because I love the culture"
+      },
+      "note": "Јер/Jer ('because') connects two clauses cleanly; култура/kultura → културу/kulturu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Учим српски ______ волим културу.",
+        "prompt_latin": "Učim srpski ______ volim kulturu.",
+        "answer_cyrillic": "јер",
+        "answer_latin": "jer",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I learn Serbian because I love the culture",
+        "options": [
+          {
+            "cyrillic": "јер",
+            "latin": "jer"
+          },
+          {
+            "cyrillic": "али",
+            "latin": "ali"
+          },
+          {
+            "cyrillic": "или",
+            "latin": "ili"
+          },
+          {
+            "cyrillic": "да",
+            "latin": "da"
+          }
+        ],
+        "explanation": "Use јер/jer ('because') to give a reason."
+      }
+    },
+    {
+      "id": "A1-U10-10",
+      "audio_key": "a1_u10_10_umoran_sam_ali_sam_srecan",
+      "image_key": "a0_u05_14_dobro_sam",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Уморан сам, али сам срећан",
+        "latin": "Umoran sam, ali sam srećan",
+        "english": "I am tired, but I am happy"
+      },
+      "speak_target": {
+        "cyrillic": "Уморан сам, али сам срећан",
+        "latin": "Umoran sam, ali sam srećan",
+        "english": "I am tired, but I am happy"
+      },
+      "note": "Али/Ali means 'but'. Notice clitic сам/sam sits in 2nd position in each clause!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Уморан сам, ______ сам срећан.",
+        "prompt_latin": "Umoran sam, ______ sam srećan.",
+        "answer_cyrillic": "али",
+        "answer_latin": "ali",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am tired, but I am happy",
+        "options": [
+          {
+            "cyrillic": "али",
+            "latin": "ali"
+          },
+          {
+            "cyrillic": "јер",
+            "latin": "jer"
+          },
+          {
+            "cyrillic": "или",
+            "latin": "ili"
+          },
+          {
+            "cyrillic": "без",
+            "latin": "bez"
+          }
+        ],
+        "explanation": "Али/Ali contrasts two ideas ('but')."
+      }
+    },
+    {
+      "id": "A1-U10-11",
+      "audio_key": "a1_u10_11_pijes_li_caj_ili_kafu",
+      "image_key": "a0_u04_01_caj",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Пијеш ли чај или кафу?",
+        "latin": "Piješ li čaj ili kafu?",
+        "english": "Do you drink tea or coffee?"
+      },
+      "speak_target": {
+        "cyrillic": "Пијеш ли чај или кафу?",
+        "latin": "Piješ li čaj ili kafu?",
+        "english": "Do you drink tea or coffee?"
+      },
+      "note": "Verb + ли/li forms a concise question; или/ili offers an alternative ('or').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Пијеш ли чај ______ кафу?",
+        "prompt_latin": "Piješ li čaj ______ kafu?",
+        "answer_cyrillic": "или",
+        "answer_latin": "ili",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you drink tea or coffee?",
+        "options": [
+          {
+            "cyrillic": "или",
+            "latin": "ili"
+          },
+          {
+            "cyrillic": "али",
+            "latin": "ali"
+          },
+          {
+            "cyrillic": "јер",
+            "latin": "jer"
+          },
+          {
+            "cyrillic": "за",
+            "latin": "za"
+          }
+        ],
+        "explanation": "Или/Ili connects options ('or')."
+      }
+    },
+    {
+      "id": "A1-U10-12",
+      "audio_key": "a1_u10_12_koliko_dugo_si_u_srbiji",
+      "image_key": "a1_v_serbia_flag",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Колико дуго си у Србији?",
+        "latin": "Koliko dugo si u Srbiji?",
+        "english": "How long have you been in Serbia?"
+      },
+      "speak_target": {
+        "cyrillic": "Колико дуго си у Србији?",
+        "latin": "Koliko dugo si u Srbiji?",
+        "english": "How long have you been in Serbia?"
+      },
+      "note": "Serbian uses present tense with Колико дуго/Koliko dugo for ongoing duration!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ дуго си у Србији?",
+        "prompt_latin": "______ dugo si u Srbiji?",
+        "answer_cyrillic": "Колико",
+        "answer_latin": "Koliko",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "How long have you been in Serbia?",
+        "options": [
+          {
+            "cyrillic": "Колико",
+            "latin": "Koliko"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          },
+          {
+            "cyrillic": "Зашто",
+            "latin": "Zašto"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          }
+        ],
+        "explanation": "Колико дуго/Koliko dugo means 'how long'."
+      }
+    },
+    {
+      "id": "A1-U10-13",
+      "audio_key": "a1_u10_13_kako_se_kaze_ovo_na_srpskom",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Како се каже ово на српском?",
+        "latin": "Kako se kaže ovo na srpskom?",
+        "english": "How do you say this in Serbian?"
+      },
+      "speak_target": {
+        "cyrillic": "Како се каже ово на српском?",
+        "latin": "Kako se kaže ovo na srpskom?",
+        "english": "How do you say this in Serbian?"
+      },
+      "note": "Your #1 learning tool in real conversations! На српском/Na srpskom = 'in Serbian'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ се каже ово на српском?",
+        "prompt_latin": "______ se kaže ovo na srpskom?",
+        "answer_cyrillic": "Како",
+        "answer_latin": "Kako",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "How do you say this in Serbian?",
+        "options": [
+          {
+            "cyrillic": "Како",
+            "latin": "Kako"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          }
+        ],
+        "explanation": "Како/Kako means 'how'."
+      }
+    },
+    {
+      "id": "A1-U10-14",
+      "audio_key": "a1_u10_14_mozete_li_da_govorite_sporije",
+      "image_key": "a1_v_dialogue",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Можете ли да говорите спорије?",
+        "latin": "Možete li da govorite sporije?",
+        "english": "Could you speak more slowly?"
+      },
+      "speak_target": {
+        "cyrillic": "Можете ли да говорите спорије?",
+        "latin": "Možete li da govorite sporije?",
+        "english": "Could you speak more slowly?"
+      },
+      "note": "Polite Ви/Vi modal request: Можете ли да говорите/Možete li da govorite + спорије/sporije ('more slowly').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Можете ли да говорите ______?",
+        "prompt_latin": "Možete li da govorite ______?",
+        "answer_cyrillic": "спорије",
+        "answer_latin": "sporije",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Could you speak more slowly?",
+        "options": [
+          {
+            "cyrillic": "спорије",
+            "latin": "sporije"
+          },
+          {
+            "cyrillic": "увече",
+            "latin": "uveče"
+          },
+          {
+            "cyrillic": "близу",
+            "latin": "blizu"
+          },
+          {
+            "cyrillic": "право",
+            "latin": "pravo"
+          }
+        ],
+        "explanation": "Спорије/Sporije means 'more slowly'."
+      }
+    },
+    {
+      "id": "A1-U10-15",
+      "audio_key": "a1_u10_15_izvinite_gde_je_najbliza_apoteka",
+      "image_key": "a1_v_pharmacy",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Извините, где је најближа апотека?",
+        "latin": "Izvinite, gde je najbliža apoteka?",
+        "english": "Excuse me, where is the nearest pharmacy?"
+      },
+      "speak_target": {
+        "cyrillic": "Извините, где је најближа апотека?",
+        "latin": "Izvinite, gde je najbliža apoteka?",
+        "english": "Excuse me, where is the nearest pharmacy?"
+      },
+      "note": "Нај-/Naj- forms superlatives: близу → најближа/najbliža ('the nearest', fem).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извините, ______ је најближа апотека?",
+        "prompt_latin": "Izvinite, ______ je najbliža apoteka?",
+        "answer_cyrillic": "где",
+        "answer_latin": "gde",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Excuse me, where is the nearest pharmacy?",
+        "options": [
+          {
+            "cyrillic": "где",
+            "latin": "gde"
+          },
+          {
+            "cyrillic": "куда",
+            "latin": "kuda"
+          },
+          {
+            "cyrillic": "ко",
+            "latin": "ko"
+          },
+          {
+            "cyrillic": "када",
+            "latin": "kada"
+          }
+        ],
+        "explanation": "Asking where a place is located uses Где/Gde."
+      }
+    },
+    {
+      "id": "A1-U10-16",
+      "audio_key": "a1_u10_16_ne_razumem_ovu_rec",
+      "image_key": "a0_u05_15_ne_razumem",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Не разумем ову реч",
+        "latin": "Ne razumem ovu reč",
+        "english": "I don't understand this word"
+      },
+      "speak_target": {
+        "cyrillic": "Не разумем ову реч",
+        "latin": "Ne razumem ovu reč",
+        "english": "I don't understand this word"
+      },
+      "note": "Ekavica реч/reč ('word') is a consonant-ending feminine noun → ову реч/ovu reč.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извините, не разумем ______ реч.",
+        "prompt_latin": "Izvinite, ne razumem ______ reč.",
+        "answer_cyrillic": "ову",
+        "answer_latin": "ovu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I don't understand this word",
+        "options": [
+          {
+            "cyrillic": "ову",
+            "latin": "ovu"
+          },
+          {
+            "cyrillic": "овај",
+            "latin": "ovaj"
+          },
+          {
+            "cyrillic": "ово",
+            "latin": "ovo"
+          },
+          {
+            "cyrillic": "ови",
+            "latin": "ovi"
+          }
+        ],
+        "explanation": "Реч/Reč is feminine, so Accusative 'this word' is ову реч/ovu reč."
+      }
+    },
+    {
+      "id": "A1-U10-17",
+      "audio_key": "a1_u10_17_hvala_puno_na_pomoci",
+      "image_key": "a0_u05_07_hvala",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Хвала пуно на помоћи",
+        "latin": "Hvala puno na pomoći",
+        "english": "Thank you very much for the help"
+      },
+      "speak_target": {
+        "cyrillic": "Хвала пуно на помоћи",
+        "latin": "Hvala puno na pomoći",
+        "english": "Thank you very much for the help"
+      },
+      "note": "Warm, natural Serbian gratitude: Хвала пуно на помоћи/Hvala puno na pomoći.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Хвала ______ на помоћи!",
+        "prompt_latin": "Hvala ______ na pomoći!",
+        "answer_cyrillic": "пуно",
+        "answer_latin": "puno",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Thank you very much for the help",
+        "options": [
+          {
+            "cyrillic": "пуно",
+            "latin": "puno"
+          },
+          {
+            "cyrillic": "мало",
+            "latin": "malo"
+          },
+          {
+            "cyrillic": "пола",
+            "latin": "pola"
+          },
+          {
+            "cyrillic": "право",
+            "latin": "pravo"
+          }
+        ],
+        "explanation": "Хвала пуно/Hvala puno means 'Thank you very much'."
+      }
+    },
+    {
+      "id": "A1-U10-18",
+      "audio_key": "a1_u10_18_vidimo_se_sutra_u_deset",
+      "image_key": "a0_u05_18_vidimo_se",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Видимо се сутра у десет!",
+        "latin": "Vidimo se sutra u deset!",
+        "english": "See you tomorrow at ten!"
+      },
+      "speak_target": {
+        "cyrillic": "Видимо се сутра у десет!",
+        "latin": "Vidimo se sutra u deset!",
+        "english": "See you tomorrow at ten!"
+      },
+      "note": "Congratulations on completing A1! Brings together reflexives, time, and numbers.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Видимо ______ сутра у десет!",
+        "prompt_latin": "Vidimo ______ sutra u deset!",
+        "answer_cyrillic": "се",
+        "answer_latin": "se",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "See you tomorrow at ten!",
+        "options": [
+          {
+            "cyrillic": "се",
+            "latin": "se"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "да",
+            "latin": "da"
+          },
+          {
+            "cyrillic": "ли",
+            "latin": "li"
+          }
+        ],
+        "explanation": "Видимо се/Vidimo se ('see you') always takes reflexive се/se."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -7,11 +7,13 @@ interface SettingsModalProps {
   userEmail: string | null;
   userDisplayName?: string | null;
   isGuest: boolean;
+  hasGuestProgress?: boolean;
   onClose: () => void;
   onToggleQuietMode: (next: boolean) => void;
   onToggleDefaultSlowAudio: (next: boolean) => void;
   onOpenAuthModal: () => void;
   onSignOut: () => void;
+  onResetGuestProgress?: () => void;
   onOpenKeyboardGuide: () => void;
 }
 
@@ -22,15 +24,22 @@ export function SettingsModal({
   userEmail,
   userDisplayName,
   isGuest,
+  hasGuestProgress = false,
   onClose,
   onToggleQuietMode,
   onToggleDefaultSlowAudio,
   onOpenAuthModal,
   onSignOut,
+  onResetGuestProgress,
   onOpenKeyboardGuide,
 }: SettingsModalProps) {
+  const [confirmReset, setConfirmReset] = useState(false);
+
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      setConfirmReset(false);
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -56,7 +65,7 @@ export function SettingsModal({
             <p className="text-xs font-semibold text-[#F59E0B]">Preferences</p>
             <h2
               id="settings-modal-title"
-              className="mt-1 font-serif text-xl font-semibold text-[#FFFFFF]"
+              className="mt-1 font-display text-xl font-extrabold text-[#FFFFFF]"
             >
               Settings
             </h2>
@@ -183,6 +192,38 @@ export function SettingsModal({
                 >
                   Log In / Sign Up
                 </button>
+                {isGuest && hasGuestProgress && onResetGuestProgress && (
+                  confirmReset ? (
+                    <div className="flex items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onResetGuestProgress();
+                          setConfirmReset(false);
+                          onClose();
+                        }}
+                        className="min-h-[44px] flex-1 rounded-xl border border-[#EF4444]/60 bg-[#EF4444]/15 text-xs font-bold text-[#FCA5A5] hover:bg-[#EF4444]/25"
+                      >
+                        Confirm Reset
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmReset(false)}
+                        className="min-h-[44px] rounded-xl border border-[#262626] bg-[#000000] px-4 text-xs font-semibold text-[#B3B3B3] hover:text-[#FFFFFF]"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmReset(true)}
+                      className="min-h-[44px] w-full rounded-xl border border-[#262626] bg-[#000000] text-xs font-semibold text-[#B3B3B3] transition-colors hover:border-[#EF4444]/50 hover:text-[#FCA5A5]"
+                    >
+                      Reset Guest Progress
+                    </button>
+                  )
+                )}
               </div>
             )}
           </div>

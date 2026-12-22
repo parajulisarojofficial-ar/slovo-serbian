@@ -57,6 +57,7 @@ export function Learned({
   const [units, setUnits] = useState<UnitData[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<LearnedTab>('words');
+  const [levelFilter, setLevelFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [playingTag, setPlayingTag] = useState<string | null>(null);
   const [selectedLetter, setSelectedLetter] = useState<LearnedLetterEntry | null>(
@@ -81,16 +82,22 @@ export function Learned({
     [units, progress]
   );
 
+  const availableLevels = useMemo(() => {
+    const lvls = Array.from(new Set(vocab.words.map((w) => w.level)));
+    return lvls;
+  }, [vocab.words]);
+
   const filteredWords = useMemo(() => {
-    return vocab.words.filter((w) =>
-      matchesVocabQuery(searchQuery, {
+    return vocab.words.filter((w) => {
+      if (levelFilter !== 'ALL' && w.level !== levelFilter) return false;
+      return matchesVocabQuery(searchQuery, {
         cyrillic: w.cyrillic,
         latin: w.latin,
         english: w.english,
-        extra: String(w.serial),
-      })
-    );
-  }, [searchQuery, vocab.words]);
+        extra: `${w.serial} ${w.level} ${w.unitId}`,
+      });
+    });
+  }, [levelFilter, searchQuery, vocab.words]);
 
   const handlePlay = useCallback(
     async (
@@ -141,11 +148,11 @@ export function Learned({
               <span className="font-semibold text-[#FFFFFF] tabular-nums">
                 {vocab.words.length}
               </span>{' '}
-              words ·{' '}
+              {vocab.words.length === 1 ? 'word' : 'words'} ·{' '}
               <span className="font-semibold text-[#F59E0B] tabular-nums">
                 {vocab.letters.length}/{vocab.totalAzbukaLetters}
               </span>{' '}
-              letters
+              {vocab.letters.length === 1 ? 'letter' : 'letters'}
             </p>
           </div>
         </div>
@@ -272,7 +279,31 @@ export function Learned({
 
           {/* TAB 1: Clutter-Free Serial-Numbered Unique Words List (1 word = 1 row) */}
           {activeTab === 'words' && (
-            <section aria-label="Learned Words List">
+            <section aria-label="Learned Words List" className="space-y-3">
+              {availableLevels.length > 1 && (
+                <div
+                  className="flex flex-wrap items-center gap-1.5"
+                  role="group"
+                  aria-label="Filter learned words by CEFR level"
+                >
+                  {['ALL', ...availableLevels].map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setLevelFilter(lvl)}
+                      aria-pressed={levelFilter === lvl}
+                      className={`min-h-[44px] min-w-[44px] rounded-xl px-3.5 text-xs font-bold transition-colors ${
+                        levelFilter === lvl
+                          ? 'bg-[#F59E0B] text-[#000000]'
+                          : 'border border-[#262626] bg-[#0D0D0D] text-[#B3B3B3] hover:border-[#404040] hover:text-[#FFFFFF]'
+                      }`}
+                    >
+                      {lvl === 'ALL' ? 'All levels' : lvl}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {filteredWords.length === 0 ? (
                 <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-8 text-center text-sm text-[#B3B3B3]">
                   No words found for “{searchQuery}”.
@@ -300,7 +331,7 @@ export function Learned({
 
                         {/* Visual Word Artwork (256x256 WebP with emoji fallback) */}
                         <WordImage
-                          audioKey={word.audioKey}
+                          audioKey={word.imageKey}
                           alt={word.english}
                           size="sm"
                           fallback={

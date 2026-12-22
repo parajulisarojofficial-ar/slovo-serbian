@@ -96,12 +96,25 @@ const WORD_VISUALS: Record<string, string> = {
   'видимо се': '👋',
 };
 
-const UNIT_VISUALS: Record<string, { icon: string; shortLabel: string }> = {
+const UNIT_VISUALS: Record<
+  string,
+  { icon: string; shortLabel: string; imageKey?: string }
+> = {
   'A0-U01': { icon: '🔤', shortLabel: 'Alphabet' },
   'A0-U02': { icon: '👀', shortLabel: 'Look-Alikes' },
   'A0-U03': { icon: '✨', shortLabel: 'Cyrillic' },
   'A0-U04': { icon: '👂', shortLabel: 'Sounds' },
   'A0-U05': { icon: '👋', shortLabel: 'Greetings' },
+  'A1-U01': { icon: '🤝', shortLabel: 'Identity', imageKey: 'a1_v_handshake' },
+  'A1-U02': { icon: '📖', shortLabel: 'Gender', imageKey: 'a1_v_book' },
+  'A1-U03': { icon: '🕒', shortLabel: 'Time & Numbers', imageKey: 'a1_v_clock' },
+  'A1-U04': { icon: '💼', shortLabel: 'Verbs', imageKey: 'a1_v_laptop' },
+  'A1-U05': { icon: '☕', shortLabel: 'Kafana', imageKey: 'a1_v_dzezva' },
+  'A1-U06': { icon: '🎯', shortLabel: 'Accusative', imageKey: 'a1_v_school' },
+  'A1-U07': { icon: '📍', shortLabel: 'City & Places', imageKey: 'a1_v_map_pin' },
+  'A1-U08': { icon: '👨‍👩‍👧', shortLabel: 'Family', imageKey: 'a1_v_family' },
+  'A1-U09': { icon: '🌅', shortLabel: 'Routine', imageKey: 'a1_v_routine_arc' },
+  'A1-U10': { icon: '💬', shortLabel: 'Questions', imageKey: 'a1_v_dialogue' },
 };
 
 export function getWordVisual(cyrillic: string): string {
@@ -109,6 +122,10 @@ export function getWordVisual(cyrillic: string): string {
   return WORD_VISUALS[key] ?? '🗣️';
 }
 
-export function getUnitVisual(unitId: string): { icon: string; shortLabel: string } {
+export function getUnitVisual(unitId: string): {
+  icon: string;
+  shortLabel: string;
+  imageKey?: string;
+} {
   return UNIT_VISUALS[unitId] ?? { icon: '📘', shortLabel: unitId };
 }

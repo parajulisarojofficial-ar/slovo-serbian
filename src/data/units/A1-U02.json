@@ -1,0 +1,912 @@
+{
+  "unit_id": "A1-U02",
+  "level": "A1",
+  "title": "Grammatical Gender, Plurals & Adjectives",
+  "grammar_points": [
+    "Serbian nouns have 3 genders: Masculine (usually consonant: град/grad), Feminine (-а/-a: кућа/kuća), and Neuter (-о/-o or -е/-e: село/selo, море/more).",
+    "Adjectives and demonstratives match the noun's gender: нов стан/nov stan, нова кућа/nova kuća, ново село/novo selo.",
+    "Nominative plurals follow clear endings: Masculine -и/-i (градови/gradovi), Feminine -е/-e (књиге/knjige), Neuter -а/-a (села/sela)."
+  ],
+  "items": [
+    {
+      "id": "A1-U02-01",
+      "audio_key": "a1_u02_01_sta_je_ovo",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Шта је ово?",
+        "latin": "Šta je ovo?",
+        "english": "What is this?"
+      },
+      "speak_target": {
+        "cyrillic": "Шта је ово?",
+        "latin": "Šta je ovo?",
+        "english": "What is this?"
+      },
+      "note": "Шта/Šta asks about objects or concepts ('what').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ је ово?",
+        "prompt_latin": "______ je ovo?",
+        "answer_cyrillic": "Шта",
+        "answer_latin": "Šta",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "What is this?",
+        "options": [
+          {
+            "cyrillic": "Шта",
+            "latin": "Šta"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          }
+        ],
+        "explanation": "Use Шта/Šta for things: Шта је ово?/Šta je ovo?"
+      }
+    },
+    {
+      "id": "A1-U02-02",
+      "audio_key": "a1_u02_02_ovo_je_knjiga",
+      "image_key": "a1_v_book",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ово је књига",
+        "latin": "Ovo je knjiga",
+        "english": "This is a book"
+      },
+      "speak_target": {
+        "cyrillic": "Ово је књига",
+        "latin": "Ovo je knjiga",
+        "english": "This is a book"
+      },
+      "note": "Књига/Knjiga ends in -а/-a, so it is a feminine noun.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово је ______.",
+        "prompt_latin": "Ovo je ______.",
+        "answer_cyrillic": "књига",
+        "answer_latin": "knjiga",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This is a book",
+        "options": [
+          {
+            "cyrillic": "књига",
+            "latin": "knjiga"
+          },
+          {
+            "cyrillic": "књиге",
+            "latin": "knjige"
+          },
+          {
+            "cyrillic": "књигу",
+            "latin": "knjigu"
+          },
+          {
+            "cyrillic": "књиги",
+            "latin": "knjigi"
+          }
+        ],
+        "explanation": "In the Nominative (subject) singular, feminine 'book' is књига/knjiga."
+      }
+    },
+    {
+      "id": "A1-U02-03",
+      "audio_key": "a1_u02_03_to_je_sto",
+      "image_key": "a0_u02_04_sto",
+      "voice": "female",
+      "text": {
+        "cyrillic": "То је сто",
+        "latin": "To je sto",
+        "english": "That is a table"
+      },
+      "speak_target": {
+        "cyrillic": "То је сто",
+        "latin": "To je sto",
+        "english": "That is a table"
+      },
+      "note": "Сто/Sto is masculine (historically *stol*) and means 'table' (also '100').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "То је ______.",
+        "prompt_latin": "To je ______.",
+        "answer_cyrillic": "сто",
+        "answer_latin": "sto",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "That is a table",
+        "options": [
+          {
+            "cyrillic": "сто",
+            "latin": "sto"
+          },
+          {
+            "cyrillic": "столу",
+            "latin": "stolu"
+          },
+          {
+            "cyrillic": "стола",
+            "latin": "stola"
+          },
+          {
+            "cyrillic": "столови",
+            "latin": "stolovi"
+          }
+        ],
+        "explanation": "То је/To je ('that is') takes the singular Nominative noun сто/sto."
+      }
+    },
+    {
+      "id": "A1-U02-04",
+      "audio_key": "a1_u02_04_ono_je_more",
+      "image_key": "a0_u01_l15_more",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Оно је море",
+        "latin": "Ono je more",
+        "english": "That over there is the sea"
+      },
+      "speak_target": {
+        "cyrillic": "Оно је море",
+        "latin": "Ono je more",
+        "english": "That over there is the sea"
+      },
+      "note": "Оно/Ono points to something farther away. Море/More (-е/-e) is neuter.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Оно је ______.",
+        "prompt_latin": "Ono je ______.",
+        "answer_cyrillic": "море",
+        "answer_latin": "more",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "That over there is the sea",
+        "options": [
+          {
+            "cyrillic": "море",
+            "latin": "more"
+          },
+          {
+            "cyrillic": "мора",
+            "latin": "mora"
+          },
+          {
+            "cyrillic": "мору",
+            "latin": "moru"
+          },
+          {
+            "cyrillic": "мори",
+            "latin": "mori"
+          }
+        ],
+        "explanation": "Море/More is a neuter noun ending in -е/-e."
+      }
+    },
+    {
+      "id": "A1-U02-05",
+      "audio_key": "a1_u02_05_ovo_je_dobar_film",
+      "image_key": "a0_u03_07_film",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ово је добар филм",
+        "latin": "Ovo je dobar film",
+        "english": "This is a good movie"
+      },
+      "speak_target": {
+        "cyrillic": "Ово је добар филм",
+        "latin": "Ovo je dobar film",
+        "english": "This is a good movie"
+      },
+      "note": "Филм/Film is masculine, so the adjective uses masculine добар/dobar.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово је ______ филм.",
+        "prompt_latin": "Ovo je ______ film.",
+        "answer_cyrillic": "добар",
+        "answer_latin": "dobar",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This is a good movie",
+        "options": [
+          {
+            "cyrillic": "добар",
+            "latin": "dobar"
+          },
+          {
+            "cyrillic": "добра",
+            "latin": "dobra"
+          },
+          {
+            "cyrillic": "добро",
+            "latin": "dobro"
+          },
+          {
+            "cyrillic": "добри",
+            "latin": "dobri"
+          }
+        ],
+        "explanation": "Masculine singular noun филм/film requires masculine добар/dobar."
+      }
+    },
+    {
+      "id": "A1-U02-06",
+      "audio_key": "a1_u02_06_veliki_grad",
+      "image_key": "a0_u03_02_grad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Велики град",
+        "latin": "Veliki grad",
+        "english": "A big city"
+      },
+      "speak_target": {
+        "cyrillic": "Велики град",
+        "latin": "Veliki grad",
+        "english": "A big city"
+      },
+      "note": "Град/Grad ends in a consonant (masculine) → велики град/veliki grad.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Београд је ______ град.",
+        "prompt_latin": "Beograd je ______ grad.",
+        "answer_cyrillic": "велики",
+        "answer_latin": "veliki",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A big city",
+        "options": [
+          {
+            "cyrillic": "велики",
+            "latin": "veliki"
+          },
+          {
+            "cyrillic": "велика",
+            "latin": "velika"
+          },
+          {
+            "cyrillic": "велико",
+            "latin": "veliko"
+          },
+          {
+            "cyrillic": "велике",
+            "latin": "velike"
+          }
+        ],
+        "explanation": "Masculine singular град/grad matches велики/veliki."
+      }
+    },
+    {
+      "id": "A1-U02-07",
+      "audio_key": "a1_u02_07_mala_kuca",
+      "image_key": "a0_u04_03_kuca",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Мала кућа",
+        "latin": "Mala kuća",
+        "english": "A small house"
+      },
+      "speak_target": {
+        "cyrillic": "Мала кућа",
+        "latin": "Mala kuća",
+        "english": "A small house"
+      },
+      "note": "Кућа/Kuća ends in -а/-a (feminine) → мала кућа/mala kuća.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово је ______ кућа.",
+        "prompt_latin": "Ovo je ______ kuća.",
+        "answer_cyrillic": "мала",
+        "answer_latin": "mala",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A small house",
+        "options": [
+          {
+            "cyrillic": "мала",
+            "latin": "mala"
+          },
+          {
+            "cyrillic": "мали",
+            "latin": "mali"
+          },
+          {
+            "cyrillic": "мало",
+            "latin": "malo"
+          },
+          {
+            "cyrillic": "мале",
+            "latin": "male"
+          }
+        ],
+        "explanation": "Feminine singular кућа/kuća takes feminine -а/-a: мала/mala."
+      }
+    },
+    {
+      "id": "A1-U02-08",
+      "audio_key": "a1_u02_08_lepo_vreme",
+      "image_key": "a0_u02_11_sunce",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Лепо време",
+        "latin": "Lepo vreme",
+        "english": "Nice weather"
+      },
+      "speak_target": {
+        "cyrillic": "Лепо време",
+        "latin": "Lepo vreme",
+        "english": "Nice weather"
+      },
+      "note": "Ekavica време/vreme ('weather/time') is neuter → лепо време/lepo vreme.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Данас је ______ време.",
+        "prompt_latin": "Danas je ______ vreme.",
+        "answer_cyrillic": "лепо",
+        "answer_latin": "lepo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Nice weather",
+        "options": [
+          {
+            "cyrillic": "лепо",
+            "latin": "lepo"
+          },
+          {
+            "cyrillic": "леп",
+            "latin": "lep"
+          },
+          {
+            "cyrillic": "лепа",
+            "latin": "lepa"
+          },
+          {
+            "cyrillic": "лепи",
+            "latin": "lepi"
+          }
+        ],
+        "explanation": "Neuter noun време/vreme requires neuter adjective лепо/lepo."
+      }
+    },
+    {
+      "id": "A1-U02-09",
+      "audio_key": "a1_u02_09_nov_telefon",
+      "image_key": "a1_v_smartphone",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Нов телефон",
+        "latin": "Nov telefon",
+        "english": "A new phone"
+      },
+      "speak_target": {
+        "cyrillic": "Нов телефон",
+        "latin": "Nov telefon",
+        "english": "A new phone"
+      },
+      "note": "Телефон/Telefon is masculine → нов телефон/nov telefon.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам ______ телефон.",
+        "prompt_latin": "Imam ______ telefon.",
+        "answer_cyrillic": "нов",
+        "answer_latin": "nov",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A new phone",
+        "options": [
+          {
+            "cyrillic": "нов",
+            "latin": "nov"
+          },
+          {
+            "cyrillic": "нова",
+            "latin": "nova"
+          },
+          {
+            "cyrillic": "ново",
+            "latin": "novo"
+          },
+          {
+            "cyrillic": "нове",
+            "latin": "nove"
+          }
+        ],
+        "explanation": "Masculine singular телефон/telefon takes masculine нов/nov."
+      }
+    },
+    {
+      "id": "A1-U02-10",
+      "audio_key": "a1_u02_10_stara_ulica",
+      "image_key": "a0_u02_06_ulica",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Стара улица",
+        "latin": "Stara ulica",
+        "english": "An old street"
+      },
+      "speak_target": {
+        "cyrillic": "Стара улица",
+        "latin": "Stara ulica",
+        "english": "An old street"
+      },
+      "note": "Улица/Ulica ends in -а/-a (feminine) → стара улица/stara ulica.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово је ______ улица.",
+        "prompt_latin": "Ovo je ______ ulica.",
+        "answer_cyrillic": "стара",
+        "answer_latin": "stara",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "An old street",
+        "options": [
+          {
+            "cyrillic": "стара",
+            "latin": "stara"
+          },
+          {
+            "cyrillic": "стар",
+            "latin": "star"
+          },
+          {
+            "cyrillic": "старо",
+            "latin": "staro"
+          },
+          {
+            "cyrillic": "стари",
+            "latin": "stari"
+          }
+        ],
+        "explanation": "Feminine singular улица/ulica matches стара/stara."
+      }
+    },
+    {
+      "id": "A1-U02-11",
+      "audio_key": "a1_u02_11_slatka_kafa",
+      "image_key": "a0_u01_04_kafa",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Слатка кафа",
+        "latin": "Slatka kafa",
+        "english": "Sweet coffee"
+      },
+      "speak_target": {
+        "cyrillic": "Слатка кафа",
+        "latin": "Slatka kafa",
+        "english": "Sweet coffee"
+      },
+      "note": "Кафа/Kafa is feminine → слатка кафа/slatka kafa.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово је ______ кафа.",
+        "prompt_latin": "Ovo je ______ kafa.",
+        "answer_cyrillic": "слатка",
+        "answer_latin": "slatka",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Sweet coffee",
+        "options": [
+          {
+            "cyrillic": "слатка",
+            "latin": "slatka"
+          },
+          {
+            "cyrillic": "сладак",
+            "latin": "sladak"
+          },
+          {
+            "cyrillic": "слатко",
+            "latin": "slatko"
+          },
+          {
+            "cyrillic": "слатки",
+            "latin": "slatki"
+          }
+        ],
+        "explanation": "Feminine кафа/kafa takes feminine слатка/slatka."
+      }
+    },
+    {
+      "id": "A1-U02-12",
+      "audio_key": "a1_u02_12_hladna_voda",
+      "image_key": "a0_u02_01_voda",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Хладна вода",
+        "latin": "Hladna voda",
+        "english": "Cold water"
+      },
+      "speak_target": {
+        "cyrillic": "Хладна вода",
+        "latin": "Hladna voda",
+        "english": "Cold water"
+      },
+      "note": "Вода/Voda is feminine → хладна вода/hladna voda.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Овде је ______ вода.",
+        "prompt_latin": "Ovde je ______ voda.",
+        "answer_cyrillic": "хладна",
+        "answer_latin": "hladna",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Cold water",
+        "options": [
+          {
+            "cyrillic": "хладна",
+            "latin": "hladna"
+          },
+          {
+            "cyrillic": "хладан",
+            "latin": "hladan"
+          },
+          {
+            "cyrillic": "хладно",
+            "latin": "hladno"
+          },
+          {
+            "cyrillic": "хладни",
+            "latin": "hladni"
+          }
+        ],
+        "explanation": "Feminine вода/voda matches feminine хладна/hladna."
+      }
+    },
+    {
+      "id": "A1-U02-13",
+      "audio_key": "a1_u02_13_toplo_mleko",
+      "image_key": "a1_v_dzezva",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Топло млеко",
+        "latin": "Toplo mleko",
+        "english": "Warm milk"
+      },
+      "speak_target": {
+        "cyrillic": "Топло млеко",
+        "latin": "Toplo mleko",
+        "english": "Warm milk"
+      },
+      "note": "Ekavica млеко/mleko ends in -о/-o (neuter) → топло млеко/toplo mleko.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "На столу је ______ млеко.",
+        "prompt_latin": "Na stolu je ______ mleko.",
+        "answer_cyrillic": "топло",
+        "answer_latin": "toplo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Warm milk",
+        "options": [
+          {
+            "cyrillic": "топло",
+            "latin": "toplo"
+          },
+          {
+            "cyrillic": "топао",
+            "latin": "topao"
+          },
+          {
+            "cyrillic": "топла",
+            "latin": "topla"
+          },
+          {
+            "cyrillic": "топли",
+            "latin": "topli"
+          }
+        ],
+        "explanation": "Neuter млеко/mleko takes neuter топло/toplo."
+      }
+    },
+    {
+      "id": "A1-U02-14",
+      "audio_key": "a1_u02_14_veliki_gradovi",
+      "image_key": "a0_u03_02_grad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Велики градови",
+        "latin": "Veliki gradovi",
+        "english": "Big cities"
+      },
+      "speak_target": {
+        "cyrillic": "Велики градови",
+        "latin": "Veliki gradovi",
+        "english": "Big cities"
+      },
+      "note": "Many short 1-syllable masculine nouns form plural with -ови/-ovi: град/grad → градови/gradovi.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "У Европи су велики ______.",
+        "prompt_latin": "U Evropi su veliki ______.",
+        "answer_cyrillic": "градови",
+        "answer_latin": "gradovi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Big cities",
+        "options": [
+          {
+            "cyrillic": "градови",
+            "latin": "gradovi"
+          },
+          {
+            "cyrillic": "град",
+            "latin": "grad"
+          },
+          {
+            "cyrillic": "града",
+            "latin": "grada"
+          },
+          {
+            "cyrillic": "градове",
+            "latin": "gradove"
+          }
+        ],
+        "explanation": "Nominative plural of masculine град/grad is градови/gradovi."
+      }
+    },
+    {
+      "id": "A1-U02-15",
+      "audio_key": "a1_u02_15_nove_knjige",
+      "image_key": "a1_v_book",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Нове књиге",
+        "latin": "Nove knjige",
+        "english": "New books"
+      },
+      "speak_target": {
+        "cyrillic": "Нове књиге",
+        "latin": "Nove knjige",
+        "english": "New books"
+      },
+      "note": "Feminine plural swaps -а/-a for -е/-e on both adjective and noun: нове књиге/nove knjige.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "На столу су ______ књиге.",
+        "prompt_latin": "Na stolu su ______ knjige.",
+        "answer_cyrillic": "нове",
+        "answer_latin": "nove",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "New books",
+        "options": [
+          {
+            "cyrillic": "нове",
+            "latin": "nove"
+          },
+          {
+            "cyrillic": "нова",
+            "latin": "nova"
+          },
+          {
+            "cyrillic": "нови",
+            "latin": "novi"
+          },
+          {
+            "cyrillic": "ново",
+            "latin": "novo"
+          }
+        ],
+        "explanation": "Feminine plural књиге/knjige takes feminine plural adjective нове/nove."
+      }
+    },
+    {
+      "id": "A1-U02-16",
+      "audio_key": "a1_u02_16_lepa_sela",
+      "image_key": "a0_u03_09_suma",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Лепа села",
+        "latin": "Lepa sela",
+        "english": "Beautiful villages"
+      },
+      "speak_target": {
+        "cyrillic": "Лепа села",
+        "latin": "Lepa sela",
+        "english": "Beautiful villages"
+      },
+      "note": "Neuter plural swaps -о/-o for -а/-a: лепо село/lepo selo → лепа села/lepa sela.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово су ______ села.",
+        "prompt_latin": "Ovo su ______ sela.",
+        "answer_cyrillic": "лепа",
+        "answer_latin": "lepa",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Beautiful villages",
+        "options": [
+          {
+            "cyrillic": "лепа",
+            "latin": "lepa"
+          },
+          {
+            "cyrillic": "лепо",
+            "latin": "lepo"
+          },
+          {
+            "cyrillic": "лепи",
+            "latin": "lepi"
+          },
+          {
+            "cyrillic": "лепе",
+            "latin": "lepe"
+          }
+        ],
+        "explanation": "Neuter plural села/sela pairs with neuter plural adjective лепа/lepa."
+      }
+    },
+    {
+      "id": "A1-U02-17",
+      "audio_key": "a1_u02_17_ovaj_covek_je_ljubazan",
+      "image_key": "a0_u04_05_covek",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Овај човек је љубазан",
+        "latin": "Ovaj čovek je ljubazan",
+        "english": "This man is kind"
+      },
+      "speak_target": {
+        "cyrillic": "Овај човек је љубазан",
+        "latin": "Ovaj čovek je ljubazan",
+        "english": "This man is kind"
+      },
+      "note": "Ekavica човек/čovek ('person/man') is masculine → овај/ovaj + љубазан/ljubazan.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ човек је љубазан.",
+        "prompt_latin": "______ čovek je ljubazan.",
+        "answer_cyrillic": "Овај",
+        "answer_latin": "Ovaj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This man is kind",
+        "options": [
+          {
+            "cyrillic": "Овај",
+            "latin": "Ovaj"
+          },
+          {
+            "cyrillic": "Ова",
+            "latin": "Ova"
+          },
+          {
+            "cyrillic": "Ово",
+            "latin": "Ovo"
+          },
+          {
+            "cyrillic": "Ове",
+            "latin": "Ove"
+          }
+        ],
+        "explanation": "Masculine singular noun човек/čovek requires demonstrative Овај/Ovaj."
+      }
+    },
+    {
+      "id": "A1-U02-18",
+      "audio_key": "a1_u02_18_ova_soba_je_svetla",
+      "image_key": "a0_u03_18_dom",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ова соба је светла",
+        "latin": "Ova soba je svetla",
+        "english": "This room is bright"
+      },
+      "speak_target": {
+        "cyrillic": "Ова соба је светла",
+        "latin": "Ova soba je svetla",
+        "english": "This room is bright"
+      },
+      "note": "Соба/Soba is feminine → ова/ova + светла/svetla (Ekavica).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ соба је светла.",
+        "prompt_latin": "______ soba je svetla.",
+        "answer_cyrillic": "Ова",
+        "answer_latin": "Ova",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This room is bright",
+        "options": [
+          {
+            "cyrillic": "Ова",
+            "latin": "Ova"
+          },
+          {
+            "cyrillic": "Овај",
+            "latin": "Ovaj"
+          },
+          {
+            "cyrillic": "Ово",
+            "latin": "Ovo"
+          },
+          {
+            "cyrillic": "Ови",
+            "latin": "Ovi"
+          }
+        ],
+        "explanation": "Feminine singular соба/soba requires demonstrative Ова/Ova."
+      }
+    }
+  ]
+}

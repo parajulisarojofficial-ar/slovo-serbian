@@ -17,6 +17,7 @@ export interface FillBlankQuiz {
   options: FillBlankOption[];
   correctIndex: number;
   explanation: string;
+  isGrammarQuiz?: boolean;
 }
 
 interface ContextTemplate {
@@ -138,9 +139,49 @@ const FALLBACK_DISTRACTORS: Array<{ cyrillic: string; latin: string; english: st
 
 /**
  * Deterministically builds a 4-option contextual Serbian fill-in-the-blank
- * exercise for any unit item using 3 plausible same-unit distractors.
+ * exercise for any unit item.
+ * - For A1+ items with explicit grammatical `fill_blank.options`, uses those
+ *   handcrafted 4 options (1 exact answer + 3 realistic grammatical distractors).
+ * - For A0 items without explicit options, uses CONTEXT_TEMPLATES + 3 sibling items.
  */
 export function buildFillBlankQuiz(unit: UnitData, item: LessonItem): FillBlankQuiz {
+  const fb = item.fill_blank;
+  if (fb && Array.isArray(fb.options) && fb.options.length === 4) {
+    const answerCyrNorm = fb.answer_cyrillic.trim().toLowerCase();
+    const answerLatNorm = fb.answer_latin.trim().toLowerCase();
+    const rawOptions: FillBlankOption[] = fb.options.map((opt, idx) => {
+      const isCorrect =
+        opt.cyrillic.trim().toLowerCase() === answerCyrNorm ||
+        opt.latin.trim().toLowerCase() === answerLatNorm;
+      return {
+        id: `${item.id}-opt-${idx}`,
+        cyrillic: opt.cyrillic,
+        latin: opt.latin,
+        english: opt.english ?? '',
+        isCorrect,
+      };
+    });
+
+    const options = deterministicShuffle(rawOptions, `${unit.unit_id}:${item.id}:order`);
+    const correctIndex = options.findIndex((o) => o.isCorrect);
+
+    return {
+      sentenceCyrillic: fb.prompt_cyrillic,
+      sentenceLatin: fb.prompt_latin,
+      sentenceEnglish: fb.sentence_english ?? item.text.english,
+      correctCyrillic: fb.answer_cyrillic,
+      correctLatin: fb.answer_latin,
+      options,
+      correctIndex,
+      explanation:
+        fb.explanation ??
+        (item.note
+          ? `"${item.text.cyrillic}/${item.text.latin}" — ${item.note}`
+          : `"${item.text.cyrillic}/${item.text.latin}" means "${item.text.english}".`),
+      isGrammarQuiz: true,
+    };
+  }
+
   const target = item.text;
   const key = target.cyrillic.trim().toLowerCase();
   const tpl = CONTEXT_TEMPLATES[key] ?? {

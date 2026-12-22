@@ -1,0 +1,948 @@
+{
+  "unit_id": "A1-U09",
+  "level": "A1",
+  "title": "Daily Routine, Modal Verbs & Reflexives",
+  "grammar_points": [
+    "Standard Serbian modal pattern: modal + да/da + conjugated present tense (Морам да радим/Moram da radim, Могу да говорим/Mogu da govorim) — both verbs match the subject!",
+    "Хтети/Hteti ('to want') has fused negative forms: хоћу/hoću (I want) vs. нећу/neću (I don't want).",
+    "Daily reflexive verbs keep clitic се/se in 2nd position: Будим се у седам/Budim se u sedam, После посла се одмарам/Posle posla se odmaram."
+  ],
+  "items": [
+    {
+      "id": "A1-U09-01",
+      "audio_key": "a1_u09_01_budim_se_u_sedam_sati",
+      "image_key": "a1_v_routine_arc",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Будим се у седам сати",
+        "latin": "Budim se u sedam sati",
+        "english": "I wake up at seven o'clock"
+      },
+      "speak_target": {
+        "cyrillic": "Будим се у седам сати",
+        "latin": "Budim se u sedam sati",
+        "english": "I wake up at seven o'clock"
+      },
+      "note": "Будити се/Buditi se keeps reflexive се/se in 2nd position right after Будим/Budim.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Будим ______ у седам сати.",
+        "prompt_latin": "Budim ______ u sedam sati.",
+        "answer_cyrillic": "се",
+        "answer_latin": "se",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I wake up at seven o'clock",
+        "options": [
+          {
+            "cyrillic": "се",
+            "latin": "se"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "да",
+            "latin": "da"
+          }
+        ],
+        "explanation": "Reflexive 'wake up' is будити се/buditi se → Будим се/Budim se."
+      }
+    },
+    {
+      "id": "A1-U09-02",
+      "audio_key": "a1_u09_02_ujutru_pijem_kafu",
+      "image_key": "a1_v_dzezva",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ујутру пијем кафу",
+        "latin": "Ujutru pijem kafu",
+        "english": "In the morning I drink coffee"
+      },
+      "speak_target": {
+        "cyrillic": "Ујутру пијем кафу",
+        "latin": "Ujutru pijem kafu",
+        "english": "In the morning I drink coffee"
+      },
+      "note": "Ујутру/Ujutru = in the morning; увече/uveče = in the evening.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ пијем топлу кафу.",
+        "prompt_latin": "______ pijem toplu kafu.",
+        "answer_cyrillic": "Ујутру",
+        "answer_latin": "Ujutru",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "In the morning I drink coffee",
+        "options": [
+          {
+            "cyrillic": "Ујутру",
+            "latin": "Ujutru"
+          },
+          {
+            "cyrillic": "Увече",
+            "latin": "Uveče"
+          },
+          {
+            "cyrillic": "Сутра",
+            "latin": "Sutra"
+          },
+          {
+            "cyrillic": "Пола",
+            "latin": "Pola"
+          }
+        ],
+        "explanation": "Ујутру/Ujutru means 'in the morning'."
+      }
+    },
+    {
+      "id": "A1-U09-03",
+      "audio_key": "a1_u09_03_tusiram_se_i_doruckujem",
+      "image_key": "a1_v_routine_arc",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Туширам се и доручкујем",
+        "latin": "Tuširam se i doručkujem",
+        "english": "I take a shower and eat breakfast"
+      },
+      "speak_target": {
+        "cyrillic": "Туширам се и доручкујем",
+        "latin": "Tuširam se i doručkujem",
+        "english": "I take a shower and eat breakfast"
+      },
+      "note": "Доручковати/Doručkovati (-овати → -ујем) → доручкујем/doručkujem.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ујутру се туширам и ______.",
+        "prompt_latin": "Ujutru se tuširam i ______.",
+        "answer_cyrillic": "доручкујем",
+        "answer_latin": "doručkujem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I take a shower and eat breakfast",
+        "options": [
+          {
+            "cyrillic": "доручкујем",
+            "latin": "doručkujem"
+          },
+          {
+            "cyrillic": "доручковам",
+            "latin": "doručkovam"
+          },
+          {
+            "cyrillic": "доручкујеш",
+            "latin": "doručkuješ"
+          },
+          {
+            "cyrillic": "доручкује",
+            "latin": "doručkuje"
+          }
+        ],
+        "explanation": "1st-person singular of доручковати/doručkovati is доручкујем/doručkujem."
+      }
+    },
+    {
+      "id": "A1-U09-04",
+      "audio_key": "a1_u09_04_moram_da_idem_na_posao",
+      "image_key": "a1_v_laptop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Морам да идем на посао",
+        "latin": "Moram da idem na posao",
+        "english": "I have to go to work"
+      },
+      "speak_target": {
+        "cyrillic": "Морам да идем на посао",
+        "latin": "Moram da idem na posao",
+        "english": "I have to go to work"
+      },
+      "note": "Standard Serbian uses Морам да + present tense (both verbs conjugated for 'I').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Морам да ______ на посао.",
+        "prompt_latin": "Moram da ______ na posao.",
+        "answer_cyrillic": "идем",
+        "answer_latin": "idem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have to go to work",
+        "options": [
+          {
+            "cyrillic": "идем",
+            "latin": "idem"
+          },
+          {
+            "cyrillic": "ићи",
+            "latin": "ići"
+          },
+          {
+            "cyrillic": "иде",
+            "latin": "ide"
+          },
+          {
+            "cyrillic": "идеш",
+            "latin": "ideš"
+          }
+        ],
+        "explanation": "In Serbian, both verbs conjugate after да/da: Морам да идем/Moram da idem."
+      }
+    },
+    {
+      "id": "A1-U09-05",
+      "audio_key": "a1_u09_05_radim_od_devet_do_pet",
+      "image_key": "a1_v_clock",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Радим од девет до пет",
+        "latin": "Radim od devet do pet",
+        "english": "I work from nine to five"
+      },
+      "speak_target": {
+        "cyrillic": "Радим од девет до пет",
+        "latin": "Radim od devet do pet",
+        "english": "I work from nine to five"
+      },
+      "note": "Од ... до .../Od ... do ... expresses time spans ('from ... to ...').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Радим ______ девет до пет.",
+        "prompt_latin": "Radim ______ devet do pet.",
+        "answer_cyrillic": "од",
+        "answer_latin": "od",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I work from nine to five",
+        "options": [
+          {
+            "cyrillic": "од",
+            "latin": "od"
+          },
+          {
+            "cyrillic": "из",
+            "latin": "iz"
+          },
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          },
+          {
+            "cyrillic": "за",
+            "latin": "za"
+          }
+        ],
+        "explanation": "Time ranges use од ... до .../od ... do ..."
+      }
+    },
+    {
+      "id": "A1-U09-06",
+      "audio_key": "a1_u09_06_mogu_da_govorim_malo_srpski",
+      "image_key": "a1_v_dialogue",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Могу да говорим мало српски",
+        "latin": "Mogu da govorim malo srpski",
+        "english": "I can speak a little Serbian"
+      },
+      "speak_target": {
+        "cyrillic": "Могу да говорим мало српски",
+        "latin": "Mogu da govorim malo srpski",
+        "english": "I can speak a little Serbian"
+      },
+      "note": "Моћи/Moći ('can') has irregular 1st singular могу/mogu (not *можем).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ да говорим мало српски.",
+        "prompt_latin": "______ da govorim malo srpski.",
+        "answer_cyrillic": "Могу",
+        "answer_latin": "Mogu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I can speak a little Serbian",
+        "options": [
+          {
+            "cyrillic": "Могу",
+            "latin": "Mogu"
+          },
+          {
+            "cyrillic": "Можеш",
+            "latin": "Možeš"
+          },
+          {
+            "cyrillic": "Може",
+            "latin": "Može"
+          },
+          {
+            "cyrillic": "Можемо",
+            "latin": "Možemo"
+          }
+        ],
+        "explanation": "1st-person singular of моћи/moći is Могу/Mogu."
+      }
+    },
+    {
+      "id": "A1-U09-07",
+      "audio_key": "a1_u09_07_ne_mogu_danas",
+      "image_key": "a0_u05_12_ne",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Не могу данас",
+        "latin": "Ne mogu danas",
+        "english": "I cannot today"
+      },
+      "speak_target": {
+        "cyrillic": "Не могу данас",
+        "latin": "Ne mogu danas",
+        "english": "I cannot today"
+      },
+      "note": "Negation of моћи/moći stays separate: не могу/ne mogu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извини, ______ данас.",
+        "prompt_latin": "Izvini, ______ danas.",
+        "answer_cyrillic": "не могу",
+        "answer_latin": "ne mogu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I cannot today",
+        "options": [
+          {
+            "cyrillic": "не могу",
+            "latin": "ne mogu"
+          },
+          {
+            "cyrillic": "немогу",
+            "latin": "nemogu"
+          },
+          {
+            "cyrillic": "нисам могу",
+            "latin": "nisam mogu"
+          },
+          {
+            "cyrillic": "не можеш",
+            "latin": "ne možeš"
+          }
+        ],
+        "explanation": "Не могу/Ne mogu is written as two separate words."
+      }
+    },
+    {
+      "id": "A1-U09-08",
+      "audio_key": "a1_u09_08_zelim_da_ucim_svaki_dan",
+      "image_key": "a1_v_book",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Желим да учим сваки дан",
+        "latin": "Želim da učim svaki dan",
+        "english": "I want to study every day"
+      },
+      "speak_target": {
+        "cyrillic": "Желим да учим сваки дан",
+        "latin": "Želim da učim svaki dan",
+        "english": "I want to study every day"
+      },
+      "note": "Желети/Želeti ('to wish/want', polite) + да/da + present verb.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Желим ______ учим сваки дан.",
+        "prompt_latin": "Želim ______ učim svaki dan.",
+        "answer_cyrillic": "да",
+        "answer_latin": "da",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I want to study every day",
+        "options": [
+          {
+            "cyrillic": "да",
+            "latin": "da"
+          },
+          {
+            "cyrillic": "се",
+            "latin": "se"
+          },
+          {
+            "cyrillic": "ли",
+            "latin": "li"
+          },
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          }
+        ],
+        "explanation": "Connect modal Желим/Želim to the next verb with да/da."
+      }
+    },
+    {
+      "id": "A1-U09-09",
+      "audio_key": "a1_u09_09_hocu_da_kupim_kartu",
+      "image_key": "a1_v_receipt_card",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Хоћу да купим карту",
+        "latin": "Hoću da kupim kartu",
+        "english": "I want to buy a ticket"
+      },
+      "speak_target": {
+        "cyrillic": "Хоћу да купим карту",
+        "latin": "Hoću da kupim kartu",
+        "english": "I want to buy a ticket"
+      },
+      "note": "Хтети/Hteti ('to want') → хоћу, хоћеш, хоће. Карта/Karta → карту/kartu (Accusative).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ да купим карту.",
+        "prompt_latin": "______ da kupim kartu.",
+        "answer_cyrillic": "Хоћу",
+        "answer_latin": "Hoću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I want to buy a ticket",
+        "options": [
+          {
+            "cyrillic": "Хоћу",
+            "latin": "Hoću"
+          },
+          {
+            "cyrillic": "Хоћеш",
+            "latin": "Hoćeš"
+          },
+          {
+            "cyrillic": "Хоће",
+            "latin": "Hoće"
+          },
+          {
+            "cyrillic": "Хоћемо",
+            "latin": "Hoćemo"
+          }
+        ],
+        "explanation": "1st-person singular 'I want' is Хоћу/Hoću."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Хоћу да купим карту",
+            "latin": "Hoću da kupim kartu",
+            "english": "I want to buy a ticket",
+            "audio_key": "a1_u09_09_hocu_da_kupim_kartu"
+          },
+          {
+            "cyrillic": "Нећу кафу, хвала",
+            "latin": "Neću kafu, hvala",
+            "english": "I don't want coffee, thanks",
+            "audio_key": "a1_u09_10_necu_kafu_hvala"
+          }
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "id": "A1-U09-10",
+      "audio_key": "a1_u09_10_necu_kafu_hvala",
+      "image_key": "a0_u01_04_kafa",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Нећу кафу, хвала",
+        "latin": "Neću kafu, hvala",
+        "english": "I don't want coffee, thanks"
+      },
+      "speak_target": {
+        "cyrillic": "Нећу кафу, хвала",
+        "latin": "Neću kafu, hvala",
+        "english": "I don't want coffee, thanks"
+      },
+      "note": "Serbian's 3rd fused negation: не + хоћу = нећу/neću (alongside нисам/nisam and немам/nemam).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ кафу, хвала.",
+        "prompt_latin": "______ kafu, hvala.",
+        "answer_cyrillic": "Нећу",
+        "answer_latin": "Neću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I don't want coffee, thanks",
+        "options": [
+          {
+            "cyrillic": "Нећу",
+            "latin": "Neću"
+          },
+          {
+            "cyrillic": "Не хоћу",
+            "latin": "Ne hoću"
+          },
+          {
+            "cyrillic": "Нећеш",
+            "latin": "Nećeš"
+          },
+          {
+            "cyrillic": "Немам",
+            "latin": "Nemam"
+          }
+        ],
+        "explanation": "Negation of хоћу/hoću fuses into Нећу/Neću (never *Не хоћу)."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Хоћу да купим карту",
+            "latin": "Hoću da kupim kartu",
+            "english": "I want to buy a ticket",
+            "audio_key": "a1_u09_09_hocu_da_kupim_kartu"
+          },
+          {
+            "cyrillic": "Нећу кафу, хвала",
+            "latin": "Neću kafu, hvala",
+            "english": "I don't want coffee, thanks",
+            "audio_key": "a1_u09_10_necu_kafu_hvala"
+          }
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "id": "A1-U09-11",
+      "audio_key": "a1_u09_11_rucam_u_dva_sata",
+      "image_key": "a1_v_soup_salad",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ручам у два сата",
+        "latin": "Ručam u dva sata",
+        "english": "I have lunch at two o'clock"
+      },
+      "speak_target": {
+        "cyrillic": "Ручам у два сата",
+        "latin": "Ručam u dva sata",
+        "english": "I have lunch at two o'clock"
+      },
+      "note": "Ручати/Ručati (-ам/-am class) = 'to eat lunch'. Recycles пауцал два сата/dva sata!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Обично ______ у два сата.",
+        "prompt_latin": "Obično ______ u dva sata.",
+        "answer_cyrillic": "ручам",
+        "answer_latin": "ručam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have lunch at two o'clock",
+        "options": [
+          {
+            "cyrillic": "ручам",
+            "latin": "ručam"
+          },
+          {
+            "cyrillic": "ручаш",
+            "latin": "ručaš"
+          },
+          {
+            "cyrillic": "руча",
+            "latin": "ruča"
+          },
+          {
+            "cyrillic": "ручају",
+            "latin": "ručaju"
+          }
+        ],
+        "explanation": "1st-person singular of ручати/ručati is ручам/ručam."
+      }
+    },
+    {
+      "id": "A1-U09-12",
+      "audio_key": "a1_u09_12_posle_posla_se_odmaram",
+      "image_key": "a1_v_routine_arc",
+      "voice": "male",
+      "text": {
+        "cyrillic": "После посла се одмарам",
+        "latin": "Posle posla se odmaram",
+        "english": "After work I rest"
+      },
+      "speak_target": {
+        "cyrillic": "После посла се одмарам",
+        "latin": "Posle posla se odmaram",
+        "english": "After work I rest"
+      },
+      "note": "Watch the Wackernagel rule! When После посла/Posle posla starts the sentence, се/se sits right after it (before одмарам/odmaram).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "После посла ______ одмарам.",
+        "prompt_latin": "Posle posla ______ odmaram.",
+        "answer_cyrillic": "се",
+        "answer_latin": "se",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "After work I rest",
+        "options": [
+          {
+            "cyrillic": "се",
+            "latin": "se"
+          },
+          {
+            "cyrillic": "да",
+            "latin": "da"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          }
+        ],
+        "explanation": "Clitic се/se moves right after the first phrase: После посла се одмарам/Posle posla se odmaram."
+      }
+    },
+    {
+      "id": "A1-U09-13",
+      "audio_key": "a1_u09_13_uvece_citam_ili_gledam_film",
+      "image_key": "a0_u03_07_film",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Увече читам или гледам филм",
+        "latin": "Uveče čitam ili gledam film",
+        "english": "In the evening I read or watch a movie"
+      },
+      "speak_target": {
+        "cyrillic": "Увече читам или гледам филм",
+        "latin": "Uveče čitam ili gledam film",
+        "english": "In the evening I read or watch a movie"
+      },
+      "note": "Увече/Uveče = in the evening. Connects two daily actions with или/ili.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ читам или гледам филм.",
+        "prompt_latin": "______ čitam ili gledam film.",
+        "answer_cyrillic": "Увече",
+        "answer_latin": "Uveče",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "In the evening I read or watch a movie",
+        "options": [
+          {
+            "cyrillic": "Увече",
+            "latin": "Uveče"
+          },
+          {
+            "cyrillic": "Ујутру",
+            "latin": "Ujutru"
+          },
+          {
+            "cyrillic": "Одакле",
+            "latin": "Odakle"
+          },
+          {
+            "cyrillic": "Колико",
+            "latin": "Koliko"
+          }
+        ],
+        "explanation": "Увече/Uveče means 'in the evening'."
+      }
+    },
+    {
+      "id": "A1-U09-14",
+      "audio_key": "a1_u09_14_spremam_veceru_kod_kuce",
+      "image_key": "a1_v_soup_salad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Спремам вечеру код куће",
+        "latin": "Spremam večeru kod kuće",
+        "english": "I prepare dinner at home"
+      },
+      "speak_target": {
+        "cyrillic": "Спремам вечеру код куће",
+        "latin": "Spremam večeru kod kuće",
+        "english": "I prepare dinner at home"
+      },
+      "note": "Вечера/Večera (fem) → вечеру/večeru in Accusative. Спремати/Spremati (-ам/-am class).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Спремам ______ код куће.",
+        "prompt_latin": "Spremam ______ kod kuće.",
+        "answer_cyrillic": "вечеру",
+        "answer_latin": "večeru",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I prepare dinner at home",
+        "options": [
+          {
+            "cyrillic": "вечеру",
+            "latin": "večeru"
+          },
+          {
+            "cyrillic": "вечера",
+            "latin": "večera"
+          },
+          {
+            "cyrillic": "вечере",
+            "latin": "večere"
+          },
+          {
+            "cyrillic": "вечери",
+            "latin": "večeri"
+          }
+        ],
+        "explanation": "Feminine вечера/večera takes Accusative -у/-u: вечеру/večeru."
+      }
+    },
+    {
+      "id": "A1-U09-15",
+      "audio_key": "a1_u09_15_idem_na_spavanje_u_jedanaest",
+      "image_key": "a1_v_sleep",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Идем на спавање у једанаест",
+        "latin": "Idem na spavanje u jedanaest",
+        "english": "I go to sleep at eleven"
+      },
+      "speak_target": {
+        "cyrillic": "Идем на спавање у једанаест",
+        "latin": "Idem na spavanje u jedanaest",
+        "english": "I go to sleep at eleven"
+      },
+      "note": "Идем на спавање/Idem na spavanje is the natural Serbian way to say 'I go to bed/sleep'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Идем на спавање ______ једанаест.",
+        "prompt_latin": "Idem na spavanje ______ jedanaest.",
+        "answer_cyrillic": "у",
+        "answer_latin": "u",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I go to sleep at eleven",
+        "options": [
+          {
+            "cyrillic": "у",
+            "latin": "u"
+          },
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          },
+          {
+            "cyrillic": "од",
+            "latin": "od"
+          },
+          {
+            "cyrillic": "за",
+            "latin": "za"
+          }
+        ],
+        "explanation": "Specific clock hours take preposition у/u ('at eleven')."
+      }
+    },
+    {
+      "id": "A1-U09-16",
+      "audio_key": "a1_u09_16_moramo_da_pozurimo",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Морамо да пожуримо",
+        "latin": "Moramo da požurimo",
+        "english": "We have to hurry"
+      },
+      "speak_target": {
+        "cyrillic": "Морамо да пожуримо",
+        "latin": "Moramo da požurimo",
+        "english": "We have to hurry"
+      },
+      "note": "Both modal and main verb conjugate for Ми/Mi ('we'): морамо ... пожуримо.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Морамо да ______!",
+        "prompt_latin": "Moramo da ______!",
+        "answer_cyrillic": "пожуримо",
+        "answer_latin": "požurimo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We have to hurry",
+        "options": [
+          {
+            "cyrillic": "пожуримо",
+            "latin": "požurimo"
+          },
+          {
+            "cyrillic": "пожурим",
+            "latin": "požurim"
+          },
+          {
+            "cyrillic": "пожури",
+            "latin": "požuri"
+          },
+          {
+            "cyrillic": "пожурити",
+            "latin": "požuriti"
+          }
+        ],
+        "explanation": "After Морамо да/Moramo da ('we must'), the verb also takes -мо/-mo: пожуримо/požurimo."
+      }
+    },
+    {
+      "id": "A1-U09-17",
+      "audio_key": "a1_u09_17_mozes_li_da_ponovis",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Можеш ли да поновиш?",
+        "latin": "Možeš li da ponoviš?",
+        "english": "Can you repeat?"
+      },
+      "speak_target": {
+        "cyrillic": "Можеш ли да поновиш?",
+        "latin": "Možeš li da ponoviš?",
+        "english": "Can you repeat?"
+      },
+      "note": "Essential learner survival sentence! Formal version: Можете ли да поновите?/Možete li da ponovite?",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Можеш ли да ______?",
+        "prompt_latin": "Možeš li da ______?",
+        "answer_cyrillic": "поновиш",
+        "answer_latin": "ponoviš",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Can you repeat?",
+        "options": [
+          {
+            "cyrillic": "поновиш",
+            "latin": "ponoviš"
+          },
+          {
+            "cyrillic": "поновим",
+            "latin": "ponovim"
+          },
+          {
+            "cyrillic": "понови",
+            "latin": "ponovi"
+          },
+          {
+            "cyrillic": "поновите",
+            "latin": "ponovite"
+          }
+        ],
+        "explanation": "Informal Можеш ли/Možeš li pairs with 2nd singular поновиш/ponoviš."
+      }
+    },
+    {
+      "id": "A1-U09-18",
+      "audio_key": "a1_u09_18_svidja_mi_se_ovaj_grad",
+      "image_key": "a0_u03_02_grad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Свиђа ми се овај град",
+        "latin": "Sviđa mi se ovaj grad",
+        "english": "I like this city"
+      },
+      "speak_target": {
+        "cyrillic": "Свиђа ми се овај град",
+        "latin": "Sviđa mi se ovaj grad",
+        "english": "I like this city"
+      },
+      "note": "Свиђа ми се/Sviđa mi se literally means 'this city is pleasing to me' (clitics ми се/mi se in 2nd position).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Свиђа ______ се овај град.",
+        "prompt_latin": "Sviđa ______ se ovaj grad.",
+        "answer_cyrillic": "ми",
+        "answer_latin": "mi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I like this city",
+        "options": [
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          },
+          {
+            "cyrillic": "мене",
+            "latin": "mene"
+          },
+          {
+            "cyrillic": "мој",
+            "latin": "moj"
+          }
+        ],
+        "explanation": "'I like' uses Dative clitic ми/mi: Свиђа ми се/Sviđa mi se."
+      }
+    }
+  ]
+}

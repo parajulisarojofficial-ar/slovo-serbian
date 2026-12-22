@@ -177,9 +177,10 @@ export function Header({
               <button
                 type="button"
                 onClick={onOpenAuthModal}
+                aria-label={isGuest ? 'Log in to save guest progress' : 'Log in'}
                 className="min-h-[44px] shrink-0 whitespace-nowrap rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-[#000000] transition-colors active:scale-[0.98] hover:bg-[#FBBF24]"
               >
-                {isGuest ? 'Log In' : 'Sign In'}
+                Log In
               </button>
             )}
           </div>

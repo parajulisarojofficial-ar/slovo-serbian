@@ -1,9 +1,14 @@
 export default function handler(req, res) {
   const accept = String(req.headers.accept || '').toLowerCase();
-  const rawPath = String(req.url || '').split('?')[0] || '/';
+  const rawPath = String(req.url || '')
+    .split('?')[0]
+    .replace(/[\u0000-\u001F\u007F`<>]/g, '')
+    .slice(0, 120) || '/';
 
   res.setHeader('Vary', 'Accept');
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('X-Robots-Tag', 'noindex, follow');
 
   if (accept.includes('text/markdown')) {
@@ -21,6 +26,16 @@ export default function handler(req, res) {
         '- [A0-U03: Unique Cyrillic & Digraphs](https://serbian.sarojparajuli.com.np/unit/A0-U03)',
         '- [A0-U04: Sound Traps (Minimal Pairs)](https://serbian.sarojparajuli.com.np/unit/A0-U04)',
         '- [A0-U05: Script Flip & Essential Greetings](https://serbian.sarojparajuli.com.np/unit/A0-U05)',
+        '- [A1-U01: Identity & Verb Biti (To Be)](https://serbian.sarojparajuli.com.np/unit/A1-U01)',
+        '- [A1-U02: Grammatical Gender, Plurals & Adjectives](https://serbian.sarojparajuli.com.np/unit/A1-U02)',
+        '- [A1-U03: Numbers, Prices, Days & Telling Time](https://serbian.sarojparajuli.com.np/unit/A1-U03)',
+        '- [A1-U04: Present Tense Verb Classes & Negation](https://serbian.sarojparajuli.com.np/unit/A1-U04)',
+        '- [A1-U05: At the Kafana, Bakery & Market](https://serbian.sarojparajuli.com.np/unit/A1-U05)',
+        '- [A1-U06: Accusative Case (Direct Objects & Motion)](https://serbian.sarojparajuli.com.np/unit/A1-U06)',
+        '- [A1-U07: Locative Case (Places, City & Directions)](https://serbian.sarojparajuli.com.np/unit/A1-U07)',
+        '- [A1-U08: Family, Possessives & Describing People](https://serbian.sarojparajuli.com.np/unit/A1-U08)',
+        '- [A1-U09: Daily Routine, Modal Verbs & Reflexives](https://serbian.sarojparajuli.com.np/unit/A1-U09)',
+        '- [A1-U10: Questions, Connectors & A1 Consolidation](https://serbian.sarojparajuli.com.np/unit/A1-U10)',
         '- [A0–C1 Roadmap](https://serbian.sarojparajuli.com.np/roadmap)',
         '- [My Words Vocabulary Bank](https://serbian.sarojparajuli.com.np/learned)',
         '- [About Slovo](https://serbian.sarojparajuli.com.np/about)',

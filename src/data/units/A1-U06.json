@@ -1,0 +1,912 @@
+{
+  "unit_id": "A1-U06",
+  "level": "A1",
+  "title": "Accusative Case (Direct Objects & Motion)",
+  "grammar_points": [
+    "Feminine singular nouns & adjectives change -а/-a → -у/-u as direct objects: читам нову књигу/čitam novu knjigu.",
+    "Masculine inanimate & Neuter nouns stay unchanged (гледам добар филм/gledam dobar film), while Masculine animate (people & animals) take -а/-a (видим брата/vidim brata, имам пса/imam psa).",
+    "Motion toward a destination ('where to?') uses у/u or на/na + Accusative: Идем у школу/Idem u školu, Идем на посао/Idem na posao."
+  ],
+  "items": [
+    {
+      "id": "A1-U06-01",
+      "audio_key": "a1_u06_01_citam_novu_knjigu",
+      "image_key": "a1_v_book",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Читам нову књигу",
+        "latin": "Čitam novu knjigu",
+        "english": "I am reading a new book"
+      },
+      "speak_target": {
+        "cyrillic": "Читам нову књигу",
+        "latin": "Čitam novu knjigu",
+        "english": "I am reading a new book"
+      },
+      "note": "Both adjective and noun shift -а/-a → -у/-u in feminine Accusative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Читам ______ књигу.",
+        "prompt_latin": "Čitam ______ knjigu.",
+        "answer_cyrillic": "нову",
+        "answer_latin": "novu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am reading a new book",
+        "options": [
+          {
+            "cyrillic": "нову",
+            "latin": "novu"
+          },
+          {
+            "cyrillic": "нова",
+            "latin": "nova"
+          },
+          {
+            "cyrillic": "нови",
+            "latin": "novi"
+          },
+          {
+            "cyrillic": "нове",
+            "latin": "nove"
+          }
+        ],
+        "explanation": "Feminine Accusative requires -у/-u on both adjective and noun: нову књигу/novu knjigu."
+      }
+    },
+    {
+      "id": "A1-U06-02",
+      "audio_key": "a1_u06_02_gledam_dobar_film",
+      "image_key": "a0_u03_07_film",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Гледам добар филм",
+        "latin": "Gledam dobar film",
+        "english": "I am watching a good movie"
+      },
+      "speak_target": {
+        "cyrillic": "Гледам добар филм",
+        "latin": "Gledam dobar film",
+        "english": "I am watching a good movie"
+      },
+      "note": "Филм/Film is masculine inanimate, so Accusative equals Nominative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Увече гледам ______ филм.",
+        "prompt_latin": "Uveče gledam ______ film.",
+        "answer_cyrillic": "добар",
+        "answer_latin": "dobar",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am watching a good movie",
+        "options": [
+          {
+            "cyrillic": "добар",
+            "latin": "dobar"
+          },
+          {
+            "cyrillic": "доброг",
+            "latin": "dobrog"
+          },
+          {
+            "cyrillic": "добру",
+            "latin": "dobru"
+          },
+          {
+            "cyrillic": "добро",
+            "latin": "dobro"
+          }
+        ],
+        "explanation": "Masculine inanimate objects do NOT add -а/-a: добар филм/dobar film."
+      }
+    },
+    {
+      "id": "A1-U06-03",
+      "audio_key": "a1_u06_03_slusam_srpsku_muziku",
+      "image_key": "a1_v_music",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Слушам српску музику",
+        "latin": "Slušam srpsku muziku",
+        "english": "I listen to Serbian music"
+      },
+      "speak_target": {
+        "cyrillic": "Слушам српску музику",
+        "latin": "Slušam srpsku muziku",
+        "english": "I listen to Serbian music"
+      },
+      "note": "Српска музика/Srpska muzika (fem) → српску музику/srpsku muziku.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Волим да слушам српску ______.",
+        "prompt_latin": "Volim da slušam srpsku ______.",
+        "answer_cyrillic": "музику",
+        "answer_latin": "muziku",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I listen to Serbian music",
+        "options": [
+          {
+            "cyrillic": "музику",
+            "latin": "muziku"
+          },
+          {
+            "cyrillic": "музика",
+            "latin": "muzika"
+          },
+          {
+            "cyrillic": "музике",
+            "latin": "muzike"
+          },
+          {
+            "cyrillic": "музици",
+            "latin": "muzici"
+          }
+        ],
+        "explanation": "Feminine музика/muzika becomes музику/muziku as a direct object."
+      }
+    },
+    {
+      "id": "A1-U06-04",
+      "audio_key": "a1_u06_04_pijem_hladnu_vodu",
+      "image_key": "a0_u02_01_voda",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Пијем хладну воду",
+        "latin": "Pijem hladnu vodu",
+        "english": "I am drinking cold water"
+      },
+      "speak_target": {
+        "cyrillic": "Пијем хладну воду",
+        "latin": "Pijem hladnu vodu",
+        "english": "I am drinking cold water"
+      },
+      "note": "Хладна вода/Hladna voda → хладну воду/hladnu vodu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Пијем ______ воду.",
+        "prompt_latin": "Pijem ______ vodu.",
+        "answer_cyrillic": "хладну",
+        "answer_latin": "hladnu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am drinking cold water",
+        "options": [
+          {
+            "cyrillic": "хладну",
+            "latin": "hladnu"
+          },
+          {
+            "cyrillic": "хладна",
+            "latin": "hladna"
+          },
+          {
+            "cyrillic": "хладан",
+            "latin": "hladan"
+          },
+          {
+            "cyrillic": "хладно",
+            "latin": "hladno"
+          }
+        ],
+        "explanation": "Feminine Accusative adjective takes -у/-u: хладну воду/hladnu vodu."
+      }
+    },
+    {
+      "id": "A1-U06-05",
+      "audio_key": "a1_u06_05_kupujem_svez_hleb",
+      "image_key": "a0_u02_05_hleb",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Купујем свеж хлеб",
+        "latin": "Kupujem svež hleb",
+        "english": "I am buying fresh bread"
+      },
+      "speak_target": {
+        "cyrillic": "Купујем свеж хлеб",
+        "latin": "Kupujem svež hleb",
+        "english": "I am buying fresh bread"
+      },
+      "note": "Хлеб/Hleb is masculine inanimate → stays свеж хлеб/svež hleb.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ујутру купујем ______ хлеб.",
+        "prompt_latin": "Ujutru kupujem ______ hleb.",
+        "answer_cyrillic": "свеж",
+        "answer_latin": "svež",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am buying fresh bread",
+        "options": [
+          {
+            "cyrillic": "свеж",
+            "latin": "svež"
+          },
+          {
+            "cyrillic": "свежа",
+            "latin": "sveža"
+          },
+          {
+            "cyrillic": "свежег",
+            "latin": "svežeg"
+          },
+          {
+            "cyrillic": "свежу",
+            "latin": "svežu"
+          }
+        ],
+        "explanation": "Masculine inanimate хлеб/hleb stays unchanged in Accusative."
+      }
+    },
+    {
+      "id": "A1-U06-06",
+      "audio_key": "a1_u06_06_imam_starijeg_brata",
+      "image_key": "a0_u03_01_brat",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Имам старијег брата",
+        "latin": "Imam starijeg brata",
+        "english": "I have an older brother"
+      },
+      "speak_target": {
+        "cyrillic": "Имам старијег брата",
+        "latin": "Imam starijeg brata",
+        "english": "I have an older brother"
+      },
+      "note": "Брат/Brat is masculine animate (a person!), so Accusative adds -а/-a: брата/brata.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам старијег ______.",
+        "prompt_latin": "Imam starijeg ______.",
+        "answer_cyrillic": "брата",
+        "answer_latin": "brata",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have an older brother",
+        "options": [
+          {
+            "cyrillic": "брата",
+            "latin": "brata"
+          },
+          {
+            "cyrillic": "брат",
+            "latin": "brat"
+          },
+          {
+            "cyrillic": "брату",
+            "latin": "bratu"
+          },
+          {
+            "cyrillic": "брате",
+            "latin": "brate"
+          }
+        ],
+        "explanation": "Masculine animate nouns add -а/-a in Accusative: старијег брата/starijeg brata."
+      }
+    },
+    {
+      "id": "A1-U06-07",
+      "audio_key": "a1_u06_07_vidim_dobrog_prijatelja",
+      "image_key": "a1_v_handshake",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Видим доброг пријатеља",
+        "latin": "Vidim dobrog prijatelja",
+        "english": "I see a good friend"
+      },
+      "speak_target": {
+        "cyrillic": "Видим доброг пријатеља",
+        "latin": "Vidim dobrog prijatelja",
+        "english": "I see a good friend"
+      },
+      "note": "Пријатељ/Prijatelj is masculine animate → доброг пријатеља/dobrog prijatelja.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Видим ______ пријатеља.",
+        "prompt_latin": "Vidim ______ prijatelja.",
+        "answer_cyrillic": "доброг",
+        "answer_latin": "dobrog",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I see a good friend",
+        "options": [
+          {
+            "cyrillic": "доброг",
+            "latin": "dobrog"
+          },
+          {
+            "cyrillic": "добар",
+            "latin": "dobar"
+          },
+          {
+            "cyrillic": "добру",
+            "latin": "dobru"
+          },
+          {
+            "cyrillic": "добро",
+            "latin": "dobro"
+          }
+        ],
+        "explanation": "Adjectives before masculine animate nouns take -ог/-og in Accusative."
+      }
+    },
+    {
+      "id": "A1-U06-08",
+      "audio_key": "a1_u06_08_poznajem_anu",
+      "image_key": "a0_u03_10_zena",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Познајем Ану",
+        "latin": "Poznajem Anu",
+        "english": "I know Ana"
+      },
+      "speak_target": {
+        "cyrillic": "Познајем Ану",
+        "latin": "Poznajem Anu",
+        "english": "I know Ana"
+      },
+      "note": "People's names decline too! Ана/Ana → Ану/Anu in Accusative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Добро познајем ______.",
+        "prompt_latin": "Dobro poznajem ______.",
+        "answer_cyrillic": "Ану",
+        "answer_latin": "Anu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I know Ana",
+        "options": [
+          {
+            "cyrillic": "Ану",
+            "latin": "Anu"
+          },
+          {
+            "cyrillic": "Ана",
+            "latin": "Ana"
+          },
+          {
+            "cyrillic": "Ане",
+            "latin": "Ane"
+          },
+          {
+            "cyrillic": "Ани",
+            "latin": "Ani"
+          }
+        ],
+        "explanation": "Feminine names ending in -а/-a take -у/-u as direct objects: Ану/Anu."
+      }
+    },
+    {
+      "id": "A1-U06-09",
+      "audio_key": "a1_u06_09_imam_malog_psa",
+      "image_key": "a1_v_dog",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имам малог пса",
+        "latin": "Imam malog psa",
+        "english": "I have a small dog"
+      },
+      "speak_target": {
+        "cyrillic": "Имам малог пса",
+        "latin": "Imam malog psa",
+        "english": "I have a small dog"
+      },
+      "note": "Animals are animate too! Пас/Pas drops fleeting 'а' → малог пса/malog psa.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам малог ______.",
+        "prompt_latin": "Imam malog ______.",
+        "answer_cyrillic": "пса",
+        "answer_latin": "psa",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a small dog",
+        "options": [
+          {
+            "cyrillic": "пса",
+            "latin": "psa"
+          },
+          {
+            "cyrillic": "пас",
+            "latin": "pas"
+          },
+          {
+            "cyrillic": "псу",
+            "latin": "psu"
+          },
+          {
+            "cyrillic": "пси",
+            "latin": "psi"
+          }
+        ],
+        "explanation": "Masculine animate пас/pas becomes пса/psa in Accusative."
+      }
+    },
+    {
+      "id": "A1-U06-10",
+      "audio_key": "a1_u06_10_volim_ovaj_grad",
+      "image_key": "a0_u03_02_grad",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Волим овај град",
+        "latin": "Volim ovaj grad",
+        "english": "I love this city"
+      },
+      "speak_target": {
+        "cyrillic": "Волим овај град",
+        "latin": "Volim ovaj grad",
+        "english": "I love this city"
+      },
+      "note": "Град/Grad is masculine inanimate → овај град/ovaj grad stays unchanged.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Заиста волим ______ град.",
+        "prompt_latin": "Zaista volim ______ grad.",
+        "answer_cyrillic": "овај",
+        "answer_latin": "ovaj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I love this city",
+        "options": [
+          {
+            "cyrillic": "овај",
+            "latin": "ovaj"
+          },
+          {
+            "cyrillic": "овог",
+            "latin": "ovog"
+          },
+          {
+            "cyrillic": "ову",
+            "latin": "ovu"
+          },
+          {
+            "cyrillic": "ово",
+            "latin": "ovo"
+          }
+        ],
+        "explanation": "Inanimate masculine nouns keep овај/ovaj in Accusative."
+      }
+    },
+    {
+      "id": "A1-U06-11",
+      "audio_key": "a1_u06_11_idem_u_skolu",
+      "image_key": "a1_v_school",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Идем у школу",
+        "latin": "Idem u školu",
+        "english": "I am going to school"
+      },
+      "speak_target": {
+        "cyrillic": "Идем у школу",
+        "latin": "Idem u školu",
+        "english": "I am going to school"
+      },
+      "note": "Motion into a place uses у/u + Accusative: школа/škola → у школу/u školu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сваки дан идем у ______.",
+        "prompt_latin": "Svaki dan idem u ______.",
+        "answer_cyrillic": "школу",
+        "answer_latin": "školu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going to school",
+        "options": [
+          {
+            "cyrillic": "школу",
+            "latin": "školu"
+          },
+          {
+            "cyrillic": "школи",
+            "latin": "školi"
+          },
+          {
+            "cyrillic": "школа",
+            "latin": "škola"
+          },
+          {
+            "cyrillic": "школе",
+            "latin": "škole"
+          }
+        ],
+        "explanation": "Motion ('to school') uses Accusative у школу/u školu (not Locative у школи)."
+      }
+    },
+    {
+      "id": "A1-U06-12",
+      "audio_key": "a1_u06_12_idem_u_prodavnicu",
+      "image_key": "a1_v_shop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Идем у продавницу",
+        "latin": "Idem u prodavnicu",
+        "english": "I am going to the store"
+      },
+      "speak_target": {
+        "cyrillic": "Идем у продавницу",
+        "latin": "Idem u prodavnicu",
+        "english": "I am going to the store"
+      },
+      "note": "Продавница/Prodavnica (fem) → у продавницу/u prodavnicu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сада идем у ______.",
+        "prompt_latin": "Sada idem u ______.",
+        "answer_cyrillic": "продавницу",
+        "answer_latin": "prodavnicu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going to the store",
+        "options": [
+          {
+            "cyrillic": "продавницу",
+            "latin": "prodavnicu"
+          },
+          {
+            "cyrillic": "продавници",
+            "latin": "prodavnici"
+          },
+          {
+            "cyrillic": "продавница",
+            "latin": "prodavnica"
+          },
+          {
+            "cyrillic": "продавнице",
+            "latin": "prodavnice"
+          }
+        ],
+        "explanation": "Motion toward a store uses Accusative: у продавницу/u prodavnicu."
+      }
+    },
+    {
+      "id": "A1-U06-13",
+      "audio_key": "a1_u06_13_idem_na_posao",
+      "image_key": "a1_v_laptop",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Идем на посао",
+        "latin": "Idem na posao",
+        "english": "I am going to work"
+      },
+      "speak_target": {
+        "cyrillic": "Идем на посао",
+        "latin": "Idem na posao",
+        "english": "I am going to work"
+      },
+      "note": "Work uses на/na (not у/u): Идем на посао/Idem na posao.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "У осам сати идем ______ посао.",
+        "prompt_latin": "U osam sati idem ______ posao.",
+        "answer_cyrillic": "на",
+        "answer_latin": "na",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going to work",
+        "options": [
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          },
+          {
+            "cyrillic": "у",
+            "latin": "u"
+          },
+          {
+            "cyrillic": "из",
+            "latin": "iz"
+          },
+          {
+            "cyrillic": "о",
+            "latin": "o"
+          }
+        ],
+        "explanation": "Serbian says на посао/na posao ('to work'), never *у посао."
+      }
+    },
+    {
+      "id": "A1-U06-14",
+      "audio_key": "a1_u06_14_idemo_na_kafu",
+      "image_key": "a1_v_dzezva",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Идемо на кафу",
+        "latin": "Idemo na kafu",
+        "english": "We are going for coffee"
+      },
+      "speak_target": {
+        "cyrillic": "Идемо на кафу",
+        "latin": "Idemo na kafu",
+        "english": "We are going for coffee"
+      },
+      "note": "The iconic Belgrade social invitation! На/Na + Accusative кафу/kafu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Хајде, идемо на ______!",
+        "prompt_latin": "Hajde, idemo na ______!",
+        "answer_cyrillic": "кафу",
+        "answer_latin": "kafu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are going for coffee",
+        "options": [
+          {
+            "cyrillic": "кафу",
+            "latin": "kafu"
+          },
+          {
+            "cyrillic": "кафа",
+            "latin": "kafa"
+          },
+          {
+            "cyrillic": "кафи",
+            "latin": "kafi"
+          },
+          {
+            "cyrillic": "кафе",
+            "latin": "kafe"
+          }
+        ],
+        "explanation": "Идемо на кафу/Idemo na kafu uses Accusative кафу/kafu."
+      }
+    },
+    {
+      "id": "A1-U06-15",
+      "audio_key": "a1_u06_15_idemo_u_beograd",
+      "image_key": "a0_u01_l02_beograd",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Идемо у Београд",
+        "latin": "Idemo u Beograd",
+        "english": "We are going to Belgrade"
+      },
+      "speak_target": {
+        "cyrillic": "Идемо у Београд",
+        "latin": "Idemo u Beograd",
+        "english": "We are going to Belgrade"
+      },
+      "note": "Motion to a masculine city uses у/u + unchanged Accusative: у Београд/u Beograd.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сутра идемо у ______.",
+        "prompt_latin": "Sutra idemo u ______.",
+        "answer_cyrillic": "Београд",
+        "answer_latin": "Beograd",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are going to Belgrade",
+        "options": [
+          {
+            "cyrillic": "Београд",
+            "latin": "Beograd"
+          },
+          {
+            "cyrillic": "Београду",
+            "latin": "Beogradu"
+          },
+          {
+            "cyrillic": "Београда",
+            "latin": "Beograda"
+          },
+          {
+            "cyrillic": "Београдом",
+            "latin": "Beogradom"
+          }
+        ],
+        "explanation": "Motion toward Belgrade is у Београд/u Beograd (static location is у Београду)."
+      }
+    },
+    {
+      "id": "A1-U06-16",
+      "audio_key": "a1_u06_16_ovo_je_za_tebe",
+      "image_key": "a0_u03_08_cvet",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ово је за тебе",
+        "latin": "Ovo je za tebe",
+        "english": "This is for you"
+      },
+      "speak_target": {
+        "cyrillic": "Ово је за тебе",
+        "latin": "Ovo je za tebe",
+        "english": "This is for you"
+      },
+      "note": "Preposition за/za ('for') always requires Accusative: ти/ti → за тебе/za tebe.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Овај цвет је за ______.",
+        "prompt_latin": "Ovaj cvet je za ______.",
+        "answer_cyrillic": "тебе",
+        "answer_latin": "tebe",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This is for you",
+        "options": [
+          {
+            "cyrillic": "тебе",
+            "latin": "tebe"
+          },
+          {
+            "cyrillic": "ти",
+            "latin": "ti"
+          },
+          {
+            "cyrillic": "теби",
+            "latin": "tebi"
+          },
+          {
+            "cyrillic": "твој",
+            "latin": "tvoj"
+          }
+        ],
+        "explanation": "After за/za, 'you' is Accusative тебе/tebe."
+      }
+    },
+    {
+      "id": "A1-U06-17",
+      "audio_key": "a1_u06_17_ovo_je_za_mene",
+      "image_key": "a0_u05_07_hvala",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ово је за мене",
+        "latin": "Ovo je za mene",
+        "english": "This is for me"
+      },
+      "speak_target": {
+        "cyrillic": "Ово је за мене",
+        "latin": "Ovo je za mene",
+        "english": "This is for me"
+      },
+      "note": "Ја/Ja becomes мене/mene after за/za ('for me').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли је ова порука за ______?",
+        "prompt_latin": "Da li je ova poruka za ______?",
+        "answer_cyrillic": "мене",
+        "answer_latin": "mene",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This is for me",
+        "options": [
+          {
+            "cyrillic": "мене",
+            "latin": "mene"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          },
+          {
+            "cyrillic": "мени",
+            "latin": "meni"
+          },
+          {
+            "cyrillic": "мој",
+            "latin": "moj"
+          }
+        ],
+        "explanation": "After за/za, 'I/me' is Accusative мене/mene."
+      }
+    },
+    {
+      "id": "A1-U06-18",
+      "audio_key": "a1_u06_18_kafa_je_za_anu",
+      "image_key": "a0_u01_04_kafa",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Кафа је за Ану",
+        "latin": "Kafa je za Anu",
+        "english": "The coffee is for Ana"
+      },
+      "speak_target": {
+        "cyrillic": "Кафа је за Ану",
+        "latin": "Kafa je za Anu",
+        "english": "The coffee is for Ana"
+      },
+      "note": "За/Za + feminine name takes -у/-u: за Ану/za Anu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Топла кафа је за ______.",
+        "prompt_latin": "Topla kafa je za ______.",
+        "answer_cyrillic": "Ану",
+        "answer_latin": "Anu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The coffee is for Ana",
+        "options": [
+          {
+            "cyrillic": "Ану",
+            "latin": "Anu"
+          },
+          {
+            "cyrillic": "Ана",
+            "latin": "Ana"
+          },
+          {
+            "cyrillic": "Ани",
+            "latin": "Ani"
+          },
+          {
+            "cyrillic": "Ане",
+            "latin": "Ane"
+          }
+        ],
+        "explanation": "За/Za always takes Accusative: за Ану/za Anu."
+      }
+    }
+  ]
+}

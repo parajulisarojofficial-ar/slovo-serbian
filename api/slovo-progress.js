@@ -78,7 +78,10 @@ export default async function handler(req, res) {
     });
   }
 
-  const body = parseJsonBody(req);
+  const body = parseJsonBody(req, 65_536);
+  if (body.__tooLarge) {
+    return res.status(413).json({ error: 'Progress payload is too large.' });
+  }
   const sanitized = sanitizeProgressPayload(body.progress ?? body);
 
   try {

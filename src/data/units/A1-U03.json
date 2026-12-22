@@ -1,0 +1,948 @@
+{
+  "unit_id": "A1-U03",
+  "level": "A1",
+  "title": "Numbers, Prices, Days & Telling Time",
+  "grammar_points": [
+    "Number 1 agrees with gender (један/jedan, једна/jedna, једно/jedno); number 2 changes for feminine: два/dva (masc/neut) vs. две/dve (fem, Ekavica).",
+    "Serbian counting rule: 2, 3, 4 take the paucal ending (два сата/dva sata, две кафе/dve kafe); 5–20 take Genitive plural (пет сати/pet sati, сто динара/sto dinara).",
+    "Half-hours look ahead to the next hour: Пола три/Pola tri = 2:30 (literally 'half of three')."
+  ],
+  "items": [
+    {
+      "id": "A1-U03-01",
+      "audio_key": "a1_u03_01_jedan_dva_tri",
+      "image_key": "a1_v_coins",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Један, два, три",
+        "latin": "Jedan, dva, tri",
+        "english": "One, two, three"
+      },
+      "speak_target": {
+        "cyrillic": "Један, два, три",
+        "latin": "Jedan, dva, tri",
+        "english": "One, two, three"
+      },
+      "note": "Core counting words: један/jedan (1), два/dva (2), три/tri (3).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Један, ______, три.",
+        "prompt_latin": "Jedan, ______, tri.",
+        "answer_cyrillic": "два",
+        "answer_latin": "dva",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "One, two, three",
+        "options": [
+          {
+            "cyrillic": "два",
+            "latin": "dva"
+          },
+          {
+            "cyrillic": "две",
+            "latin": "dve"
+          },
+          {
+            "cyrillic": "пет",
+            "latin": "pet"
+          },
+          {
+            "cyrillic": "десет",
+            "latin": "deset"
+          }
+        ],
+        "explanation": "Standard counting uses masculine два/dva."
+      }
+    },
+    {
+      "id": "A1-U03-02",
+      "audio_key": "a1_u03_02_cetiri_pet_sest",
+      "image_key": "a1_v_coins",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Четири, пет, шест",
+        "latin": "Četiri, pet, šest",
+        "english": "Four, five, six"
+      },
+      "speak_target": {
+        "cyrillic": "Четири, пет, шест",
+        "latin": "Četiri, pet, šest",
+        "english": "Four, five, six"
+      },
+      "note": "Notice the shift at 5: numbers 2–4 use paucal, while 5+ take Genitive plural.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Четири, ______, шест.",
+        "prompt_latin": "Četiri, ______, šest.",
+        "answer_cyrillic": "пет",
+        "answer_latin": "pet",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Four, five, six",
+        "options": [
+          {
+            "cyrillic": "пет",
+            "latin": "pet"
+          },
+          {
+            "cyrillic": "три",
+            "latin": "tri"
+          },
+          {
+            "cyrillic": "осам",
+            "latin": "osam"
+          },
+          {
+            "cyrillic": "сто",
+            "latin": "sto"
+          }
+        ],
+        "explanation": "Five is пет/pet in Serbian."
+      }
+    },
+    {
+      "id": "A1-U03-03",
+      "audio_key": "a1_u03_03_sedam_osam_devet_deset",
+      "image_key": "a1_v_clock",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Седам, осам, девет, десет",
+        "latin": "Sedam, osam, devet, deset",
+        "english": "Seven, eight, nine, ten"
+      },
+      "speak_target": {
+        "cyrillic": "Седам, осам, девет, десет",
+        "latin": "Sedam, osam, devet, deset",
+        "english": "Seven, eight, nine, ten"
+      },
+      "note": "Everyday numbers for hours, prices, and phone numbers.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Седам, осам, девет, ______.",
+        "prompt_latin": "Sedam, osam, devet, ______.",
+        "answer_cyrillic": "десет",
+        "answer_latin": "deset",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Seven, eight, nine, ten",
+        "options": [
+          {
+            "cyrillic": "десет",
+            "latin": "deset"
+          },
+          {
+            "cyrillic": "пет",
+            "latin": "pet"
+          },
+          {
+            "cyrillic": "двадесет",
+            "latin": "dvadeset"
+          },
+          {
+            "cyrillic": "сто",
+            "latin": "sto"
+          }
+        ],
+        "explanation": "Ten is десет/deset."
+      }
+    },
+    {
+      "id": "A1-U03-04",
+      "audio_key": "a1_u03_04_dvadeset_pedeset_sto",
+      "image_key": "a1_v_coins",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Двадесет, педесет, сто",
+        "latin": "Dvadeset, pedeset, sto",
+        "english": "Twenty, fifty, one hundred"
+      },
+      "speak_target": {
+        "cyrillic": "Двадесет, педесет, сто",
+        "latin": "Dvadeset, pedeset, sto",
+        "english": "Twenty, fifty, one hundred"
+      },
+      "note": "Key Serbian banknote and price numbers: 20, 50, 100.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Двадесет, педесет, ______.",
+        "prompt_latin": "Dvadeset, pedeset, ______.",
+        "answer_cyrillic": "сто",
+        "answer_latin": "sto",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Twenty, fifty, one hundred",
+        "options": [
+          {
+            "cyrillic": "сто",
+            "latin": "sto"
+          },
+          {
+            "cyrillic": "десет",
+            "latin": "deset"
+          },
+          {
+            "cyrillic": "шест",
+            "latin": "šest"
+          },
+          {
+            "cyrillic": "три",
+            "latin": "tri"
+          }
+        ],
+        "explanation": "One hundred is сто/sto (exact homonym of 'table')."
+      }
+    },
+    {
+      "id": "A1-U03-05",
+      "audio_key": "a1_u03_05_koliko_kosta",
+      "image_key": "a1_v_coins",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Колико кошта?",
+        "latin": "Koliko košta?",
+        "english": "How much does it cost?"
+      },
+      "speak_target": {
+        "cyrillic": "Колико кошта?",
+        "latin": "Koliko košta?",
+        "english": "How much does it cost?"
+      },
+      "note": "Колико/Koliko means 'how much / how many'. Essential in markets and cafés.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ кошта ова књига?",
+        "prompt_latin": "______ košta ova knjiga?",
+        "answer_cyrillic": "Колико",
+        "answer_latin": "Koliko",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "How much does it cost?",
+        "options": [
+          {
+            "cyrillic": "Колико",
+            "latin": "Koliko"
+          },
+          {
+            "cyrillic": "Када",
+            "latin": "Kada"
+          },
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          }
+        ],
+        "explanation": "Use Колико кошта?/Koliko košta? to ask the price of one item."
+      }
+    },
+    {
+      "id": "A1-U03-06",
+      "audio_key": "a1_u03_06_sto_dinara",
+      "image_key": "a1_v_coins",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Сто динара",
+        "latin": "Sto dinara",
+        "english": "One hundred dinars"
+      },
+      "speak_target": {
+        "cyrillic": "Сто динара",
+        "latin": "Sto dinara",
+        "english": "One hundred dinars"
+      },
+      "note": "The currency of Serbia is динар/dinar; after 2+ it becomes динара/dinara.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Кафа кошта сто ______.",
+        "prompt_latin": "Kafa košta sto ______.",
+        "answer_cyrillic": "динара",
+        "answer_latin": "dinara",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "One hundred dinars",
+        "options": [
+          {
+            "cyrillic": "динара",
+            "latin": "dinara"
+          },
+          {
+            "cyrillic": "динар",
+            "latin": "dinar"
+          },
+          {
+            "cyrillic": "динари",
+            "latin": "dinari"
+          },
+          {
+            "cyrillic": "динару",
+            "latin": "dinaru"
+          }
+        ],
+        "explanation": "After numbers 2 and higher, динар/dinar takes -а/-a: сто динара/sto dinara."
+      }
+    },
+    {
+      "id": "A1-U03-07",
+      "audio_key": "a1_u03_07_dve_kafe",
+      "image_key": "a0_u01_04_kafa",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Две кафе",
+        "latin": "Dve kafe",
+        "english": "Two coffees"
+      },
+      "speak_target": {
+        "cyrillic": "Две кафе",
+        "latin": "Dve kafe",
+        "english": "Two coffees"
+      },
+      "note": "Because кафа/kafa is feminine, 'two' becomes две/dve (Ekavica) + кафе/kafe.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Молим ______ кафе.",
+        "prompt_latin": "Molim ______ kafe.",
+        "answer_cyrillic": "две",
+        "answer_latin": "dve",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Two coffees",
+        "options": [
+          {
+            "cyrillic": "две",
+            "latin": "dve"
+          },
+          {
+            "cyrillic": "два",
+            "latin": "dva"
+          },
+          {
+            "cyrillic": "један",
+            "latin": "jedan"
+          },
+          {
+            "cyrillic": "пет",
+            "latin": "pet"
+          }
+        ],
+        "explanation": "Feminine nouns use две/dve ('two'), not два/dva."
+      }
+    },
+    {
+      "id": "A1-U03-08",
+      "audio_key": "a1_u03_08_koliko_je_sati",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Колико је сати?",
+        "latin": "Koliko je sati?",
+        "english": "What time is it?"
+      },
+      "speak_target": {
+        "cyrillic": "Колико је сати?",
+        "latin": "Koliko je sati?",
+        "english": "What time is it?"
+      },
+      "note": "Literally 'How many hours is it?' — always uses сати/sati.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извините, колико је ______?",
+        "prompt_latin": "Izvinite, koliko je ______?",
+        "answer_cyrillic": "сати",
+        "answer_latin": "sati",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "What time is it?",
+        "options": [
+          {
+            "cyrillic": "сати",
+            "latin": "sati"
+          },
+          {
+            "cyrillic": "сат",
+            "latin": "sat"
+          },
+          {
+            "cyrillic": "сата",
+            "latin": "sata"
+          },
+          {
+            "cyrillic": "сату",
+            "latin": "satu"
+          }
+        ],
+        "explanation": "The fixed question for telling time is Колико је сати?/Koliko je sati?"
+      }
+    },
+    {
+      "id": "A1-U03-09",
+      "audio_key": "a1_u03_09_sada_je_dva_sata",
+      "image_key": "a1_v_clock",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Сада је два сата",
+        "latin": "Sada je dva sata",
+        "english": "It is two o'clock now"
+      },
+      "speak_target": {
+        "cyrillic": "Сада је два сата",
+        "latin": "Sada je dva sata",
+        "english": "It is two o'clock now"
+      },
+      "note": "Numbers 2, 3, and 4 take paucal сата/sata: два сата/dva sata, три сата/tri sata.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сада је два ______.",
+        "prompt_latin": "Sada je dva ______.",
+        "answer_cyrillic": "сата",
+        "answer_latin": "sata",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "It is two o'clock now",
+        "options": [
+          {
+            "cyrillic": "сата",
+            "latin": "sata"
+          },
+          {
+            "cyrillic": "сат",
+            "latin": "sat"
+          },
+          {
+            "cyrillic": "сати",
+            "latin": "sati"
+          },
+          {
+            "cyrillic": "сату",
+            "latin": "satu"
+          }
+        ],
+        "explanation": "With 2, 3, and 4, always use сата/sata (never *два сати)."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Сада је два сата",
+            "latin": "Sada je dva sata",
+            "english": "It is two o'clock now",
+            "audio_key": "a1_u03_09_sada_je_dva_sata"
+          },
+          {
+            "cyrillic": "Сада је пет сати",
+            "latin": "Sada je pet sati",
+            "english": "It is five o'clock now",
+            "audio_key": "a1_u03_10_sada_je_pet_sati"
+          }
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "id": "A1-U03-10",
+      "audio_key": "a1_u03_10_sada_je_pet_sati",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Сада је пет сати",
+        "latin": "Sada je pet sati",
+        "english": "It is five o'clock now"
+      },
+      "speak_target": {
+        "cyrillic": "Сада је пет сати",
+        "latin": "Sada je pet sati",
+        "english": "It is five o'clock now"
+      },
+      "note": "Numbers 5–20 take Genitive plural сати/sati: пет сати/pet sati.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сада је пет ______.",
+        "prompt_latin": "Sada je pet ______.",
+        "answer_cyrillic": "сати",
+        "answer_latin": "sati",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "It is five o'clock now",
+        "options": [
+          {
+            "cyrillic": "сати",
+            "latin": "sati"
+          },
+          {
+            "cyrillic": "сат",
+            "latin": "sat"
+          },
+          {
+            "cyrillic": "сата",
+            "latin": "sata"
+          },
+          {
+            "cyrillic": "сату",
+            "latin": "satu"
+          }
+        ],
+        "explanation": "From 5 to 20, 'hours/o'clock' is сати/sati."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Сада је два сата",
+            "latin": "Sada je dva sata",
+            "english": "It is two o'clock now",
+            "audio_key": "a1_u03_09_sada_je_dva_sata"
+          },
+          {
+            "cyrillic": "Сада је пет сати",
+            "latin": "Sada je pet sati",
+            "english": "It is five o'clock now",
+            "audio_key": "a1_u03_10_sada_je_pet_sati"
+          }
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "id": "A1-U03-11",
+      "audio_key": "a1_u03_11_pola_tri",
+      "image_key": "a1_v_clock",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Пола три",
+        "latin": "Pola tri",
+        "english": "Half past two (2:30)"
+      },
+      "speak_target": {
+        "cyrillic": "Пола три",
+        "latin": "Pola tri",
+        "english": "Half past two (2:30)"
+      },
+      "note": "Serbian looks forward to the upcoming hour: Пола три/Pola tri = half toward 3 = 2:30!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сада је ______ три (2:30).",
+        "prompt_latin": "Sada je ______ tri (2:30).",
+        "answer_cyrillic": "пола",
+        "answer_latin": "pola",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Half past two (2:30)",
+        "options": [
+          {
+            "cyrillic": "пола",
+            "latin": "pola"
+          },
+          {
+            "cyrillic": "два",
+            "latin": "dva"
+          },
+          {
+            "cyrillic": "пет",
+            "latin": "pet"
+          },
+          {
+            "cyrillic": "сати",
+            "latin": "sati"
+          }
+        ],
+        "explanation": "Пола три/Pola tri literally means 'half of three', i.e. 2:30."
+      }
+    },
+    {
+      "id": "A1-U03-12",
+      "audio_key": "a1_u03_12_u_osam_sati",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "У осам сати",
+        "latin": "U osam sati",
+        "english": "At eight o'clock"
+      },
+      "speak_target": {
+        "cyrillic": "У осам сати",
+        "latin": "U osam sati",
+        "english": "At eight o'clock"
+      },
+      "note": "Use у/u + hour for 'at X o'clock': у осам сати/u osam sati.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Филм је ______ осам сати.",
+        "prompt_latin": "Film je ______ osam sati.",
+        "answer_cyrillic": "у",
+        "answer_latin": "u",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "At eight o'clock",
+        "options": [
+          {
+            "cyrillic": "у",
+            "latin": "u"
+          },
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          },
+          {
+            "cyrillic": "из",
+            "latin": "iz"
+          },
+          {
+            "cyrillic": "од",
+            "latin": "od"
+          }
+        ],
+        "explanation": "Clock times use preposition у/u ('at')."
+      }
+    },
+    {
+      "id": "A1-U03-13",
+      "audio_key": "a1_u03_13_ponedeljak_i_utorak",
+      "image_key": "a1_v_calendar",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Понедељак и уторак",
+        "latin": "Ponedeljak i utorak",
+        "english": "Monday and Tuesday"
+      },
+      "speak_target": {
+        "cyrillic": "Понедељак и уторак",
+        "latin": "Ponedeljak i utorak",
+        "english": "Monday and Tuesday"
+      },
+      "note": "Days of the week are lowercase mid-sentence in Serbian. Ekavica: понедељак/ponedeljak.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Понедељак и ______ су радни дани.",
+        "prompt_latin": "Ponedeljak i ______ su radni dani.",
+        "answer_cyrillic": "уторак",
+        "answer_latin": "utorak",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Monday and Tuesday",
+        "options": [
+          {
+            "cyrillic": "уторак",
+            "latin": "utorak"
+          },
+          {
+            "cyrillic": "субота",
+            "latin": "subota"
+          },
+          {
+            "cyrillic": "недеља",
+            "latin": "nedelja"
+          },
+          {
+            "cyrillic": "петак",
+            "latin": "petak"
+          }
+        ],
+        "explanation": "Tuesday is уторак/utorak."
+      }
+    },
+    {
+      "id": "A1-U03-14",
+      "audio_key": "a1_u03_14_sreda_i_cetvrtak",
+      "image_key": "a1_v_calendar",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Среда и четвртак",
+        "latin": "Sreda i četvrtak",
+        "english": "Wednesday and Thursday"
+      },
+      "speak_target": {
+        "cyrillic": "Среда и четвртак",
+        "latin": "Sreda i četvrtak",
+        "english": "Wednesday and Thursday"
+      },
+      "note": "Среда/Sreda literally means 'middle' (Ekavica); четвртак/četvrtak comes from 'fourth'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ и четвртак су у средини недеље.",
+        "prompt_latin": "______ i četvrtak su u sredini nedelje.",
+        "answer_cyrillic": "Среда",
+        "answer_latin": "Sreda",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Wednesday and Thursday",
+        "options": [
+          {
+            "cyrillic": "Среда",
+            "latin": "Sreda"
+          },
+          {
+            "cyrillic": "Субота",
+            "latin": "Subota"
+          },
+          {
+            "cyrillic": "Уторак",
+            "latin": "Utorak"
+          },
+          {
+            "cyrillic": "Петак",
+            "latin": "Petak"
+          }
+        ],
+        "explanation": "Wednesday in Ekavica is среда/sreda."
+      }
+    },
+    {
+      "id": "A1-U03-15",
+      "audio_key": "a1_u03_15_petak_subota_nedelja",
+      "image_key": "a1_v_calendar",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Петак, субота, недеља",
+        "latin": "Petak, subota, nedelja",
+        "english": "Friday, Saturday, Sunday"
+      },
+      "speak_target": {
+        "cyrillic": "Петак, субота, недеља",
+        "latin": "Petak, subota, nedelja",
+        "english": "Friday, Saturday, Sunday"
+      },
+      "note": "Недеља/Nedelja means both 'Sunday' and 'week' (Ekavica).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Петак, субота и ______.",
+        "prompt_latin": "Petak, subota i ______.",
+        "answer_cyrillic": "недеља",
+        "answer_latin": "nedelja",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Friday, Saturday, Sunday",
+        "options": [
+          {
+            "cyrillic": "недеља",
+            "latin": "nedelja"
+          },
+          {
+            "cyrillic": "понедељак",
+            "latin": "ponedeljak"
+          },
+          {
+            "cyrillic": "уторак",
+            "latin": "utorak"
+          },
+          {
+            "cyrillic": "среда",
+            "latin": "sreda"
+          }
+        ],
+        "explanation": "Sunday (and 'week') is недеља/nedelja."
+      }
+    },
+    {
+      "id": "A1-U03-16",
+      "audio_key": "a1_u03_16_danas_je_ponedeljak",
+      "image_key": "a1_v_calendar",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Данас је понедељак",
+        "latin": "Danas je ponedeljak",
+        "english": "Today is Monday"
+      },
+      "speak_target": {
+        "cyrillic": "Данас је понедељак",
+        "latin": "Danas je ponedeljak",
+        "english": "Today is Monday"
+      },
+      "note": "Данас/Danas means 'today'. Stress on DA-nas.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ је понедељак.",
+        "prompt_latin": "______ je ponedeljak.",
+        "answer_cyrillic": "Данас",
+        "answer_latin": "Danas",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Today is Monday",
+        "options": [
+          {
+            "cyrillic": "Данас",
+            "latin": "Danas"
+          },
+          {
+            "cyrillic": "Сутра",
+            "latin": "Sutra"
+          },
+          {
+            "cyrillic": "Увече",
+            "latin": "Uveče"
+          },
+          {
+            "cyrillic": "Сати",
+            "latin": "Sati"
+          }
+        ],
+        "explanation": "Данас/Danas = today."
+      }
+    },
+    {
+      "id": "A1-U03-17",
+      "audio_key": "a1_u03_17_sutra_je_petak",
+      "image_key": "a1_v_calendar",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Сутра је петак",
+        "latin": "Sutra je petak",
+        "english": "Tomorrow is Friday"
+      },
+      "speak_target": {
+        "cyrillic": "Сутра је петак",
+        "latin": "Sutra je petak",
+        "english": "Tomorrow is Friday"
+      },
+      "note": "Сутра/Sutra means 'tomorrow'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ је петак.",
+        "prompt_latin": "______ je petak.",
+        "answer_cyrillic": "Сутра",
+        "answer_latin": "Sutra",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Tomorrow is Friday",
+        "options": [
+          {
+            "cyrillic": "Сутра",
+            "latin": "Sutra"
+          },
+          {
+            "cyrillic": "Данас",
+            "latin": "Danas"
+          },
+          {
+            "cyrillic": "Пола",
+            "latin": "Pola"
+          },
+          {
+            "cyrillic": "Овде",
+            "latin": "Ovde"
+          }
+        ],
+        "explanation": "Сутра/Sutra = tomorrow."
+      }
+    },
+    {
+      "id": "A1-U03-18",
+      "audio_key": "a1_u03_18_svaki_dan",
+      "image_key": "a0_u03_03_dan",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Сваки дан",
+        "latin": "Svaki dan",
+        "english": "Every day"
+      },
+      "speak_target": {
+        "cyrillic": "Сваки дан",
+        "latin": "Svaki dan",
+        "english": "Every day"
+      },
+      "note": "High-frequency time expression: Учим српски сваки дан/Učim srpski svaki dan.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Учим српски ______ дан.",
+        "prompt_latin": "Učim srpski ______ dan.",
+        "answer_cyrillic": "сваки",
+        "answer_latin": "svaki",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Every day",
+        "options": [
+          {
+            "cyrillic": "сваки",
+            "latin": "svaki"
+          },
+          {
+            "cyrillic": "свака",
+            "latin": "svaka"
+          },
+          {
+            "cyrillic": "свако",
+            "latin": "svako"
+          },
+          {
+            "cyrillic": "сваке",
+            "latin": "svake"
+          }
+        ],
+        "explanation": "Дан/Dan is masculine singular, so 'every' is сваки/svaki."
+      }
+    }
+  ]
+}

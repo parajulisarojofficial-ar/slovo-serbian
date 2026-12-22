@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import type { ScriptMode, SyllabusIndex } from '../types/curriculum';
+import { useEffect, useMemo, useState } from 'react';
+import type { CEFRLevel, ScriptMode, SyllabusIndex } from '../types/curriculum';
 import {
   computeLevelPercentages,
   getTodayXp,
@@ -11,6 +11,7 @@ import {
   getTimeGreeting,
 } from '../lib/serbian/scriptFormat';
 import { getUnitVisual } from '../lib/serbian/wordVisuals';
+import { WordImage } from '../components/WordImage';
 import { SERBIAN_SEO_FAQ } from '../data/seoFaq';
 
 interface HomeProps {
@@ -35,9 +36,13 @@ interface HomeProps {
 function HeroProgressRing({
   percentage,
   icon,
+  imageKey,
+  alt,
 }: {
   percentage: number;
   icon: string;
+  imageKey?: string;
+  alt: string;
 }) {
   const radius = 30;
   const circumference = 2 * Math.PI * radius;
@@ -72,9 +77,23 @@ function HeroProgressRing({
           className="transition-all duration-700 ease-out"
         />
       </svg>
-      <span className="absolute text-2xl" aria-hidden="true">
-        {icon}
-      </span>
+      {imageKey ? (
+        <WordImage
+          audioKey={imageKey}
+          alt={alt}
+          size="sm"
+          className="absolute !h-11 !w-11 !rounded-full !border-0 !bg-transparent"
+          fallback={
+            <span className="absolute text-2xl" aria-hidden="true">
+              {icon}
+            </span>
+          }
+        />
+      ) : (
+        <span className="absolute text-2xl" aria-hidden="true">
+          {icon}
+        </span>
+      )}
     </div>
   );
 }
@@ -96,28 +115,29 @@ export function Home({
   const [guestBannerDismissed, setGuestBannerDismissed] = useState(false);
   const [faqOpen, setFaqOpen] = useState(false);
 
-  const a0Units = useMemo(
-    () => syllabus.units.filter((u) => u.level === 'A0' && u.status === 'active'),
+  const allActiveUnits = useMemo(
+    () =>
+      syllabus.units
+        .filter((u) => u.status === 'active')
+        .sort((a, b) => a.order - b.order),
     [syllabus.units]
   );
 
-  const completedA0Count = useMemo(
-    () => a0Units.filter((u) => Boolean(progress.completedUnits[u.unit_id])).length,
-    [a0Units, progress.completedUnits]
-  );
-
-  const { levels } = useMemo(
-    () => computeLevelPercentages(syllabus, progress),
-    [syllabus, progress]
-  );
-
-  const a0Summary = levels.find((l) => l.level === 'A0');
-  const a0Percentage = a0Summary?.percentage ?? 0;
-  const todayXp = getTodayXp(progress);
+  const activeLevels = useMemo(() => {
+    const seen = new Set<CEFRLevel>();
+    const list: CEFRLevel[] = [];
+    for (const u of allActiveUnits) {
+      if (!seen.has(u.level)) {
+        seen.add(u.level);
+        list.push(u.level);
+      }
+    }
+    return list;
+  }, [allActiveUnits]);
 
   const upNextUnit = useMemo(() => {
     if (progress.lastUnitId) {
-      const last = a0Units.find((u) => u.unit_id === progress.lastUnitId);
+      const last = allActiveUnits.find((u) => u.unit_id === progress.lastUnitId);
       if (
         last &&
         (!progress.completedUnits[last.unit_id] || progress.lastItemIndex > 0)
@@ -125,16 +145,46 @@ export function Home({
         return last;
       }
     }
-    const firstIncomplete = a0Units.find(
+    const firstIncomplete = allActiveUnits.find(
       (u) => !progress.completedUnits[u.unit_id]
     );
-    return firstIncomplete ?? a0Units[0];
+    return firstIncomplete ?? allActiveUnits[0];
   }, [
-    a0Units,
+    allActiveUnits,
     progress.completedUnits,
     progress.lastItemIndex,
     progress.lastUnitId,
   ]);
+
+  const [selectedPathLevel, setSelectedPathLevel] = useState<CEFRLevel>(
+    () => upNextUnit?.level ?? 'A0'
+  );
+
+  useEffect(() => {
+    if (upNextUnit && activeLevels.includes(upNextUnit.level)) {
+      setSelectedPathLevel(upNextUnit.level);
+    }
+  }, [activeLevels, upNextUnit]);
+
+  const pathUnits = useMemo(
+    () => allActiveUnits.filter((u) => u.level === selectedPathLevel),
+    [allActiveUnits, selectedPathLevel]
+  );
+
+  const completedPathCount = useMemo(
+    () =>
+      pathUnits.filter((u) => Boolean(progress.completedUnits[u.unit_id])).length,
+    [pathUnits, progress.completedUnits]
+  );
+
+  const { levels } = useMemo(
+    () => computeLevelPercentages(syllabus, progress),
+    [syllabus, progress]
+  );
+
+  const selectedLevelSummary = levels.find((l) => l.level === selectedPathLevel);
+  const selectedLevelPercentage = selectedLevelSummary?.percentage ?? 0;
+  const todayXp = getTodayXp(progress);
 
   const upNextTotal = upNextUnit?.item_count ?? 18;
   const upNextPrefix = upNextUnit ? `${upNextUnit.unit_id}-` : '';
@@ -244,10 +294,10 @@ export function Home({
 
           <span
             className="inline-flex items-center gap-1.5 rounded-2xl border border-[#F59E0B]/40 bg-[#0D0D0D] px-3.5 py-2 text-[#F59E0B] tabular-nums"
-            title="A0 progress"
+            title={`${selectedPathLevel} progress`}
           >
-            <span>A0</span>
-            <span>{a0Percentage}%</span>
+            <span>{selectedPathLevel}</span>
+            <span>{selectedLevelPercentage}%</span>
           </span>
         </div>
       </section>
@@ -264,12 +314,17 @@ export function Home({
             <HeroProgressRing
               percentage={upNextPercent}
               icon={upNextVisual.icon}
+              imageKey={upNextVisual.imageKey}
+              alt={upNextUnit.title}
             />
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-lg bg-[#F59E0B] px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-[#000000]">
                   {userEmail ? 'Continue' : 'Up Next'}
+                </span>
+                <span className="rounded-lg border border-[#262626] bg-[#161616] px-2 py-0.5 font-mono text-xs font-bold text-[#B3B3B3]">
+                  {upNextUnit.unit_id}
                 </span>
                 {userEmail && (
                   <span className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-2 py-0.5 text-xs font-semibold text-[#34D399]">
@@ -358,30 +413,73 @@ export function Home({
         </button>
       </section>
 
-      {/* Graphical Vertical Stepping Path (5 Unlocked A0 Units) */}
-      <section aria-label="A0 Learning Path" className="space-y-3">
-        <div className="flex items-center justify-between px-1">
-          <h2 className="font-display text-lg font-extrabold text-[#FFFFFF]">
-            Your Path
-          </h2>
-          <span className="text-xs font-bold text-[#B3B3B3] tabular-nums">
-            {completedA0Count} / {a0Units.length}
-          </span>
+      {/* Graphical Vertical Stepping Path (Consistent across A0 & A1) */}
+      <section aria-label={`${selectedPathLevel} Learning Path`} className="space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
+          <div className="flex items-center gap-2.5">
+            <h2 className="font-display text-lg font-extrabold text-[#FFFFFF]">
+              Your Path
+            </h2>
+            <span className="text-xs font-bold text-[#B3B3B3] tabular-nums">
+              {completedPathCount} / {pathUnits.length}
+            </span>
+          </div>
+
+          {activeLevels.length > 1 && (
+            <div
+              role="tablist"
+              aria-label="Choose CEFR level path"
+              className="inline-flex items-center gap-1 rounded-2xl border border-[#262626] bg-[#0D0D0D] p-1"
+            >
+              {activeLevels.map((lvl) => {
+                const isSelected = selectedPathLevel === lvl;
+                const lvlSummary = levels.find((l) => l.level === lvl);
+                const count = allActiveUnits.filter((u) => u.level === lvl).length;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setSelectedPathLevel(lvl)}
+                    className={`min-h-[44px] rounded-xl px-3.5 text-xs font-extrabold transition-colors ${
+                      isSelected
+                        ? 'bg-[#F59E0B] text-[#000000]'
+                        : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    {lvl}{' '}
+                    <span
+                      className={`font-semibold tabular-nums ${
+                        isSelected ? 'text-[#000000]/75' : 'text-[#A3A3A3]'
+                      }`}
+                    >
+                      {lvlSummary && lvlSummary.percentage > 0
+                        ? `${lvlSummary.percentage}%`
+                        : `(${count})`}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <ol className="relative space-y-3">
-          {a0Units.map((unit, idx) => {
+          {pathUnits.map((unit, idx) => {
             const completion = progress.completedUnits[unit.unit_id];
             const isCurrent = upNextUnit?.unit_id === unit.unit_id;
             const visual = getUnitVisual(unit.unit_id);
             const countText =
               unit.unit_id === 'A0-U01'
                 ? `${unit.item_count ?? 30} letters`
-                : `${unit.item_count ?? 18} words`;
+                : unit.level === 'A0'
+                  ? `${unit.item_count ?? 18} words`
+                  : `${unit.item_count ?? 18} phrases`;
 
             return (
               <li key={unit.unit_id} className="relative">
-                {idx < a0Units.length - 1 && (
+                {idx < pathUnits.length - 1 && (
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute left-[34px] top-[64px] z-0 h-6 w-0.5 ${
@@ -419,7 +517,17 @@ export function Home({
                     }`}
                     aria-hidden="true"
                   >
-                    {visual.icon}
+                    {visual.imageKey ? (
+                      <WordImage
+                        audioKey={visual.imageKey}
+                        alt=""
+                        size="sm"
+                        className="!h-10 !w-10 !rounded-xl !border-0 !bg-transparent"
+                        fallback={<span>{visual.icon}</span>}
+                      />
+                    ) : (
+                      visual.icon
+                    )}
                     <span
                       className={`absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold ${
                         completion
@@ -434,7 +542,12 @@ export function Home({
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-base font-extrabold text-[#FFFFFF]">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-mono text-xs font-semibold text-[#A3A3A3]">
+                        {unit.unit_id}
+                      </span>
+                    </div>
+                    <h3 className="mt-0.5 font-display text-base font-extrabold text-[#FFFFFF]">
                       {formatScriptCopy(unit.title, scriptMode)}
                     </h3>
                     <p className="mt-0.5 text-xs text-[#B3B3B3]">
@@ -475,7 +588,7 @@ export function Home({
               About Slovo &amp; Serbian FAQ
             </h2>
             <p className="mt-0.5 text-xs text-[#B3B3B3]">
-              30-letter Azbuka · Cyrillic &amp; Latin · Free native audio · Offline PWA
+              A0 Azbuka &amp; A1 Grammar · Cyrillic &amp; Latin · Free native audio · Offline PWA
             </p>
           </div>
           <svg

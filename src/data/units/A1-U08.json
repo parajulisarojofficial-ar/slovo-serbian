@@ -1,0 +1,912 @@
+{
+  "unit_id": "A1-U08",
+  "level": "A1",
+  "title": "Family, Possessives & Describing People",
+  "grammar_points": [
+    "Possessives agree with the owned noun's gender & number, NOT the owner: мој брат/moj brat, моја сестра/moja sestra, моје дете/moje dete, моји родитељи/moji roditelji.",
+    "3rd-person possessives: његов/njegov (his), њен/njen (her), њихов/njihov (their) — each also adjusts to the owned noun (-а, -о, -и).",
+    "Family statements with имати/imati take Accusative: Имам брата и сестру/Imam brata i sestru."
+  ],
+  "items": [
+    {
+      "id": "A1-U08-01",
+      "audio_key": "a1_u08_01_moja_porodica_je_velika",
+      "image_key": "a1_v_family",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Моја породица је велика",
+        "latin": "Moja porodica je velika",
+        "english": "My family is big"
+      },
+      "speak_target": {
+        "cyrillic": "Моја породица је велика",
+        "latin": "Moja porodica je velika",
+        "english": "My family is big"
+      },
+      "note": "Породица/Porodica is feminine → моја/moja + велика/velika.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ породица је велика.",
+        "prompt_latin": "______ porodica je velika.",
+        "answer_cyrillic": "Моја",
+        "answer_latin": "Moja",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My family is big",
+        "options": [
+          {
+            "cyrillic": "Моја",
+            "latin": "Moja"
+          },
+          {
+            "cyrillic": "Мој",
+            "latin": "Moj"
+          },
+          {
+            "cyrillic": "Моје",
+            "latin": "Moje"
+          },
+          {
+            "cyrillic": "Моји",
+            "latin": "Moji"
+          }
+        ],
+        "explanation": "Feminine singular породица/porodica requires Моја/Moja."
+      }
+    },
+    {
+      "id": "A1-U08-02",
+      "audio_key": "a1_u08_02_moj_otac_radi_u_banci",
+      "image_key": "a0_u01_16_otac",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Мој отац ради у банци",
+        "latin": "Moj otac radi u banci",
+        "english": "My father works in a bank"
+      },
+      "speak_target": {
+        "cyrillic": "Мој отац ради у банци",
+        "latin": "Moj otac radi u banci",
+        "english": "My father works in a bank"
+      },
+      "note": "Отац/Otac is masculine → мој отац/moj otac. Recycles Locative у банци/u banci!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ отац ради у банци.",
+        "prompt_latin": "______ otac radi u banci.",
+        "answer_cyrillic": "Мој",
+        "answer_latin": "Moj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My father works in a bank",
+        "options": [
+          {
+            "cyrillic": "Мој",
+            "latin": "Moj"
+          },
+          {
+            "cyrillic": "Моја",
+            "latin": "Moja"
+          },
+          {
+            "cyrillic": "Моје",
+            "latin": "Moje"
+          },
+          {
+            "cyrillic": "Моји",
+            "latin": "Moji"
+          }
+        ],
+        "explanation": "Masculine singular отац/otac takes Мој/Moj."
+      }
+    },
+    {
+      "id": "A1-U08-03",
+      "audio_key": "a1_u08_03_moja_majka_je_lekarka",
+      "image_key": "a0_u01_01_mama",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Моја мајка је лекарка",
+        "latin": "Moja majka je lekarka",
+        "english": "My mother is a doctor"
+      },
+      "speak_target": {
+        "cyrillic": "Моја мајка је лекарка",
+        "latin": "Moja majka je lekarka",
+        "english": "My mother is a doctor"
+      },
+      "note": "Serbian marks professions by gender: лекар/lekar (male) vs. лекарка/lekarka (female, Ekavica).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Моја мајка је ______.",
+        "prompt_latin": "Moja majka je ______.",
+        "answer_cyrillic": "лекарка",
+        "answer_latin": "lekarka",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My mother is a doctor",
+        "options": [
+          {
+            "cyrillic": "лекарка",
+            "latin": "lekarka"
+          },
+          {
+            "cyrillic": "лекар",
+            "latin": "lekar"
+          },
+          {
+            "cyrillic": "лекари",
+            "latin": "lekari"
+          },
+          {
+            "cyrillic": "лекарку",
+            "latin": "lekarku"
+          }
+        ],
+        "explanation": "Female doctor in Ekavica is лекарка/lekarka."
+      }
+    },
+    {
+      "id": "A1-U08-04",
+      "audio_key": "a1_u08_04_imam_brata_i_sestru",
+      "image_key": "a1_v_family",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Имам брата и сестру",
+        "latin": "Imam brata i sestru",
+        "english": "I have a brother and a sister"
+      },
+      "speak_target": {
+        "cyrillic": "Имам брата и сестру",
+        "latin": "Imam brata i sestru",
+        "english": "I have a brother and a sister"
+      },
+      "note": "Имати/Imati takes Accusative for both: animate брата/brata and feminine сестру/sestru.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам брата и ______.",
+        "prompt_latin": "Imam brata i ______.",
+        "answer_cyrillic": "сестру",
+        "answer_latin": "sestru",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a brother and a sister",
+        "options": [
+          {
+            "cyrillic": "сестру",
+            "latin": "sestru"
+          },
+          {
+            "cyrillic": "сестра",
+            "latin": "sestra"
+          },
+          {
+            "cyrillic": "сестре",
+            "latin": "sestre"
+          },
+          {
+            "cyrillic": "сестри",
+            "latin": "sestri"
+          }
+        ],
+        "explanation": "Feminine Accusative of сестра/sestra is сестру/sestru."
+      }
+    },
+    {
+      "id": "A1-U08-05",
+      "audio_key": "a1_u08_05_imam_mladju_sestru",
+      "image_key": "a0_u03_10_zena",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имам млађу сестру",
+        "latin": "Imam mlađu sestru",
+        "english": "I have a younger sister"
+      },
+      "speak_target": {
+        "cyrillic": "Имам млађу сестру",
+        "latin": "Imam mlađu sestru",
+        "english": "I have a younger sister"
+      },
+      "note": "Млађа/Mlađa ('younger') → feminine Accusative млађу/mlađu. Features soft Ђ/Đ!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам ______ сестру.",
+        "prompt_latin": "Imam ______ sestru.",
+        "answer_cyrillic": "млађу",
+        "answer_latin": "mlađu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a younger sister",
+        "options": [
+          {
+            "cyrillic": "млађу",
+            "latin": "mlađu"
+          },
+          {
+            "cyrillic": "млађа",
+            "latin": "mlađa"
+          },
+          {
+            "cyrillic": "млађи",
+            "latin": "mlađi"
+          },
+          {
+            "cyrillic": "млађег",
+            "latin": "mlađeg"
+          }
+        ],
+        "explanation": "Feminine Accusative adjective before сестру/sestru is млађу/mlađu."
+      }
+    },
+    {
+      "id": "A1-U08-06",
+      "audio_key": "a1_u08_06_moje_dete_ide_u_skolu",
+      "image_key": "a1_v_school",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Моје дете иде у школу",
+        "latin": "Moje dete ide u školu",
+        "english": "My child goes to school"
+      },
+      "speak_target": {
+        "cyrillic": "Моје дете иде у школу",
+        "latin": "Moje dete ide u školu",
+        "english": "My child goes to school"
+      },
+      "note": "Ekavica дете/dete ('child') is grammatically neuter → моје дете/moje dete.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ дете иде у школу.",
+        "prompt_latin": "______ dete ide u školu.",
+        "answer_cyrillic": "Моје",
+        "answer_latin": "Moje",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My child goes to school",
+        "options": [
+          {
+            "cyrillic": "Моје",
+            "latin": "Moje"
+          },
+          {
+            "cyrillic": "Мој",
+            "latin": "Moj"
+          },
+          {
+            "cyrillic": "Моја",
+            "latin": "Moja"
+          },
+          {
+            "cyrillic": "Моји",
+            "latin": "Moji"
+          }
+        ],
+        "explanation": "Neuter noun дете/dete takes neuter possessive Моје/Moje."
+      }
+    },
+    {
+      "id": "A1-U08-07",
+      "audio_key": "a1_u08_07_gde_su_tvoji_roditelji",
+      "image_key": "a1_v_family",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Где су твоји родитељи?",
+        "latin": "Gde su tvoji roditelji?",
+        "english": "Where are your parents?"
+      },
+      "speak_target": {
+        "cyrillic": "Где су твоји родитељи?",
+        "latin": "Gde su tvoji roditelji?",
+        "english": "Where are your parents?"
+      },
+      "note": "Родитељи/Roditelji ('parents') is masculine plural → твоји/tvoji + су/su.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Где су ______ родитељи?",
+        "prompt_latin": "Gde su ______ roditelji?",
+        "answer_cyrillic": "твоји",
+        "answer_latin": "tvoji",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where are your parents?",
+        "options": [
+          {
+            "cyrillic": "твоји",
+            "latin": "tvoji"
+          },
+          {
+            "cyrillic": "твој",
+            "latin": "tvoj"
+          },
+          {
+            "cyrillic": "твоја",
+            "latin": "tvoja"
+          },
+          {
+            "cyrillic": "твоје",
+            "latin": "tvoje"
+          }
+        ],
+        "explanation": "Masculine plural родитељи/roditelji requires твоји/tvoji."
+      }
+    },
+    {
+      "id": "A1-U08-08",
+      "audio_key": "a1_u08_08_ovo_je_moj_muz",
+      "image_key": "a0_u04_05_covek",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ово је мој муж",
+        "latin": "Ovo je moj muž",
+        "english": "This is my husband"
+      },
+      "speak_target": {
+        "cyrillic": "Ово је мој муж",
+        "latin": "Ovo je moj muž",
+        "english": "This is my husband"
+      },
+      "note": "Муж/Muž ('husband') is masculine → мој муж/moj muž.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово је ______ муж.",
+        "prompt_latin": "Ovo je ______ muž.",
+        "answer_cyrillic": "мој",
+        "answer_latin": "moj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This is my husband",
+        "options": [
+          {
+            "cyrillic": "мој",
+            "latin": "moj"
+          },
+          {
+            "cyrillic": "моја",
+            "latin": "moja"
+          },
+          {
+            "cyrillic": "моје",
+            "latin": "moje"
+          },
+          {
+            "cyrillic": "моји",
+            "latin": "moji"
+          }
+        ],
+        "explanation": "Masculine singular муж/muž takes мој/moj."
+      }
+    },
+    {
+      "id": "A1-U08-09",
+      "audio_key": "a1_u08_09_ovo_je_moja_zena",
+      "image_key": "a0_u03_10_zena",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ово је моја жена",
+        "latin": "Ovo je moja žena",
+        "english": "This is my wife"
+      },
+      "speak_target": {
+        "cyrillic": "Ово је моја жена",
+        "latin": "Ovo je moja žena",
+        "english": "This is my wife"
+      },
+      "note": "Жена/Žena means both 'woman' and 'wife' depending on context.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово је ______ жена.",
+        "prompt_latin": "Ovo je ______ žena.",
+        "answer_cyrillic": "моја",
+        "answer_latin": "moja",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This is my wife",
+        "options": [
+          {
+            "cyrillic": "моја",
+            "latin": "moja"
+          },
+          {
+            "cyrillic": "мој",
+            "latin": "moj"
+          },
+          {
+            "cyrillic": "моје",
+            "latin": "moje"
+          },
+          {
+            "cyrillic": "моји",
+            "latin": "moji"
+          }
+        ],
+        "explanation": "Feminine singular жена/žena takes моја/moja."
+      }
+    },
+    {
+      "id": "A1-U08-10",
+      "audio_key": "a1_u08_10_njegov_brat_zivi_u_novom_sadu",
+      "image_key": "a0_u03_01_brat",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Његов брат живи у Новом Саду",
+        "latin": "Njegov brat živi u Novom Sadu",
+        "english": "His brother lives in Novi Sad"
+      },
+      "speak_target": {
+        "cyrillic": "Његов брат живи у Новом Саду",
+        "latin": "Njegov brat živi u Novom Sadu",
+        "english": "His brother lives in Novi Sad"
+      },
+      "note": "Његов/Njegov ('his') agrees with masculine брат/brat. Novi Sad is Serbia's 2nd largest city.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ брат живи у Новом Саду.",
+        "prompt_latin": "______ brat živi u Novom Sadu.",
+        "answer_cyrillic": "Његов",
+        "answer_latin": "Njegov",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "His brother lives in Novi Sad",
+        "options": [
+          {
+            "cyrillic": "Његов",
+            "latin": "Njegov"
+          },
+          {
+            "cyrillic": "Његова",
+            "latin": "Njegova"
+          },
+          {
+            "cyrillic": "Његово",
+            "latin": "Njegovo"
+          },
+          {
+            "cyrillic": "Његови",
+            "latin": "Njegovi"
+          }
+        ],
+        "explanation": "Masculine брат/brat takes masculine Његов/Njegov."
+      }
+    },
+    {
+      "id": "A1-U08-11",
+      "audio_key": "a1_u08_11_njena_sestra_govori_engleski",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Њена сестра говори енглески",
+        "latin": "Njena sestra govori engleski",
+        "english": "Her sister speaks English"
+      },
+      "speak_target": {
+        "cyrillic": "Њена сестра говори енглески",
+        "latin": "Njena sestra govori engleski",
+        "english": "Her sister speaks English"
+      },
+      "note": "Њена/Njena ('her') takes -а/-a to match feminine сестра/sestra.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сестра говори енглески.",
+        "prompt_latin": "______ sestra govori engleski.",
+        "answer_cyrillic": "Њена",
+        "answer_latin": "Njena",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Her sister speaks English",
+        "options": [
+          {
+            "cyrillic": "Њена",
+            "latin": "Njena"
+          },
+          {
+            "cyrillic": "Њен",
+            "latin": "Njen"
+          },
+          {
+            "cyrillic": "Њено",
+            "latin": "Njeno"
+          },
+          {
+            "cyrillic": "Њени",
+            "latin": "Njeni"
+          }
+        ],
+        "explanation": "Feminine сестра/sestra takes feminine Њена/Njena."
+      }
+    },
+    {
+      "id": "A1-U08-12",
+      "audio_key": "a1_u08_12_nas_stan_je_mali",
+      "image_key": "a0_u03_18_dom",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Наш стан је мали",
+        "latin": "Naš stan je mali",
+        "english": "Our apartment is small"
+      },
+      "speak_target": {
+        "cyrillic": "Наш стан је мали",
+        "latin": "Naš stan je mali",
+        "english": "Our apartment is small"
+      },
+      "note": "Стан/Stan ('apartment') is masculine → наш/naš.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ стан је мали.",
+        "prompt_latin": "______ stan je mali.",
+        "answer_cyrillic": "Наш",
+        "answer_latin": "Naš",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Our apartment is small",
+        "options": [
+          {
+            "cyrillic": "Наш",
+            "latin": "Naš"
+          },
+          {
+            "cyrillic": "Наша",
+            "latin": "Naša"
+          },
+          {
+            "cyrillic": "Наше",
+            "latin": "Naše"
+          },
+          {
+            "cyrillic": "Наши",
+            "latin": "Naši"
+          }
+        ],
+        "explanation": "Masculine singular стан/stan takes Наш/Naš."
+      }
+    },
+    {
+      "id": "A1-U08-13",
+      "audio_key": "a1_u08_13_vasa_kuca_je_lepa",
+      "image_key": "a0_u04_03_kuca",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ваша кућа је лепа",
+        "latin": "Vaša kuća je lepa",
+        "english": "Your house is beautiful"
+      },
+      "speak_target": {
+        "cyrillic": "Ваша кућа је лепа",
+        "latin": "Vaša kuća je lepa",
+        "english": "Your house is beautiful"
+      },
+      "note": "Ваша/Vaša = polite/plural 'your' matching feminine кућа/kuća.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ кућа је лепа.",
+        "prompt_latin": "______ kuća je lepa.",
+        "answer_cyrillic": "Ваша",
+        "answer_latin": "Vaša",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Your house is beautiful",
+        "options": [
+          {
+            "cyrillic": "Ваша",
+            "latin": "Vaša"
+          },
+          {
+            "cyrillic": "Ваш",
+            "latin": "Vaš"
+          },
+          {
+            "cyrillic": "Ваше",
+            "latin": "Vaše"
+          },
+          {
+            "cyrillic": "Ваши",
+            "latin": "Vaši"
+          }
+        ],
+        "explanation": "Feminine singular кућа/kuća takes Ваша/Vaša."
+      }
+    },
+    {
+      "id": "A1-U08-14",
+      "audio_key": "a1_u08_14_njihov_pas_je_brz",
+      "image_key": "a1_v_dog",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Њихов пас је брз",
+        "latin": "Njihov pas je brz",
+        "english": "Their dog is fast"
+      },
+      "speak_target": {
+        "cyrillic": "Њихов пас је брз",
+        "latin": "Njihov pas je brz",
+        "english": "Their dog is fast"
+      },
+      "note": "Њихов/Njihov ('their') matches masculine пас/pas. Recycles syllabic R in брз/brz!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ пас је брз.",
+        "prompt_latin": "______ pas je brz.",
+        "answer_cyrillic": "Њихов",
+        "answer_latin": "Njihov",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Their dog is fast",
+        "options": [
+          {
+            "cyrillic": "Њихов",
+            "latin": "Njihov"
+          },
+          {
+            "cyrillic": "Њихова",
+            "latin": "Njihova"
+          },
+          {
+            "cyrillic": "Њихово",
+            "latin": "Njihovo"
+          },
+          {
+            "cyrillic": "Њихови",
+            "latin": "Njihovi"
+          }
+        ],
+        "explanation": "Masculine singular пас/pas takes Њихов/Njihov."
+      }
+    },
+    {
+      "id": "A1-U08-15",
+      "audio_key": "a1_u08_15_moj_deda_i_moja_baka",
+      "image_key": "a1_v_family",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Мој деда и моја бака",
+        "latin": "Moj deda i moja baka",
+        "english": "My grandfather and my grandmother"
+      },
+      "speak_target": {
+        "cyrillic": "Мој деда и моја бака",
+        "latin": "Moj deda i moja baka",
+        "english": "My grandfather and my grandmother"
+      },
+      "note": "Careful! Деда/Deda ends in -а/-a, yet it is grammatically masculine → мој деда/moj deda!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ деда и моја бака живе на селу.",
+        "prompt_latin": "______ deda i moja baka žive na selu.",
+        "answer_cyrillic": "Мој",
+        "answer_latin": "Moj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My grandfather and my grandmother",
+        "options": [
+          {
+            "cyrillic": "Мој",
+            "latin": "Moj"
+          },
+          {
+            "cyrillic": "Моја",
+            "latin": "Moja"
+          },
+          {
+            "cyrillic": "Моје",
+            "latin": "Moje"
+          },
+          {
+            "cyrillic": "Моји",
+            "latin": "Moji"
+          }
+        ],
+        "explanation": "Деда/Deda is a male person, so it takes masculine Мој/Moj despite ending in -а/-a."
+      }
+    },
+    {
+      "id": "A1-U08-16",
+      "audio_key": "a1_u08_16_on_je_visok_i_ljubazan",
+      "image_key": "a0_u04_05_covek",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Он је висок и љубазан",
+        "latin": "On je visok i ljubazan",
+        "english": "He is tall and kind"
+      },
+      "speak_target": {
+        "cyrillic": "Он је висок и љубазан",
+        "latin": "On je visok i ljubazan",
+        "english": "He is tall and kind"
+      },
+      "note": "Masculine adjectives describing a man: висок/visok + љубазан/ljubazan.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Он је ______ и љубазан.",
+        "prompt_latin": "On je ______ i ljubazan.",
+        "answer_cyrillic": "висок",
+        "answer_latin": "visok",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He is tall and kind",
+        "options": [
+          {
+            "cyrillic": "висок",
+            "latin": "visok"
+          },
+          {
+            "cyrillic": "висока",
+            "latin": "visoka"
+          },
+          {
+            "cyrillic": "високо",
+            "latin": "visoko"
+          },
+          {
+            "cyrillic": "високи",
+            "latin": "visoki"
+          }
+        ],
+        "explanation": "Он/On (he) takes masculine singular висок/visok."
+      }
+    },
+    {
+      "id": "A1-U08-17",
+      "audio_key": "a1_u08_17_ona_je_pametna_i_vredna",
+      "image_key": "a0_u03_10_zena",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Она је паметна и вредна",
+        "latin": "Ona je pametna i vredna",
+        "english": "She is smart and hardworking"
+      },
+      "speak_target": {
+        "cyrillic": "Она је паметна и вредна",
+        "latin": "Ona je pametna i vredna",
+        "english": "She is smart and hardworking"
+      },
+      "note": "Ekavica вредна/vredna ('hardworking'). Both adjectives take feminine -а/-a.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Она је ______ и вредна.",
+        "prompt_latin": "Ona je ______ i vredna.",
+        "answer_cyrillic": "паметна",
+        "answer_latin": "pametna",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She is smart and hardworking",
+        "options": [
+          {
+            "cyrillic": "паметна",
+            "latin": "pametna"
+          },
+          {
+            "cyrillic": "паметан",
+            "latin": "pametan"
+          },
+          {
+            "cyrillic": "паметно",
+            "latin": "pametno"
+          },
+          {
+            "cyrillic": "паметни",
+            "latin": "pametni"
+          }
+        ],
+        "explanation": "Она/Ona (she) takes feminine singular паметна/pametna."
+      }
+    },
+    {
+      "id": "A1-U08-18",
+      "audio_key": "a1_u08_18_svi_smo_zdravi_i_srecni",
+      "image_key": "a1_v_family",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Сви смо здрави и срећни",
+        "latin": "Svi smo zdravi i srećni",
+        "english": "We are all healthy and happy"
+      },
+      "speak_target": {
+        "cyrillic": "Сви смо здрави и срећни",
+        "latin": "Svi smo zdravi i srećni",
+        "english": "We are all healthy and happy"
+      },
+      "note": "Mixed/masculine plural adjectives end in -и/-i: здрави/zdravi, срећни/srećni.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сви смо здрави и ______.",
+        "prompt_latin": "Svi smo zdravi i ______.",
+        "answer_cyrillic": "срећни",
+        "answer_latin": "srećni",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are all healthy and happy",
+        "options": [
+          {
+            "cyrillic": "срећни",
+            "latin": "srećni"
+          },
+          {
+            "cyrillic": "срећан",
+            "latin": "srećan"
+          },
+          {
+            "cyrillic": "срећна",
+            "latin": "srećna"
+          },
+          {
+            "cyrillic": "срећно",
+            "latin": "srećno"
+          }
+        ],
+        "explanation": "Plural group Сви смо/Svi smo requires plural adjective срећни/srećni."
+      }
+    }
+  ]
+}

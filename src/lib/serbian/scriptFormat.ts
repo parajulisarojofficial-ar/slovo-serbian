@@ -58,10 +58,95 @@ export function formatBilingual(
 }
 
 const CYRILLIC_RANGE_RE = /([\u0400-\u04FF])([–-])([\u0400-\u04FF])/g;
-const PAIRED_SLASH_RE = /([\u0400-\u04FF]+)\/([A-Za-zČĆĐŠŽčćđšž]+)/g;
+const CYRILLIC_BEFORE_SLASH_RE =
+  /(-?[\u0400-\u04FF]+(?:(?:,\s+|\s+|[–—-])-?[\u0400-\u04FF]+)*[?!]?)\//g;
 const STANDALONE_CYRILLIC_RUN_RE = /[\u0400-\u04FF]+(?:\s+[\u0400-\u04FF]+)*/g;
 const CONTRAST_PAIR_RE =
   /(?<![A-Za-zČĆĐŠŽčćđšž])(Dž|Lj|Nj|[ČĆĐŠŽčćđšž])\s+vs\.\s+(Dž|Lj|Nj|[A-Za-zČĆĐŠŽčćđšž]+)(?![A-Za-zČĆĐŠŽčćđšž])/g;
+
+const LATIN_LETTER_RE = /[A-Za-zČĆĐŠŽčćđšž]/;
+
+/**
+ * Matches exact single- or multi-word `Cyrillic/Latin` bilingual pairs using
+ * deterministic `cyrillicToLatin()` prefix checking so multi-word phrases like
+ * `Ја сам студент/Ja sam student` or `Како се зовеш?/Kako se zoveš?` never
+ * split mid-phrase or consume trailing English prose.
+ */
+function replacePairedBilingualTokens(
+  input: string,
+  mode: ScriptMode,
+  stash: (rendered: string) => string
+): string {
+  let out = '';
+  let cursor = 0;
+  CYRILLIC_BEFORE_SLASH_RE.lastIndex = 0;
+
+  let match: RegExpExecArray | null;
+  while ((match = CYRILLIC_BEFORE_SLASH_RE.exec(input)) !== null) {
+    const matchStart = match.index;
+    const slashPos = matchStart + match[1].length;
+    if (matchStart < cursor) continue;
+
+    const cyrChunk = match[1];
+    const afterSlash = input.slice(slashPos + 1);
+
+    // Split cyrChunk into candidate suffixes (longest first) so leading standalone
+    // Cyrillic words before a single-word pair remain intact if needed.
+    const wordStarts: number[] = [0];
+    for (let i = 0; i < cyrChunk.length - 1; i++) {
+      if (/\s/.test(cyrChunk[i]) && !/\s/.test(cyrChunk[i + 1])) {
+        wordStarts.push(i + 1);
+      }
+    }
+
+    let matchedPair: { prefixCyr: string; pairCyr: string; pairLat: string; endPos: number } | null =
+      null;
+
+    for (const startOffset of wordStarts) {
+      const candidateCyr = cyrChunk.slice(startOffset);
+      const expectedLat = cyrillicToLatin(candidateCyr);
+      if (!expectedLat) continue;
+
+      const latSlice = afterSlash.slice(0, expectedLat.length);
+      const boundaryChar = afterSlash[expectedLat.length] ?? '';
+      if (
+        latSlice.toLowerCase() === expectedLat.toLowerCase() &&
+        (!boundaryChar || !LATIN_LETTER_RE.test(boundaryChar))
+      ) {
+        matchedPair = {
+          prefixCyr: cyrChunk.slice(0, startOffset),
+          pairCyr: candidateCyr,
+          pairLat: latSlice,
+          endPos: slashPos + 1 + expectedLat.length,
+        };
+        break;
+      }
+    }
+
+    if (!matchedPair) {
+      continue;
+    }
+
+    out += input.slice(cursor, matchStart) + matchedPair.prefixCyr;
+    const isMultiWord = /\s/.test(matchedPair.pairCyr);
+    if (mode === 'cyrillic') {
+      out += stash(matchedPair.pairCyr);
+    } else if (mode === 'latin') {
+      out += stash(matchedPair.pairLat);
+    } else {
+      out += stash(
+        isMultiWord
+          ? `${matchedPair.pairCyr} / ${matchedPair.pairLat}`
+          : `${matchedPair.pairCyr}/${matchedPair.pairLat}`
+      );
+    }
+    cursor = matchedPair.endPos;
+    CYRILLIC_BEFORE_SLASH_RE.lastIndex = cursor;
+  }
+
+  out += input.slice(cursor);
+  return out;
+}
 
 /**
  * Adapts mixed English/Serbian UI strings (unit titles, subtitles, grammar points,
@@ -71,7 +156,7 @@ const CONTRAST_PAIR_RE =
 export function formatScriptCopy(text: string, mode: ScriptMode): string {
   if (!text) return text;
 
-  // 1. Protect paired notations like Љ/Lj, Ч/Č, А/A using temporary tokens
+  // 1. Protect paired notations like Љ/Lj, Ч/Č, Ја сам студент/Ja sam student
   const protectedTokens: string[] = [];
   const stash = (rendered: string): string => {
     const id = protectedTokens.length;
@@ -79,11 +164,7 @@ export function formatScriptCopy(text: string, mode: ScriptMode): string {
     return `\uE000${id}\uE001`;
   };
 
-  let out = text.replace(PAIRED_SLASH_RE, (_m, cyr: string, lat: string) => {
-    if (mode === 'cyrillic') return stash(cyr);
-    if (mode === 'latin') return stash(lat);
-    return stash(`${cyr}/${lat}`);
-  });
+  let out = replacePairedBilingualTokens(text, mode, stash);
 
   // 2. Adapt Cyrillic letter ranges like А–Ш
   out = out.replace(

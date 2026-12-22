@@ -101,6 +101,8 @@ def collect_audio_entries(
                 f"Unit file '{unit_filter}.json' not found in {units_dir}"
             )
 
+    sound_trap_fallbacks: List[Tuple[str, str, str]] = []
+
     for json_path in json_files:
         with json_path.open("r", encoding="utf-8") as f:
             unit = json.load(f)
@@ -135,8 +137,12 @@ def collect_audio_entries(
                 for opt in sound_trap.get("options", []):
                     opt_key = opt.get("audio_key", "").strip()
                     opt_text = opt.get("cyrillic", "").strip()
-                    if opt_key and opt_text and opt_key not in entries:
-                        entries[opt_key] = (voice_name, opt_text)
+                    if opt_key and opt_text:
+                        sound_trap_fallbacks.append((opt_key, voice_name, opt_text))
+
+    for opt_key, voice_name, opt_text in sound_trap_fallbacks:
+        if opt_key not in entries:
+            entries[opt_key] = (voice_name, opt_text)
 
     result = [(k, v[0], v[1]) for k, v in sorted(entries.items())]
     if sample_only:

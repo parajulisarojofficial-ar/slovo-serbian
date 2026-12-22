@@ -1,0 +1,949 @@
+{
+  "unit_id": "A1-U01",
+  "level": "A1",
+  "title": "Identity & Verb Biti (To Be)",
+  "grammar_points": [
+    "Short forms of бити/biti (сам/sam, си/si, је/je, смо/smo, сте/ste, су/su) are clitics and always sit in 2nd position: Ја сам студент/Ja sam student (never *Сам студент).",
+    "Negation fuses into one word (нисам/nisam, ниси/nisi, није/nije, нисмо/nismo, нисте/niste, нису/nisu) and can start a sentence.",
+    "Reflexive звати се/zvati se keeps се/se in 2nd position: Зовем се Ана/Zovem se Ana; Како се зовеш?/Kako se zoveš? (informal) vs. Како се зовете?/Kako se zovete? (polite).",
+    "Use из/iz + origin to say where you are from: из Србије/iz Srbije, из Београда/iz Beograda."
+  ],
+  "items": [
+    {
+      "id": "A1-U01-01",
+      "audio_key": "a1_u01_01_ja_sam_marko",
+      "image_key": "a1_v_handshake",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ја сам Марко",
+        "latin": "Ja sam Marko",
+        "english": "I am Marko"
+      },
+      "speak_target": {
+        "cyrillic": "Ја сам Марко",
+        "latin": "Ja sam Marko",
+        "english": "I am Marko"
+      },
+      "note": "Clitic сам/sam sits in 2nd position right after Ја/Ja.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ја ______ Марко.",
+        "prompt_latin": "Ja ______ Marko.",
+        "answer_cyrillic": "сам",
+        "answer_latin": "sam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am Marko",
+        "options": [
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          }
+        ],
+        "explanation": "With Ја/Ja (I), always use сам/sam in 2nd position."
+      }
+    },
+    {
+      "id": "A1-U01-02",
+      "audio_key": "a1_u01_02_zovem_se_ana",
+      "image_key": "a0_u01_12_ime",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Зовем се Ана",
+        "latin": "Zovem se Ana",
+        "english": "My name is Ana"
+      },
+      "speak_target": {
+        "cyrillic": "Зовем се Ана",
+        "latin": "Zovem se Ana",
+        "english": "My name is Ana"
+      },
+      "note": "Literally 'I call myself Ana'. Clitic се/se stays in 2nd position.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Зовем ______ Ана.",
+        "prompt_latin": "Zovem ______ Ana.",
+        "answer_cyrillic": "се",
+        "answer_latin": "se",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My name is Ana",
+        "options": [
+          {
+            "cyrillic": "се",
+            "latin": "se"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          }
+        ],
+        "explanation": "Звати се/Zvati se uses reflexive се/se right after the verb."
+      }
+    },
+    {
+      "id": "A1-U01-03",
+      "audio_key": "a1_u01_03_kako_se_zoves",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Како се зовеш?",
+        "latin": "Kako se zoveš?",
+        "english": "What is your name? (informal)"
+      },
+      "speak_target": {
+        "cyrillic": "Како се зовеш?",
+        "latin": "Kako se zoveš?",
+        "english": "What is your name? (informal)"
+      },
+      "note": "Use ти/ti form зовеш/zoveš with friends, peers, and children.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Како се ______?",
+        "prompt_latin": "Kako se ______?",
+        "answer_cyrillic": "зовеш",
+        "answer_latin": "zoveš",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "What is your name? (informal)",
+        "options": [
+          {
+            "cyrillic": "зовеш",
+            "latin": "zoveš"
+          },
+          {
+            "cyrillic": "зовете",
+            "latin": "zovete"
+          },
+          {
+            "cyrillic": "зовем",
+            "latin": "zovem"
+          },
+          {
+            "cyrillic": "зове",
+            "latin": "zove"
+          }
+        ],
+        "explanation": "Informal singular 'you' takes -ш/-š: Како се зовеш?/Kako se zoveš?"
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Како се зовеш?",
+            "latin": "Kako se zoveš?",
+            "english": "What is your name? (informal)",
+            "audio_key": "a1_u01_03_kako_se_zoves"
+          },
+          {
+            "cyrillic": "Како се зовете?",
+            "latin": "Kako se zovete?",
+            "english": "What is your name? (formal)",
+            "audio_key": "a1_u01_04_kako_se_zovete"
+          }
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "id": "A1-U01-04",
+      "audio_key": "a1_u01_04_kako_se_zovete",
+      "image_key": "a1_v_handshake",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Како се зовете?",
+        "latin": "Kako se zovete?",
+        "english": "What is your name? (formal)"
+      },
+      "speak_target": {
+        "cyrillic": "Како се зовете?",
+        "latin": "Kako se zovete?",
+        "english": "What is your name? (formal)"
+      },
+      "note": "Use polite Ви/Vi form зовете/zovete with strangers, elders, or in shops.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Добар дан! Како се ______?",
+        "prompt_latin": "Dobar dan! Kako se ______?",
+        "answer_cyrillic": "зовете",
+        "answer_latin": "zovete",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "What is your name? (formal)",
+        "options": [
+          {
+            "cyrillic": "зовете",
+            "latin": "zovete"
+          },
+          {
+            "cyrillic": "зовеш",
+            "latin": "zoveš"
+          },
+          {
+            "cyrillic": "зовем",
+            "latin": "zovem"
+          },
+          {
+            "cyrillic": "зову",
+            "latin": "zovu"
+          }
+        ],
+        "explanation": "Polite Ви/Vi takes -те/-te: Како се зовете?/Kako se zovete?"
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Како се зовеш?",
+            "latin": "Kako se zoveš?",
+            "english": "What is your name? (informal)",
+            "audio_key": "a1_u01_03_kako_se_zoves"
+          },
+          {
+            "cyrillic": "Како се зовете?",
+            "latin": "Kako se zovete?",
+            "english": "What is your name? (formal)",
+            "audio_key": "a1_u01_04_kako_se_zovete"
+          }
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "id": "A1-U01-05",
+      "audio_key": "a1_u01_05_drago_mi_je",
+      "image_key": "a0_u05_01_zdravo",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Драго ми је",
+        "latin": "Drago mi je",
+        "english": "Nice to meet you"
+      },
+      "speak_target": {
+        "cyrillic": "Драго ми је",
+        "latin": "Drago mi je",
+        "english": "Nice to meet you"
+      },
+      "note": "Fixed polite greeting after introductions; literally 'It is dear to me'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Драго ми ______!",
+        "prompt_latin": "Drago mi ______!",
+        "answer_cyrillic": "је",
+        "answer_latin": "je",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Nice to meet you",
+        "options": [
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          }
+        ],
+        "explanation": "Драго ми је/Drago mi je always uses impersonal је/je."
+      }
+    },
+    {
+      "id": "A1-U01-06",
+      "audio_key": "a1_u01_06_odakle_si",
+      "image_key": "a1_v_map_pin",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Одакле си?",
+        "latin": "Odakle si?",
+        "english": "Where are you from? (informal)"
+      },
+      "speak_target": {
+        "cyrillic": "Одакле си?",
+        "latin": "Odakle si?",
+        "english": "Where are you from? (informal)"
+      },
+      "note": "Одакле/Odakle means 'from where'. Formal version: Одакле сте?/Odakle ste?",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Одакле ______?",
+        "prompt_latin": "Odakle ______?",
+        "answer_cyrillic": "си",
+        "answer_latin": "si",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where are you from? (informal)",
+        "options": [
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          }
+        ],
+        "explanation": "Informal singular 'you' uses clitic си/si right after Одакле/Odakle."
+      }
+    },
+    {
+      "id": "A1-U01-07",
+      "audio_key": "a1_u01_07_ja_sam_iz_srbije",
+      "image_key": "a1_v_serbia_flag",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ја сам из Србије",
+        "latin": "Ja sam iz Srbije",
+        "english": "I am from Serbia"
+      },
+      "speak_target": {
+        "cyrillic": "Ја сам из Србије",
+        "latin": "Ja sam iz Srbije",
+        "english": "I am from Serbia"
+      },
+      "note": "Preposition из/iz triggers Genitive: Србија/Srbija → из Србије/iz Srbije.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ја сам из ______.",
+        "prompt_latin": "Ja sam iz ______.",
+        "answer_cyrillic": "Србије",
+        "answer_latin": "Srbije",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am from Serbia",
+        "options": [
+          {
+            "cyrillic": "Србије",
+            "latin": "Srbije"
+          },
+          {
+            "cyrillic": "Србија",
+            "latin": "Srbija"
+          },
+          {
+            "cyrillic": "Србију",
+            "latin": "Srbiju"
+          },
+          {
+            "cyrillic": "Србији",
+            "latin": "Srbiji"
+          }
+        ],
+        "explanation": "After из/iz ('from'), feminine -а/-a nouns change to -е/-e: из Србије/iz Srbije."
+      }
+    },
+    {
+      "id": "A1-U01-08",
+      "audio_key": "a1_u01_08_ona_je_iz_beograda",
+      "image_key": "a0_u01_l02_beograd",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Она је из Београда",
+        "latin": "Ona je iz Beograda",
+        "english": "She is from Belgrade"
+      },
+      "speak_target": {
+        "cyrillic": "Она је из Београда",
+        "latin": "Ona je iz Beograda",
+        "english": "She is from Belgrade"
+      },
+      "note": "Masculine cities take -а/-a after из/iz: Београд/Beograd → из Београда/iz Beograda.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Она ______ из Београда.",
+        "prompt_latin": "Ona ______ iz Beograda.",
+        "answer_cyrillic": "је",
+        "answer_latin": "je",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She is from Belgrade",
+        "options": [
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          }
+        ],
+        "explanation": "Она/Ona (she) takes 3rd-person singular је/je."
+      }
+    },
+    {
+      "id": "A1-U01-09",
+      "audio_key": "a1_u01_09_on_je_student",
+      "image_key": "a0_u04_07_djak",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Он је студент",
+        "latin": "On je student",
+        "english": "He is a student"
+      },
+      "speak_target": {
+        "cyrillic": "Он је студент",
+        "latin": "On je student",
+        "english": "He is a student"
+      },
+      "note": "Serbian has no articles ('a/the') — just Он је студент/On je student.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Он ______ студент.",
+        "prompt_latin": "On ______ student.",
+        "answer_cyrillic": "је",
+        "answer_latin": "je",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He is a student",
+        "options": [
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          }
+        ],
+        "explanation": "Он/On (he) pairs with clitic је/je."
+      }
+    },
+    {
+      "id": "A1-U01-10",
+      "audio_key": "a1_u01_10_nisam_umoran",
+      "image_key": "a1_v_sleep",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Нисам уморан",
+        "latin": "Nisam umoran",
+        "english": "I am not tired"
+      },
+      "speak_target": {
+        "cyrillic": "Нисам уморан",
+        "latin": "Nisam umoran",
+        "english": "I am not tired"
+      },
+      "note": "Fused negative нисам/nisam ('am not') is stressed and can start a sentence.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ уморан данас.",
+        "prompt_latin": "______ umoran danas.",
+        "answer_cyrillic": "Нисам",
+        "answer_latin": "Nisam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am not tired",
+        "options": [
+          {
+            "cyrillic": "Нисам",
+            "latin": "Nisam"
+          },
+          {
+            "cyrillic": "Не сам",
+            "latin": "Ne sam"
+          },
+          {
+            "cyrillic": "Ниси",
+            "latin": "Nisi"
+          },
+          {
+            "cyrillic": "Није",
+            "latin": "Nije"
+          }
+        ],
+        "explanation": "Negation of бити/biti fuses into one word: Нисам/Nisam (never *Не сам)."
+      }
+    },
+    {
+      "id": "A1-U01-11",
+      "audio_key": "a1_u01_11_ona_nije_kod_kuce",
+      "image_key": "a0_u04_03_kuca",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Она није код куће",
+        "latin": "Ona nije kod kuće",
+        "english": "She is not at home"
+      },
+      "speak_target": {
+        "cyrillic": "Она није код куће",
+        "latin": "Ona nije kod kuće",
+        "english": "She is not at home"
+      },
+      "note": "Код куће/Kod kuće is the everyday chunk for 'at home'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Она ______ код куће.",
+        "prompt_latin": "Ona ______ kod kuće.",
+        "answer_cyrillic": "није",
+        "answer_latin": "nije",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She is not at home",
+        "options": [
+          {
+            "cyrillic": "није",
+            "latin": "nije"
+          },
+          {
+            "cyrillic": "нисам",
+            "latin": "nisam"
+          },
+          {
+            "cyrillic": "ниси",
+            "latin": "nisi"
+          },
+          {
+            "cyrillic": "нису",
+            "latin": "nisu"
+          }
+        ],
+        "explanation": "3rd-person singular negative of бити/biti is није/nije."
+      }
+    },
+    {
+      "id": "A1-U01-12",
+      "audio_key": "a1_u01_12_mi_smo_prijatelji",
+      "image_key": "a0_u03_14_ljudi",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ми смо пријатељи",
+        "latin": "Mi smo prijatelji",
+        "english": "We are friends"
+      },
+      "speak_target": {
+        "cyrillic": "Ми смо пријатељи",
+        "latin": "Mi smo prijatelji",
+        "english": "We are friends"
+      },
+      "note": "Ми/Mi ('we') always takes clitic смо/smo in 2nd position.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ми ______ пријатељи.",
+        "prompt_latin": "Mi ______ prijatelji.",
+        "answer_cyrillic": "смо",
+        "answer_latin": "smo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are friends",
+        "options": [
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          }
+        ],
+        "explanation": "1st-person plural Ми/Mi uses смо/smo."
+      }
+    },
+    {
+      "id": "A1-U01-13",
+      "audio_key": "a1_u01_13_vi_ste_ucitelj",
+      "image_key": "a1_v_school",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ви сте учитељ",
+        "latin": "Vi ste učitelj",
+        "english": "You are a teacher (formal)"
+      },
+      "speak_target": {
+        "cyrillic": "Ви сте учитељ",
+        "latin": "Vi ste učitelj",
+        "english": "You are a teacher (formal)"
+      },
+      "note": "Ви сте/Vi ste works for both polite singular 'you' and plural 'you all'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ви ______ учитељ.",
+        "prompt_latin": "Vi ______ učitelj.",
+        "answer_cyrillic": "сте",
+        "answer_latin": "ste",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "You are a teacher (formal)",
+        "options": [
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          }
+        ],
+        "explanation": "Polite or plural Ви/Vi takes clitic сте/ste."
+      }
+    },
+    {
+      "id": "A1-U01-14",
+      "audio_key": "a1_u01_14_oni_su_ovde",
+      "image_key": "a0_u01_08_tamo",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Они су овде",
+        "latin": "Oni su ovde",
+        "english": "They are here"
+      },
+      "speak_target": {
+        "cyrillic": "Они су овде",
+        "latin": "Oni su ovde",
+        "english": "They are here"
+      },
+      "note": "Standard Ekavica uses овде/ovde ('here'). Они/Oni ('they') takes су/su.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Они ______ овде.",
+        "prompt_latin": "Oni ______ ovde.",
+        "answer_cyrillic": "су",
+        "answer_latin": "su",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "They are here",
+        "options": [
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          }
+        ],
+        "explanation": "3rd-person plural Они/Oni uses clitic су/su."
+      }
+    },
+    {
+      "id": "A1-U01-15",
+      "audio_key": "a1_u01_15_da_li_si_dobro",
+      "image_key": "a0_u05_13_kako_si",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли си добро?",
+        "latin": "Da li si dobro?",
+        "english": "Are you okay?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли си добро?",
+        "latin": "Da li si dobro?",
+        "english": "Are you okay?"
+      },
+      "note": "Да ли/Da li turns any statement into a polite yes/no question.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли ______ добро?",
+        "prompt_latin": "Da li ______ dobro?",
+        "answer_cyrillic": "си",
+        "answer_latin": "si",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Are you okay?",
+        "options": [
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          }
+        ],
+        "explanation": "Informal 'are you' uses Да ли си/Da li si."
+      }
+    },
+    {
+      "id": "A1-U01-16",
+      "audio_key": "a1_u01_16_jeste_dobro_sam",
+      "image_key": "a0_u05_14_dobro_sam",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Јесте, добро сам",
+        "latin": "Jeste, dobro sam",
+        "english": "Yes indeed, I am well"
+      },
+      "speak_target": {
+        "cyrillic": "Јесте, добро сам",
+        "latin": "Jeste, dobro sam",
+        "english": "Yes indeed, I am well"
+      },
+      "note": "Јесте/Jeste is the natural Serbian way to say 'yes, indeed' or 'that's right'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Јесте, добро ______.",
+        "prompt_latin": "Jeste, dobro ______.",
+        "answer_cyrillic": "сам",
+        "answer_latin": "sam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Yes indeed, I am well",
+        "options": [
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          }
+        ],
+        "explanation": "When omitting Ја/Ja, сам/sam moves right after добро/dobro (2nd position)."
+      }
+    },
+    {
+      "id": "A1-U01-17",
+      "audio_key": "a1_u01_17_ko_je_ovo",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ко је ово?",
+        "latin": "Ko je ovo?",
+        "english": "Who is this?"
+      },
+      "speak_target": {
+        "cyrillic": "Ко је ово?",
+        "latin": "Ko je ovo?",
+        "english": "Who is this?"
+      },
+      "note": "Use Ко/Ko for people ('who') and Шта/Šta for things ('what').",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ је ово?",
+        "prompt_latin": "______ je ovo?",
+        "answer_cyrillic": "Ко",
+        "answer_latin": "Ko",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Who is this?",
+        "options": [
+          {
+            "cyrillic": "Ко",
+            "latin": "Ko"
+          },
+          {
+            "cyrillic": "Шта",
+            "latin": "Šta"
+          },
+          {
+            "cyrillic": "Где",
+            "latin": "Gde"
+          },
+          {
+            "cyrillic": "Како",
+            "latin": "Kako"
+          }
+        ],
+        "explanation": "Ко/Ko asks about people: Ко је ово?/Ko je ovo?"
+      }
+    },
+    {
+      "id": "A1-U01-18",
+      "audio_key": "a1_u01_18_ovo_je_moj_prijatelj",
+      "image_key": "a1_v_handshake",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ово је мој пријатељ",
+        "latin": "Ovo je moj prijatelj",
+        "english": "This is my friend"
+      },
+      "speak_target": {
+        "cyrillic": "Ово је мој пријатељ",
+        "latin": "Ovo je moj prijatelj",
+        "english": "This is my friend"
+      },
+      "note": "Ово је/Ovo je ('this is') stays neutral regardless of who you introduce.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово ______ мој пријатељ.",
+        "prompt_latin": "Ovo ______ moj prijatelj.",
+        "answer_cyrillic": "је",
+        "answer_latin": "je",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This is my friend",
+        "options": [
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          }
+        ],
+        "explanation": "Ово је/Ovo je is the universal phrase for introducing someone."
+      }
+    }
+  ]
+}

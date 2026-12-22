@@ -36,7 +36,7 @@ export function Roadmap({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-xs font-semibold text-[#F59E0B]">A0–C1 Roadmap</p>
-          <h1 className="mt-0.5 font-serif text-2xl font-semibold tracking-tight text-[#FFFFFF]">
+          <h1 className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-[#FFFFFF]">
             Complete Serbian Path
           </h1>
         </div>

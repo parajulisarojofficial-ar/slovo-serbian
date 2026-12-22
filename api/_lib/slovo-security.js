@@ -51,7 +51,6 @@ export function getHmacSecret() {
   const secret = (
     process.env.SLOVO_SESSION_SECRET ||
     process.env.TYPING_SESSION_SECRET ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
     ''
   ).trim();
   if (!secret || secret.length < 16) {
@@ -61,11 +60,8 @@ export function getHmacSecret() {
 }
 
 function isOriginAllowed(origin) {
-  if (!origin) return true;
+  if (!origin) return false;
   if (ALLOWED_ORIGINS.has(origin)) return true;
-  if (/^https:\/\/slovo-serbian[a-z0-9-]*\.vercel\.app$/i.test(origin)) {
-    return true;
-  }
   const isProd =
     process.env.VERCEL_ENV === 'production' ||
     process.env.NODE_ENV === 'production';
@@ -92,15 +88,43 @@ export function applySecurityHeaders(req, res, methods = 'GET, POST, OPTIONS') {
     'Cache-Control',
     'no-store, no-cache, must-revalidate, private'
   );
+  res.setHeader('Pragma', 'no-cache');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'none'; frame-ancestors 'none'"
+  );
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
 }
 
 export function verifyMutationOrigin(req) {
-  const origin = req.headers.origin;
-  if (origin && !isOriginAllowed(origin)) {
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  if (!contentType.includes('application/json')) {
     return false;
   }
+
+  const origin = req.headers.origin;
+  if (origin) {
+    if (!isOriginAllowed(origin)) {
+      return false;
+    }
+  } else if (req.headers.referer) {
+    try {
+      const refOrigin = new URL(String(req.headers.referer)).origin;
+      if (!isOriginAllowed(refOrigin)) {
+        return false;
+      }
+    } catch {
+      return false;
+    }
+  } else if (
+    process.env.VERCEL_ENV === 'production' ||
+    process.env.NODE_ENV === 'production'
+  ) {
+    return false;
+  }
+
   const fetchSite = (req.headers['sec-fetch-site'] || '').toLowerCase();
   if (
     fetchSite &&
@@ -422,11 +446,25 @@ export async function checkRateLimit(supabase, bucketKey, limit, windowSeconds) 
   };
 }
 
-export function parseJsonBody(req) {
+export function parseJsonBody(req, maxBytes = 16_384) {
+  const declaredLen = Number(req.headers['content-length'] || 0);
+  if (Number.isFinite(declaredLen) && declaredLen > maxBytes) {
+    return { __tooLarge: true };
+  }
   if (req.body && typeof req.body === 'object') {
+    try {
+      if (Buffer.byteLength(JSON.stringify(req.body), 'utf8') > maxBytes) {
+        return { __tooLarge: true };
+      }
+    } catch {
+      return {};
+    }
     return req.body;
   }
   if (typeof req.body === 'string') {
+    if (Buffer.byteLength(req.body, 'utf8') > maxBytes) {
+      return { __tooLarge: true };
+    }
     try {
       return JSON.parse(req.body);
     } catch {

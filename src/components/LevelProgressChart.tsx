@@ -72,7 +72,7 @@ export function LevelProgressChart({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-serif text-lg font-semibold tracking-tight text-[#FFFFFF]">
+          <h2 className="font-display text-lg font-extrabold tracking-tight text-[#FFFFFF]">
             CEFR Mastery (A0–C1)
           </h2>
           <p className="text-xs text-[#B3B3B3]">

@@ -275,7 +275,10 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'Forbidden origin.' });
   }
 
-  const body = parseJsonBody(req);
+  const body = parseJsonBody(req, 8_192);
+  if (body.__tooLarge) {
+    return res.status(413).json({ error: 'Request payload is too large.' });
+  }
   const action = String(body.action || '')
     .trim()
     .toLowerCase();
@@ -407,6 +410,17 @@ export default async function handler(req, res) {
       if (!ipLimit.allowed) {
         return res.status(429).json({
           error: 'Too many verification attempts. Please wait a few minutes.',
+        });
+      }
+      const emailLimit = await checkRateLimit(
+        supabase,
+        `verify:email:${email}`,
+        8,
+        900
+      );
+      if (!emailLimit.allowed) {
+        return res.status(429).json({
+          error: 'Too many verification attempts for this email. Please wait a few minutes.',
         });
       }
 
@@ -697,6 +711,17 @@ export default async function handler(req, res) {
       if (!ipLimit.allowed) {
         return res.status(429).json({
           error: 'Too many reset attempts. Please try again later.',
+        });
+      }
+      const emailLimit = await checkRateLimit(
+        supabase,
+        `resetconfirm:email:${email}`,
+        6,
+        900
+      );
+      if (!emailLimit.allowed) {
+        return res.status(429).json({
+          error: 'Too many reset attempts for this email. Please try again later.',
         });
       }
 

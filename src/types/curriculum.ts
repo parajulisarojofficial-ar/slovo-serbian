@@ -9,6 +9,12 @@ export interface BilingualText {
   ipa_hint?: string;
 }
 
+export interface FillBlankOptionSpec {
+  cyrillic: string;
+  latin: string;
+  english?: string;
+}
+
 export interface FillBlankSpec {
   prompt_cyrillic: string;
   prompt_latin: string;
@@ -17,6 +23,9 @@ export interface FillBlankSpec {
   target_script: 'cyrillic' | 'latin' | 'active';
   require_speak_after: boolean;
   hint?: string;
+  sentence_english?: string;
+  options?: FillBlankOptionSpec[];
+  explanation?: string;
 }
 
 export interface SoundTrapSpec {
@@ -57,6 +66,7 @@ export interface LetterSpec {
 export interface LessonItem {
   id: string;
   audio_key: string;
+  image_key?: string;
   voice: 'male' | 'female';
   text: BilingualText;
   speak_target?: BilingualText;

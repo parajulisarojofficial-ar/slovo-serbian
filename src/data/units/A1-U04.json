@@ -1,0 +1,948 @@
+{
+  "unit_id": "A1-U04",
+  "level": "A1",
+  "title": "Present Tense Verb Classes & Negation",
+  "grammar_points": [
+    "Serbian has no separate continuous tense: Радим/Radim means both 'I work' and 'I am working'.",
+    "Three present-tense thematic classes: -ам/-am (читам/čitam, знам/znam), -им/-im (радим/radim, живим/živim, говорим/govorim), and -ем/-em (пијем/pijem, једем/jedem, идем/idem, купујем/kupujem).",
+    "Standard negation puts не/ne right before the verb (не знам/ne znam), except fused немам/nemam (не + имам)."
+  ],
+  "items": [
+    {
+      "id": "A1-U04-01",
+      "audio_key": "a1_u04_01_ja_radim_ovde",
+      "image_key": "a1_v_laptop",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ја радим овде",
+        "latin": "Ja radim ovde",
+        "english": "I work here"
+      },
+      "speak_target": {
+        "cyrillic": "Ја радим овде",
+        "latin": "Ja radim ovde",
+        "english": "I work here"
+      },
+      "note": "Радити/Raditi belongs to the -им/-im class: радим, радиш, ради, радимо, радите, раде.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ја ______ овде.",
+        "prompt_latin": "Ja ______ ovde.",
+        "answer_cyrillic": "радим",
+        "answer_latin": "radim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I work here",
+        "options": [
+          {
+            "cyrillic": "радим",
+            "latin": "radim"
+          },
+          {
+            "cyrillic": "радиш",
+            "latin": "radiš"
+          },
+          {
+            "cyrillic": "ради",
+            "latin": "radi"
+          },
+          {
+            "cyrillic": "раде",
+            "latin": "rade"
+          }
+        ],
+        "explanation": "1st-person singular ('I') of радити/raditi is радим/radim."
+      }
+    },
+    {
+      "id": "A1-U04-02",
+      "audio_key": "a1_u04_02_gde_zivis",
+      "image_key": "a0_u04_03_kuca",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Где живиш?",
+        "latin": "Gde živiš?",
+        "english": "Where do you live?"
+      },
+      "speak_target": {
+        "cyrillic": "Где живиш?",
+        "latin": "Gde živiš?",
+        "english": "Where do you live?"
+      },
+      "note": "Ekavica Где/Gde ('where'). Живети/Živeti is an -им/-im class verb → живиш/živiš.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Где ______?",
+        "prompt_latin": "Gde ______?",
+        "answer_cyrillic": "живиш",
+        "answer_latin": "živiš",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where do you live?",
+        "options": [
+          {
+            "cyrillic": "живиш",
+            "latin": "živiš"
+          },
+          {
+            "cyrillic": "живим",
+            "latin": "živim"
+          },
+          {
+            "cyrillic": "живи",
+            "latin": "živi"
+          },
+          {
+            "cyrillic": "живе",
+            "latin": "žive"
+          }
+        ],
+        "explanation": "Informal singular 'you' ends in -ш/-š: живиш/živiš."
+      }
+    },
+    {
+      "id": "A1-U04-03",
+      "audio_key": "a1_u04_03_zivim_u_srbiji",
+      "image_key": "a1_v_serbia_flag",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Живим у Србији",
+        "latin": "Živim u Srbiji",
+        "english": "I live in Serbia"
+      },
+      "speak_target": {
+        "cyrillic": "Живим у Србији",
+        "latin": "Živim u Srbiji",
+        "english": "I live in Serbia"
+      },
+      "note": "Subject pronoun Ја/Ja is usually dropped because -м/-m already shows 'I'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ у Србији.",
+        "prompt_latin": "______ u Srbiji.",
+        "answer_cyrillic": "Живим",
+        "answer_latin": "Živim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I live in Serbia",
+        "options": [
+          {
+            "cyrillic": "Живим",
+            "latin": "Živim"
+          },
+          {
+            "cyrillic": "Живиш",
+            "latin": "Živiš"
+          },
+          {
+            "cyrillic": "Живи",
+            "latin": "Živi"
+          },
+          {
+            "cyrillic": "Живе",
+            "latin": "Žive"
+          }
+        ],
+        "explanation": "1st-person singular is Живим/Živim."
+      }
+    },
+    {
+      "id": "A1-U04-04",
+      "audio_key": "a1_u04_04_govorim_malo_srpski",
+      "image_key": "a1_v_dialogue",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Говорим мало српски",
+        "latin": "Govorim malo srpski",
+        "english": "I speak a little Serbian"
+      },
+      "speak_target": {
+        "cyrillic": "Говорим мало српски",
+        "latin": "Govorim malo srpski",
+        "english": "I speak a little Serbian"
+      },
+      "note": "Говорити/Govoriti (-им/-im class). Language names are lowercase in Serbian.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ мало српски.",
+        "prompt_latin": "______ malo srpski.",
+        "answer_cyrillic": "Говорим",
+        "answer_latin": "Govorim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I speak a little Serbian",
+        "options": [
+          {
+            "cyrillic": "Говорим",
+            "latin": "Govorim"
+          },
+          {
+            "cyrillic": "Говориш",
+            "latin": "Govoriš"
+          },
+          {
+            "cyrillic": "Говори",
+            "latin": "Govori"
+          },
+          {
+            "cyrillic": "Говоре",
+            "latin": "Govore"
+          }
+        ],
+        "explanation": "1st-person singular 'I speak' is Говорим/Govorim."
+      }
+    },
+    {
+      "id": "A1-U04-05",
+      "audio_key": "a1_u04_05_da_li_razumes",
+      "image_key": "a0_u05_15_ne_razumem",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли разумеш?",
+        "latin": "Da li razumeš?",
+        "english": "Do you understand?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли разумеш?",
+        "latin": "Da li razumeš?",
+        "english": "Do you understand?"
+      },
+      "note": "Ekavica разумети/razumeti takes -ем/-em endings: разумем, разумеш, разуме.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли ______?",
+        "prompt_latin": "Da li ______?",
+        "answer_cyrillic": "разумеш",
+        "answer_latin": "razumeš",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you understand?",
+        "options": [
+          {
+            "cyrillic": "разумеш",
+            "latin": "razumeš"
+          },
+          {
+            "cyrillic": "разумем",
+            "latin": "razumem"
+          },
+          {
+            "cyrillic": "разуме",
+            "latin": "razume"
+          },
+          {
+            "cyrillic": "разумемо",
+            "latin": "razumemo"
+          }
+        ],
+        "explanation": "2nd-person singular of разумети/razumeti is разумеш/razumeš."
+      }
+    },
+    {
+      "id": "A1-U04-06",
+      "audio_key": "a1_u04_06_ne_razumem_dobro",
+      "image_key": "a0_u05_15_ne_razumem",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Не разумем добро",
+        "latin": "Ne razumem dobro",
+        "english": "I don't understand well"
+      },
+      "speak_target": {
+        "cyrillic": "Не разумем добро",
+        "latin": "Ne razumem dobro",
+        "english": "I don't understand well"
+      },
+      "note": "Separate не/ne stands directly before regular verbs.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ разумем добро.",
+        "prompt_latin": "______ razumem dobro.",
+        "answer_cyrillic": "Не",
+        "answer_latin": "Ne",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I don't understand well",
+        "options": [
+          {
+            "cyrillic": "Не",
+            "latin": "Ne"
+          },
+          {
+            "cyrillic": "Нисам",
+            "latin": "Nisam"
+          },
+          {
+            "cyrillic": "Немам",
+            "latin": "Nemam"
+          },
+          {
+            "cyrillic": "Није",
+            "latin": "Nije"
+          }
+        ],
+        "explanation": "Regular verbs negate with separate не/ne: Не разумем/Ne razumem."
+      }
+    },
+    {
+      "id": "A1-U04-07",
+      "audio_key": "a1_u04_07_citam_knjigu",
+      "image_key": "a1_v_book",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Читам књигу",
+        "latin": "Čitam knjigu",
+        "english": "I am reading a book"
+      },
+      "speak_target": {
+        "cyrillic": "Читам књигу",
+        "latin": "Čitam knjigu",
+        "english": "I am reading a book"
+      },
+      "note": "Читати/Čitati belongs to the -ам/-am class: читам, читаш, чита.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сада ______ књигу.",
+        "prompt_latin": "Sada ______ knjigu.",
+        "answer_cyrillic": "читам",
+        "answer_latin": "čitam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am reading a book",
+        "options": [
+          {
+            "cyrillic": "читам",
+            "latin": "čitam"
+          },
+          {
+            "cyrillic": "читаш",
+            "latin": "čitaš"
+          },
+          {
+            "cyrillic": "чита",
+            "latin": "čita"
+          },
+          {
+            "cyrillic": "читају",
+            "latin": "čitaju"
+          }
+        ],
+        "explanation": "1st-person singular of читати/čitati is читам/čitam."
+      }
+    },
+    {
+      "id": "A1-U04-08",
+      "audio_key": "a1_u04_08_pisem_poruku",
+      "image_key": "a1_v_smartphone",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Пишем поруку",
+        "latin": "Pišem poruku",
+        "english": "I am writing a message"
+      },
+      "speak_target": {
+        "cyrillic": "Пишем поруку",
+        "latin": "Pišem poruku",
+        "english": "I am writing a message"
+      },
+      "note": "Писати/Pisati shifts stem to пиш-/piš- in the -ем/-em class: пишем, пишеш, пише.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ поруку пријатељу.",
+        "prompt_latin": "______ poruku prijatelju.",
+        "answer_cyrillic": "Пишем",
+        "answer_latin": "Pišem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am writing a message",
+        "options": [
+          {
+            "cyrillic": "Пишем",
+            "latin": "Pišem"
+          },
+          {
+            "cyrillic": "Писам",
+            "latin": "Pisam"
+          },
+          {
+            "cyrillic": "Пишеш",
+            "latin": "Pišeš"
+          },
+          {
+            "cyrillic": "Пишу",
+            "latin": "Pišu"
+          }
+        ],
+        "explanation": "Писати/Pisati conjugates as пишем/pišem (never *писам)."
+      }
+    },
+    {
+      "id": "A1-U04-09",
+      "audio_key": "a1_u04_09_pijem_vodu",
+      "image_key": "a0_u02_01_voda",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Пијем воду",
+        "latin": "Pijem vodu",
+        "english": "I am drinking water"
+      },
+      "speak_target": {
+        "cyrillic": "Пијем воду",
+        "latin": "Pijem vodu",
+        "english": "I am drinking water"
+      },
+      "note": "Пити/Piti inserts -ј-/-j- in the -ем/-em class: пијем, пијеш, пије.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сваки дан ______ воду.",
+        "prompt_latin": "Svaki dan ______ vodu.",
+        "answer_cyrillic": "пијем",
+        "answer_latin": "pijem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am drinking water",
+        "options": [
+          {
+            "cyrillic": "пијем",
+            "latin": "pijem"
+          },
+          {
+            "cyrillic": "пијеш",
+            "latin": "piješ"
+          },
+          {
+            "cyrillic": "пије",
+            "latin": "pije"
+          },
+          {
+            "cyrillic": "пију",
+            "latin": "piju"
+          }
+        ],
+        "explanation": "1st-person singular of пити/piti is пијем/pijem."
+      }
+    },
+    {
+      "id": "A1-U04-10",
+      "audio_key": "a1_u04_10_jedem_hleb",
+      "image_key": "a0_u02_05_hleb",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Једем хлеб",
+        "latin": "Jedem hleb",
+        "english": "I am eating bread"
+      },
+      "speak_target": {
+        "cyrillic": "Једем хлеб",
+        "latin": "Jedem hleb",
+        "english": "I am eating bread"
+      },
+      "note": "Јести/Jesti takes -ем/-em: једем, једеш, једе. Ekavica: хлеб/hleb.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ујутру ______ хлеб.",
+        "prompt_latin": "Ujutru ______ hleb.",
+        "answer_cyrillic": "једем",
+        "answer_latin": "jedem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am eating bread",
+        "options": [
+          {
+            "cyrillic": "једем",
+            "latin": "jedem"
+          },
+          {
+            "cyrillic": "једеш",
+            "latin": "jedeš"
+          },
+          {
+            "cyrillic": "једе",
+            "latin": "jede"
+          },
+          {
+            "cyrillic": "једу",
+            "latin": "jedu"
+          }
+        ],
+        "explanation": "1st-person singular of јести/jesti is једем/jedem."
+      }
+    },
+    {
+      "id": "A1-U04-11",
+      "audio_key": "a1_u04_11_idem_kuci",
+      "image_key": "a0_u03_18_dom",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Идем кући",
+        "latin": "Idem kući",
+        "english": "I am going home"
+      },
+      "speak_target": {
+        "cyrillic": "Идем кући",
+        "latin": "Idem kući",
+        "english": "I am going home"
+      },
+      "note": "Ићи/Ići ('to go') conjugates with -ем/-em: идем, идеш, иде. Кући/Kući = homeward.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сада ______ кући.",
+        "prompt_latin": "Sada ______ kući.",
+        "answer_cyrillic": "идем",
+        "answer_latin": "idem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going home",
+        "options": [
+          {
+            "cyrillic": "идем",
+            "latin": "idem"
+          },
+          {
+            "cyrillic": "идеш",
+            "latin": "ideš"
+          },
+          {
+            "cyrillic": "иде",
+            "latin": "ide"
+          },
+          {
+            "cyrillic": "иду",
+            "latin": "idu"
+          }
+        ],
+        "explanation": "1st-person singular of ићи/ići is идем/idem."
+      }
+    },
+    {
+      "id": "A1-U04-12",
+      "audio_key": "a1_u04_12_kupujem_hranu",
+      "image_key": "a1_v_shop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Купујем храну",
+        "latin": "Kupujem hranu",
+        "english": "I am buying food"
+      },
+      "speak_target": {
+        "cyrillic": "Купујем храну",
+        "latin": "Kupujem hranu",
+        "english": "I am buying food"
+      },
+      "note": "Verbs in -овати/-ovati turn into -ујем/-ujem: куповати/kupovati → купујем/kupujem.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "У продавници ______ храну.",
+        "prompt_latin": "U prodavnici ______ hranu.",
+        "answer_cyrillic": "купујем",
+        "answer_latin": "kupujem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am buying food",
+        "options": [
+          {
+            "cyrillic": "купујем",
+            "latin": "kupujem"
+          },
+          {
+            "cyrillic": "куповам",
+            "latin": "kupovam"
+          },
+          {
+            "cyrillic": "купујеш",
+            "latin": "kupuješ"
+          },
+          {
+            "cyrillic": "купује",
+            "latin": "kupuje"
+          }
+        ],
+        "explanation": "-овати/-ovati verbs become -ујем/-ujem in present tense: купујем/kupujem."
+      }
+    },
+    {
+      "id": "A1-U04-13",
+      "audio_key": "a1_u04_13_imam_vreme",
+      "image_key": "a1_v_clock",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имам време",
+        "latin": "Imam vreme",
+        "english": "I have time"
+      },
+      "speak_target": {
+        "cyrillic": "Имам време",
+        "latin": "Imam vreme",
+        "english": "I have time"
+      },
+      "note": "Имати/Imati is an -ам/-am class verb: имам, имаш, има.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Данас ______ време.",
+        "prompt_latin": "Danas ______ vreme.",
+        "answer_cyrillic": "имам",
+        "answer_latin": "imam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have time",
+        "options": [
+          {
+            "cyrillic": "имам",
+            "latin": "imam"
+          },
+          {
+            "cyrillic": "имаш",
+            "latin": "imaš"
+          },
+          {
+            "cyrillic": "има",
+            "latin": "ima"
+          },
+          {
+            "cyrillic": "имају",
+            "latin": "imaju"
+          }
+        ],
+        "explanation": "1st-person singular of имати/imati is имам/imam."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Имам време",
+            "latin": "Imam vreme",
+            "english": "I have time",
+            "audio_key": "a1_u04_13_imam_vreme"
+          },
+          {
+            "cyrillic": "Немам времена",
+            "latin": "Nemam vremena",
+            "english": "I don't have time",
+            "audio_key": "a1_u04_14_nemam_vremena"
+          }
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "id": "A1-U04-14",
+      "audio_key": "a1_u04_14_nemam_vremena",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Немам времена",
+        "latin": "Nemam vremena",
+        "english": "I don't have time"
+      },
+      "speak_target": {
+        "cyrillic": "Немам времена",
+        "latin": "Nemam vremena",
+        "english": "I don't have time"
+      },
+      "note": "One of Serbian's 3 fused negations: не + имам = немам/nemam (triggers Genitive времена/vremena).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Извини, ______ времена.",
+        "prompt_latin": "Izvini, ______ vremena.",
+        "answer_cyrillic": "немам",
+        "answer_latin": "nemam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I don't have time",
+        "options": [
+          {
+            "cyrillic": "немам",
+            "latin": "nemam"
+          },
+          {
+            "cyrillic": "не имам",
+            "latin": "ne imam"
+          },
+          {
+            "cyrillic": "немаш",
+            "latin": "nemaš"
+          },
+          {
+            "cyrillic": "нисам",
+            "latin": "nisam"
+          }
+        ],
+        "explanation": "Имати/Imati fuses negation into немам/nemam (never *не имам)."
+      },
+      "sound_trap": {
+        "options": [
+          {
+            "cyrillic": "Имам време",
+            "latin": "Imam vreme",
+            "english": "I have time",
+            "audio_key": "a1_u04_13_imam_vreme"
+          },
+          {
+            "cyrillic": "Немам времена",
+            "latin": "Nemam vremena",
+            "english": "I don't have time",
+            "audio_key": "a1_u04_14_nemam_vremena"
+          }
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "id": "A1-U04-15",
+      "audio_key": "a1_u04_15_znam_odgovor",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Знам одговор",
+        "latin": "Znam odgovor",
+        "english": "I know the answer"
+      },
+      "speak_target": {
+        "cyrillic": "Знам одговор",
+        "latin": "Znam odgovor",
+        "english": "I know the answer"
+      },
+      "note": "Знати/Znati is a regular -ам/-am class verb: знам, знаш, зна.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ тачан одговор.",
+        "prompt_latin": "______ tačan odgovor.",
+        "answer_cyrillic": "Знам",
+        "answer_latin": "Znam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I know the answer",
+        "options": [
+          {
+            "cyrillic": "Знам",
+            "latin": "Znam"
+          },
+          {
+            "cyrillic": "Знаш",
+            "latin": "Znaš"
+          },
+          {
+            "cyrillic": "Зна",
+            "latin": "Zna"
+          },
+          {
+            "cyrillic": "Знају",
+            "latin": "Znaju"
+          }
+        ],
+        "explanation": "1st-person singular of знати/znati is Знам/Znam."
+      }
+    },
+    {
+      "id": "A1-U04-16",
+      "audio_key": "a1_u04_16_ne_znam_gde_je",
+      "image_key": "a1_v_map_pin",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Не знам где је",
+        "latin": "Ne znam gde je",
+        "english": "I don't know where it is"
+      },
+      "speak_target": {
+        "cyrillic": "Не знам где је",
+        "latin": "Ne znam gde je",
+        "english": "I don't know where it is"
+      },
+      "note": "Regular verb negation: separate не/ne + знам/znam.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ где је станица.",
+        "prompt_latin": "______ gde je stanica.",
+        "answer_cyrillic": "Не знам",
+        "answer_latin": "Ne znam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I don't know where it is",
+        "options": [
+          {
+            "cyrillic": "Не знам",
+            "latin": "Ne znam"
+          },
+          {
+            "cyrillic": "Немам",
+            "latin": "Nemam"
+          },
+          {
+            "cyrillic": "Нисам",
+            "latin": "Nisam"
+          },
+          {
+            "cyrillic": "Не знаш",
+            "latin": "Ne znaš"
+          }
+        ],
+        "explanation": "Use Не знам/Ne znam for 'I don't know'."
+      }
+    },
+    {
+      "id": "A1-U04-17",
+      "audio_key": "a1_u04_17_volim_muziku",
+      "image_key": "a1_v_music",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Волим музику",
+        "latin": "Volim muziku",
+        "english": "I love music"
+      },
+      "speak_target": {
+        "cyrillic": "Волим музику",
+        "latin": "Volim muziku",
+        "english": "I love music"
+      },
+      "note": "Ekavica волети/voleti uses -им/-im endings: волим, волиш, воли.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Јако ______ музику.",
+        "prompt_latin": "Jako ______ muziku.",
+        "answer_cyrillic": "волим",
+        "answer_latin": "volim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I love music",
+        "options": [
+          {
+            "cyrillic": "волим",
+            "latin": "volim"
+          },
+          {
+            "cyrillic": "волиш",
+            "latin": "voliš"
+          },
+          {
+            "cyrillic": "воли",
+            "latin": "voli"
+          },
+          {
+            "cyrillic": "воле",
+            "latin": "vole"
+          }
+        ],
+        "explanation": "1st-person singular of волети/voleti is волим/volim."
+      }
+    },
+    {
+      "id": "A1-U04-18",
+      "audio_key": "a1_u04_18_ucim_srpski_svaki_dan",
+      "image_key": "a1_v_laptop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Учим српски сваки дан",
+        "latin": "Učim srpski svaki dan",
+        "english": "I study Serbian every day"
+      },
+      "speak_target": {
+        "cyrillic": "Учим српски сваки дан",
+        "latin": "Učim srpski svaki dan",
+        "english": "I study Serbian every day"
+      },
+      "note": "Учити/Učiti (-им/-im class) means both 'to learn/study' and 'to teach'.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ српски сваки дан.",
+        "prompt_latin": "______ srpski svaki dan.",
+        "answer_cyrillic": "Учим",
+        "answer_latin": "Učim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I study Serbian every day",
+        "options": [
+          {
+            "cyrillic": "Учим",
+            "latin": "Učim"
+          },
+          {
+            "cyrillic": "Учиш",
+            "latin": "Učiš"
+          },
+          {
+            "cyrillic": "Учи",
+            "latin": "Uči"
+          },
+          {
+            "cyrillic": "Уче",
+            "latin": "Uče"
+          }
+        ],
+        "explanation": "1st-person singular 'I study' is Учим/Učim."
+      }
+    }
+  ]
+}

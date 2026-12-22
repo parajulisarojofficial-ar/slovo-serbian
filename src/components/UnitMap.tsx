@@ -69,6 +69,17 @@ export function UnitMap({
     setExpandedLevels((prev) => ({ ...prev, [lvl]: !prev[lvl] }));
   };
 
+  const unlockedUnits = syllabus.units.filter(
+    (u) => u.status === 'active' && isUnitAvailable(u.unit_id)
+  );
+  const unlockedLevels = Array.from(
+    new Set(unlockedUnits.map((u) => u.level))
+  ).join(' & ');
+  const unlockedItemsTotal = unlockedUnits.reduce(
+    (sum, u) => sum + (u.item_count ?? 18),
+    0
+  );
+
   return (
     <section aria-label="Full A0 to C1 Syllabus" className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -77,7 +88,9 @@ export function UnitMap({
             Full Syllabus
           </h2>
           <p className="text-xs text-[#B3B3B3]">
-            48 units from first sounds to fluency — A0 unlocked with 102 guided items
+            {syllabus.units.length} units from first sounds to fluency —{' '}
+            {unlockedLevels || 'A0'} unlocked ({unlockedUnits.length} units,{' '}
+            {unlockedItemsTotal} guided items)
           </p>
         </div>
 
@@ -213,7 +226,9 @@ export function UnitMap({
                                   <span className="text-xs text-[#B3B3B3]">
                                     {unit.unit_id === 'A0-U01'
                                       ? `${unit.item_count ?? 30} letters`
-                                      : `${unit.item_count ?? 18} words`}
+                                      : unit.level === 'A0'
+                                        ? `${unit.item_count ?? 18} words`
+                                        : `${unit.item_count ?? 18} phrases`}
                                   </span>
                                 )
                               ) : (

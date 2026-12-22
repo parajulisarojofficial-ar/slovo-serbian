@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { LessonItem, ScriptMode, UnitData } from '../types/curriculum';
 import {
   playFailChime,
@@ -86,11 +86,23 @@ export function FillBlankDrill({
   const quiz = useMemo(() => buildFillBlankQuiz(unit, item), [unit, item]);
   const [wrongIndices, setWrongIndices] = useState<number[]>([]);
   const [passed, setPassed] = useState(false);
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setWrongIndices([]);
     setPassed(false);
   }, [item.id, unit.unit_id]);
+
+  useEffect(() => {
+    if (!passed) return;
+    const timer = window.setTimeout(() => {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'smooth',
+      });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [passed]);
 
   const handleSelect = useCallback(
     (idx: number) => {
@@ -101,6 +113,13 @@ export function FillBlankDrill({
       if (option.isCorrect) {
         playPassChime();
         setPassed(true);
+        window.setTimeout(() => {
+          void playItemAudio(
+            item.audio_key,
+            defaultSpeed,
+            item.speak_target?.cyrillic ?? item.text.cyrillic
+          );
+        }, 260);
       } else {
         playFailChime();
         setWrongIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
@@ -114,7 +133,16 @@ export function FillBlankDrill({
         }, 260);
       }
     },
-    [item.audio_key, item.speak_target?.cyrillic, item.text.cyrillic, onMiss, passed, quiz.options]
+    [
+      defaultSpeed,
+      item.audio_key,
+      item.speak_target?.cyrillic,
+      item.text.cyrillic,
+      onMiss,
+      passed,
+      quiz.isGrammarQuiz,
+      quiz.options,
+    ]
   );
 
   useEffect(() => {
@@ -148,12 +176,12 @@ export function FillBlankDrill({
     <div className="space-y-6">
       <div className="space-y-3 text-center">
         <p className="text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
-          Choose the word
+          {quiz.isGrammarQuiz ? 'Complete the sentence' : 'Choose the word'}
         </p>
 
         <div className="rounded-3xl border border-[#262626] bg-[#000000] px-4 py-5 sm:px-6">
           {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-            <p className="font-display text-2xl font-extrabold leading-relaxed text-[#FFFFFF] sm:text-[26px]">
+            <p className="font-display text-xl font-extrabold leading-relaxed text-[#FFFFFF] sm:text-2xl">
               {renderSentenceWithBlank(
                 quiz.sentenceCyrillic,
                 passed ? quiz.correctCyrillic : null
@@ -164,8 +192,8 @@ export function FillBlankDrill({
             <p
               className={
                 scriptMode === 'dual'
-                  ? 'mt-2 font-display text-lg font-semibold leading-relaxed text-[#B3B3B3]'
-                  : 'font-display text-2xl font-extrabold leading-relaxed text-[#FFFFFF] sm:text-[26px]'
+                  ? 'mt-2 font-display text-base font-semibold leading-relaxed text-[#B3B3B3] sm:text-lg'
+                  : 'font-display text-xl font-extrabold leading-relaxed text-[#FFFFFF] sm:text-2xl'
               }
             >
               {renderSentenceWithBlank(
@@ -179,13 +207,24 @@ export function FillBlankDrill({
         </div>
       </div>
 
-      <AudioBar
-        audioKey={item.audio_key}
-        fallbackText={item.speak_target?.cyrillic ?? item.text.cyrillic}
-        autoPlay
-        defaultSpeed={defaultSpeed}
-        voice={item.voice}
-      />
+      {!passed && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() =>
+              void playItemAudio(
+                item.audio_key,
+                'slow',
+                item.speak_target?.cyrillic ?? item.text.cyrillic
+              )
+            }
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#262626] bg-[#161616] px-4 text-xs font-semibold text-[#B3B3B3] transition-colors hover:border-[#F59E0B]/70 hover:text-[#FFFFFF]"
+          >
+            <span aria-hidden="true">🐢</span>
+            <span>Listen hint (0.7x)</span>
+          </button>
+        </div>
+      )}
 
       <div
         className="grid grid-cols-1 gap-3 sm:grid-cols-2"
@@ -212,7 +251,7 @@ export function FillBlankDrill({
               type="button"
               onClick={() => handleSelect(idx)}
               disabled={passed}
-              className={`flex min-h-[60px] items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all active:scale-[0.985] disabled:cursor-default ${cardClass}`}
+              className={`flex min-h-[54px] items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all active:scale-[0.985] disabled:cursor-default sm:min-h-[58px] ${cardClass}`}
             >
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${
@@ -228,7 +267,7 @@ export function FillBlankDrill({
 
               <div className="min-w-0 flex-1">
                 {(scriptMode === 'cyrillic' || scriptMode === 'dual') && (
-                  <span className="block font-serif text-xl font-semibold leading-snug">
+                  <span className="block font-display text-lg font-extrabold leading-snug sm:text-xl">
                     {opt.cyrillic}
                   </span>
                 )}
@@ -236,8 +275,8 @@ export function FillBlankDrill({
                   <span
                     className={
                       scriptMode === 'dual'
-                        ? 'block font-serif text-sm text-[#B3B3B3]'
-                        : 'block font-serif text-xl font-semibold leading-snug'
+                        ? 'block font-display text-sm font-semibold text-[#B3B3B3]'
+                        : 'block font-display text-lg font-extrabold leading-snug sm:text-xl'
                     }
                   >
                     {opt.latin}
@@ -259,13 +298,13 @@ export function FillBlankDrill({
       )}
 
       {passed && (
-        <div className="slovo-fade-up space-y-4">
+        <div ref={feedbackRef} className="slovo-fade-up scroll-mb-32 space-y-3.5">
           <div
             role="status"
             className="flex items-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3.5 text-left text-xs leading-relaxed text-[#D1FAE5]"
           >
             <WordImage
-              audioKey={item.audio_key}
+              audioKey={item.image_key ?? item.audio_key}
               alt={item.text.english}
               size="sm"
             />
@@ -276,6 +315,13 @@ export function FillBlankDrill({
               </p>
             </div>
           </div>
+
+          <AudioBar
+            audioKey={item.audio_key}
+            fallbackText={item.speak_target?.cyrillic ?? item.text.cyrillic}
+            defaultSpeed={defaultSpeed}
+            voice={item.voice}
+          />
 
           <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
             <button

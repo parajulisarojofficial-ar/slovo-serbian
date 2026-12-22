@@ -82,6 +82,39 @@ type AppRoute =
   | { view: 'unit'; unitId: string; itemIndex: number; autoStart?: boolean };
 
 const PREFS_STORAGE_KEY = 'slovo_local_prefs_v2';
+const GUEST_SESSION_KEY = 'slovo_guest_session_v1';
+
+function loadGuestSession(): {
+  active: boolean;
+  progress?: UserProgressState;
+} {
+  try {
+    const raw = window.sessionStorage.getItem(GUEST_SESSION_KEY);
+    if (!raw) return { active: false };
+    const parsed = JSON.parse(raw) as {
+      active?: boolean;
+      progress?: UserProgressState;
+    };
+    return { active: Boolean(parsed.active), progress: parsed.progress };
+  } catch {
+    return { active: false };
+  }
+}
+
+function saveGuestSession(active: boolean, progress?: UserProgressState) {
+  try {
+    if (!active) {
+      window.sessionStorage.removeItem(GUEST_SESSION_KEY);
+      return;
+    }
+    window.sessionStorage.setItem(
+      GUEST_SESSION_KEY,
+      JSON.stringify({ active: true, progress })
+    );
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+}
 
 function loadLocalPrefs(): {
   scriptMode?: ScriptMode;
@@ -158,7 +191,7 @@ export function App() {
   const [serviceReady, setServiceReady] = useState(true);
   const [fromEmail, setFromEmail] = useState('alert@sarojparajuli.com.np');
   const [authReady, setAuthReady] = useState(false);
-  const [isGuest, setIsGuest] = useState(false);
+  const [isGuest, setIsGuest] = useState(() => loadGuestSession().active);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [keyboardModalOpen, setKeyboardModalOpen] = useState(false);
@@ -172,8 +205,10 @@ export function App() {
 
   const [progress, setProgress] = useState<UserProgressState>(() => {
     const local = loadLocalPrefs();
+    const guest = loadGuestSession();
     return {
       ...createDefaultState(),
+      ...(guest.active && guest.progress ? guest.progress : {}),
       ...(local.scriptMode ? { scriptMode: local.scriptMode } : {}),
       quietMode: Boolean(local.quietMode),
       defaultSlowAudio: Boolean(local.defaultSlowAudio),
@@ -278,7 +313,7 @@ export function App() {
     let title = 'Learn Serbian With Ease — Free Cyrillic & Audio | Slovo';
     let ogTitle = 'Learn Serbian With Ease';
     let description =
-      'Learn Serbian free online with Slovo. Master all 30 Cyrillic & Latin letters, 92 flashcards, native 1.0x/0.7x audio, speaking drills, and A0–C1 lessons.';
+      'Learn Serbian free online with Slovo. Master 30 Cyrillic & Latin letters, A0–A1 grammar & cases, native 1.0x/0.7x audio, flashcards, and speaking drills.';
     let canonicalPath = '/';
 
     if (route.view === 'learned') {
@@ -337,6 +372,7 @@ export function App() {
 
     if (snapshot.authenticated && snapshot.user) {
       setIsGuest(false);
+      saveGuestSession(false);
       setAuthModalOpen(false);
       const rawCloud =
         snapshot.progress ?? (await storageService.loadCloudProgress());
@@ -368,8 +404,10 @@ export function App() {
         setSyncStatus('synced');
       }
     } else {
+      const guest = loadGuestSession();
       setProgress({
         ...createDefaultState(),
+        ...(guest.active && guest.progress ? guest.progress : {}),
         ...(local.scriptMode ? { scriptMode: local.scriptMode } : {}),
         quietMode: Boolean(local.quietMode),
         defaultSlowAudio: Boolean(local.defaultSlowAudio),
@@ -384,7 +422,7 @@ export function App() {
     authService.getSession().then((initial) => {
       if (!mounted) return;
       loadForSnapshot(initial).then(() => {
-        if (mounted && !initial.authenticated) {
+        if (mounted && !initial.authenticated && !loadGuestSession().active) {
           setAuthModalOpen(true);
         }
       });
@@ -415,6 +453,8 @@ export function App() {
           storageService.syncCloudProgress(next).then((res) => {
             setSyncStatus(res.ok ? 'synced' : 'error');
           });
+        } else if (loadGuestSession().active) {
+          saveGuestSession(true, next);
         }
         return next;
       });
@@ -528,6 +568,7 @@ export function App() {
 
   const handleContinueAsGuest = () => {
     setIsGuest(true);
+    saveGuestSession(true, progressRef.current);
     setAuthModalOpen(false);
     if (pendingUnitLaunch) {
       navigate({
@@ -553,9 +594,27 @@ export function App() {
     }
   };
 
+  const handleResetGuestProgress = () => {
+    const fresh: UserProgressState = {
+      ...createDefaultState(),
+      scriptMode: progressRef.current.scriptMode,
+      quietMode: false,
+      defaultSlowAudio: Boolean(progressRef.current.defaultSlowAudio),
+    };
+    setProgress(fresh);
+    saveLocalPrefs({
+      scriptMode: fresh.scriptMode,
+      quietMode: false,
+      defaultSlowAudio: Boolean(fresh.defaultSlowAudio),
+    });
+    saveGuestSession(true, fresh);
+    navigate({ view: 'today' }, true);
+  };
+
   const handleSignOut = async () => {
     await authService.signOut();
     setIsGuest(false);
+    saveGuestSession(false);
     setProgress(createDefaultState());
     navigate({ view: 'today' }, true);
     setAuthModalOpen(true);
@@ -610,7 +669,6 @@ export function App() {
               onDrillPass={handleDrillPass}
               onDrillMiss={handleDrillMiss}
               onUnitComplete={handleUnitComplete}
-              onEnableQuietMode={() => handleToggleQuietMode(true)}
               onExit={handleExitLesson}
               onOpenAuthModal={() => setAuthModalOpen(true)}
             />
@@ -673,11 +731,13 @@ export function App() {
             userEmail={userEmail}
             userDisplayName={userDisplayName}
             isGuest={isGuest}
+            hasGuestProgress={hasAnyProgress(progress)}
             onClose={() => setSettingsModalOpen(false)}
             onToggleQuietMode={handleToggleQuietMode}
             onToggleDefaultSlowAudio={handleToggleDefaultSlowAudio}
             onOpenAuthModal={() => setAuthModalOpen(true)}
             onSignOut={handleSignOut}
+            onResetGuestProgress={handleResetGuestProgress}
             onOpenKeyboardGuide={() => setKeyboardModalOpen(true)}
           />
         </Suspense>
