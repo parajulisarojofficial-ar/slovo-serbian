@@ -447,6 +447,12 @@ export function SpeakDrill({
             <span>{micLabel}</span>
           </button>
 
+          {!isListening && !gradeResult && speechSupported && (
+            <p className="text-xs text-[#A3A3A3]">
+              Serbian (sr-RS) · {PASS_THRESHOLD_PERCENT}% match to pass
+            </p>
+          )}
+
           {isListening && interimText && (
             <p className="text-xs font-medium text-[#B3B3B3]">
               Hearing: “{interimText}”

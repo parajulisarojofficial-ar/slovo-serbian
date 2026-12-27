@@ -402,7 +402,8 @@ export function Home({
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-[#B3B3B3]">
-                Cyrillic · Latin · English · 🔊 Audio
+                Cyrillic · Latin · English ·{' '}
+                <span className="whitespace-nowrap">🔊 Audio</span>
               </p>
             </div>
           </div>
@@ -413,7 +414,7 @@ export function Home({
         </button>
       </section>
 
-      {/* Graphical Vertical Stepping Path (Consistent across A0 & A1) */}
+      {/* Graphical Vertical Stepping Path (Consistent across A0, A1 & A2) */}
       <section aria-label={`${selectedPathLevel} Learning Path`} className="space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
           <div className="flex items-center gap-2.5">
@@ -429,7 +430,7 @@ export function Home({
             <div
               role="tablist"
               aria-label="Choose CEFR level path"
-              className="inline-flex items-center gap-1 rounded-2xl border border-[#262626] bg-[#0D0D0D] p-1"
+              className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-[#262626] bg-[#0D0D0D] p-1"
             >
               {activeLevels.map((lvl) => {
                 const isSelected = selectedPathLevel === lvl;
@@ -442,7 +443,7 @@ export function Home({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedPathLevel(lvl)}
-                    className={`min-h-[44px] rounded-xl px-3.5 text-xs font-extrabold transition-colors ${
+                    className={`min-h-[44px] rounded-xl px-3 text-xs font-extrabold transition-colors sm:px-3.5 ${
                       isSelected
                         ? 'bg-[#F59E0B] text-[#000000]'
                         : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
@@ -588,7 +589,7 @@ export function Home({
               About Slovo &amp; Serbian FAQ
             </h2>
             <p className="mt-0.5 text-xs text-[#B3B3B3]">
-              A0 Azbuka &amp; A1 Grammar · Cyrillic &amp; Latin · Free native audio · Offline PWA
+              A0–A2 Serbian · Cyrillic &amp; Latin · Free native audio · Offline PWA
             </p>
           </div>
           <svg

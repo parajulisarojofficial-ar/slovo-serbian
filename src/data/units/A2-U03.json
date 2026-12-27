@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U03",
+  "level": "A2",
+  "title": "Genitive Case Core Uses",
+  "grammar_points": [
+    "Genitive singular endings: masculine & neuter add -а/-a (град → града/grada, млеко → млека/mleka); feminine -а/-a changes to -е/-e (вода → воде/vode, Србија → Србије/Srbije).",
+    "Use Genitive after prepositions из/iz (from), од/od (from), до/do (until/to), без/bez (without), код/kod (at someone's place), and близу/blizu (near).",
+    "Use Genitive for quantities and partitives (чаша воде/čaša vode, килограм јабука/kilogram jabuka, много људи/mnogo ljudi, мало соли/malo soli).",
+    "Existential negation нема/nema (there is no) and personal negation немам/nemam (I don't have) regularly trigger Genitive: Нема времена/Nema vremena, Немам млека/Nemam mleka."
+  ],
+  "items": [
+    {
+      "id": "A2-U03-01",
+      "audio_key": "a2_u03_01_casa_hladne_vode",
+      "image_key": "a0_u02_01_voda",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Чаша хладне воде",
+        "latin": "Čaša hladne vode",
+        "english": "A glass of cold water"
+      },
+      "speak_target": {
+        "cyrillic": "Чаша хладне воде",
+        "latin": "Čaša hladne vode",
+        "english": "A glass of cold water"
+      },
+      "note": "Feminine вода/voda becomes воде/vode in Genitive; the adjective also takes -е (хладне/hladne).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Чаша хладне ______.",
+        "prompt_latin": "Čaša hladne ______.",
+        "answer_cyrillic": "воде",
+        "answer_latin": "vode",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A glass of cold water",
+        "options": [
+          {
+            "cyrillic": "воде",
+            "latin": "vode"
+          },
+          {
+            "cyrillic": "вода",
+            "latin": "voda"
+          },
+          {
+            "cyrillic": "воду",
+            "latin": "vodu"
+          },
+          {
+            "cyrillic": "води",
+            "latin": "vodi"
+          }
+        ],
+        "explanation": "Containers like чаша/čaša require Genitive: feminine -а → -е (воде/vode)."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to the Genitive container phrase: чаша воде/čaša vode vs. шоља чаја/šolja čaja.",
+        "options": [
+          {
+            "audio_key": "a2_u03_01_casa_hladne_vode",
+            "cyrillic": "Чаша хладне воде",
+            "latin": "Čaša hladne vode",
+            "english": "A glass of cold water"
+          },
+          {
+            "audio_key": "a2_u03_02_solja_toplog_caja",
+            "cyrillic": "Шоља топлог чаја",
+            "latin": "Šolja toplog čaja",
+            "english": "A cup of hot tea"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Чаша хладне воде/Čaša hladne vode (glass of cold water) vs. Шоља топлог чаја/Šolja toplog čaja (cup of hot tea)."
+      }
+    },
+    {
+      "id": "A2-U03-02",
+      "audio_key": "a2_u03_02_solja_toplog_caja",
+      "image_key": "a0_u04_01_caj",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Шоља топлог чаја",
+        "latin": "Šolja toplog čaja",
+        "english": "A cup of hot tea"
+      },
+      "speak_target": {
+        "cyrillic": "Шоља топлог чаја",
+        "latin": "Šolja toplog čaja",
+        "english": "A cup of hot tea"
+      },
+      "note": "Masculine чај/čaj adds -а in Genitive (чаја/čaja); masculine adjective ends in -ог/-og (топлог/toplog).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Шоља топлог ______.",
+        "prompt_latin": "Šolja toplog ______.",
+        "answer_cyrillic": "чаја",
+        "answer_latin": "čaja",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A cup of hot tea",
+        "options": [
+          {
+            "cyrillic": "чаја",
+            "latin": "čaja"
+          },
+          {
+            "cyrillic": "чај",
+            "latin": "čaj"
+          },
+          {
+            "cyrillic": "чају",
+            "latin": "čaju"
+          },
+          {
+            "cyrillic": "чајем",
+            "latin": "čajem"
+          }
+        ],
+        "explanation": "Masculine nouns take -а in Genitive singular: чај → чаја/čaja."
+      }
+    },
+    {
+      "id": "A2-U03-03",
+      "audio_key": "a2_u03_03_kilogram_jabuka",
+      "image_key": "a2_v_basket_apples",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Килограм јабука",
+        "latin": "Kilogram jabuka",
+        "english": "A kilogram of apples"
+      },
+      "speak_target": {
+        "cyrillic": "Килограм јабука",
+        "latin": "Kilogram jabuka",
+        "english": "A kilogram of apples"
+      },
+      "note": "After weights and measures, plural nouns take Genitive plural (јабука/jabuka).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Килограм ______.",
+        "prompt_latin": "Kilogram ______.",
+        "answer_cyrillic": "јабука",
+        "answer_latin": "jabuka",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A kilogram of apples",
+        "options": [
+          {
+            "cyrillic": "јабука",
+            "latin": "jabuka"
+          },
+          {
+            "cyrillic": "јабуку",
+            "latin": "jabuku"
+          },
+          {
+            "cyrillic": "јабуке",
+            "latin": "jabuke"
+          },
+          {
+            "cyrillic": "јабуци",
+            "latin": "jabuci"
+          }
+        ],
+        "explanation": "Genitive plural of feminine јабука/jabuka ends in -а: килограм јабука/kilogram jabuka."
+      }
+    },
+    {
+      "id": "A2-U03-04",
+      "audio_key": "a2_u03_04_bez_secera_molim",
+      "image_key": "a1_v_dzezva",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Без шећера, молим",
+        "latin": "Bez šećera, molim",
+        "english": "Without sugar, please"
+      },
+      "speak_target": {
+        "cyrillic": "Без шећера, молим",
+        "latin": "Bez šećera, molim",
+        "english": "Without sugar, please"
+      },
+      "note": "Без/Bez (without) always requires Genitive: шећер → шећера/šećera.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Без ______, молим.",
+        "prompt_latin": "Bez ______, molim.",
+        "answer_cyrillic": "шећера",
+        "answer_latin": "šećera",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Without sugar, please",
+        "options": [
+          {
+            "cyrillic": "шећера",
+            "latin": "šećera"
+          },
+          {
+            "cyrillic": "шећер",
+            "latin": "šećer"
+          },
+          {
+            "cyrillic": "шећеру",
+            "latin": "šećeru"
+          },
+          {
+            "cyrillic": "шећером",
+            "latin": "šećerom"
+          }
+        ],
+        "explanation": "Preposition без/bez always takes Genitive: шећер → шећера/šećera."
+      }
+    },
+    {
+      "id": "A2-U03-05",
+      "audio_key": "a2_u03_05_iz_beograda_sam",
+      "image_key": "a0_u01_l02_beograd",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Из Београда сам",
+        "latin": "Iz Beograda sam",
+        "english": "I am from Belgrade"
+      },
+      "speak_target": {
+        "cyrillic": "Из Београда сам",
+        "latin": "Iz Beograda sam",
+        "english": "I am from Belgrade"
+      },
+      "note": "Из/Iz (from) takes Genitive: Београд → Београда/Beograda.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Из ______ сам.",
+        "prompt_latin": "Iz ______ sam.",
+        "answer_cyrillic": "Београда",
+        "answer_latin": "Beograda",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am from Belgrade",
+        "options": [
+          {
+            "cyrillic": "Београда",
+            "latin": "Beograda"
+          },
+          {
+            "cyrillic": "Београд",
+            "latin": "Beograd"
+          },
+          {
+            "cyrillic": "Београду",
+            "latin": "Beogradu"
+          },
+          {
+            "cyrillic": "Београдом",
+            "latin": "Beogradom"
+          }
+        ],
+        "explanation": "Origin with из/iz takes Genitive: Београд → Београда/Beograda."
+      }
+    },
+    {
+      "id": "A2-U03-06",
+      "audio_key": "a2_u03_06_iz_srbije_je",
+      "image_key": "a1_v_serbia_flag",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Она је из Србије",
+        "latin": "Ona je iz Srbije",
+        "english": "She is from Serbia"
+      },
+      "speak_target": {
+        "cyrillic": "Она је из Србије",
+        "latin": "Ona je iz Srbije",
+        "english": "She is from Serbia"
+      },
+      "note": "Feminine Србија/Srbija becomes Србије/Srbije after из/iz.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Она је из ______.",
+        "prompt_latin": "Ona je iz ______.",
+        "answer_cyrillic": "Србије",
+        "answer_latin": "Srbije",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She is from Serbia",
+        "options": [
+          {
+            "cyrillic": "Србије",
+            "latin": "Srbije"
+          },
+          {
+            "cyrillic": "Србија",
+            "latin": "Srbija"
+          },
+          {
+            "cyrillic": "Србију",
+            "latin": "Srbiju"
+          },
+          {
+            "cyrillic": "Србији",
+            "latin": "Srbiji"
+          }
+        ],
+        "explanation": "Feminine -а becomes -е in Genitive after из/iz: Србија → Србије/Srbije."
+      }
+    },
+    {
+      "id": "A2-U03-07",
+      "audio_key": "a2_u03_07_od_ponedeljka_do_petka",
+      "image_key": "a1_v_calendar",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Од понедељка до петка",
+        "latin": "Od ponedeljka do petka",
+        "english": "From Monday to Friday"
+      },
+      "speak_target": {
+        "cyrillic": "Од понедељка до петка",
+        "latin": "Od ponedeljka do petka",
+        "english": "From Monday to Friday"
+      },
+      "note": "Both од/od (from) and до/do (to/until) take Genitive; note fleeting -а- in петак → петка/petka.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Од понедељка до ______.",
+        "prompt_latin": "Od ponedeljka do ______.",
+        "answer_cyrillic": "петка",
+        "answer_latin": "petka",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "From Monday to Friday",
+        "options": [
+          {
+            "cyrillic": "петка",
+            "latin": "petka"
+          },
+          {
+            "cyrillic": "петак",
+            "latin": "petak"
+          },
+          {
+            "cyrillic": "петку",
+            "latin": "petku"
+          },
+          {
+            "cyrillic": "петком",
+            "latin": "petkom"
+          }
+        ],
+        "explanation": "Петак/Petak drops fleeting -а- and adds Genitive -а after до/do: петка/petka."
+      }
+    },
+    {
+      "id": "A2-U03-08",
+      "audio_key": "a2_u03_08_od_osam_do_cetiri",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Радим од осам до четири",
+        "latin": "Radim od osam do četiri",
+        "english": "I work from eight to four"
+      },
+      "speak_target": {
+        "cyrillic": "Радим од осам до четири",
+        "latin": "Radim od osam do četiri",
+        "english": "I work from eight to four"
+      },
+      "note": "Time spans in Serbian use од/od ... до/do ... cleanly with numbers.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Радим ______ осам до четири.",
+        "prompt_latin": "Radim ______ osam do četiri.",
+        "answer_cyrillic": "од",
+        "answer_latin": "od",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I work from eight to four",
+        "options": [
+          {
+            "cyrillic": "од",
+            "latin": "od"
+          },
+          {
+            "cyrillic": "из",
+            "latin": "iz"
+          },
+          {
+            "cyrillic": "у",
+            "latin": "u"
+          },
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          }
+        ],
+        "explanation": "Use од/od ... до/do ... for time ranges from X to Y."
+      }
+    },
+    {
+      "id": "A2-U03-09",
+      "audio_key": "a2_u03_09_kod_prijatelja_sam",
+      "image_key": "a1_v_family",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Код пријатеља сам",
+        "latin": "Kod prijatelja sam",
+        "english": "I am at a friend's place"
+      },
+      "speak_target": {
+        "cyrillic": "Код пријатеља сам",
+        "latin": "Kod prijatelja sam",
+        "english": "I am at a friend's place"
+      },
+      "note": "Код/Kod + Genitive means at someone's home or office: пријатељ → пријатеља/prijatelja.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ пријатеља сам.",
+        "prompt_latin": "______ prijatelja sam.",
+        "answer_cyrillic": "Код",
+        "answer_latin": "Kod",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am at a friend's place",
+        "options": [
+          {
+            "cyrillic": "Код",
+            "latin": "Kod"
+          },
+          {
+            "cyrillic": "У",
+            "latin": "U"
+          },
+          {
+            "cyrillic": "На",
+            "latin": "Na"
+          },
+          {
+            "cyrillic": "Са",
+            "latin": "Sa"
+          }
+        ],
+        "explanation": "Use код/kod + Genitive for being at a person's place."
+      }
+    },
+    {
+      "id": "A2-U03-10",
+      "audio_key": "a2_u03_10_blizu_centra_grada",
+      "image_key": "a1_v_map_pin",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Близу центра града",
+        "latin": "Blizu centra grada",
+        "english": "Near the city center"
+      },
+      "speak_target": {
+        "cyrillic": "Близу центра града",
+        "latin": "Blizu centra grada",
+        "english": "Near the city center"
+      },
+      "note": "Близу/Blizu (near) takes Genitive: центар → центра/centra, град → града/grada.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Близу ______ града.",
+        "prompt_latin": "Blizu ______ grada.",
+        "answer_cyrillic": "центра",
+        "answer_latin": "centra",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Near the city center",
+        "options": [
+          {
+            "cyrillic": "центра",
+            "latin": "centra"
+          },
+          {
+            "cyrillic": "центар",
+            "latin": "centar"
+          },
+          {
+            "cyrillic": "центру",
+            "latin": "centru"
+          },
+          {
+            "cyrillic": "центром",
+            "latin": "centrom"
+          }
+        ],
+        "explanation": "Центар/Centar drops fleeting -а- and takes Genitive -а after близу/blizu: центра/centra."
+      }
+    },
+    {
+      "id": "A2-U03-11",
+      "audio_key": "a2_u03_11_nema_vremena",
+      "image_key": "a2_v_measuring_scale",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Нема времена",
+        "latin": "Nema vremena",
+        "english": "There is no time"
+      },
+      "speak_target": {
+        "cyrillic": "Нема времена",
+        "latin": "Nema vremena",
+        "english": "There is no time"
+      },
+      "note": "Нема/Nema (there is no) takes Genitive; време/vreme extends its stem to времена/vremena.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Нема ______.",
+        "prompt_latin": "Nema ______.",
+        "answer_cyrillic": "времена",
+        "answer_latin": "vremena",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "There is no time",
+        "options": [
+          {
+            "cyrillic": "времена",
+            "latin": "vremena"
+          },
+          {
+            "cyrillic": "време",
+            "latin": "vreme"
+          },
+          {
+            "cyrillic": "времену",
+            "latin": "vremenu"
+          },
+          {
+            "cyrillic": "временом",
+            "latin": "vremenom"
+          }
+        ],
+        "explanation": "Neuter време/vreme takes the -ен- stem in Genitive after нема/nema: времена/vremena."
+      }
+    },
+    {
+      "id": "A2-U03-12",
+      "audio_key": "a2_u03_12_nemam_mleka",
+      "image_key": "a0_u02_12_hrana",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Немам млека",
+        "latin": "Nemam mleka",
+        "english": "I have no milk"
+      },
+      "speak_target": {
+        "cyrillic": "Немам млека",
+        "latin": "Nemam mleka",
+        "english": "I have no milk"
+      },
+      "note": "Ekavica млеко/mleko becomes Genitive млека/mleka after negation немам/nemam.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Немам ______.",
+        "prompt_latin": "Nemam ______.",
+        "answer_cyrillic": "млека",
+        "answer_latin": "mleka",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have no milk",
+        "options": [
+          {
+            "cyrillic": "млека",
+            "latin": "mleka"
+          },
+          {
+            "cyrillic": "млеко",
+            "latin": "mleko"
+          },
+          {
+            "cyrillic": "млеку",
+            "latin": "mleku"
+          },
+          {
+            "cyrillic": "млеком",
+            "latin": "mlekom"
+          }
+        ],
+        "explanation": "Negated possession (немам/nemam) uses Genitive for uncountable nouns: млеко → млека/mleka."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to existential negation: Нема времена/Nema vremena vs. Немам млека/Nemam mleka.",
+        "options": [
+          {
+            "audio_key": "a2_u03_11_nema_vremena",
+            "cyrillic": "Нема времена",
+            "latin": "Nema vremena",
+            "english": "There is no time"
+          },
+          {
+            "audio_key": "a2_u03_12_nemam_mleka",
+            "cyrillic": "Немам млека",
+            "latin": "Nemam mleka",
+            "english": "I have no milk"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Немам млека/Nemam mleka (I don't have milk) uses 1st-person немам, while Нема времена/Nema vremena means there is no time."
+      }
+    },
+    {
+      "id": "A2-U03-13",
+      "audio_key": "a2_u03_13_mnogo_ljudi_na_trgu",
+      "image_key": "a0_u04_15_trg",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Много људи на тргу",
+        "latin": "Mnogo ljudi na trgu",
+        "english": "Many people in the square"
+      },
+      "speak_target": {
+        "cyrillic": "Много људи на тргу",
+        "latin": "Mnogo ljudi na trgu",
+        "english": "Many people in the square"
+      },
+      "note": "Много/Mnogo (many/much) triggers Genitive plural: људи/ljudi.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ људи на тргу.",
+        "prompt_latin": "______ ljudi na trgu.",
+        "answer_cyrillic": "Много",
+        "answer_latin": "Mnogo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Many people in the square",
+        "options": [
+          {
+            "cyrillic": "Много",
+            "latin": "Mnogo"
+          },
+          {
+            "cyrillic": "Велик",
+            "latin": "Velik"
+          },
+          {
+            "cyrillic": "Добар",
+            "latin": "Dobar"
+          },
+          {
+            "cyrillic": "Један",
+            "latin": "Jedan"
+          }
+        ],
+        "explanation": "Quantity adverb Много/Mnogo pairs with Genitive plural људи/ljudi."
+      }
+    },
+    {
+      "id": "A2-U03-14",
+      "audio_key": "a2_u03_14_malo_soli_molim",
+      "image_key": "a0_u02_16_so",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Мало соли, молим",
+        "latin": "Malo soli, molim",
+        "english": "A little salt, please"
+      },
+      "speak_target": {
+        "cyrillic": "Мало соли, молим",
+        "latin": "Malo soli, molim",
+        "english": "A little salt, please"
+      },
+      "note": "Feminine consonant-ending nouns like со/so (salt) take -и in Genitive: соли/soli.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Мало ______, молим.",
+        "prompt_latin": "Malo ______, molim.",
+        "answer_cyrillic": "соли",
+        "answer_latin": "soli",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A little salt, please",
+        "options": [
+          {
+            "cyrillic": "соли",
+            "latin": "soli"
+          },
+          {
+            "cyrillic": "со",
+            "latin": "so"
+          },
+          {
+            "cyrillic": "сола",
+            "latin": "sola"
+          },
+          {
+            "cyrillic": "сољу",
+            "latin": "solju"
+          }
+        ],
+        "explanation": "Мало/Malo (a little) takes Genitive; feminine со/so becomes соли/soli."
+      }
+    },
+    {
+      "id": "A2-U03-15",
+      "audio_key": "a2_u03_15_posle_posla_idem_kuci",
+      "image_key": "a0_u01_l25_firma",
+      "voice": "female",
+      "text": {
+        "cyrillic": "После посла идем кући",
+        "latin": "Posle posla idem kući",
+        "english": "After work I am going home"
+      },
+      "speak_target": {
+        "cyrillic": "После посла идем кући",
+        "latin": "Posle posla idem kući",
+        "english": "After work I am going home"
+      },
+      "note": "После/Posle (after) takes Genitive; посао/posao has Genitive посла/posla.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "После ______ идем кући.",
+        "prompt_latin": "Posle ______ idem kući.",
+        "answer_cyrillic": "посла",
+        "answer_latin": "posla",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "After work I am going home",
+        "options": [
+          {
+            "cyrillic": "посла",
+            "latin": "posla"
+          },
+          {
+            "cyrillic": "посао",
+            "latin": "posao"
+          },
+          {
+            "cyrillic": "послу",
+            "latin": "poslu"
+          },
+          {
+            "cyrillic": "послом",
+            "latin": "poslom"
+          }
+        ],
+        "explanation": "Посао/Posao shifts to Genitive посла/posla after после/posle."
+      }
+    },
+    {
+      "id": "A2-U03-16",
+      "audio_key": "a2_u03_16_pre_veceri",
+      "image_key": "a0_u05_05_dobro_vece",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Пре вечере",
+        "latin": "Pre večere",
+        "english": "Before dinner"
+      },
+      "speak_target": {
+        "cyrillic": "Пре вечере",
+        "latin": "Pre večere",
+        "english": "Before dinner"
+      },
+      "note": "Пре/Pre (before) takes Genitive: вечера → вечере/večere.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Пре ______.",
+        "prompt_latin": "Pre ______.",
+        "answer_cyrillic": "вечере",
+        "answer_latin": "večere",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Before dinner",
+        "options": [
+          {
+            "cyrillic": "вечере",
+            "latin": "večere"
+          },
+          {
+            "cyrillic": "вечера",
+            "latin": "večera"
+          },
+          {
+            "cyrillic": "вечеру",
+            "latin": "večeru"
+          },
+          {
+            "cyrillic": "вечери",
+            "latin": "večeri"
+          }
+        ],
+        "explanation": "Preposition пре/pre takes Genitive: feminine вечера → вечере/večere."
+      }
+    },
+    {
+      "id": "A2-U03-17",
+      "audio_key": "a2_u03_17_pored_reke",
+      "image_key": "a0_u02_10_reka",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Поред реке",
+        "latin": "Pored reke",
+        "english": "Next to the river"
+      },
+      "speak_target": {
+        "cyrillic": "Поред реке",
+        "latin": "Pored reke",
+        "english": "Next to the river"
+      },
+      "note": "Поред/Pored (next to / beside) takes Genitive: Ekavica река → реке/reke.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Поред ______.",
+        "prompt_latin": "Pored ______.",
+        "answer_cyrillic": "реке",
+        "answer_latin": "reke",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Next to the river",
+        "options": [
+          {
+            "cyrillic": "реке",
+            "latin": "reke"
+          },
+          {
+            "cyrillic": "река",
+            "latin": "reka"
+          },
+          {
+            "cyrillic": "реку",
+            "latin": "reku"
+          },
+          {
+            "cyrillic": "реци",
+            "latin": "reci"
+          }
+        ],
+        "explanation": "Поред/Pored always requires Genitive: река → реке/reke."
+      }
+    },
+    {
+      "id": "A2-U03-18",
+      "audio_key": "a2_u03_18_zbog_kise_ostajem_kuci",
+      "image_key": "a0_u04_03_kuca",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Због кише остајем кући",
+        "latin": "Zbog kiše ostajem kući",
+        "english": "Because of the rain I am staying home"
+      },
+      "speak_target": {
+        "cyrillic": "Због кише остајем кући",
+        "latin": "Zbog kiše ostajem kući",
+        "english": "Because of the rain I am staying home"
+      },
+      "note": "Због/Zbog (because of) takes Genitive: киша → кише/kiše.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Због ______ остајем кући.",
+        "prompt_latin": "Zbog ______ ostajem kući.",
+        "answer_cyrillic": "кише",
+        "answer_latin": "kiše",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Because of the rain I am staying home",
+        "options": [
+          {
+            "cyrillic": "кише",
+            "latin": "kiše"
+          },
+          {
+            "cyrillic": "киша",
+            "latin": "kiša"
+          },
+          {
+            "cyrillic": "кишу",
+            "latin": "kišu"
+          },
+          {
+            "cyrillic": "киши",
+            "latin": "kiši"
+          }
+        ],
+        "explanation": "Због/Zbog always requires Genitive: feminine киша → кише/kiše."
+      }
+    }
+  ]
+}

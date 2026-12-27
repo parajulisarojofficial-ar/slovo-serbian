@@ -313,7 +313,7 @@ export function App() {
     let title = 'Learn Serbian With Ease — Free Cyrillic & Audio | Slovo';
     let ogTitle = 'Learn Serbian With Ease';
     let description =
-      'Learn Serbian free online with Slovo. Master 30 Cyrillic & Latin letters, A0–A1 grammar & cases, native 1.0x/0.7x audio, flashcards, and speaking drills.';
+      'Learn Serbian free online with Slovo. Master 30 Cyrillic & Latin letters, A0–A2 grammar & all 7 cases, 904 native audio tracks, and speaking drills.';
     let canonicalPath = '/';
 
     if (route.view === 'learned') {

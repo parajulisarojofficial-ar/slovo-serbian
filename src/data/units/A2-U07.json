@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U07",
+  "level": "A2",
+  "title": "Verbal Aspect Introduction",
+  "grammar_points": [
+    "Almost every Serbian action has TWO verbs: Imperfective (несвршени/nesvršeni — ongoing process, habits, repeated actions) and Perfective (свршени/svršeni — single completed result).",
+    "Prefixes often turn an imperfective verb into a perfective one: читати → прочитати/pročitati, писати → написати/napisati, пити → попити/popiti, учити → научити/naučiti.",
+    "Right-now present actions and habits (сваки дан/svaki dan, често/često, увек/uvek) ALWAYS require the imperfective verb.",
+    "Completed past results (целу књигу/celu knjigu, већ/već) and single completed future goals use the perfective verb."
+  ],
+  "items": [
+    {
+      "id": "A2-U07-01",
+      "audio_key": "a2_u07_01_citam_knjigu_svaki_dan",
+      "image_key": "a1_v_book",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Читам књигу сваки дан",
+        "latin": "Čitam knjigu svaki dan",
+        "english": "I read a book every day"
+      },
+      "speak_target": {
+        "cyrillic": "Читам књигу сваки дан",
+        "latin": "Čitam knjigu svaki dan",
+        "english": "I read a book every day"
+      },
+      "note": "Читати/Čitati is imperfective — use it for daily habits (сваки дан/svaki dan).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ књигу сваки дан.",
+        "prompt_latin": "______ knjigu svaki dan.",
+        "answer_cyrillic": "Читам",
+        "answer_latin": "Čitam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I read a book every day",
+        "options": [
+          {
+            "cyrillic": "Читам",
+            "latin": "Čitam"
+          },
+          {
+            "cyrillic": "Прочитам",
+            "latin": "Pročitam"
+          },
+          {
+            "cyrillic": "Прочитао сам",
+            "latin": "Pročitao sam"
+          },
+          {
+            "cyrillic": "Прочитаћу",
+            "latin": "Pročitaću"
+          }
+        ],
+        "explanation": "Habits (сваки дан/svaki dan) always take the imperfective verb: Читам/Čitam."
+      }
+    },
+    {
+      "id": "A2-U07-02",
+      "audio_key": "a2_u07_02_procitao_sam_celu_knjigu",
+      "image_key": "a2_v_aspect_cycle",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Прочитао сам целу књигу",
+        "latin": "Pročitao sam celu knjigu",
+        "english": "I finished reading the whole book"
+      },
+      "speak_target": {
+        "cyrillic": "Прочитао сам целу књигу",
+        "latin": "Pročitao sam celu knjigu",
+        "english": "I finished reading the whole book"
+      },
+      "note": "Прочитати/Pročitati (prefix про-) is perfective: it emphasizes finishing the whole book.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам целу књигу.",
+        "prompt_latin": "______ sam celu knjigu.",
+        "answer_cyrillic": "Прочитао",
+        "answer_latin": "Pročitao",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I finished reading the whole book",
+        "options": [
+          {
+            "cyrillic": "Прочитао",
+            "latin": "Pročitao"
+          },
+          {
+            "cyrillic": "Читао",
+            "latin": "Čitao"
+          },
+          {
+            "cyrillic": "Читам",
+            "latin": "Čitam"
+          },
+          {
+            "cyrillic": "Читаћу",
+            "latin": "Čitaću"
+          }
+        ],
+        "explanation": "Finishing the whole book (целу књигу/celu knjigu) calls for perfective Прочитао/Pročitao."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to the aspect pair: imperfective Читам/Čitam vs. perfective Прочитао сам/Pročitao sam.",
+        "options": [
+          {
+            "audio_key": "a2_u07_02_procitao_sam_celu_knjigu",
+            "cyrillic": "Прочитао сам целу књигу",
+            "latin": "Pročitao sam celu knjigu",
+            "english": "I finished reading the whole book"
+          },
+          {
+            "audio_key": "a2_u07_01_citam_knjigu_svaki_dan",
+            "cyrillic": "Читам књигу сваки дан",
+            "latin": "Čitam knjigu svaki dan",
+            "english": "I read a book every day"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Прочитао сам/Pročitao sam (prefix про-) marks a completed book; Читам/Čitam is an ongoing habit."
+      }
+    },
+    {
+      "id": "A2-U07-03",
+      "audio_key": "a2_u07_03_pisem_mejl_sada",
+      "image_key": "a2_v_pen_write",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Пишем мејл сада",
+        "latin": "Pišem mejl sada",
+        "english": "I am writing an email right now"
+      },
+      "speak_target": {
+        "cyrillic": "Пишем мејл сада",
+        "latin": "Pišem mejl sada",
+        "english": "I am writing an email right now"
+      },
+      "note": "Писати/Pisati is imperfective — ongoing right-now actions never use perfective.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ мејл сада.",
+        "prompt_latin": "______ mejl sada.",
+        "answer_cyrillic": "Пишем",
+        "answer_latin": "Pišem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am writing an email right now",
+        "options": [
+          {
+            "cyrillic": "Пишем",
+            "latin": "Pišem"
+          },
+          {
+            "cyrillic": "Напишем",
+            "latin": "Napišem"
+          },
+          {
+            "cyrillic": "Написао сам",
+            "latin": "Napisao sam"
+          },
+          {
+            "cyrillic": "Написаћу",
+            "latin": "Napisaću"
+          }
+        ],
+        "explanation": "Ongoing right-now action (сада/sada) requires imperfective Пишем/Pišem."
+      }
+    },
+    {
+      "id": "A2-U07-04",
+      "audio_key": "a2_u07_04_napisao_sam_poruku",
+      "image_key": "a1_v_smartphone",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Написао сам поруку",
+        "latin": "Napisao sam poruku",
+        "english": "I wrote and finished the message"
+      },
+      "speak_target": {
+        "cyrillic": "Написао сам поруку",
+        "latin": "Napisao sam poruku",
+        "english": "I wrote and finished the message"
+      },
+      "note": "Написати/Napisati (prefix на-) is the perfective partner of писати/pisati.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам поруку.",
+        "prompt_latin": "______ sam poruku.",
+        "answer_cyrillic": "Написао",
+        "answer_latin": "Napisao",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I wrote and finished the message",
+        "options": [
+          {
+            "cyrillic": "Написао",
+            "latin": "Napisao"
+          },
+          {
+            "cyrillic": "Пишем",
+            "latin": "Pišem"
+          },
+          {
+            "cyrillic": "Писати",
+            "latin": "Pisati"
+          },
+          {
+            "cyrillic": "Пишеш",
+            "latin": "Pišeš"
+          }
+        ],
+        "explanation": "Completed result uses perfective Написао/Napisao (from написати/napisati)."
+      }
+    },
+    {
+      "id": "A2-U07-05",
+      "audio_key": "a2_u07_05_cesto_kupujem_kafu",
+      "image_key": "a1_v_shop",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Често купујем кафу",
+        "latin": "Često kupujem kafu",
+        "english": "I often buy coffee"
+      },
+      "speak_target": {
+        "cyrillic": "Често купујем кафу",
+        "latin": "Često kupujem kafu",
+        "english": "I often buy coffee"
+      },
+      "note": "Куповати/Kupovati is imperfective — repeated with често/često (often).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Често ______ кафу.",
+        "prompt_latin": "Često ______ kafu.",
+        "answer_cyrillic": "купујем",
+        "answer_latin": "kupujem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I often buy coffee",
+        "options": [
+          {
+            "cyrillic": "купујем",
+            "latin": "kupujem"
+          },
+          {
+            "cyrillic": "купим",
+            "latin": "kupim"
+          },
+          {
+            "cyrillic": "купио сам",
+            "latin": "kupio sam"
+          },
+          {
+            "cyrillic": "купићу",
+            "latin": "kupiću"
+          }
+        ],
+        "explanation": "Repeated action with често/često requires imperfective купујем/kupujem."
+      }
+    },
+    {
+      "id": "A2-U07-06",
+      "audio_key": "a2_u07_06_kupio_sam_novu_torbu",
+      "image_key": "a2_v_suitcase",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Купио сам нову торбу",
+        "latin": "Kupio sam novu torbu",
+        "english": "I bought a new bag"
+      },
+      "speak_target": {
+        "cyrillic": "Купио сам нову торбу",
+        "latin": "Kupio sam novu torbu",
+        "english": "I bought a new bag"
+      },
+      "note": "Купити/Kupiti is perfective — one completed purchase.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам нову торбу.",
+        "prompt_latin": "______ sam novu torbu.",
+        "answer_cyrillic": "Купио",
+        "answer_latin": "Kupio",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I bought a new bag",
+        "options": [
+          {
+            "cyrillic": "Купио",
+            "latin": "Kupio"
+          },
+          {
+            "cyrillic": "Купујем",
+            "latin": "Kupujem"
+          },
+          {
+            "cyrillic": "Куповаћу",
+            "latin": "Kupovaću"
+          },
+          {
+            "cyrillic": "Купити",
+            "latin": "Kupiti"
+          }
+        ],
+        "explanation": "A single completed purchase uses perfective Купио/Kupio (from купити/kupiti)."
+      }
+    },
+    {
+      "id": "A2-U07-07",
+      "audio_key": "a2_u07_07_uvek_pijem_vodu",
+      "image_key": "a0_u02_01_voda",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Увек пијем воду",
+        "latin": "Uvek pijem vodu",
+        "english": "I always drink water"
+      },
+      "speak_target": {
+        "cyrillic": "Увек пијем воду",
+        "latin": "Uvek pijem vodu",
+        "english": "I always drink water"
+      },
+      "note": "Пити/Piti is imperfective — used with увек/uvek (always).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Увек ______ воду.",
+        "prompt_latin": "Uvek ______ vodu.",
+        "answer_cyrillic": "пијем",
+        "answer_latin": "pijem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I always drink water",
+        "options": [
+          {
+            "cyrillic": "пијем",
+            "latin": "pijem"
+          },
+          {
+            "cyrillic": "попијем",
+            "latin": "popijem"
+          },
+          {
+            "cyrillic": "попио сам",
+            "latin": "popio sam"
+          },
+          {
+            "cyrillic": "попићу",
+            "latin": "popiću"
+          }
+        ],
+        "explanation": "Увек/Uvek (always) takes the imperfective verb пијем/pijem."
+      }
+    },
+    {
+      "id": "A2-U07-08",
+      "audio_key": "a2_u07_08_popio_sam_casu_vode",
+      "image_key": "a2_v_aspect_cycle",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Попио сам чашу воде",
+        "latin": "Popio sam čašu vode",
+        "english": "I drank up a glass of water"
+      },
+      "speak_target": {
+        "cyrillic": "Попио сам чашу воде",
+        "latin": "Popio sam čašu vode",
+        "english": "I drank up a glass of water"
+      },
+      "note": "Попити/Popiti (prefix по-) means to drink up completely (perfective).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам чашу воде.",
+        "prompt_latin": "______ sam čašu vode.",
+        "answer_cyrillic": "Попио",
+        "answer_latin": "Popio",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I drank up a glass of water",
+        "options": [
+          {
+            "cyrillic": "Попио",
+            "latin": "Popio"
+          },
+          {
+            "cyrillic": "Пијем",
+            "latin": "Pijem"
+          },
+          {
+            "cyrillic": "Пити",
+            "latin": "Piti"
+          },
+          {
+            "cyrillic": "Попијем",
+            "latin": "Popijem"
+          }
+        ],
+        "explanation": "Finishing a whole glass uses perfective Попио/Popio (from попити/popiti)."
+      }
+    },
+    {
+      "id": "A2-U07-09",
+      "audio_key": "a2_u07_09_ucim_srpski_svaki_dan",
+      "image_key": "a2_v_teacher_cap",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Учим српски сваки дан",
+        "latin": "Učim srpski svaki dan",
+        "english": "I study Serbian every day"
+      },
+      "speak_target": {
+        "cyrillic": "Учим српски сваки дан",
+        "latin": "Učim srpski svaki dan",
+        "english": "I study Serbian every day"
+      },
+      "note": "Учити/Učiti (imperfective) = to study / be learning (process).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ српски сваки дан.",
+        "prompt_latin": "______ srpski svaki dan.",
+        "answer_cyrillic": "Учим",
+        "answer_latin": "Učim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I study Serbian every day",
+        "options": [
+          {
+            "cyrillic": "Учим",
+            "latin": "Učim"
+          },
+          {
+            "cyrillic": "Научим",
+            "latin": "Naučim"
+          },
+          {
+            "cyrillic": "Научио сам",
+            "latin": "Naučio sam"
+          },
+          {
+            "cyrillic": "Научићу",
+            "latin": "Naučiću"
+          }
+        ],
+        "explanation": "Daily studying is an ongoing habit, so use imperfective Учим/Učim."
+      }
+    },
+    {
+      "id": "A2-U07-10",
+      "audio_key": "a2_u07_10_naucio_sam_nove_reci",
+      "image_key": "a2_v_aspect_cycle",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Научио сам нове речи",
+        "latin": "Naučio sam nove reči",
+        "english": "I mastered new words"
+      },
+      "speak_target": {
+        "cyrillic": "Научио сам нове речи",
+        "latin": "Naučio sam nove reči",
+        "english": "I mastered new words"
+      },
+      "note": "Научити/Naučiti (perfective) = to learn completely / master (result).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам нове речи.",
+        "prompt_latin": "______ sam nove reči.",
+        "answer_cyrillic": "Научио",
+        "answer_latin": "Naučio",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I mastered new words",
+        "options": [
+          {
+            "cyrillic": "Научио",
+            "latin": "Naučio"
+          },
+          {
+            "cyrillic": "Учим",
+            "latin": "Učim"
+          },
+          {
+            "cyrillic": "Учити",
+            "latin": "Učiti"
+          },
+          {
+            "cyrillic": "Научим",
+            "latin": "Naučim"
+          }
+        ],
+        "explanation": "Mastering words to completion uses perfective Научио/Naučio."
+      },
+      "sound_trap": {
+        "prompt": "Listen closely: Учим српски/Učim srpski (studying) vs. Научио сам/Naučio sam (mastered).",
+        "options": [
+          {
+            "audio_key": "a2_u07_09_ucim_srpski_svaki_dan",
+            "cyrillic": "Учим српски сваки дан",
+            "latin": "Učim srpski svaki dan",
+            "english": "I study Serbian every day"
+          },
+          {
+            "audio_key": "a2_u07_10_naucio_sam_nove_reci",
+            "cyrillic": "Научио сам нове речи",
+            "latin": "Naučio sam nove reči",
+            "english": "I mastered new words"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Научио сам/Naučio sam adds prefix на- to express completed mastery of new words."
+      }
+    },
+    {
+      "id": "A2-U07-11",
+      "audio_key": "a2_u07_11_on_cesto_dolazi_ovde",
+      "image_key": "a1_v_map_pin",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Он често долази овде",
+        "latin": "On često dolazi ovde",
+        "english": "He often comes here"
+      },
+      "speak_target": {
+        "cyrillic": "Он често долази овде",
+        "latin": "On često dolazi ovde",
+        "english": "He often comes here"
+      },
+      "note": "Долазити/Dolaziti is the imperfective partner of доћи/doći.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Он често ______ овде.",
+        "prompt_latin": "On često ______ ovde.",
+        "answer_cyrillic": "долази",
+        "answer_latin": "dolazi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He often comes here",
+        "options": [
+          {
+            "cyrillic": "долази",
+            "latin": "dolazi"
+          },
+          {
+            "cyrillic": "дође",
+            "latin": "dođe"
+          },
+          {
+            "cyrillic": "дошао је",
+            "latin": "došao je"
+          },
+          {
+            "cyrillic": "доћи ће",
+            "latin": "doći će"
+          }
+        ],
+        "explanation": "Frequent visits (често/često) require imperfective долази/dolazi."
+      }
+    },
+    {
+      "id": "A2-U07-12",
+      "audio_key": "a2_u07_12_on_ce_doci_sutra",
+      "image_key": "a2_v_future_calendar",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Он ће доћи сутра",
+        "latin": "On će doći sutra",
+        "english": "He will arrive tomorrow"
+      },
+      "speak_target": {
+        "cyrillic": "Он ће доћи сутра",
+        "latin": "On će doći sutra",
+        "english": "He will arrive tomorrow"
+      },
+      "note": "Доћи/Doći is the perfective partner for a single future arrival.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Он ће ______ сутра.",
+        "prompt_latin": "On će ______ sutra.",
+        "answer_cyrillic": "доћи",
+        "answer_latin": "doći",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He will arrive tomorrow",
+        "options": [
+          {
+            "cyrillic": "доћи",
+            "latin": "doći"
+          },
+          {
+            "cyrillic": "долазити",
+            "latin": "dolaziti"
+          },
+          {
+            "cyrillic": "долази",
+            "latin": "dolazi"
+          },
+          {
+            "cyrillic": "дошао",
+            "latin": "došao"
+          }
+        ],
+        "explanation": "A single future arrival uses perfective infinitive доћи/doći."
+      }
+    },
+    {
+      "id": "A2-U07-13",
+      "audio_key": "a2_u07_13_svako_jutro_uzimam_kljuc",
+      "image_key": "a1_v_routine_arc",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Свако јутро узимам кључ",
+        "latin": "Svako jutro uzimam ključ",
+        "english": "Every morning I take the key"
+      },
+      "speak_target": {
+        "cyrillic": "Свако јутро узимам кључ",
+        "latin": "Svako jutro uzimam ključ",
+        "english": "Every morning I take the key"
+      },
+      "note": "Узимати/Uzimati is imperfective (repeated habit: свако јутро/svako jutro).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Свако јутро ______ кључ.",
+        "prompt_latin": "Svako jutro ______ ključ.",
+        "answer_cyrillic": "узимам",
+        "answer_latin": "uzimam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Every morning I take the key",
+        "options": [
+          {
+            "cyrillic": "узимам",
+            "latin": "uzimam"
+          },
+          {
+            "cyrillic": "узмем",
+            "latin": "uzmem"
+          },
+          {
+            "cyrillic": "узео сам",
+            "latin": "uzeo sam"
+          },
+          {
+            "cyrillic": "узећу",
+            "latin": "uzeću"
+          }
+        ],
+        "explanation": "Daily habit requires imperfective узимам/uzimam."
+      }
+    },
+    {
+      "id": "A2-U07-14",
+      "audio_key": "a2_u07_14_uzeo_sam_kisobran",
+      "image_key": "a2_v_aspect_cycle",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Узео сам кишобран",
+        "latin": "Uzeo sam kišobran",
+        "english": "I grabbed an umbrella"
+      },
+      "speak_target": {
+        "cyrillic": "Узео сам кишобран",
+        "latin": "Uzeo sam kišobran",
+        "english": "I grabbed an umbrella"
+      },
+      "note": "Узети/Uzeti is the perfective partner (one completed grab: узео/uzeo).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам кишобран.",
+        "prompt_latin": "______ sam kišobran.",
+        "answer_cyrillic": "Узео",
+        "answer_latin": "Uzeo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I grabbed an umbrella",
+        "options": [
+          {
+            "cyrillic": "Узео",
+            "latin": "Uzeo"
+          },
+          {
+            "cyrillic": "Узимам",
+            "latin": "Uzimam"
+          },
+          {
+            "cyrillic": "Узети",
+            "latin": "Uzeti"
+          },
+          {
+            "cyrillic": "Узмем",
+            "latin": "Uzmem"
+          }
+        ],
+        "explanation": "A single completed action takes perfective Узео/Uzeo (from узети/uzeti)."
+      }
+    },
+    {
+      "id": "A2-U07-15",
+      "audio_key": "a2_u07_15_gledam_dobar_film",
+      "image_key": "a0_u03_07_film",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Гледам добар филм",
+        "latin": "Gledam dobar film",
+        "english": "I am watching a good movie"
+      },
+      "speak_target": {
+        "cyrillic": "Гледам добар филм",
+        "latin": "Gledam dobar film",
+        "english": "I am watching a good movie"
+      },
+      "note": "Гледати/Gledati is imperfective (in the middle of watching right now).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ добар филм.",
+        "prompt_latin": "______ dobar film.",
+        "answer_cyrillic": "Гледам",
+        "answer_latin": "Gledam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am watching a good movie",
+        "options": [
+          {
+            "cyrillic": "Гледам",
+            "latin": "Gledam"
+          },
+          {
+            "cyrillic": "Погледам",
+            "latin": "Pogledam"
+          },
+          {
+            "cyrillic": "Погледао сам",
+            "latin": "Pogledao sam"
+          },
+          {
+            "cyrillic": "Погледаћу",
+            "latin": "Pogledaću"
+          }
+        ],
+        "explanation": "In-progress watching uses imperfective Гледам/Gledam."
+      }
+    },
+    {
+      "id": "A2-U07-16",
+      "audio_key": "a2_u07_16_pogledao_sam_ovaj_film",
+      "image_key": "a0_u03_07_film",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Погледао сам овај филм",
+        "latin": "Pogledao sam ovaj film",
+        "english": "I have watched this movie"
+      },
+      "speak_target": {
+        "cyrillic": "Погледао сам овај филм",
+        "latin": "Pogledao sam ovaj film",
+        "english": "I have watched this movie"
+      },
+      "note": "Погледати/Pogledati (prefix по-) marks the movie as watched to completion.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам овај филм.",
+        "prompt_latin": "______ sam ovaj film.",
+        "answer_cyrillic": "Погледао",
+        "answer_latin": "Pogledao",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have watched this movie",
+        "options": [
+          {
+            "cyrillic": "Погледао",
+            "latin": "Pogledao"
+          },
+          {
+            "cyrillic": "Гледам",
+            "latin": "Gledam"
+          },
+          {
+            "cyrillic": "Гледати",
+            "latin": "Gledati"
+          },
+          {
+            "cyrillic": "Погледам",
+            "latin": "Pogledam"
+          }
+        ],
+        "explanation": "Completed viewing takes perfective Погледао/Pogledao."
+      }
+    },
+    {
+      "id": "A2-U07-17",
+      "audio_key": "a2_u07_17_moram_da_napisem_izvestaj",
+      "image_key": "a2_v_pen_write",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Морам да напишем извештај",
+        "latin": "Moram da napišem izveštaj",
+        "english": "I must finish writing the report"
+      },
+      "speak_target": {
+        "cyrillic": "Морам да напишем извештај",
+        "latin": "Moram da napišem izveštaj",
+        "english": "I must finish writing the report"
+      },
+      "note": "In Serbian, perfective present works inside да/da clauses after modals like морам/moram!",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Морам да ______ извештај.",
+        "prompt_latin": "Moram da ______ izveštaj.",
+        "answer_cyrillic": "напишем",
+        "answer_latin": "napišem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I must finish writing the report",
+        "options": [
+          {
+            "cyrillic": "напишем",
+            "latin": "napišem"
+          },
+          {
+            "cyrillic": "писао",
+            "latin": "pisao"
+          },
+          {
+            "cyrillic": "написао",
+            "latin": "napisao"
+          },
+          {
+            "cyrillic": "писати",
+            "latin": "pisati"
+          }
+        ],
+        "explanation": "After Морам да/Moram da, perfective present напишем/napišem expresses finishing the report."
+      }
+    },
+    {
+      "id": "A2-U07-18",
+      "audio_key": "a2_u07_18_zelim_da_naucim_srpski",
+      "image_key": "a1_v_serbia_flag",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Желим да научим српски",
+        "latin": "Želim da naučim srpski",
+        "english": "I want to learn Serbian (fully)"
+      },
+      "speak_target": {
+        "cyrillic": "Желим да научим српски",
+        "latin": "Želim da naučim srpski",
+        "english": "I want to learn Serbian (fully)"
+      },
+      "note": "Желим да научим/Želim da naučim uses perfective научим/naučim for achieving mastery.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Желим да ______ српски.",
+        "prompt_latin": "Želim da ______ srpski.",
+        "answer_cyrillic": "научим",
+        "answer_latin": "naučim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I want to learn Serbian (fully)",
+        "options": [
+          {
+            "cyrillic": "научим",
+            "latin": "naučim"
+          },
+          {
+            "cyrillic": "учио",
+            "latin": "učio"
+          },
+          {
+            "cyrillic": "научио",
+            "latin": "naučio"
+          },
+          {
+            "cyrillic": "учити",
+            "latin": "učiti"
+          }
+        ],
+        "explanation": "After Желим да/Želim da, perfective научим/naučim expresses the goal of mastering Serbian."
+      }
+    }
+  ]
+}

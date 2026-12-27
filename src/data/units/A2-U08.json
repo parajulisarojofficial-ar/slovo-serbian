@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U08",
+  "level": "A2",
+  "title": "Shopping, Housing & Errands",
+  "grammar_points": [
+    "Comparatives usually add -ији/-iji (јефтин → јефтинији/jeftiniji, скуп → скупљи/skuplji) or use irregular stems: велики → већи/veći, мали → мањи/manji, добар → бољи/bolji, лош → гори/gori.",
+    "Superlatives are effortless in Serbian: just add нај-/naj- to the comparative — најбољи/najbolji (best), највећи/najveći (biggest), најјефтинији/najjeftiniji (cheapest).",
+    "To say 'than', use од/od + Genitive (Воз је јефтинији од аутобуса/Voz je jeftiniji od autobusa; Лето је топлије од зиме/Leto je toplije od zime).",
+    "Housing essentials: стан/stan (apartment), кирија/kirija (rent), намештен/namešten (furnished), трошкови/troškovi (utilities)."
+  ],
+  "items": [
+    {
+      "id": "A2-U08-01",
+      "audio_key": "a2_u08_01_trazim_stan_u_centru",
+      "image_key": "a2_v_apartment",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Тражим стан у центру",
+        "latin": "Tražim stan u centru",
+        "english": "I am looking for an apartment downtown"
+      },
+      "speak_target": {
+        "cyrillic": "Тражим стан у центру",
+        "latin": "Tražim stan u centru",
+        "english": "I am looking for an apartment downtown"
+      },
+      "note": "Стан/Stan = apartment; у центру/u centru = in the city center (Locative).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Тражим ______ у центру.",
+        "prompt_latin": "Tražim ______ u centru.",
+        "answer_cyrillic": "стан",
+        "answer_latin": "stan",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am looking for an apartment downtown",
+        "options": [
+          {
+            "cyrillic": "стан",
+            "latin": "stan"
+          },
+          {
+            "cyrillic": "стана",
+            "latin": "stana"
+          },
+          {
+            "cyrillic": "станом",
+            "latin": "stanom"
+          },
+          {
+            "cyrillic": "стану",
+            "latin": "stanu"
+          }
+        ],
+        "explanation": "Direct object of тражим/tražim (inanimate masculine) stays Nominative: стан/stan."
+      }
+    },
+    {
+      "id": "A2-U08-02",
+      "audio_key": "a2_u08_02_kolika_je_mesecna_kirija",
+      "image_key": "a1_v_coins",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Колика је месечна кирија?",
+        "latin": "Kolika je mesečna kirija?",
+        "english": "How much is the monthly rent?"
+      },
+      "speak_target": {
+        "cyrillic": "Колика је месечна кирија?",
+        "latin": "Kolika je mesečna kirija?",
+        "english": "How much is the monthly rent?"
+      },
+      "note": "Кирија/Kirija (rent) is feminine, so Колика/Kolika and месечна/mesečna take -а.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Колика је месечна ______?",
+        "prompt_latin": "Kolika je mesečna ______?",
+        "answer_cyrillic": "кирија",
+        "answer_latin": "kirija",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "How much is the monthly rent?",
+        "options": [
+          {
+            "cyrillic": "кирија",
+            "latin": "kirija"
+          },
+          {
+            "cyrillic": "кирију",
+            "latin": "kiriju"
+          },
+          {
+            "cyrillic": "кирије",
+            "latin": "kirije"
+          },
+          {
+            "cyrillic": "киријом",
+            "latin": "kirijom"
+          }
+        ],
+        "explanation": "Кирија/Kirija is the subject of је/je, so it stays Nominative feminine."
+      }
+    },
+    {
+      "id": "A2-U08-03",
+      "audio_key": "a2_u08_03_stan_je_potpuno_namesten",
+      "image_key": "a2_v_apartment",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Стан је потпуно намештен",
+        "latin": "Stan je potpuno namešten",
+        "english": "The apartment is fully furnished"
+      },
+      "speak_target": {
+        "cyrillic": "Стан је потпуно намештен",
+        "latin": "Stan je potpuno namešten",
+        "english": "The apartment is fully furnished"
+      },
+      "note": "Намештен/Namešten = furnished; празан/prazan = unfurnished.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Стан је потпуно ______.",
+        "prompt_latin": "Stan je potpuno ______.",
+        "answer_cyrillic": "намештен",
+        "answer_latin": "namešten",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The apartment is fully furnished",
+        "options": [
+          {
+            "cyrillic": "намештен",
+            "latin": "namešten"
+          },
+          {
+            "cyrillic": "намештена",
+            "latin": "nameštena"
+          },
+          {
+            "cyrillic": "намештено",
+            "latin": "namešteno"
+          },
+          {
+            "cyrillic": "намештени",
+            "latin": "namešteni"
+          }
+        ],
+        "explanation": "Стан/Stan is masculine singular, so the adjective is намештен/namešten."
+      }
+    },
+    {
+      "id": "A2-U08-04",
+      "audio_key": "a2_u08_04_racuni_su_ukljuceni_u_cenu",
+      "image_key": "a1_v_receipt_card",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Рачуни су укључени у цену",
+        "latin": "Računi su uključeni u cenu",
+        "english": "Bills are included in the price"
+      },
+      "speak_target": {
+        "cyrillic": "Рачуни су укључени у цену",
+        "latin": "Računi su uključeni u cenu",
+        "english": "Bills are included in the price"
+      },
+      "note": "Ekavica цена/cena (price) takes Accusative цену/cenu after у/u.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Рачуни су укључени у ______.",
+        "prompt_latin": "Računi su uključeni u ______.",
+        "answer_cyrillic": "цену",
+        "answer_latin": "cenu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Bills are included in the price",
+        "options": [
+          {
+            "cyrillic": "цену",
+            "latin": "cenu"
+          },
+          {
+            "cyrillic": "цена",
+            "latin": "cena"
+          },
+          {
+            "cyrillic": "цене",
+            "latin": "cene"
+          },
+          {
+            "cyrillic": "цени",
+            "latin": "ceni"
+          }
+        ],
+        "explanation": "У/U + Accusative feminine changes цена → цену/cenu."
+      }
+    },
+    {
+      "id": "A2-U08-05",
+      "audio_key": "a2_u08_05_imate_li_veci_broj",
+      "image_key": "a2_v_jacket",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имате ли већи број?",
+        "latin": "Imate li veći broj?",
+        "english": "Do you have a larger size?"
+      },
+      "speak_target": {
+        "cyrillic": "Имате ли већи број?",
+        "latin": "Imate li veći broj?",
+        "english": "Do you have a larger size?"
+      },
+      "note": "Већи/Veći is the irregular comparative of велики/veliki (big → bigger).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имате ли ______ број?",
+        "prompt_latin": "Imate li ______ broj?",
+        "answer_cyrillic": "већи",
+        "answer_latin": "veći",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you have a larger size?",
+        "options": [
+          {
+            "cyrillic": "већи",
+            "latin": "veći"
+          },
+          {
+            "cyrillic": "великији",
+            "latin": "velikiji"
+          },
+          {
+            "cyrillic": "већа",
+            "latin": "veća"
+          },
+          {
+            "cyrillic": "веће",
+            "latin": "veće"
+          }
+        ],
+        "explanation": "Irregular comparative of велики/veliki is већи/veći (masculine to match број/broj)."
+      }
+    },
+    {
+      "id": "A2-U08-06",
+      "audio_key": "a2_u08_06_ova_jakna_je_manja",
+      "image_key": "a2_v_jacket",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ова јакна је мања",
+        "latin": "Ova jakna je manja",
+        "english": "This jacket is smaller"
+      },
+      "speak_target": {
+        "cyrillic": "Ова јакна је мања",
+        "latin": "Ova jakna je manja",
+        "english": "This jacket is smaller"
+      },
+      "note": "Мањи/Manji (m) / мања/manja (f) is the irregular comparative of мали/mali.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ова јакна је ______.",
+        "prompt_latin": "Ova jakna je ______.",
+        "answer_cyrillic": "мања",
+        "answer_latin": "manja",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This jacket is smaller",
+        "options": [
+          {
+            "cyrillic": "мања",
+            "latin": "manja"
+          },
+          {
+            "cyrillic": "мањи",
+            "latin": "manji"
+          },
+          {
+            "cyrillic": "мање",
+            "latin": "manje"
+          },
+          {
+            "cyrillic": "малија",
+            "latin": "malija"
+          }
+        ],
+        "explanation": "Feminine јакна/jakna requires feminine comparative мања/manja."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to the size comparatives: већи/veći (larger) vs. мања/manja (smaller).",
+        "options": [
+          {
+            "audio_key": "a2_u08_06_ova_jakna_je_manja",
+            "cyrillic": "Ова јакна је мања",
+            "latin": "Ova jakna je manja",
+            "english": "This jacket is smaller"
+          },
+          {
+            "audio_key": "a2_u08_05_imate_li_veci_broj",
+            "cyrillic": "Имате ли већи број?",
+            "latin": "Imate li veći broj?",
+            "english": "Do you have a larger size?"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Ова јакна је мања/Ova jakna je manja means smaller; Имате ли већи број?/Imate li veći broj? asks for a larger size."
+      }
+    },
+    {
+      "id": "A2-U08-07",
+      "audio_key": "a2_u08_07_da_li_mogu_da_probam",
+      "image_key": "a1_v_shop",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли могу да пробам?",
+        "latin": "Da li mogu da probam?",
+        "english": "May I try it on?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли могу да пробам?",
+        "latin": "Da li mogu da probam?",
+        "english": "May I try it on?"
+      },
+      "note": "Пробати/Probati works for both trying on clothes and tasting food.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли могу да ______?",
+        "prompt_latin": "Da li mogu da ______?",
+        "answer_cyrillic": "пробам",
+        "answer_latin": "probam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "May I try it on?",
+        "options": [
+          {
+            "cyrillic": "пробам",
+            "latin": "probam"
+          },
+          {
+            "cyrillic": "пробати",
+            "latin": "probati"
+          },
+          {
+            "cyrillic": "пробао",
+            "latin": "probao"
+          },
+          {
+            "cyrillic": "пробаш",
+            "latin": "probaš"
+          }
+        ],
+        "explanation": "Modal могу/mogu + да/da takes 1st-person present пробам/probam."
+      }
+    },
+    {
+      "id": "A2-U08-08",
+      "audio_key": "a2_u08_08_gde_je_kabina_za_probu",
+      "image_key": "a1_v_shop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Где је кабина за пробу?",
+        "latin": "Gde je kabina za probu?",
+        "english": "Where is the fitting room?"
+      },
+      "speak_target": {
+        "cyrillic": "Где је кабина за пробу?",
+        "latin": "Gde je kabina za probu?",
+        "english": "Where is the fitting room?"
+      },
+      "note": "Кабина за пробу/Kabina za probu is the everyday Belgrade store phrase.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Где је кабина за ______?",
+        "prompt_latin": "Gde je kabina za ______?",
+        "answer_cyrillic": "пробу",
+        "answer_latin": "probu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where is the fitting room?",
+        "options": [
+          {
+            "cyrillic": "пробу",
+            "latin": "probu"
+          },
+          {
+            "cyrillic": "проба",
+            "latin": "proba"
+          },
+          {
+            "cyrillic": "пробе",
+            "latin": "probe"
+          },
+          {
+            "cyrillic": "проби",
+            "latin": "probi"
+          }
+        ],
+        "explanation": "За/Za takes Accusative: feminine проба → пробу/probu."
+      }
+    },
+    {
+      "id": "A2-U08-09",
+      "audio_key": "a2_u08_09_imate_li_popust",
+      "image_key": "a2_v_price_tag",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имате ли попуст?",
+        "latin": "Imate li popust?",
+        "english": "Do you have a discount?"
+      },
+      "speak_target": {
+        "cyrillic": "Имате ли попуст?",
+        "latin": "Imate li popust?",
+        "english": "Do you have a discount?"
+      },
+      "note": "Попуст/Popust = discount; снижење/sniženje = sale.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имате ли ______?",
+        "prompt_latin": "Imate li ______?",
+        "answer_cyrillic": "попуст",
+        "answer_latin": "popust",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you have a discount?",
+        "options": [
+          {
+            "cyrillic": "попуст",
+            "latin": "popust"
+          },
+          {
+            "cyrillic": "попуста",
+            "latin": "popusta"
+          },
+          {
+            "cyrillic": "попусту",
+            "latin": "popustu"
+          },
+          {
+            "cyrillic": "попустом",
+            "latin": "popustom"
+          }
+        ],
+        "explanation": "Inanimate masculine direct object stays Nominative: попуст/popust."
+      }
+    },
+    {
+      "id": "A2-U08-10",
+      "audio_key": "a2_u08_10_ovo_mesto_je_bolje",
+      "image_key": "a2_v_compare_bars",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ово место је боље",
+        "latin": "Ovo mesto je bolje",
+        "english": "This place is better"
+      },
+      "speak_target": {
+        "cyrillic": "Ово место је боље",
+        "latin": "Ovo mesto je bolje",
+        "english": "This place is better"
+      },
+      "note": "Ekavica место/mesto is neuter, so irregular бољи/bolji becomes neuter боље/bolje.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ово место је ______.",
+        "prompt_latin": "Ovo mesto je ______.",
+        "answer_cyrillic": "боље",
+        "answer_latin": "bolje",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This place is better",
+        "options": [
+          {
+            "cyrillic": "боље",
+            "latin": "bolje"
+          },
+          {
+            "cyrillic": "бољи",
+            "latin": "bolji"
+          },
+          {
+            "cyrillic": "боља",
+            "latin": "bolja"
+          },
+          {
+            "cyrillic": "добрије",
+            "latin": "dobrije"
+          }
+        ],
+        "explanation": "Irregular comparative of добар/dobar for neuter место/mesto is боље/bolje."
+      }
+    },
+    {
+      "id": "A2-U08-11",
+      "audio_key": "a2_u08_11_ovaj_restoran_je_najbolji",
+      "image_key": "a2_v_compare_bars",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Овај ресторан је најбољи",
+        "latin": "Ovaj restoran je najbolji",
+        "english": "This restaurant is the best"
+      },
+      "speak_target": {
+        "cyrillic": "Овај ресторан је најбољи",
+        "latin": "Ovaj restoran je najbolji",
+        "english": "This restaurant is the best"
+      },
+      "note": "Prefix нај-/naj- + comparative бољи/bolji = најбољи/najbolji (the best).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Овај ресторан је ______.",
+        "prompt_latin": "Ovaj restoran je ______.",
+        "answer_cyrillic": "најбољи",
+        "answer_latin": "najbolji",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This restaurant is the best",
+        "options": [
+          {
+            "cyrillic": "најбољи",
+            "latin": "najbolji"
+          },
+          {
+            "cyrillic": "бољи",
+            "latin": "bolji"
+          },
+          {
+            "cyrillic": "најдобар",
+            "latin": "najdobar"
+          },
+          {
+            "cyrillic": "најбоља",
+            "latin": "najbolja"
+          }
+        ],
+        "explanation": "Superlative adds нај- directly to the comparative: најбољи/najbolji."
+      },
+      "sound_trap": {
+        "prompt": "Listen closely: боље/bolje (better) vs. најбољи/najbolji (the best).",
+        "options": [
+          {
+            "audio_key": "a2_u08_10_ovo_mesto_je_bolje",
+            "cyrillic": "Ово место је боље",
+            "latin": "Ovo mesto je bolje",
+            "english": "This place is better"
+          },
+          {
+            "audio_key": "a2_u08_11_ovaj_restoran_je_najbolji",
+            "cyrillic": "Овај ресторан је најбољи",
+            "latin": "Ovaj restoran je najbolji",
+            "english": "This restaurant is the best"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Најбољи/Najbolji adds the superlative prefix нај- (the best), whereas боље/bolje is comparative (better)."
+      }
+    },
+    {
+      "id": "A2-U08-12",
+      "audio_key": "a2_u08_12_voz_je_jeftiniji_od_autobusa",
+      "image_key": "a2_v_price_tag",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Воз је јефтинији од аутобуса",
+        "latin": "Voz je jeftiniji od autobusa",
+        "english": "The train is cheaper than the bus"
+      },
+      "speak_target": {
+        "cyrillic": "Воз је јефтинији од аутобуса",
+        "latin": "Voz je jeftiniji od autobusa",
+        "english": "The train is cheaper than the bus"
+      },
+      "note": "Comparative јефтинији/jeftiniji + од/od + Genitive аутобуса/autobusa.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Воз је јефтинији ______ аутобуса.",
+        "prompt_latin": "Voz je jeftiniji ______ autobusa.",
+        "answer_cyrillic": "од",
+        "answer_latin": "od",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The train is cheaper than the bus",
+        "options": [
+          {
+            "cyrillic": "од",
+            "latin": "od"
+          },
+          {
+            "cyrillic": "него",
+            "latin": "nego"
+          },
+          {
+            "cyrillic": "из",
+            "latin": "iz"
+          },
+          {
+            "cyrillic": "до",
+            "latin": "do"
+          }
+        ],
+        "explanation": "Use од/od + Genitive directly after a comparative for 'than'."
+      }
+    },
+    {
+      "id": "A2-U08-13",
+      "audio_key": "a2_u08_13_ova_torba_je_skuplja",
+      "image_key": "a2_v_price_tag",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ова торба је скупља",
+        "latin": "Ova torba je skuplja",
+        "english": "This bag is more expensive"
+      },
+      "speak_target": {
+        "cyrillic": "Ова торба је скупља",
+        "latin": "Ova torba je skuplja",
+        "english": "This bag is more expensive"
+      },
+      "note": "Скуп/Skup (expensive) forms comparative скупљи/skuplji (m), скупља/skuplja (f).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ова торба је ______.",
+        "prompt_latin": "Ova torba je ______.",
+        "answer_cyrillic": "скупља",
+        "answer_latin": "skuplja",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This bag is more expensive",
+        "options": [
+          {
+            "cyrillic": "скупља",
+            "latin": "skuplja"
+          },
+          {
+            "cyrillic": "скупљи",
+            "latin": "skuplji"
+          },
+          {
+            "cyrillic": "скупија",
+            "latin": "skupija"
+          },
+          {
+            "cyrillic": "скупље",
+            "latin": "skuplje"
+          }
+        ],
+        "explanation": "Feminine торба/torba takes feminine comparative скупља/skuplja."
+      }
+    },
+    {
+      "id": "A2-U08-14",
+      "audio_key": "a2_u08_14_leto_je_toplije_od_zime",
+      "image_key": "a0_u01_l13_leto",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Лето је топлије од зиме",
+        "latin": "Leto je toplije od zime",
+        "english": "Summer is warmer than winter"
+      },
+      "speak_target": {
+        "cyrillic": "Лето је топлије од зиме",
+        "latin": "Leto je toplije od zime",
+        "english": "Summer is warmer than winter"
+      },
+      "note": "Neuter лето/leto takes neuter comparative топлије/toplije + од зиме/od zime.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Лето је ______ од зиме.",
+        "prompt_latin": "Leto je ______ od zime.",
+        "answer_cyrillic": "топлије",
+        "answer_latin": "toplije",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Summer is warmer than winter",
+        "options": [
+          {
+            "cyrillic": "топлије",
+            "latin": "toplije"
+          },
+          {
+            "cyrillic": "топлији",
+            "latin": "topliji"
+          },
+          {
+            "cyrillic": "топлија",
+            "latin": "toplija"
+          },
+          {
+            "cyrillic": "топло",
+            "latin": "toplo"
+          }
+        ],
+        "explanation": "Neuter subject Лето/Leto requires neuter comparative топлије/toplije."
+      }
+    },
+    {
+      "id": "A2-U08-15",
+      "audio_key": "a2_u08_15_ova_ulica_je_lepsa",
+      "image_key": "a0_u02_06_ulica",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ова улица је лепша",
+        "latin": "Ova ulica je lepša",
+        "english": "This street is prettier"
+      },
+      "speak_target": {
+        "cyrillic": "Ова улица је лепша",
+        "latin": "Ova ulica je lepša",
+        "english": "This street is prettier"
+      },
+      "note": "In Belgrade Ekavica, леп/lep forms comparative лепши/lepši (m.) and лепша/lepša (f.).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ова улица је ______.",
+        "prompt_latin": "Ova ulica je ______.",
+        "answer_cyrillic": "лепша",
+        "answer_latin": "lepša",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "This street is prettier",
+        "options": [
+          {
+            "cyrillic": "лепша",
+            "latin": "lepša"
+          },
+          {
+            "cyrillic": "лепши",
+            "latin": "lepši"
+          },
+          {
+            "cyrillic": "лепија",
+            "latin": "lepija"
+          },
+          {
+            "cyrillic": "лепше",
+            "latin": "lepše"
+          }
+        ],
+        "explanation": "Feminine comparative of леп/lep in Ekavica is лепша/lepša."
+      }
+    },
+    {
+      "id": "A2-U08-16",
+      "audio_key": "a2_u08_16_moram_da_odem_u_postu",
+      "image_key": "a1_v_bank",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Морам да одем у пошту",
+        "latin": "Moram da odem u poštu",
+        "english": "I have to go to the post office"
+      },
+      "speak_target": {
+        "cyrillic": "Морам да одем у пошту",
+        "latin": "Moram da odem u poštu",
+        "english": "I have to go to the post office"
+      },
+      "note": "Motion into a place uses у/u + Accusative: пошта → у пошту/u poštu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Морам да одем у ______.",
+        "prompt_latin": "Moram da odem u ______.",
+        "answer_cyrillic": "пошту",
+        "answer_latin": "poštu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have to go to the post office",
+        "options": [
+          {
+            "cyrillic": "пошту",
+            "latin": "poštu"
+          },
+          {
+            "cyrillic": "пошта",
+            "latin": "pošta"
+          },
+          {
+            "cyrillic": "пошти",
+            "latin": "pošti"
+          },
+          {
+            "cyrillic": "поште",
+            "latin": "pošte"
+          }
+        ],
+        "explanation": "Motion (where to?) uses Accusative: пошта → у пошту/u poštu."
+      }
+    },
+    {
+      "id": "A2-U08-17",
+      "audio_key": "a2_u08_17_treba_mi_novi_kljuc",
+      "image_key": "a2_v_apartment",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Треба ми нови кључ",
+        "latin": "Treba mi novi ključ",
+        "english": "I need a new key"
+      },
+      "speak_target": {
+        "cyrillic": "Треба ми нови кључ",
+        "latin": "Treba mi novi ključ",
+        "english": "I need a new key"
+      },
+      "note": "Треба ми/Treba mi (literally: is needed to me) is the natural Serbian way to say I need.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ ми нови кључ.",
+        "prompt_latin": "______ mi novi ključ.",
+        "answer_cyrillic": "Треба",
+        "answer_latin": "Treba",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I need a new key",
+        "options": [
+          {
+            "cyrillic": "Треба",
+            "latin": "Treba"
+          },
+          {
+            "cyrillic": "Требам",
+            "latin": "Trebam"
+          },
+          {
+            "cyrillic": "Морам",
+            "latin": "Moram"
+          },
+          {
+            "cyrillic": "Имам",
+            "latin": "Imam"
+          }
+        ],
+        "explanation": "With singular нови кључ/novi ključ, use 3rd-person singular Треба ми/Treba mi."
+      }
+    },
+    {
+      "id": "A2-U08-18",
+      "audio_key": "a2_u08_18_zelim_da_zamenim_ovaj_artikal",
+      "image_key": "a1_v_shop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Желим да заменим ово",
+        "latin": "Želim da zamenim ovo",
+        "english": "I want to exchange this"
+      },
+      "speak_target": {
+        "cyrillic": "Желим да заменим ово",
+        "latin": "Želim da zamenim ovo",
+        "english": "I want to exchange this"
+      },
+      "note": "Заменити/Zameniti (perfective) = to exchange / swap an item at a shop.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Желим да ______ ово.",
+        "prompt_latin": "Želim da ______ ovo.",
+        "answer_cyrillic": "заменим",
+        "answer_latin": "zamenim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I want to exchange this",
+        "options": [
+          {
+            "cyrillic": "заменим",
+            "latin": "zamenim"
+          },
+          {
+            "cyrillic": "заменио",
+            "latin": "zamenio"
+          },
+          {
+            "cyrillic": "заменити",
+            "latin": "zameniti"
+          },
+          {
+            "cyrillic": "замениш",
+            "latin": "zameniš"
+          }
+        ],
+        "explanation": "After Желим да/Želim da, use 1st-person singular present заменим/zamenim."
+      }
+    }
+  ]
+}

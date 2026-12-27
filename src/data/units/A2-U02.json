@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U02",
+  "level": "A2",
+  "title": "Future Tense (Futur I)",
+  "grammar_points": [
+    "Form Futur I with clitics ћу/ću, ћеш/ćeš, ће/će, ћемо/ćemo, ћете/ćete, ће/će + infinitive.",
+    "When a -ти/-ti infinitive comes FIRST in Standard Serbian, drop -ти and fuse into one word: радити + ћу → радићу/radiću (never Croatian *radit ću).",
+    "Infinitives ending in -ћи/-ći NEVER fuse: ићи ћу/ići ću, доћи ће/doći će, рећи ћемо/reći ćemo.",
+    "Negated Futur I uses stressed нећу/neću, нећеш/nećeš, неће/neće, нећемо/nećemo, нећете/nećete, неће/neće + infinitive (or да/da + present)."
+  ],
+  "items": [
+    {
+      "id": "A2-U02-01",
+      "audio_key": "a2_u02_01_sutra_cu_raditi",
+      "image_key": "a2_v_future_calendar",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Сутра ћу радити",
+        "latin": "Sutra ću raditi",
+        "english": "Tomorrow I will work"
+      },
+      "speak_target": {
+        "cyrillic": "Сутра ћу радити",
+        "latin": "Sutra ću raditi",
+        "english": "Tomorrow I will work"
+      },
+      "note": "When another word starts the sentence (Сутра/Sutra), ћу/ću sits 2nd and the full infinitive follows.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Сутра ______ радити.",
+        "prompt_latin": "Sutra ______ raditi.",
+        "answer_cyrillic": "ћу",
+        "answer_latin": "ću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Tomorrow I will work",
+        "options": [
+          {
+            "cyrillic": "ћу",
+            "latin": "ću"
+          },
+          {
+            "cyrillic": "ћеш",
+            "latin": "ćeš"
+          },
+          {
+            "cyrillic": "ће",
+            "latin": "će"
+          },
+          {
+            "cyrillic": "ћемо",
+            "latin": "ćemo"
+          }
+        ],
+        "explanation": "First-person singular future clitic is ћу/ću."
+      }
+    },
+    {
+      "id": "A2-U02-02",
+      "audio_key": "a2_u02_02_radicu_sutra",
+      "image_key": "a1_v_laptop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Радићу сутра",
+        "latin": "Radiću sutra",
+        "english": "I will work tomorrow"
+      },
+      "speak_target": {
+        "cyrillic": "Радићу сутра",
+        "latin": "Radiću sutra",
+        "english": "I will work tomorrow"
+      },
+      "note": "When a -ти/-ti verb starts the sentence, drop -ти and fuse: радити + ћу → Радићу/Radiću.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сутра.",
+        "prompt_latin": "______ sutra.",
+        "answer_cyrillic": "Радићу",
+        "answer_latin": "Radiću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I will work tomorrow",
+        "options": [
+          {
+            "cyrillic": "Радићу",
+            "latin": "Radiću"
+          },
+          {
+            "cyrillic": "Радим",
+            "latin": "Radim"
+          },
+          {
+            "cyrillic": "Радио сам",
+            "latin": "Radio sam"
+          },
+          {
+            "cyrillic": "Радити ћу",
+            "latin": "Raditi ću"
+          }
+        ],
+        "explanation": "In Standard Serbian, a leading -ти/-ti infinitive fuses with ћу/ću into Радићу/Radiću."
+      }
+    },
+    {
+      "id": "A2-U02-03",
+      "audio_key": "a2_u02_03_ici_cu_u_novi_sad",
+      "image_key": "a2_v_train",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ићи ћу у Нови Сад",
+        "latin": "Ići ću u Novi Sad",
+        "english": "I will go to Novi Sad"
+      },
+      "speak_target": {
+        "cyrillic": "Ићи ћу у Нови Сад",
+        "latin": "Ići ću u Novi Sad",
+        "english": "I will go to Novi Sad"
+      },
+      "note": "Verbs ending in -ћи/-ći stay separate from ћу/ću: Ићи ћу/Ići ću.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ићи ______ у Нови Сад.",
+        "prompt_latin": "Ići ______ u Novi Sad.",
+        "answer_cyrillic": "ћу",
+        "answer_latin": "ću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I will go to Novi Sad",
+        "options": [
+          {
+            "cyrillic": "ћу",
+            "latin": "ću"
+          },
+          {
+            "cyrillic": "ће",
+            "latin": "će"
+          },
+          {
+            "cyrillic": "ћемо",
+            "latin": "ćemo"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          }
+        ],
+        "explanation": "Infinitives in -ћи/-ći never fuse: Ићи ћу/Ići ću."
+      }
+    },
+    {
+      "id": "A2-U02-04",
+      "audio_key": "a2_u02_04_videcemo_se_uskoro",
+      "image_key": "a1_v_handshake",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Видећемо се ускоро",
+        "latin": "Videćemo se uskoro",
+        "english": "We will see each other soon"
+      },
+      "speak_target": {
+        "cyrillic": "Видећемо се ускоро",
+        "latin": "Videćemo se uskoro",
+        "english": "We will see each other soon"
+      },
+      "note": "Видети/Videti (Ekavica) + ћемо fuses into Видећемо/Videćemo, followed by се/se.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ се ускоро.",
+        "prompt_latin": "______ se uskoro.",
+        "answer_cyrillic": "Видећемо",
+        "answer_latin": "Videćemo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We will see each other soon",
+        "options": [
+          {
+            "cyrillic": "Видећемо",
+            "latin": "Videćemo"
+          },
+          {
+            "cyrillic": "Видимо",
+            "latin": "Vidimo"
+          },
+          {
+            "cyrillic": "Видели смо",
+            "latin": "Videli smo"
+          },
+          {
+            "cyrillic": "Видећу",
+            "latin": "Videću"
+          }
+        ],
+        "explanation": "We will see fuses видети + ћемо into Видећемо/Videćemo."
+      }
+    },
+    {
+      "id": "A2-U02-05",
+      "audio_key": "a2_u02_05_kupice_novu_jaknu",
+      "image_key": "a2_v_jacket",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Купиће нову јакну",
+        "latin": "Kupiće novu jaknu",
+        "english": "He or she will buy a new jacket"
+      },
+      "speak_target": {
+        "cyrillic": "Купиће нову јакну",
+        "latin": "Kupiće novu jaknu",
+        "english": "He or she will buy a new jacket"
+      },
+      "note": "Купити + ће fuses into Купиће/Kupiće (3rd-person singular or plural).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ нову јакну.",
+        "prompt_latin": "______ novu jaknu.",
+        "answer_cyrillic": "Купиће",
+        "answer_latin": "Kupiće",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He or she will buy a new jacket",
+        "options": [
+          {
+            "cyrillic": "Купиће",
+            "latin": "Kupiće"
+          },
+          {
+            "cyrillic": "Купићу",
+            "latin": "Kupiću"
+          },
+          {
+            "cyrillic": "Купио је",
+            "latin": "Kupio je"
+          },
+          {
+            "cyrillic": "Купује",
+            "latin": "Kupuje"
+          }
+        ],
+        "explanation": "3rd-person future of купити/kupiti fuses into Купиће/Kupiće."
+      }
+    },
+    {
+      "id": "A2-U02-06",
+      "audio_key": "a2_u02_06_docice_na_vreme",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Доћи ће на време",
+        "latin": "Doći će na vreme",
+        "english": "He or she will arrive on time"
+      },
+      "speak_target": {
+        "cyrillic": "Доћи ће на време",
+        "latin": "Doći će na vreme",
+        "english": "He or she will arrive on time"
+      },
+      "note": "Доћи/Doći ends in -ћи, so it stays two words: Доћи ће/Doći će.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Доћи ______ на време.",
+        "prompt_latin": "Doći ______ na vreme.",
+        "answer_cyrillic": "ће",
+        "answer_latin": "će",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He or she will arrive on time",
+        "options": [
+          {
+            "cyrillic": "ће",
+            "latin": "će"
+          },
+          {
+            "cyrillic": "ћу",
+            "latin": "ću"
+          },
+          {
+            "cyrillic": "ћеш",
+            "latin": "ćeš"
+          },
+          {
+            "cyrillic": "ћемо",
+            "latin": "ćemo"
+          }
+        ],
+        "explanation": "Доћи/Doći stays separate before 3rd-person clitic ће/će."
+      }
+    },
+    {
+      "id": "A2-U02-07",
+      "audio_key": "a2_u02_07_uci_ces_brzo",
+      "image_key": "a1_v_book",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Учићеш брзо",
+        "latin": "Učićeš brzo",
+        "english": "You will learn quickly"
+      },
+      "speak_target": {
+        "cyrillic": "Учићеш брзо",
+        "latin": "Učićeš brzo",
+        "english": "You will learn quickly"
+      },
+      "note": "Учити + ћеш fuses into Учићеш/Učićeš (2nd-person singular).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ брзо.",
+        "prompt_latin": "______ brzo.",
+        "answer_cyrillic": "Учићеш",
+        "answer_latin": "Učićeš",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "You will learn quickly",
+        "options": [
+          {
+            "cyrillic": "Учићеш",
+            "latin": "Učićeš"
+          },
+          {
+            "cyrillic": "Учићу",
+            "latin": "Učiću"
+          },
+          {
+            "cyrillic": "Учиће",
+            "latin": "Učiće"
+          },
+          {
+            "cyrillic": "Учио си",
+            "latin": "Učio si"
+          }
+        ],
+        "explanation": "2nd-person singular future of учити/učiti fuses into Учићеш/Učićeš."
+      }
+    },
+    {
+      "id": "A2-U02-08",
+      "audio_key": "a2_u02_08_bicu_tamo_u_pet",
+      "image_key": "a1_v_map_pin",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Бићу тамо у пет",
+        "latin": "Biću tamo u pet",
+        "english": "I will be there at five"
+      },
+      "speak_target": {
+        "cyrillic": "Бићу тамо у пет",
+        "latin": "Biću tamo u pet",
+        "english": "I will be there at five"
+      },
+      "note": "Бити + ћу fuses cleanly into Бићу/Biću (note single -ћ-).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ тамо у пет.",
+        "prompt_latin": "______ tamo u pet.",
+        "answer_cyrillic": "Бићу",
+        "answer_latin": "Biću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I will be there at five",
+        "options": [
+          {
+            "cyrillic": "Бићу",
+            "latin": "Biću"
+          },
+          {
+            "cyrillic": "Био сам",
+            "latin": "Bio sam"
+          },
+          {
+            "cyrillic": "Биће",
+            "latin": "Biće"
+          },
+          {
+            "cyrillic": "Бићемо",
+            "latin": "Bićemo"
+          }
+        ],
+        "explanation": "I will be is Бићу/Biću (fused бити + ћу)."
+      }
+    },
+    {
+      "id": "A2-U02-09",
+      "audio_key": "a2_u02_09_bice_lepo_vreme",
+      "image_key": "a0_u02_11_sunce",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Биће лепо време",
+        "latin": "Biće lepo vreme",
+        "english": "The weather will be nice"
+      },
+      "speak_target": {
+        "cyrillic": "Биће лепо време",
+        "latin": "Biće lepo vreme",
+        "english": "The weather will be nice"
+      },
+      "note": "Биће/Biće means it will be; време/vreme (Ekavica) means weather or time.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ лепо време.",
+        "prompt_latin": "______ lepo vreme.",
+        "answer_cyrillic": "Биће",
+        "answer_latin": "Biće",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The weather will be nice",
+        "options": [
+          {
+            "cyrillic": "Биће",
+            "latin": "Biće"
+          },
+          {
+            "cyrillic": "Бићу",
+            "latin": "Biću"
+          },
+          {
+            "cyrillic": "Било је",
+            "latin": "Bilo je"
+          },
+          {
+            "cyrillic": "Бићемо",
+            "latin": "Bićemo"
+          }
+        ],
+        "explanation": "It will be is Биће/Biće."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully: Бићу/Biću (I will be) vs. Биће/Biće (It will be).",
+        "options": [
+          {
+            "audio_key": "a2_u02_09_bice_lepo_vreme",
+            "cyrillic": "Биће лепо време",
+            "latin": "Biće lepo vreme",
+            "english": "The weather will be nice"
+          },
+          {
+            "audio_key": "a2_u02_08_bicu_tamo_u_pet",
+            "cyrillic": "Бићу тамо у пет",
+            "latin": "Biću tamo u pet",
+            "english": "I will be there at five"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Биће/Biće ends in -е (3rd person: it will be), while Бићу/Biću ends in -у (1st person: I will be)."
+      }
+    },
+    {
+      "id": "A2-U02-10",
+      "audio_key": "a2_u02_10_necu_raditi_sutra",
+      "image_key": "a2_v_future_calendar",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Нећу радити сутра",
+        "latin": "Neću raditi sutra",
+        "english": "I will not work tomorrow"
+      },
+      "speak_target": {
+        "cyrillic": "Нећу радити сутра",
+        "latin": "Neću raditi sutra",
+        "english": "I will not work tomorrow"
+      },
+      "note": "Negated future uses stressed Нећу/Neću + full infinitive радити/raditi.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ радити сутра.",
+        "prompt_latin": "______ raditi sutra.",
+        "answer_cyrillic": "Нећу",
+        "answer_latin": "Neću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I will not work tomorrow",
+        "options": [
+          {
+            "cyrillic": "Нећу",
+            "latin": "Neću"
+          },
+          {
+            "cyrillic": "Не ћу",
+            "latin": "Ne ću"
+          },
+          {
+            "cyrillic": "Нисам",
+            "latin": "Nisam"
+          },
+          {
+            "cyrillic": "Неће",
+            "latin": "Neće"
+          }
+        ],
+        "explanation": "Negation fuses into Нећу/Neću (never *не ћу)."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully: is the speaker affirming (Радићу сутра/Radiću sutra) or negating (Нећу радити сутра/Neću raditi sutra)?",
+        "options": [
+          {
+            "audio_key": "a2_u02_02_radicu_sutra",
+            "cyrillic": "Радићу сутра",
+            "latin": "Radiću sutra",
+            "english": "I will work tomorrow"
+          },
+          {
+            "audio_key": "a2_u02_10_necu_raditi_sutra",
+            "cyrillic": "Нећу радити сутра",
+            "latin": "Neću raditi sutra",
+            "english": "I will not work tomorrow"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Нећу радити/Neću raditi is negated future (I won't work), while Радићу/Radiću is affirmative."
+      }
+    },
+    {
+      "id": "A2-U02-11",
+      "audio_key": "a2_u02_11_nece_padati_kisa",
+      "image_key": "a0_u02_14_nebo",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Неће падати киша",
+        "latin": "Neće padati kiša",
+        "english": "It will not rain"
+      },
+      "speak_target": {
+        "cyrillic": "Неће падати киша",
+        "latin": "Neće padati kiša",
+        "english": "It will not rain"
+      },
+      "note": "Падати киша/Padati kiša means to rain; Неће/Neće negates 3rd-person future.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ падати киша.",
+        "prompt_latin": "______ padati kiša.",
+        "answer_cyrillic": "Неће",
+        "answer_latin": "Neće",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "It will not rain",
+        "options": [
+          {
+            "cyrillic": "Неће",
+            "latin": "Neće"
+          },
+          {
+            "cyrillic": "Није",
+            "latin": "Nije"
+          },
+          {
+            "cyrillic": "Нећу",
+            "latin": "Neću"
+          },
+          {
+            "cyrillic": "Нећемо",
+            "latin": "Nećemo"
+          }
+        ],
+        "explanation": "It will not is Неће/Neće + infinitive падати/padati."
+      }
+    },
+    {
+      "id": "A2-U02-12",
+      "audio_key": "a2_u02_12_necemo_kasniti",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Нећемо каснити",
+        "latin": "Nećemo kasniti",
+        "english": "We will not be late"
+      },
+      "speak_target": {
+        "cyrillic": "Нећемо каснити",
+        "latin": "Nećemo kasniti",
+        "english": "We will not be late"
+      },
+      "note": "Нећемо/Nećemo is 1st-person plural negated future; каснити/kasniti = to be late.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ каснити.",
+        "prompt_latin": "______ kasniti.",
+        "answer_cyrillic": "Нећемо",
+        "answer_latin": "Nećemo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We will not be late",
+        "options": [
+          {
+            "cyrillic": "Нећемо",
+            "latin": "Nećemo"
+          },
+          {
+            "cyrillic": "Нисмо",
+            "latin": "Nismo"
+          },
+          {
+            "cyrillic": "Нећу",
+            "latin": "Neću"
+          },
+          {
+            "cyrillic": "Нећете",
+            "latin": "Nećete"
+          }
+        ],
+        "explanation": "We will not is Нећемо/Nećemo."
+      }
+    },
+    {
+      "id": "A2-U02-13",
+      "audio_key": "a2_u02_13_da_li_ces_doci_veceras",
+      "image_key": "a0_u05_05_dobro_vece",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли ћеш доћи вечерас?",
+        "latin": "Da li ćeš doći večeras?",
+        "english": "Will you come tonight?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли ћеш доћи вечерас?",
+        "latin": "Da li ćeš doći večeras?",
+        "english": "Will you come tonight?"
+      },
+      "note": "In questions, ћеш/ćeš follows Да ли/Da li directly.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли ______ доћи вечерас?",
+        "prompt_latin": "Da li ______ doći večeras?",
+        "answer_cyrillic": "ћеш",
+        "answer_latin": "ćeš",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Will you come tonight?",
+        "options": [
+          {
+            "cyrillic": "ћеш",
+            "latin": "ćeš"
+          },
+          {
+            "cyrillic": "ћу",
+            "latin": "ću"
+          },
+          {
+            "cyrillic": "ће",
+            "latin": "će"
+          },
+          {
+            "cyrillic": "ћете",
+            "latin": "ćete"
+          }
+        ],
+        "explanation": "Informal you (ти/ti) takes future clitic ћеш/ćeš after Да ли/Da li."
+      }
+    },
+    {
+      "id": "A2-U02-14",
+      "audio_key": "a2_u02_14_kada_cete_krenuti",
+      "image_key": "a2_v_bus",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Када ћете кренути?",
+        "latin": "Kada ćete krenuti?",
+        "english": "When will you (pl./formal) set off?"
+      },
+      "speak_target": {
+        "cyrillic": "Када ћете кренути?",
+        "latin": "Kada ćete krenuti?",
+        "english": "When will you (pl./formal) set off?"
+      },
+      "note": "Кренути/Krenuti means to depart or set off; ћете/ćete is plural/formal you.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Када ______ кренути?",
+        "prompt_latin": "Kada ______ krenuti?",
+        "answer_cyrillic": "ћете",
+        "answer_latin": "ćete",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "When will you (pl./formal) set off?",
+        "options": [
+          {
+            "cyrillic": "ћете",
+            "latin": "ćete"
+          },
+          {
+            "cyrillic": "ћемо",
+            "latin": "ćemo"
+          },
+          {
+            "cyrillic": "ћеш",
+            "latin": "ćeš"
+          },
+          {
+            "cyrillic": "ће",
+            "latin": "će"
+          }
+        ],
+        "explanation": "Plural or polite Ви/Vi uses future clitic ћете/ćete."
+      }
+    },
+    {
+      "id": "A2-U02-15",
+      "audio_key": "a2_u02_15_sledece_nedelje_putujem",
+      "image_key": "a2_v_suitcase",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Следеће недеље ћу путовати",
+        "latin": "Sledeće nedelje ću putovati",
+        "english": "Next week I will travel"
+      },
+      "speak_target": {
+        "cyrillic": "Следеће недеље ћу путовати",
+        "latin": "Sledeće nedelje ću putovati",
+        "english": "Next week I will travel"
+      },
+      "note": "Standard Belgrade Ekavica uses следеће недеље/sledeće nedelje for next week.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Следеће недеље ______ путовати.",
+        "prompt_latin": "Sledeće nedelje ______ putovati.",
+        "answer_cyrillic": "ћу",
+        "answer_latin": "ću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Next week I will travel",
+        "options": [
+          {
+            "cyrillic": "ћу",
+            "latin": "ću"
+          },
+          {
+            "cyrillic": "ћеш",
+            "latin": "ćeš"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "ћемо",
+            "latin": "ćemo"
+          }
+        ],
+        "explanation": "After the time phrase Следеће недеље/Sledeće nedelje, clitic ћу/ću takes 2nd slot."
+      }
+    },
+    {
+      "id": "A2-U02-16",
+      "audio_key": "a2_u02_16_nazvacu_te_kasnije",
+      "image_key": "a1_v_smartphone",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Назваћу те касније",
+        "latin": "Nazvaću te kasnije",
+        "english": "I will call you later"
+      },
+      "speak_target": {
+        "cyrillic": "Назваћу те касније",
+        "latin": "Nazvaću te kasnije",
+        "english": "I will call you later"
+      },
+      "note": "Назвати + ћу → Назваћу/Nazvaću; те/te = you (Accusative clitic).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ те касније.",
+        "prompt_latin": "______ te kasnije.",
+        "answer_cyrillic": "Назваћу",
+        "answer_latin": "Nazvaću",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I will call you later",
+        "options": [
+          {
+            "cyrillic": "Назваћу",
+            "latin": "Nazvaću"
+          },
+          {
+            "cyrillic": "Назвао сам",
+            "latin": "Nazvao sam"
+          },
+          {
+            "cyrillic": "Назваће",
+            "latin": "Nazvaće"
+          },
+          {
+            "cyrillic": "Зовем",
+            "latin": "Zovem"
+          }
+        ],
+        "explanation": "I will call fuses назвати + ћу into Назваћу/Nazvaću."
+      }
+    },
+    {
+      "id": "A2-U02-17",
+      "audio_key": "a2_u02_17_popicemo_kafu_zajedno",
+      "image_key": "a1_v_dzezva",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Попићемо кафу заједно",
+        "latin": "Popićemo kafu zajedno",
+        "english": "We will have a coffee together"
+      },
+      "speak_target": {
+        "cyrillic": "Попићемо кафу заједно",
+        "latin": "Popićemo kafu zajedno",
+        "english": "We will have a coffee together"
+      },
+      "note": "Попити/Popiti (have a drink) + ћемо → Попићемо/Popićemo.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ кафу заједно.",
+        "prompt_latin": "______ kafu zajedno.",
+        "answer_cyrillic": "Попићемо",
+        "answer_latin": "Popićemo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We will have a coffee together",
+        "options": [
+          {
+            "cyrillic": "Попићемо",
+            "latin": "Popićemo"
+          },
+          {
+            "cyrillic": "Попићу",
+            "latin": "Popiću"
+          },
+          {
+            "cyrillic": "Пили смо",
+            "latin": "Pili smo"
+          },
+          {
+            "cyrillic": "Попиће",
+            "latin": "Popiće"
+          }
+        ],
+        "explanation": "We will drink fuses попити + ћемо into Попићемо/Popićemo."
+      }
+    },
+    {
+      "id": "A2-U02-18",
+      "audio_key": "a2_u02_18_sve_ce_biti_u_redu",
+      "image_key": "a0_u05_14_dobro_sam",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Све ће бити у реду",
+        "latin": "Sve će biti u redu",
+        "english": "Everything will be alright"
+      },
+      "speak_target": {
+        "cyrillic": "Све ће бити у реду",
+        "latin": "Sve će biti u redu",
+        "english": "Everything will be alright"
+      },
+      "note": "У реду/U redu means okay / alright — one of the warmest Serbian reassurances.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Све ______ бити у реду.",
+        "prompt_latin": "Sve ______ biti u redu.",
+        "answer_cyrillic": "ће",
+        "answer_latin": "će",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Everything will be alright",
+        "options": [
+          {
+            "cyrillic": "ће",
+            "latin": "će"
+          },
+          {
+            "cyrillic": "ћу",
+            "latin": "ću"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "ћеш",
+            "latin": "ćeš"
+          }
+        ],
+        "explanation": "Све/Sve (everything) takes 3rd-person singular future clitic ће/će."
+      }
+    }
+  ]
+}

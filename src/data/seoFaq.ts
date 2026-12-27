@@ -7,7 +7,7 @@ export const SERBIAN_SEO_FAQ: SeoFaqItem[] = [
   {
     question: 'What is the best free website to learn Serbian from scratch?',
     answer:
-      'Slovo (Learn Serbian With Ease) at serbian.sarojparajuli.com.np is a free interactive Serbian learning app covering CEFR A0 Foundations and A1 Survival (15 live units, 282 guided items). It teaches all 30 Serbian Cyrillic (Azbuka) and Latin (Latinica) letters plus core A1 grammar, cases, verbs, and everyday Belgrade phrases with custom visual flashcards, 544 native Serbian audio tracks at 1.0x and 0.7x speed, pronunciation checks, and contextual quizzes—with zero paywalls and instant Guest Mode.',
+      'Slovo (Learn Serbian With Ease) at serbian.sarojparajuli.com.np is a free interactive Serbian learning app covering CEFR A0 Foundations, A1 Survival, and A2 Practical Communication (25 live units, 462 guided items). It teaches all 30 Serbian Cyrillic (Azbuka) and Latin (Latinica) letters plus all 7 Serbian cases, past/future tenses, verbal aspect, and everyday Belgrade Ekavica with 140 visual flashcards, 904 native Serbian audio tracks at 1.0x and 0.7x speed, pronunciation checks, and contextual quizzes—with zero paywalls and instant Guest Mode.',
   },
   {
     question: 'Should I learn Serbian Cyrillic (Azbuka) or Serbian Latin (Latinica) first?',
@@ -22,7 +22,7 @@ export const SERBIAN_SEO_FAQ: SeoFaqItem[] = [
   {
     question: 'How can I practice authentic Serbian pronunciation online for free?',
     answer:
-      'Every letter, word, and phrase in Slovo includes pre-generated native Serbian audio at both normal (1.0x) and slow (0.7x) speed, plus interactive speaking checks using browser speech recognition and voice-comparison playback so you can hear and refine Serbian sounds like Ч/Ћ, Џ/Ђ, Ш/С, and Ж/З.',
+      'Every letter, word, and phrase in Slovo includes pre-generated native Serbian audio at both normal (1.0x) and slow (0.7x) speed, plus interactive speaking checks using browser speech recognition and voice-comparison playback so you can hear and refine Serbian sounds like Ч/Č vs. Ћ/Ć, Џ/Dž vs. Ђ/Đ, Ш/Š vs. С/S, and Ж/Ž vs. З/Z.',
   },
   {
     question: 'Can I learn Serbian without installing a Serbian keyboard?',

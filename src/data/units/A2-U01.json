@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U01",
+  "level": "A2",
+  "title": "Past Tense (Perfekat)",
+  "grammar_points": [
+    "Form Serbian Past Tense (Perfekat) with present clitic бити/biti (сам/sam, си/si, је/je, смо/smo, сте/ste, су/su) + L-participle ending in -о/-o (m.sg), -ла/-la (f.sg), -ло/-lo (n.sg), -ли/-li (m.pl/mixed), or -ле/-le (f.pl).",
+    "Clitics always sit in 2nd position: Јуче сам радио/Juče sam radio or Радио сам јуче/Radio sam juče — never start a sentence with сам/sam.",
+    "Negated Perfekat uses fused нисам/nisam, ниси/nisi, није/nije, нисмо/nismo, нисте/niste, нису/nisu, which CAN start a sentence: Нисам радио јуче/Nisam radio juče.",
+    "The past participle of ићи/ići is irregular: ишао/išao (m), ишла/išla (f), ишли/išli (pl)."
+  ],
+  "items": [
+    {
+      "id": "A2-U01-01",
+      "audio_key": "a2_u01_01_juce_sam_radio",
+      "image_key": "a2_v_history_clock",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Јуче сам радио",
+        "latin": "Juče sam radio",
+        "english": "I worked yesterday (male speaker)"
+      },
+      "speak_target": {
+        "cyrillic": "Јуче сам радио",
+        "latin": "Juče sam radio",
+        "english": "I worked yesterday (male speaker)"
+      },
+      "note": "Masculine singular L-participle ends in -о/-o (радио/radio). Clitic сам/sam sits 2nd.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Јуче ______ радио.",
+        "prompt_latin": "Juče ______ radio.",
+        "answer_cyrillic": "сам",
+        "answer_latin": "sam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I worked yesterday (male speaker)",
+        "options": [
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          }
+        ],
+        "explanation": "First-person singular clitic сам/sam sits in 2nd position right after Јуче/Juče."
+      }
+    },
+    {
+      "id": "A2-U01-02",
+      "audio_key": "a2_u01_02_juce_sam_radila",
+      "image_key": "a1_v_laptop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Јуче сам радила",
+        "latin": "Juče sam radila",
+        "english": "I worked yesterday (female speaker)"
+      },
+      "speak_target": {
+        "cyrillic": "Јуче сам радила",
+        "latin": "Juče sam radila",
+        "english": "I worked yesterday (female speaker)"
+      },
+      "note": "Feminine singular L-participle always ends in -ла/-la: радила/radila.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Јуче сам ______.",
+        "prompt_latin": "Juče sam ______.",
+        "answer_cyrillic": "радила",
+        "answer_latin": "radila",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I worked yesterday (female speaker)",
+        "options": [
+          {
+            "cyrillic": "радила",
+            "latin": "radila"
+          },
+          {
+            "cyrillic": "радио",
+            "latin": "radio"
+          },
+          {
+            "cyrillic": "радили",
+            "latin": "radili"
+          },
+          {
+            "cyrillic": "радим",
+            "latin": "radim"
+          }
+        ],
+        "explanation": "A female speaker uses the feminine -ла/-la past participle: радила/radila."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully: did a male (радио/radio) or female (радила/radila) speaker talk?",
+        "options": [
+          {
+            "audio_key": "a2_u01_02_juce_sam_radila",
+            "cyrillic": "Јуче сам радила",
+            "latin": "Juče sam radila",
+            "english": "I worked yesterday (female speaker)"
+          },
+          {
+            "audio_key": "a2_u01_01_juce_sam_radio",
+            "cyrillic": "Јуче сам радио",
+            "latin": "Juče sam radio",
+            "english": "I worked yesterday (male speaker)"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Радио/Radio (-о) is masculine singular; радила/radila (-ла) is feminine singular."
+      }
+    },
+    {
+      "id": "A2-U01-03",
+      "audio_key": "a2_u01_03_bio_sam_u_beogradu",
+      "image_key": "a0_u01_l02_beograd",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Био сам у Београду",
+        "latin": "Bio sam u Beogradu",
+        "english": "I was in Belgrade (male)"
+      },
+      "speak_target": {
+        "cyrillic": "Био сам у Београду",
+        "latin": "Bio sam u Beogradu",
+        "english": "I was in Belgrade (male)"
+      },
+      "note": "When no pronoun or time word leads, the participle goes 1st so сам/sam stays 2nd.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам у Београду.",
+        "prompt_latin": "______ sam u Beogradu.",
+        "answer_cyrillic": "Био",
+        "answer_latin": "Bio",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I was in Belgrade (male)",
+        "options": [
+          {
+            "cyrillic": "Био",
+            "latin": "Bio"
+          },
+          {
+            "cyrillic": "Била",
+            "latin": "Bila"
+          },
+          {
+            "cyrillic": "Били",
+            "latin": "Bili"
+          },
+          {
+            "cyrillic": "Бити",
+            "latin": "Biti"
+          }
+        ],
+        "explanation": "Био/Bio is the masculine singular past participle of бити/biti."
+      }
+    },
+    {
+      "id": "A2-U01-04",
+      "audio_key": "a2_u01_04_bila_sam_kod_kuce",
+      "image_key": "a0_u04_03_kuca",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Била сам код куће",
+        "latin": "Bila sam kod kuće",
+        "english": "I was at home (female)"
+      },
+      "speak_target": {
+        "cyrillic": "Била сам код куће",
+        "latin": "Bila sam kod kuće",
+        "english": "I was at home (female)"
+      },
+      "note": "Код куће/Kod kuće means at home; била/bila is the feminine past of бити/biti.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам код куће.",
+        "prompt_latin": "______ sam kod kuće.",
+        "answer_cyrillic": "Била",
+        "answer_latin": "Bila",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I was at home (female)",
+        "options": [
+          {
+            "cyrillic": "Била",
+            "latin": "Bila"
+          },
+          {
+            "cyrillic": "Био",
+            "latin": "Bio"
+          },
+          {
+            "cyrillic": "Били",
+            "latin": "Bili"
+          },
+          {
+            "cyrillic": "Било",
+            "latin": "Bilo"
+          }
+        ],
+        "explanation": "Feminine singular past of бити/biti is била/bila."
+      }
+    },
+    {
+      "id": "A2-U01-05",
+      "audio_key": "a2_u01_05_ona_je_gledala_film",
+      "image_key": "a0_u03_07_film",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Она је гледала филм",
+        "latin": "Ona je gledala film",
+        "english": "She watched a movie"
+      },
+      "speak_target": {
+        "cyrillic": "Она је гледала филм",
+        "latin": "Ona je gledala film",
+        "english": "She watched a movie"
+      },
+      "note": "Third-person singular uses је/je + feminine -ла/-la (гледала/gledala).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Она ______ гледала филм.",
+        "prompt_latin": "Ona ______ gledala film.",
+        "answer_cyrillic": "је",
+        "answer_latin": "je",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She watched a movie",
+        "options": [
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          }
+        ],
+        "explanation": "She (Она/Ona) takes the 3rd-person singular clitic је/je."
+      }
+    },
+    {
+      "id": "A2-U01-06",
+      "audio_key": "a2_u01_06_on_je_kupio_hleb",
+      "image_key": "a0_u02_05_hleb",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Он је купио хлеб",
+        "latin": "On je kupio hleb",
+        "english": "He bought bread"
+      },
+      "speak_target": {
+        "cyrillic": "Он је купио хлеб",
+        "latin": "On je kupio hleb",
+        "english": "He bought bread"
+      },
+      "note": "Masculine singular of купити/kupiti is купио/kupio.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Он је ______ хлеб.",
+        "prompt_latin": "On je ______ hleb.",
+        "answer_cyrillic": "купио",
+        "answer_latin": "kupio",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He bought bread",
+        "options": [
+          {
+            "cyrillic": "купио",
+            "latin": "kupio"
+          },
+          {
+            "cyrillic": "купила",
+            "latin": "kupila"
+          },
+          {
+            "cyrillic": "купили",
+            "latin": "kupili"
+          },
+          {
+            "cyrillic": "купити",
+            "latin": "kupiti"
+          }
+        ],
+        "explanation": "Masculine singular L-participle of купити/kupiti is купио/kupio."
+      }
+    },
+    {
+      "id": "A2-U01-07",
+      "audio_key": "a2_u01_07_mi_smo_pili_kafu",
+      "image_key": "a1_v_dzezva",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ми смо пили кафу",
+        "latin": "Mi smo pili kafu",
+        "english": "We drank coffee"
+      },
+      "speak_target": {
+        "cyrillic": "Ми смо пили кафу",
+        "latin": "Mi smo pili kafu",
+        "english": "We drank coffee"
+      },
+      "note": "Mixed or all-male plural takes -ли/-li: пили/pili with смо/smo.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Ми ______ пили кафу.",
+        "prompt_latin": "Mi ______ pili kafu.",
+        "answer_cyrillic": "смо",
+        "answer_latin": "smo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We drank coffee",
+        "options": [
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          }
+        ],
+        "explanation": "We (Ми/Mi) takes the 1st-person plural clitic смо/smo."
+      }
+    },
+    {
+      "id": "A2-U01-08",
+      "audio_key": "a2_u01_08_one_su_citale_knjigu",
+      "image_key": "a1_v_book",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Оне су читале књигу",
+        "latin": "One su čitale knjigu",
+        "english": "They (all female) read a book"
+      },
+      "speak_target": {
+        "cyrillic": "Оне су читале књигу",
+        "latin": "One su čitale knjigu",
+        "english": "They (all female) read a book"
+      },
+      "note": "An all-female group uses the feminine plural participle -ле/-le (читале/čitale).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Оне су ______ књигу.",
+        "prompt_latin": "One su ______ knjigu.",
+        "answer_cyrillic": "читале",
+        "answer_latin": "čitale",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "They (all female) read a book",
+        "options": [
+          {
+            "cyrillic": "читале",
+            "latin": "čitale"
+          },
+          {
+            "cyrillic": "читали",
+            "latin": "čitali"
+          },
+          {
+            "cyrillic": "читала",
+            "latin": "čitala"
+          },
+          {
+            "cyrillic": "читао",
+            "latin": "čitao"
+          }
+        ],
+        "explanation": "Оне/One (all-female they) requires the -ле/-le participle ending."
+      }
+    },
+    {
+      "id": "A2-U01-09",
+      "audio_key": "a2_u01_09_bilo_je_hladno",
+      "image_key": "a0_u03_04_zima",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Било је хладно",
+        "latin": "Bilo je hladno",
+        "english": "It was cold"
+      },
+      "speak_target": {
+        "cyrillic": "Било је хладно",
+        "latin": "Bilo je hladno",
+        "english": "It was cold"
+      },
+      "note": "Weather and impersonal past statements use neuter singular било/bilo + је/je.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ је хладно.",
+        "prompt_latin": "______ je hladno.",
+        "answer_cyrillic": "Било",
+        "answer_latin": "Bilo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "It was cold",
+        "options": [
+          {
+            "cyrillic": "Било",
+            "latin": "Bilo"
+          },
+          {
+            "cyrillic": "Био",
+            "latin": "Bio"
+          },
+          {
+            "cyrillic": "Била",
+            "latin": "Bila"
+          },
+          {
+            "cyrillic": "Били",
+            "latin": "Bili"
+          }
+        ],
+        "explanation": "Impersonal weather statements always use neuter singular Било/Bilo."
+      }
+    },
+    {
+      "id": "A2-U01-10",
+      "audio_key": "a2_u01_10_nisam_stigao_juce",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Нисам стигао јуче",
+        "latin": "Nisam stigao juče",
+        "english": "I did not make it yesterday"
+      },
+      "speak_target": {
+        "cyrillic": "Нисам стигао јуче",
+        "latin": "Nisam stigao juče",
+        "english": "I did not make it yesterday"
+      },
+      "note": "Negated нисам/nisam is a full stressed word and can stand first in the sentence.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ стигао јуче.",
+        "prompt_latin": "______ stigao juče.",
+        "answer_cyrillic": "Нисам",
+        "answer_latin": "Nisam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I did not make it yesterday",
+        "options": [
+          {
+            "cyrillic": "Нисам",
+            "latin": "Nisam"
+          },
+          {
+            "cyrillic": "Не сам",
+            "latin": "Ne sam"
+          },
+          {
+            "cyrillic": "Није",
+            "latin": "Nije"
+          },
+          {
+            "cyrillic": "Нисмо",
+            "latin": "Nismo"
+          }
+        ],
+        "explanation": "Serbian fuses negation of бити/biti into Нисам/Nisam (never *не сам)."
+      }
+    },
+    {
+      "id": "A2-U01-11",
+      "audio_key": "a2_u01_11_nije_bila_u_skoli",
+      "image_key": "a1_v_school",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Није била у школи",
+        "latin": "Nije bila u školi",
+        "english": "She was not at school"
+      },
+      "speak_target": {
+        "cyrillic": "Није била у школи",
+        "latin": "Nije bila u školi",
+        "english": "She was not at school"
+      },
+      "note": "3rd-person singular negated Perfekat is није/nije (replaces је/je).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ била у школи.",
+        "prompt_latin": "______ bila u školi.",
+        "answer_cyrillic": "Није",
+        "answer_latin": "Nije",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She was not at school",
+        "options": [
+          {
+            "cyrillic": "Није",
+            "latin": "Nije"
+          },
+          {
+            "cyrillic": "Нисам",
+            "latin": "Nisam"
+          },
+          {
+            "cyrillic": "Нису",
+            "latin": "Nisu"
+          },
+          {
+            "cyrillic": "Не је",
+            "latin": "Ne je"
+          }
+        ],
+        "explanation": "Negated 3rd-person singular is Није/Nije (never *не је)."
+      }
+    },
+    {
+      "id": "A2-U01-12",
+      "audio_key": "a2_u01_12_nismo_imali_vremena",
+      "image_key": "a2_v_history_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Нисмо имали времена",
+        "latin": "Nismo imali vremena",
+        "english": "We did not have time"
+      },
+      "speak_target": {
+        "cyrillic": "Нисмо имали времена",
+        "latin": "Nismo imali vremena",
+        "english": "We did not have time"
+      },
+      "note": "Нисмо/Nismo + plural имали/imali + Genitive времена/vremena.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ имали времена.",
+        "prompt_latin": "______ imali vremena.",
+        "answer_cyrillic": "Нисмо",
+        "answer_latin": "Nismo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We did not have time",
+        "options": [
+          {
+            "cyrillic": "Нисмо",
+            "latin": "Nismo"
+          },
+          {
+            "cyrillic": "Нисте",
+            "latin": "Niste"
+          },
+          {
+            "cyrillic": "Нису",
+            "latin": "Nisu"
+          },
+          {
+            "cyrillic": "Нисам",
+            "latin": "Nisam"
+          }
+        ],
+        "explanation": "We did not is Нисмо/Nismo + masculine/mixed plural participle имали/imali."
+      }
+    },
+    {
+      "id": "A2-U01-13",
+      "audio_key": "a2_u01_13_da_li_si_bio_tamo",
+      "image_key": "a1_v_map_pin",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли си био тамо?",
+        "latin": "Da li si bio tamo?",
+        "english": "Were you there? (to a man)"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли си био тамо?",
+        "latin": "Da li si bio tamo?",
+        "english": "Were you there? (to a man)"
+      },
+      "note": "In Да ли/Da li questions, the clitic си/si sits immediately after Да ли/Da li.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли ______ био тамо?",
+        "prompt_latin": "Da li ______ bio tamo?",
+        "answer_cyrillic": "си",
+        "answer_latin": "si",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Were you there? (to a man)",
+        "options": [
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          }
+        ],
+        "explanation": "Informal you (ти/ti) takes clitic си/si right after Да ли/Da li."
+      }
+    },
+    {
+      "id": "A2-U01-14",
+      "audio_key": "a2_u01_14_sta_ste_radili_sinoc",
+      "image_key": "a0_u02_09_noc",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Шта сте радили синоћ?",
+        "latin": "Šta ste radili sinoć?",
+        "english": "What did you do last night?"
+      },
+      "speak_target": {
+        "cyrillic": "Шта сте радили синоћ?",
+        "latin": "Šta ste radili sinoć?",
+        "english": "What did you do last night?"
+      },
+      "note": "Синоћ/Sinoć means last night; сте/ste is plural or polite Vi.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Шта ______ радили синоћ?",
+        "prompt_latin": "Šta ______ radili sinoć?",
+        "answer_cyrillic": "сте",
+        "answer_latin": "ste",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "What did you do last night?",
+        "options": [
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          }
+        ],
+        "explanation": "Plural/formal you uses clitic сте/ste + plural радили/radili."
+      }
+    },
+    {
+      "id": "A2-U01-15",
+      "audio_key": "a2_u01_15_isao_sam_na_posao",
+      "image_key": "a0_u01_l25_firma",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Ишао сам на посао",
+        "latin": "Išao sam na posao",
+        "english": "I went to work (male)"
+      },
+      "speak_target": {
+        "cyrillic": "Ишао сам на посао",
+        "latin": "Išao sam na posao",
+        "english": "I went to work (male)"
+      },
+      "note": "Ићи/Ići has an irregular past participle: ишао/išao (m), ишла/išla (f), ишли/išli (pl).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам на посао.",
+        "prompt_latin": "______ sam na posao.",
+        "answer_cyrillic": "Ишао",
+        "answer_latin": "Išao",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I went to work (male)",
+        "options": [
+          {
+            "cyrillic": "Ишао",
+            "latin": "Išao"
+          },
+          {
+            "cyrillic": "Идио",
+            "latin": "Idio"
+          },
+          {
+            "cyrillic": "Идем",
+            "latin": "Idem"
+          },
+          {
+            "cyrillic": "Ишла",
+            "latin": "Išla"
+          }
+        ],
+        "explanation": "Masculine singular past of ићи/ići is irregular Ишао/Išao."
+      }
+    },
+    {
+      "id": "A2-U01-16",
+      "audio_key": "a2_u01_16_isla_je_u_park",
+      "image_key": "a0_u03_09_suma",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Ишла је у парк",
+        "latin": "Išla je u park",
+        "english": "She went to the park"
+      },
+      "speak_target": {
+        "cyrillic": "Ишла је у парк",
+        "latin": "Išla je u park",
+        "english": "She went to the park"
+      },
+      "note": "Feminine singular past of ићи/ići is ишла/išla (drops the mobile -а-).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ је у парк.",
+        "prompt_latin": "______ je u park.",
+        "answer_cyrillic": "Ишла",
+        "answer_latin": "Išla",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She went to the park",
+        "options": [
+          {
+            "cyrillic": "Ишла",
+            "latin": "Išla"
+          },
+          {
+            "cyrillic": "Ишао",
+            "latin": "Išao"
+          },
+          {
+            "cyrillic": "Ишли",
+            "latin": "Išli"
+          },
+          {
+            "cyrillic": "Иде",
+            "latin": "Ide"
+          }
+        ],
+        "explanation": "Feminine singular past of ићи/ići is Ишла/Išla."
+      },
+      "sound_trap": {
+        "prompt": "Listen closely to the irregular past of ићи/ići: ишао/išao vs. ишла/išla.",
+        "options": [
+          {
+            "audio_key": "a2_u01_15_isao_sam_na_posao",
+            "cyrillic": "Ишао сам на посао",
+            "latin": "Išao sam na posao",
+            "english": "I went to work (male)"
+          },
+          {
+            "audio_key": "a2_u01_16_isla_je_u_park",
+            "cyrillic": "Ишла је у парк",
+            "latin": "Išla je u park",
+            "english": "She went to the park"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Ишла је/Išla je (she went) uses feminine -ла, whereas Ишао сам/Išao sam (I went, m.) uses -о."
+      }
+    },
+    {
+      "id": "A2-U01-17",
+      "audio_key": "a2_u01_17_prosle_nedelje_smo_putovali",
+      "image_key": "a2_v_suitcase",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Прошле недеље смо путовали",
+        "latin": "Prošle nedelje smo putovali",
+        "english": "Last week we traveled"
+      },
+      "speak_target": {
+        "cyrillic": "Прошле недеље смо путовали",
+        "latin": "Prošle nedelje smo putovali",
+        "english": "Last week we traveled"
+      },
+      "note": "Прошле недеље/Prošle nedelje (last week) counts as one phrase, so смо/smo comes next.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Прошле недеље ______ путовали.",
+        "prompt_latin": "Prošle nedelje ______ putovali.",
+        "answer_cyrillic": "смо",
+        "answer_latin": "smo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Last week we traveled",
+        "options": [
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "су",
+            "latin": "su"
+          },
+          {
+            "cyrillic": "сте",
+            "latin": "ste"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          }
+        ],
+        "explanation": "The entire time phrase Прошле недеље/Prošle nedelje holds 1st slot, so смо/smo sits 2nd."
+      }
+    },
+    {
+      "id": "A2-U01-18",
+      "audio_key": "a2_u01_18_dobro_smo_se_proveli",
+      "image_key": "a0_u05_17_ziveli",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Добро смо се провели",
+        "latin": "Dobro smo se proveli",
+        "english": "We had a great time"
+      },
+      "speak_target": {
+        "cyrillic": "Добро смо се провели",
+        "latin": "Dobro smo se proveli",
+        "english": "We had a great time"
+      },
+      "note": "Notice the clitic order: auxiliary смо/smo always comes BEFORE reflexive се/se.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Добро ______ се провели.",
+        "prompt_latin": "Dobro ______ se proveli.",
+        "answer_cyrillic": "смо",
+        "answer_latin": "smo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We had a great time",
+        "options": [
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          }
+        ],
+        "explanation": "With we (ми/mi), auxiliary смо/smo precedes reflexive се/se."
+      }
+    }
+  ]
+}

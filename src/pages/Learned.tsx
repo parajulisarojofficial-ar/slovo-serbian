@@ -319,48 +319,50 @@ export function Learned({
                     return (
                       <li
                         key={word.id}
-                        className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-[#141414] sm:gap-4 sm:px-5"
+                        className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-[#141414] sm:flex-row sm:items-center sm:gap-4 sm:px-5"
                       >
-                        {/* Proper Serial Number (1, 2, 3...) */}
-                        <span
-                          className="w-7 shrink-0 text-right text-xs font-bold text-[#A3A3A3] tabular-nums"
-                          aria-label={`Word ${word.serial}`}
-                        >
-                          {word.serial}
-                        </span>
+                        <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                          {/* Proper Serial Number (1, 2, 3...) */}
+                          <span
+                            className="w-6 shrink-0 text-right text-xs font-bold text-[#A3A3A3] tabular-nums sm:w-7"
+                            aria-label={`Word ${word.serial}`}
+                          >
+                            {word.serial}
+                          </span>
 
-                        {/* Visual Word Artwork (256x256 WebP with emoji fallback) */}
-                        <WordImage
-                          audioKey={word.imageKey}
-                          alt={word.english}
-                          size="sm"
-                          fallback={
-                            <span
-                              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#000000] text-xl"
-                              aria-hidden="true"
-                            >
-                              {word.visual}
-                            </span>
-                          }
-                        />
+                          {/* Visual Word Artwork (256x256 WebP with emoji fallback) */}
+                          <WordImage
+                            audioKey={word.imageKey}
+                            alt={word.english}
+                            size="sm"
+                            fallback={
+                              <span
+                                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#262626] bg-[#000000] text-xl"
+                                aria-hidden="true"
+                              >
+                                {word.visual}
+                              </span>
+                            }
+                          />
 
-                        {/* Cyrillic + Latin + English (Clean, Clutter-Free) */}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                            <span className="font-display text-lg font-extrabold leading-tight text-[#FFFFFF] sm:text-xl">
-                              {word.cyrillic}
-                            </span>
-                            <span className="text-sm font-semibold text-[#D4D4D4]">
-                              {word.latin}
-                            </span>
+                          {/* Cyrillic + Latin + English (Full readable width on mobile & desktop) */}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                              <span className="font-display text-lg font-extrabold leading-tight text-[#FFFFFF] sm:text-xl">
+                                {word.cyrillic}
+                              </span>
+                              <span className="text-sm font-semibold text-[#D4D4D4]">
+                                {word.latin}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 text-xs leading-snug text-[#B3B3B3]">
+                              {word.english}
+                            </p>
                           </div>
-                          <p className="mt-0.5 text-xs text-[#B3B3B3]">
-                            {word.english}
-                          </p>
                         </div>
 
                         {/* Authentic Serbian Audio Controls (Speaker + Turtle Slow) */}
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-2 pl-9 sm:pl-0">
                           <button
                             type="button"
                             onClick={() =>
@@ -371,9 +373,9 @@ export function Learned({
                                 word.cyrillic
                               )
                             }
-                            aria-label={`Listen to ${word.cyrillic} (${word.latin})`}
+                            aria-label={`Play normal Serbian audio for ${word.cyrillic} (${word.latin})`}
                             aria-pressed={isNormPlaying}
-                            className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all active:scale-95 ${
+                            className={`flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-2xl border px-3 text-xs font-bold transition-all active:scale-95 sm:h-11 sm:w-11 sm:flex-none sm:px-0 ${
                               isNormPlaying
                                 ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
                                 : 'border-[#262626] bg-[#161616] text-[#F59E0B] hover:border-[#F59E0B]'
@@ -384,6 +386,7 @@ export function Learned({
                             ) : (
                               <SpeakerIcon className="h-4 w-4" />
                             )}
+                            <span className="sm:hidden">1.0x</span>
                           </button>
 
                           <button
@@ -396,10 +399,10 @@ export function Learned({
                                 word.cyrillic
                               )
                             }
-                            aria-label={`Listen slowly (0.7x) to ${word.cyrillic}`}
+                            aria-label={`Play slow 0.7x Serbian audio for ${word.cyrillic} (${word.latin})`}
                             aria-pressed={isSlowPlaying}
                             title="Slow 0.7x"
-                            className={`flex h-11 w-11 items-center justify-center rounded-2xl border text-base transition-all active:scale-95 ${
+                            className={`flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-2xl border px-3 text-xs font-bold transition-all active:scale-95 sm:h-11 sm:w-11 sm:flex-none sm:px-0 sm:text-base ${
                               isSlowPlaying
                                 ? 'border-[#F59E0B] bg-[#F59E0B] text-[#000000]'
                                 : 'border-[#262626] bg-[#161616] text-[#B3B3B3] hover:border-[#F59E0B]/70'
@@ -410,6 +413,7 @@ export function Learned({
                             ) : (
                               <span aria-hidden="true">🐢</span>
                             )}
+                            <span className="sm:hidden">0.7x</span>
                           </button>
                         </div>
                       </li>

@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U05",
+  "level": "A2",
+  "title": "Instrumental Case",
+  "grammar_points": [
+    "Instrumental endings: masculine & neuter take -ом/-om (аутобус → аутобусом/autobusom) or -ем/-em after soft consonants ј, љ, њ, ћ, ђ, ч, џ, ш, ж (пријатељ → пријатељем/prijateljem); feminine -а/-a takes -ом/-om (картица → картицом/karticom).",
+    "NEVER use са/sa for vehicles or tools: Идем аутобусом/Idem autobusom (by bus), Пишем оловком/Pišem olovkom (with a pen), Плаћам картицом/Plaćam karticom (by card).",
+    "ALWAYS use са/sa (or с/s) for company and ingredients: са пријатељем/sa prijateljem (with a friend), кафа са млеком/kafa sa mlekom (coffee with milk).",
+    "Instrumental also expresses recurring days (понедељком/ponedeljkom = on Mondays) and activities after бавити се/baviti se (Бавим се спортом/Bavim se sportom)."
+  ],
+  "items": [
+    {
+      "id": "A2-U05-01",
+      "audio_key": "a2_u05_01_idem_autobusom",
+      "image_key": "a2_v_bus",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Идем аутобусом",
+        "latin": "Idem autobusom",
+        "english": "I am going by bus"
+      },
+      "speak_target": {
+        "cyrillic": "Идем аутобусом",
+        "latin": "Idem autobusom",
+        "english": "I am going by bus"
+      },
+      "note": "Means of transport take bare Instrumental WITHOUT са/sa: аутобус → аутобусом/autobusom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Идем ______.",
+        "prompt_latin": "Idem ______.",
+        "answer_cyrillic": "аутобусом",
+        "answer_latin": "autobusom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going by bus",
+        "options": [
+          {
+            "cyrillic": "аутобусом",
+            "latin": "autobusom"
+          },
+          {
+            "cyrillic": "са аутобусом",
+            "latin": "sa autobusom"
+          },
+          {
+            "cyrillic": "аутобус",
+            "latin": "autobus"
+          },
+          {
+            "cyrillic": "аутобусу",
+            "latin": "autobusu"
+          }
+        ],
+        "explanation": "Vehicles in Serbian use bare Instrumental without са/sa: аутобусом/autobusom."
+      }
+    },
+    {
+      "id": "A2-U05-02",
+      "audio_key": "a2_u05_02_putujem_vozom",
+      "image_key": "a2_v_train",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Путујем возом",
+        "latin": "Putujem vozom",
+        "english": "I am traveling by train"
+      },
+      "speak_target": {
+        "cyrillic": "Путујем возом",
+        "latin": "Putujem vozom",
+        "english": "I am traveling by train"
+      },
+      "note": "Belgrade Ekavica for train is воз/voz → Instrumental возом/vozom.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Путујем ______.",
+        "prompt_latin": "Putujem ______.",
+        "answer_cyrillic": "возом",
+        "answer_latin": "vozom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am traveling by train",
+        "options": [
+          {
+            "cyrillic": "возом",
+            "latin": "vozom"
+          },
+          {
+            "cyrillic": "воз",
+            "latin": "voz"
+          },
+          {
+            "cyrillic": "са возом",
+            "latin": "sa vozom"
+          },
+          {
+            "cyrillic": "возу",
+            "latin": "vozu"
+          }
+        ],
+        "explanation": "Use bare Instrumental for transport: воз → возом/vozom."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to the transport Instrumental: аутобусом/autobusom vs. возом/vozom.",
+        "options": [
+          {
+            "audio_key": "a2_u05_02_putujem_vozom",
+            "cyrillic": "Путујем возом",
+            "latin": "Putujem vozom",
+            "english": "I am traveling by train"
+          },
+          {
+            "audio_key": "a2_u05_01_idem_autobusom",
+            "cyrillic": "Идем аутобусом",
+            "latin": "Idem autobusom",
+            "english": "I am going by bus"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Путујем возом/Putujem vozom means by train, while Идем аутобусом/Idem autobusom means by bus."
+      }
+    },
+    {
+      "id": "A2-U05-03",
+      "audio_key": "a2_u05_03_idem_peske",
+      "image_key": "a1_v_directions",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Идем пешке",
+        "latin": "Idem peške",
+        "english": "I am going on foot"
+      },
+      "speak_target": {
+        "cyrillic": "Идем пешке",
+        "latin": "Idem peške",
+        "english": "I am going on foot"
+      },
+      "note": "Ekavica пешке/peške is an adverb meaning on foot (no preposition needed).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Идем ______.",
+        "prompt_latin": "Idem ______.",
+        "answer_cyrillic": "пешке",
+        "answer_latin": "peške",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going on foot",
+        "options": [
+          {
+            "cyrillic": "пешке",
+            "latin": "peške"
+          },
+          {
+            "cyrillic": "са пешке",
+            "latin": "sa peške"
+          },
+          {
+            "cyrillic": "пешка",
+            "latin": "peška"
+          },
+          {
+            "cyrillic": "пешком",
+            "latin": "peškom"
+          }
+        ],
+        "explanation": "On foot in Standard Belgrade Ekavica is пешке/peške."
+      }
+    },
+    {
+      "id": "A2-U05-04",
+      "audio_key": "a2_u05_04_letim_avionom",
+      "image_key": "a2_v_suitcase",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Летим авионом",
+        "latin": "Letim avionom",
+        "english": "I am flying by plane"
+      },
+      "speak_target": {
+        "cyrillic": "Летим авионом",
+        "latin": "Letim avionom",
+        "english": "I am flying by plane"
+      },
+      "note": "Авион/Avion takes bare Instrumental -ом/-om: авионом/avionom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Летим ______.",
+        "prompt_latin": "Letim ______.",
+        "answer_cyrillic": "авионом",
+        "answer_latin": "avionom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am flying by plane",
+        "options": [
+          {
+            "cyrillic": "авионом",
+            "latin": "avionom"
+          },
+          {
+            "cyrillic": "авион",
+            "latin": "avion"
+          },
+          {
+            "cyrillic": "са авионом",
+            "latin": "sa avionom"
+          },
+          {
+            "cyrillic": "авиону",
+            "latin": "avionu"
+          }
+        ],
+        "explanation": "By plane is bare Instrumental: авионом/avionom."
+      }
+    },
+    {
+      "id": "A2-U05-05",
+      "audio_key": "a2_u05_05_pisem_olovkom",
+      "image_key": "a2_v_pen_write",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Пишем оловком",
+        "latin": "Pišem olovkom",
+        "english": "I am writing with a pen"
+      },
+      "speak_target": {
+        "cyrillic": "Пишем оловком",
+        "latin": "Pišem olovkom",
+        "english": "I am writing with a pen"
+      },
+      "note": "Tools and instruments use bare Instrumental WITHOUT са/sa: оловка → оловком/olovkom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Пишем ______.",
+        "prompt_latin": "Pišem ______.",
+        "answer_cyrillic": "оловком",
+        "answer_latin": "olovkom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am writing with a pen",
+        "options": [
+          {
+            "cyrillic": "оловком",
+            "latin": "olovkom"
+          },
+          {
+            "cyrillic": "са оловком",
+            "latin": "sa olovkom"
+          },
+          {
+            "cyrillic": "оловку",
+            "latin": "olovku"
+          },
+          {
+            "cyrillic": "оловка",
+            "latin": "olovka"
+          }
+        ],
+        "explanation": "Tools never take са/sa: feminine оловка → оловком/olovkom."
+      }
+    },
+    {
+      "id": "A2-U05-06",
+      "audio_key": "a2_u05_06_placam_karticom",
+      "image_key": "a1_v_receipt_card",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Плаћам картицом",
+        "latin": "Plaćam karticom",
+        "english": "I am paying by card"
+      },
+      "speak_target": {
+        "cyrillic": "Плаћам картицом",
+        "latin": "Plaćam karticom",
+        "english": "I am paying by card"
+      },
+      "note": "Картица/Kartica (card) takes bare Instrumental картицом/karticom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Плаћам ______.",
+        "prompt_latin": "Plaćam ______.",
+        "answer_cyrillic": "картицом",
+        "answer_latin": "karticom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am paying by card",
+        "options": [
+          {
+            "cyrillic": "картицом",
+            "latin": "karticom"
+          },
+          {
+            "cyrillic": "картица",
+            "latin": "kartica"
+          },
+          {
+            "cyrillic": "картицу",
+            "latin": "karticu"
+          },
+          {
+            "cyrillic": "са картицом",
+            "latin": "sa karticom"
+          }
+        ],
+        "explanation": "Method of payment takes bare Instrumental: картицом/karticom."
+      }
+    },
+    {
+      "id": "A2-U05-07",
+      "audio_key": "a2_u05_07_otvaram_vrata_kljucem",
+      "image_key": "a0_u02_13_vrata",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Отварам врата кључем",
+        "latin": "Otvaram vrata ključem",
+        "english": "I open the door with a key"
+      },
+      "speak_target": {
+        "cyrillic": "Отварам врата кључем",
+        "latin": "Otvaram vrata ključem",
+        "english": "I open the door with a key"
+      },
+      "note": "Кључ/Ključ ends in soft ч, so Instrumental takes -ем/-em: кључем/ključem.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Отварам врата ______.",
+        "prompt_latin": "Otvaram vrata ______.",
+        "answer_cyrillic": "кључем",
+        "answer_latin": "ključem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I open the door with a key",
+        "options": [
+          {
+            "cyrillic": "кључем",
+            "latin": "ključem"
+          },
+          {
+            "cyrillic": "кључом",
+            "latin": "ključom"
+          },
+          {
+            "cyrillic": "кључ",
+            "latin": "ključ"
+          },
+          {
+            "cyrillic": "са кључем",
+            "latin": "sa ključem"
+          }
+        ],
+        "explanation": "After soft consonant ч/č, masculine Instrumental takes -ем: кључем/ključem."
+      }
+    },
+    {
+      "id": "A2-U05-08",
+      "audio_key": "a2_u05_08_idem_sa_prijateljem",
+      "image_key": "a1_v_handshake",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Идем са пријатељем",
+        "latin": "Idem sa prijateljem",
+        "english": "I am going with a friend"
+      },
+      "speak_target": {
+        "cyrillic": "Идем са пријатељем",
+        "latin": "Idem sa prijateljem",
+        "english": "I am going with a friend"
+      },
+      "note": "Accompaniment requires са/sa + Instrumental; soft љ takes -ем: пријатељем/prijateljem.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Идем са ______.",
+        "prompt_latin": "Idem sa ______.",
+        "answer_cyrillic": "пријатељем",
+        "answer_latin": "prijateljem",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am going with a friend",
+        "options": [
+          {
+            "cyrillic": "пријатељем",
+            "latin": "prijateljem"
+          },
+          {
+            "cyrillic": "пријатељом",
+            "latin": "prijateljom"
+          },
+          {
+            "cyrillic": "пријатеља",
+            "latin": "prijatelja"
+          },
+          {
+            "cyrillic": "пријатељ",
+            "latin": "prijatelj"
+          }
+        ],
+        "explanation": "With a person requires са/sa; soft љ takes -ем: са пријатељем/sa prijateljem."
+      }
+    },
+    {
+      "id": "A2-U05-09",
+      "audio_key": "a2_u05_09_zivim_sa_porodicom",
+      "image_key": "a1_v_family",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Живим са породицом",
+        "latin": "Živim sa porodicom",
+        "english": "I live with my family"
+      },
+      "speak_target": {
+        "cyrillic": "Живим са породицом",
+        "latin": "Živim sa porodicom",
+        "english": "I live with my family"
+      },
+      "note": "Породица/Porodica (family) takes са/sa + feminine -ом: са породицом/sa porodicom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Живим са ______.",
+        "prompt_latin": "Živim sa ______.",
+        "answer_cyrillic": "породицом",
+        "answer_latin": "porodicom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I live with my family",
+        "options": [
+          {
+            "cyrillic": "породицом",
+            "latin": "porodicom"
+          },
+          {
+            "cyrillic": "породица",
+            "latin": "porodica"
+          },
+          {
+            "cyrillic": "породицу",
+            "latin": "porodicu"
+          },
+          {
+            "cyrillic": "породице",
+            "latin": "porodice"
+          }
+        ],
+        "explanation": "Accompaniment uses са/sa + Instrumental: породица → породицом/porodicom."
+      }
+    },
+    {
+      "id": "A2-U05-10",
+      "audio_key": "a2_u05_10_kafa_sa_mlekom",
+      "image_key": "a1_v_dzezva",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Кафа са млеком",
+        "latin": "Kafa sa mlekom",
+        "english": "Coffee with milk"
+      },
+      "speak_target": {
+        "cyrillic": "Кафа са млеком",
+        "latin": "Kafa sa mlekom",
+        "english": "Coffee with milk"
+      },
+      "note": "Additions and ingredients use са/sa + Instrumental: млеко → млеком/mlekom.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Кафа са ______.",
+        "prompt_latin": "Kafa sa ______.",
+        "answer_cyrillic": "млеком",
+        "answer_latin": "mlekom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Coffee with milk",
+        "options": [
+          {
+            "cyrillic": "млеком",
+            "latin": "mlekom"
+          },
+          {
+            "cyrillic": "млеко",
+            "latin": "mleko"
+          },
+          {
+            "cyrillic": "млека",
+            "latin": "mleka"
+          },
+          {
+            "cyrillic": "млеку",
+            "latin": "mleku"
+          }
+        ],
+        "explanation": "Neuter млеко/mleko takes -ом in Instrumental: са млеком/sa mlekom."
+      },
+      "sound_trap": {
+        "prompt": "Listen closely to the beverage order: Кафа са млеком/Kafa sa mlekom vs. Чај са медом/Čaj sa medom.",
+        "options": [
+          {
+            "audio_key": "a2_u05_11_caj_sa_medom",
+            "cyrillic": "Чај са медом",
+            "latin": "Čaj sa medom",
+            "english": "Tea with honey"
+          },
+          {
+            "audio_key": "a2_u05_10_kafa_sa_mlekom",
+            "cyrillic": "Кафа са млеком",
+            "latin": "Kafa sa mlekom",
+            "english": "Coffee with milk"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Кафа са млеком/Kafa sa mlekom (coffee with milk) vs. Чај са медом/Čaj sa medom (tea with honey)."
+      }
+    },
+    {
+      "id": "A2-U05-11",
+      "audio_key": "a2_u05_11_caj_sa_medom",
+      "image_key": "a0_u04_01_caj",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Чај са медом",
+        "latin": "Čaj sa medom",
+        "english": "Tea with honey"
+      },
+      "speak_target": {
+        "cyrillic": "Чај са медом",
+        "latin": "Čaj sa medom",
+        "english": "Tea with honey"
+      },
+      "note": "Мед/Med (honey) becomes медом/medom after са/sa.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Чај са ______.",
+        "prompt_latin": "Čaj sa ______.",
+        "answer_cyrillic": "медом",
+        "answer_latin": "medom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Tea with honey",
+        "options": [
+          {
+            "cyrillic": "медом",
+            "latin": "medom"
+          },
+          {
+            "cyrillic": "мед",
+            "latin": "med"
+          },
+          {
+            "cyrillic": "меда",
+            "latin": "meda"
+          },
+          {
+            "cyrillic": "меду",
+            "latin": "medu"
+          }
+        ],
+        "explanation": "Masculine мед/med takes -ом after са/sa: са медом/sa medom."
+      }
+    },
+    {
+      "id": "A2-U05-12",
+      "audio_key": "a2_u05_12_razgovaram_sa_sestrom",
+      "image_key": "a1_v_dialogue",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Разговарам са сестром",
+        "latin": "Razgovaram sa sestrom",
+        "english": "I am talking with my sister"
+      },
+      "speak_target": {
+        "cyrillic": "Разговарам са сестром",
+        "latin": "Razgovaram sa sestrom",
+        "english": "I am talking with my sister"
+      },
+      "note": "Разговарати са/Razgovarati sa always governs Instrumental: сестра → сестром/sestrom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Разговарам са ______.",
+        "prompt_latin": "Razgovaram sa ______.",
+        "answer_cyrillic": "сестром",
+        "answer_latin": "sestrom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am talking with my sister",
+        "options": [
+          {
+            "cyrillic": "сестром",
+            "latin": "sestrom"
+          },
+          {
+            "cyrillic": "сестра",
+            "latin": "sestra"
+          },
+          {
+            "cyrillic": "сестру",
+            "latin": "sestru"
+          },
+          {
+            "cyrillic": "сестри",
+            "latin": "sestri"
+          }
+        ],
+        "explanation": "Feminine сестра/sestra becomes сестром/sestrom in Instrumental."
+      }
+    },
+    {
+      "id": "A2-U05-13",
+      "audio_key": "a2_u05_13_kreni_sa_mnom",
+      "image_key": "a1_v_directions",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Крени са мном",
+        "latin": "Kreni sa mnom",
+        "english": "Come along with me"
+      },
+      "speak_target": {
+        "cyrillic": "Крени са мном",
+        "latin": "Kreni sa mnom",
+        "english": "Come along with me"
+      },
+      "note": "The Instrumental pronoun of ја/ja is мном/mnom: са мном/sa mnom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Крени са ______.",
+        "prompt_latin": "Kreni sa ______.",
+        "answer_cyrillic": "мном",
+        "answer_latin": "mnom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Come along with me",
+        "options": [
+          {
+            "cyrillic": "мном",
+            "latin": "mnom"
+          },
+          {
+            "cyrillic": "мене",
+            "latin": "mene"
+          },
+          {
+            "cyrillic": "мени",
+            "latin": "meni"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          }
+        ],
+        "explanation": "With me is irregular Instrumental са мном/sa mnom."
+      }
+    },
+    {
+      "id": "A2-U05-14",
+      "audio_key": "a2_u05_14_zadovoljan_sam_poslom",
+      "image_key": "a1_v_laptop",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Задовољан сам послом",
+        "latin": "Zadovoljan sam poslom",
+        "english": "I am satisfied with my job"
+      },
+      "speak_target": {
+        "cyrillic": "Задовољан сам послом",
+        "latin": "Zadovoljan sam poslom",
+        "english": "I am satisfied with my job"
+      },
+      "note": "Задовољан/Zadovoljan (satisfied with) takes bare Instrumental: посао → послом/poslom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Задовољан сам ______.",
+        "prompt_latin": "Zadovoljan sam ______.",
+        "answer_cyrillic": "послом",
+        "answer_latin": "poslom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am satisfied with my job",
+        "options": [
+          {
+            "cyrillic": "послом",
+            "latin": "poslom"
+          },
+          {
+            "cyrillic": "посао",
+            "latin": "posao"
+          },
+          {
+            "cyrillic": "посла",
+            "latin": "posla"
+          },
+          {
+            "cyrillic": "послу",
+            "latin": "poslu"
+          }
+        ],
+        "explanation": "Посао/Posao becomes Instrumental послом/poslom after задовољан/zadovoljan."
+      }
+    },
+    {
+      "id": "A2-U05-15",
+      "audio_key": "a2_u05_15_bavim_se_sportom",
+      "image_key": "a1_v_routine_arc",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Бавим се спортом",
+        "latin": "Bavim se sportom",
+        "english": "I do sports"
+      },
+      "speak_target": {
+        "cyrillic": "Бавим се спортом",
+        "latin": "Bavim se sportom",
+        "english": "I do sports"
+      },
+      "note": "Бавити се/Baviti se (to engage in / practice) always takes Instrumental.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Бавим се ______.",
+        "prompt_latin": "Bavim se ______.",
+        "answer_cyrillic": "спортом",
+        "answer_latin": "sportom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I do sports",
+        "options": [
+          {
+            "cyrillic": "спортом",
+            "latin": "sportom"
+          },
+          {
+            "cyrillic": "спорт",
+            "latin": "sport"
+          },
+          {
+            "cyrillic": "спорта",
+            "latin": "sporta"
+          },
+          {
+            "cyrillic": "спорту",
+            "latin": "sportu"
+          }
+        ],
+        "explanation": "Бавити се/Baviti se governs Instrumental: спорт → спортом/sportom."
+      }
+    },
+    {
+      "id": "A2-U05-16",
+      "audio_key": "a2_u05_16_ponedeljkom_imam_cas",
+      "image_key": "a1_v_calendar",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Понедељком имам час",
+        "latin": "Ponedeljkom imam čas",
+        "english": "On Mondays I have a class"
+      },
+      "speak_target": {
+        "cyrillic": "Понедељком имам час",
+        "latin": "Ponedeljkom imam čas",
+        "english": "On Mondays I have a class"
+      },
+      "note": "Bare Instrumental on days of the week means every / on [day]s.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ имам час.",
+        "prompt_latin": "______ imam čas.",
+        "answer_cyrillic": "Понедељком",
+        "answer_latin": "Ponedeljkom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "On Mondays I have a class",
+        "options": [
+          {
+            "cyrillic": "Понедељком",
+            "latin": "Ponedeljkom"
+          },
+          {
+            "cyrillic": "Понедељак",
+            "latin": "Ponedeljak"
+          },
+          {
+            "cyrillic": "Понедељка",
+            "latin": "Ponedeljka"
+          },
+          {
+            "cyrillic": "У понедељак",
+            "latin": "U ponedeljak"
+          }
+        ],
+        "explanation": "Recurring weekly days use Instrumental: Понедељком/Ponedeljkom = on Mondays."
+      }
+    },
+    {
+      "id": "A2-U05-17",
+      "audio_key": "a2_u05_17_pred_zgradom_cekam",
+      "image_key": "a2_v_apartment",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Чекам пред зградом",
+        "latin": "Čekam pred zgradom",
+        "english": "I am waiting in front of the building"
+      },
+      "speak_target": {
+        "cyrillic": "Чекам пред зградом",
+        "latin": "Čekam pred zgradom",
+        "english": "I am waiting in front of the building"
+      },
+      "note": "Static location with пред/pred (in front of) takes Instrumental: зграда → зградом/zgradom.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Чекам пред ______.",
+        "prompt_latin": "Čekam pred ______.",
+        "answer_cyrillic": "зградом",
+        "answer_latin": "zgradom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am waiting in front of the building",
+        "options": [
+          {
+            "cyrillic": "зградом",
+            "latin": "zgradom"
+          },
+          {
+            "cyrillic": "зграда",
+            "latin": "zgrada"
+          },
+          {
+            "cyrillic": "зграду",
+            "latin": "zgradu"
+          },
+          {
+            "cyrillic": "зграде",
+            "latin": "zgrade"
+          }
+        ],
+        "explanation": "Пред/Pred (in front of, static) takes Instrumental: зграда → зградом/zgradom."
+      }
+    },
+    {
+      "id": "A2-U05-18",
+      "audio_key": "a2_u05_18_kuca_je_medju_drvecem",
+      "image_key": "a0_u03_09_suma",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Парк је под снегом",
+        "latin": "Park je pod snegom",
+        "english": "The park is under snow"
+      },
+      "speak_target": {
+        "cyrillic": "Парк је под снегом",
+        "latin": "Park je pod snegom",
+        "english": "The park is under snow"
+      },
+      "note": "Static под/pod (under) takes Instrumental: снег → снегом/snegom (Ekavica).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Парк је под ______.",
+        "prompt_latin": "Park je pod ______.",
+        "answer_cyrillic": "снегом",
+        "answer_latin": "snegom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The park is under snow",
+        "options": [
+          {
+            "cyrillic": "снегом",
+            "latin": "snegom"
+          },
+          {
+            "cyrillic": "снег",
+            "latin": "sneg"
+          },
+          {
+            "cyrillic": "снега",
+            "latin": "snega"
+          },
+          {
+            "cyrillic": "снегу",
+            "latin": "snegu"
+          }
+        ],
+        "explanation": "Static под/pod takes Instrumental: снег → снегом/snegom."
+      }
+    }
+  ]
+}

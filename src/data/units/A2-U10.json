@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U10",
+  "level": "A2",
+  "title": "Travel & Directions Across Serbia",
+  "grammar_points": [
+    "Buy tickets smoothly using Accusative: Једну повратну карту за Нови Сад/Jednu povratnu kartu za Novi Sad (One return ticket to Novi Sad).",
+    "Station essentials: аутобуска станица/autobuska stanica (bus station), железничка станица/železnička stanica (train station), перон/peron (platform), пртљаг/prtljag (luggage).",
+    "Combine A2 grammar naturally: past (Резервисао сам собу/Rezervisao sam sobu), future (Стићи ћемо на време/Stići ćemo na vreme), Genitive (Са ког перона/Sa kog perona), and Instrumental (Путујемо возом/Putujemo vozom).",
+    "Classic travel destinations across Serbia: Београд/Beograd, Нови Сад/Novi Sad, Ниш/Niš, Суботица/Subotica, and Златибор/Zlatibor."
+  ],
+  "items": [
+    {
+      "id": "A2-U10-01",
+      "audio_key": "a2_u10_01_gde_je_autobuska_stanica",
+      "image_key": "a2_v_bus",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Где је аутобуска станица?",
+        "latin": "Gde je autobuska stanica?",
+        "english": "Where is the bus station?"
+      },
+      "speak_target": {
+        "cyrillic": "Где је аутобуска станица?",
+        "latin": "Gde je autobuska stanica?",
+        "english": "Where is the bus station?"
+      },
+      "note": "Аутобуска станица/Autobuska stanica is the standard Belgrade term for bus station (feminine Nominative).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Где је ______ станица?",
+        "prompt_latin": "Gde je ______ stanica?",
+        "answer_cyrillic": "аутобуска",
+        "answer_latin": "autobuska",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where is the bus station?",
+        "options": [
+          {
+            "cyrillic": "аутобуска",
+            "latin": "autobuska"
+          },
+          {
+            "cyrillic": "аутобуски",
+            "latin": "autobuski"
+          },
+          {
+            "cyrillic": "аутобуску",
+            "latin": "autobusku"
+          },
+          {
+            "cyrillic": "аутобуске",
+            "latin": "autobuske"
+          }
+        ],
+        "explanation": "Feminine станица/stanica requires feminine adjective аутобуска/autobuska."
+      }
+    },
+    {
+      "id": "A2-U10-02",
+      "audio_key": "a2_u10_02_jednu_povratnu_kartu_za_novi_sad",
+      "image_key": "a2_v_ticket",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Једну повратну карту за Нови Сад",
+        "latin": "Jednu povratnu kartu za Novi Sad",
+        "english": "One return ticket to Novi Sad"
+      },
+      "speak_target": {
+        "cyrillic": "Једну повратну карту за Нови Сад",
+        "latin": "Jednu povratnu kartu za Novi Sad",
+        "english": "One return ticket to Novi Sad"
+      },
+      "note": "When ordering, implied 'I would like' puts the ticket in feminine Accusative: једну повратну карту/jednu povratnu kartu.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Једну повратну ______ за Нови Сад.",
+        "prompt_latin": "Jednu povratnu ______ za Novi Sad.",
+        "answer_cyrillic": "карту",
+        "answer_latin": "kartu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "One return ticket to Novi Sad",
+        "options": [
+          {
+            "cyrillic": "карту",
+            "latin": "kartu"
+          },
+          {
+            "cyrillic": "карта",
+            "latin": "karta"
+          },
+          {
+            "cyrillic": "карте",
+            "latin": "karte"
+          },
+          {
+            "cyrillic": "карти",
+            "latin": "karti"
+          }
+        ],
+        "explanation": "Ordering uses feminine Accusative -у: карта → карту/kartu."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to the ticket type: повратну карту/povratnu kartu (return) vs. у једном правцу/u jednom pravcu (one-way).",
+        "options": [
+          {
+            "audio_key": "a2_u10_02_jednu_povratnu_kartu_za_novi_sad",
+            "cyrillic": "Једну повратну карту за Нови Сад",
+            "latin": "Jednu povratnu kartu za Novi Sad",
+            "english": "One return ticket to Novi Sad"
+          },
+          {
+            "audio_key": "a2_u10_03_karta_u_jednom_pravcu",
+            "cyrillic": "Карта у једном правцу",
+            "latin": "Karta u jednom pravcu",
+            "english": "A one-way ticket"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Једну повратну карту/Jednu povratnu kartu is a round-trip ticket; Карта у једном правцу/Karta u jednom pravcu is one-way."
+      }
+    },
+    {
+      "id": "A2-U10-03",
+      "audio_key": "a2_u10_03_karta_u_jednom_pravcu",
+      "image_key": "a2_v_ticket",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Карта у једном правцу",
+        "latin": "Karta u jednom pravcu",
+        "english": "A one-way ticket"
+      },
+      "speak_target": {
+        "cyrillic": "Карта у једном правцу",
+        "latin": "Karta u jednom pravcu",
+        "english": "A one-way ticket"
+      },
+      "note": "Правац/Pravac (direction) takes Locative правцу/pravcu after у/u.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Карта у једном ______.",
+        "prompt_latin": "Karta u jednom ______.",
+        "answer_cyrillic": "правцу",
+        "answer_latin": "pravcu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "A one-way ticket",
+        "options": [
+          {
+            "cyrillic": "правцу",
+            "latin": "pravcu"
+          },
+          {
+            "cyrillic": "правац",
+            "latin": "pravac"
+          },
+          {
+            "cyrillic": "правца",
+            "latin": "pravca"
+          },
+          {
+            "cyrillic": "правцем",
+            "latin": "pravcem"
+          }
+        ],
+        "explanation": "У/U + Locative masculine: правац → правцу/pravcu (dropping fleeting -а-)."
+      }
+    },
+    {
+      "id": "A2-U10-04",
+      "audio_key": "a2_u10_04_sa_kog_perona_krece_autobus",
+      "image_key": "a2_v_bus",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Са ког перона креће аутобус?",
+        "latin": "Sa kog perona kreće autobus?",
+        "english": "Which platform does the bus depart from?"
+      },
+      "speak_target": {
+        "cyrillic": "Са ког перона креће аутобус?",
+        "latin": "Sa kog perona kreće autobus?",
+        "english": "Which platform does the bus depart from?"
+      },
+      "note": "Са/Sa (from a surface/platform) takes Genitive: ког перона/kog perona.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Са ког ______ креће аутобус?",
+        "prompt_latin": "Sa kog ______ kreće autobus?",
+        "answer_cyrillic": "перона",
+        "answer_latin": "perona",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Which platform does the bus depart from?",
+        "options": [
+          {
+            "cyrillic": "перона",
+            "latin": "perona"
+          },
+          {
+            "cyrillic": "перон",
+            "latin": "peron"
+          },
+          {
+            "cyrillic": "перону",
+            "latin": "peronu"
+          },
+          {
+            "cyrillic": "пероном",
+            "latin": "peronom"
+          }
+        ],
+        "explanation": "From a platform uses са/sa + Genitive: перон → перона/perona."
+      }
+    },
+    {
+      "id": "A2-U10-05",
+      "audio_key": "a2_u10_05_voz_kasni_deset_minuta",
+      "image_key": "a2_v_train",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Воз касни десет минута",
+        "latin": "Voz kasni deset minuta",
+        "english": "The train is ten minutes late"
+      },
+      "speak_target": {
+        "cyrillic": "Воз касни десет минута",
+        "latin": "Voz kasni deset minuta",
+        "english": "The train is ten minutes late"
+      },
+      "note": "Numbers 5+ take Genitive plural: десет минута/deset minuta.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Воз ______ десет минута.",
+        "prompt_latin": "Voz ______ deset minuta.",
+        "answer_cyrillic": "касни",
+        "answer_latin": "kasni",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "The train is ten minutes late",
+        "options": [
+          {
+            "cyrillic": "касни",
+            "latin": "kasni"
+          },
+          {
+            "cyrillic": "касним",
+            "latin": "kasnim"
+          },
+          {
+            "cyrillic": "касне",
+            "latin": "kasne"
+          },
+          {
+            "cyrillic": "каснио",
+            "latin": "kasnio"
+          }
+        ],
+        "explanation": "Воз/Voz is 3rd-person singular, so present tense is касни/kasni."
+      }
+    },
+    {
+      "id": "A2-U10-06",
+      "audio_key": "a2_u10_06_kada_stize_autobus_u_nis",
+      "image_key": "a1_v_clock",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Када стиже аутобус у Ниш?",
+        "latin": "Kada stiže autobus u Niš?",
+        "english": "When does the bus arrive in Niš?"
+      },
+      "speak_target": {
+        "cyrillic": "Када стиже аутобус у Ниш?",
+        "latin": "Kada stiže autobus u Niš?",
+        "english": "When does the bus arrive in Niš?"
+      },
+      "note": "Стићи/Stići (perf.) / стизати/stizati (imperf., стиже/stiže) = to arrive; у Ниш/u Niš (Accusative motion).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Када ______ аутобус у Ниш?",
+        "prompt_latin": "Kada ______ autobus u Niš?",
+        "answer_cyrillic": "стиже",
+        "answer_latin": "stiže",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "When does the bus arrive in Niš?",
+        "options": [
+          {
+            "cyrillic": "стиже",
+            "latin": "stiže"
+          },
+          {
+            "cyrillic": "стижем",
+            "latin": "stižem"
+          },
+          {
+            "cyrillic": "стижу",
+            "latin": "stižu"
+          },
+          {
+            "cyrillic": "стигао",
+            "latin": "stigao"
+          }
+        ],
+        "explanation": "3rd-person singular of стизати/stizati is стиже/stiže."
+      }
+    },
+    {
+      "id": "A2-U10-07",
+      "audio_key": "a2_u10_07_gde_mogu_da_ostavim_prtljag",
+      "image_key": "a2_v_suitcase",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Где могу да оставим пртљаг?",
+        "latin": "Gde mogu da ostavim prtljag?",
+        "english": "Where can I leave my luggage?"
+      },
+      "speak_target": {
+        "cyrillic": "Где могу да оставим пртљаг?",
+        "latin": "Gde mogu da ostavim prtljag?",
+        "english": "Where can I leave my luggage?"
+      },
+      "note": "Оставити/Ostaviti (perfective) = to leave/store; пртљаг/prtljag = luggage.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Где могу да ______ пртљаг?",
+        "prompt_latin": "Gde mogu da ______ prtljag?",
+        "answer_cyrillic": "оставим",
+        "answer_latin": "ostavim",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where can I leave my luggage?",
+        "options": [
+          {
+            "cyrillic": "оставим",
+            "latin": "ostavim"
+          },
+          {
+            "cyrillic": "оставио",
+            "latin": "ostavio"
+          },
+          {
+            "cyrillic": "оставити",
+            "latin": "ostaviti"
+          },
+          {
+            "cyrillic": "оставиш",
+            "latin": "ostaviš"
+          }
+        ],
+        "explanation": "After могу да/mogu da, use 1st-person present оставим/ostavim."
+      }
+    },
+    {
+      "id": "A2-U10-08",
+      "audio_key": "a2_u10_08_rezervisao_sam_sobu_u_hotelu",
+      "image_key": "a0_u02_17_hotel",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Резервисао сам собу у хотелу",
+        "latin": "Rezervisao sam sobu u hotelu",
+        "english": "I booked a room at the hotel"
+      },
+      "speak_target": {
+        "cyrillic": "Резервисао сам собу у хотелу",
+        "latin": "Rezervisao sam sobu u hotelu",
+        "english": "I booked a room at the hotel"
+      },
+      "note": "Perfekat резервисао сам/rezervisao sam + Accusative собу/sobu + Locative у хотелу/u hotelu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Резервисао сам ______ у хотелу.",
+        "prompt_latin": "Rezervisao sam ______ u hotelu.",
+        "answer_cyrillic": "собу",
+        "answer_latin": "sobu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I booked a room at the hotel",
+        "options": [
+          {
+            "cyrillic": "собу",
+            "latin": "sobu"
+          },
+          {
+            "cyrillic": "соба",
+            "latin": "soba"
+          },
+          {
+            "cyrillic": "соби",
+            "latin": "sobi"
+          },
+          {
+            "cyrillic": "собе",
+            "latin": "sobe"
+          }
+        ],
+        "explanation": "Direct object of резервисати/rezervisati takes feminine Accusative: соба → собу/sobu."
+      }
+    },
+    {
+      "id": "A2-U10-09",
+      "audio_key": "a2_u10_09_putujemo_na_zlatibor_za_vikend",
+      "image_key": "a2_v_mountain",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Путујемо на Златибор за викенд",
+        "latin": "Putujemo na Zlatibor za vikend",
+        "english": "We are traveling to Zlatibor for the weekend"
+      },
+      "speak_target": {
+        "cyrillic": "Путујемо на Златибор за викенд",
+        "latin": "Putujemo na Zlatibor za vikend",
+        "english": "We are traveling to Zlatibor for the weekend"
+      },
+      "note": "Mountains in Serbian use preposition на/na (not у/u): на Златибор/na Zlatibor.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Путујемо ______ Златибор за викенд.",
+        "prompt_latin": "Putujemo ______ Zlatibor za vikend.",
+        "answer_cyrillic": "на",
+        "answer_latin": "na",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are traveling to Zlatibor for the weekend",
+        "options": [
+          {
+            "cyrillic": "на",
+            "latin": "na"
+          },
+          {
+            "cyrillic": "у",
+            "latin": "u"
+          },
+          {
+            "cyrillic": "од",
+            "latin": "od"
+          },
+          {
+            "cyrillic": "код",
+            "latin": "kod"
+          }
+        ],
+        "explanation": "Mountains and islands take на/na for motion: на Златибор/na Zlatibor."
+      }
+    },
+    {
+      "id": "A2-U10-10",
+      "audio_key": "a2_u10_10_koliko_traje_put_do_subotice",
+      "image_key": "a2_v_compass",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Колико траје пут до Суботице?",
+        "latin": "Koliko traje put do Subotice?",
+        "english": "How long is the trip to Subotica?"
+      },
+      "speak_target": {
+        "cyrillic": "Колико траје пут до Суботице?",
+        "latin": "Koliko traje put do Subotice?",
+        "english": "How long is the trip to Subotica?"
+      },
+      "note": "До/Do (to/until) takes Genitive: Суботица → Суботице/Subotice.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Колико траје пут до ______?",
+        "prompt_latin": "Koliko traje put do ______?",
+        "answer_cyrillic": "Суботице",
+        "answer_latin": "Subotice",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "How long is the trip to Subotica?",
+        "options": [
+          {
+            "cyrillic": "Суботице",
+            "latin": "Subotice"
+          },
+          {
+            "cyrillic": "Суботица",
+            "latin": "Subotica"
+          },
+          {
+            "cyrillic": "Суботицу",
+            "latin": "Suboticu"
+          },
+          {
+            "cyrillic": "Суботици",
+            "latin": "Subotici"
+          }
+        ],
+        "explanation": "Preposition до/do requires Genitive: feminine Суботица → Суботице/Subotice."
+      }
+    },
+    {
+      "id": "A2-U10-11",
+      "audio_key": "a2_u10_11_skrenite_levo_posle_semafora",
+      "image_key": "a1_v_directions",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Скрените лево после семафора",
+        "latin": "Skrenite levo posle semafora",
+        "english": "Turn left after the traffic light"
+      },
+      "speak_target": {
+        "cyrillic": "Скрените лево после семафора",
+        "latin": "Skrenite levo posle semafora",
+        "english": "Turn left after the traffic light"
+      },
+      "note": "После/Posle takes Genitive: семафор → семафора/semafora; Скрените/Skrenite = polite imperative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Скрените лево после ______.",
+        "prompt_latin": "Skrenite levo posle ______.",
+        "answer_cyrillic": "семафора",
+        "answer_latin": "semafora",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Turn left after the traffic light",
+        "options": [
+          {
+            "cyrillic": "семафора",
+            "latin": "semafora"
+          },
+          {
+            "cyrillic": "семафор",
+            "latin": "semafor"
+          },
+          {
+            "cyrillic": "семафору",
+            "latin": "semaforu"
+          },
+          {
+            "cyrillic": "семафором",
+            "latin": "semaforom"
+          }
+        ],
+        "explanation": "После/Posle governs Genitive: семафор → семафора/semafora."
+      }
+    },
+    {
+      "id": "A2-U10-12",
+      "audio_key": "a2_u10_12_idite_pravo_do_kraja_ulice",
+      "image_key": "a1_v_directions",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Идите право до краја улице",
+        "latin": "Idite pravo do kraja ulice",
+        "english": "Go straight to the end of the street"
+      },
+      "speak_target": {
+        "cyrillic": "Идите право до краја улице",
+        "latin": "Idite pravo do kraja ulice",
+        "english": "Go straight to the end of the street"
+      },
+      "note": "Both крај → краја/kraja and улица → улице/ulice are in Genitive after до/do.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Идите право до ______ улице.",
+        "prompt_latin": "Idite pravo do ______ ulice.",
+        "answer_cyrillic": "краја",
+        "answer_latin": "kraja",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Go straight to the end of the street",
+        "options": [
+          {
+            "cyrillic": "краја",
+            "latin": "kraja"
+          },
+          {
+            "cyrillic": "крај",
+            "latin": "kraj"
+          },
+          {
+            "cyrillic": "крају",
+            "latin": "kraju"
+          },
+          {
+            "cyrillic": "крајем",
+            "latin": "krajem"
+          }
+        ],
+        "explanation": "До/Do takes Genitive: крај → краја/kraja."
+      }
+    },
+    {
+      "id": "A2-U10-13",
+      "audio_key": "a2_u10_13_da_li_ovaj_autobus_ide_do_aerodroma",
+      "image_key": "a2_v_bus",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли овај аутобус иде до аеродрома?",
+        "latin": "Da li ovaj autobus ide do aerodroma?",
+        "english": "Does this bus go to the airport?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли овај аутобус иде до аеродрома?",
+        "latin": "Da li ovaj autobus ide do aerodroma?",
+        "english": "Does this bus go to the airport?"
+      },
+      "note": "До аеродрома/Do aerodroma = to the airport (Genitive after до/do).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли овај аутобус иде до ______?",
+        "prompt_latin": "Da li ovaj autobus ide do ______?",
+        "answer_cyrillic": "аеродрома",
+        "answer_latin": "aerodroma",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Does this bus go to the airport?",
+        "options": [
+          {
+            "cyrillic": "аеродрома",
+            "latin": "aerodroma"
+          },
+          {
+            "cyrillic": "аеродром",
+            "latin": "aerodrom"
+          },
+          {
+            "cyrillic": "аеродрому",
+            "latin": "aerodromu"
+          },
+          {
+            "cyrillic": "аеродромом",
+            "latin": "aerodromom"
+          }
+        ],
+        "explanation": "Masculine аеродром/aerodrom adds Genitive -а after до/do: аеродрома/aerodroma."
+      }
+    },
+    {
+      "id": "A2-U10-14",
+      "audio_key": "a2_u10_14_imamo_presedanje_u_beogradu",
+      "image_key": "a2_v_train",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Имамо преседање у Београду",
+        "latin": "Imamo presedanje u Beogradu",
+        "english": "We have a transfer in Belgrade"
+      },
+      "speak_target": {
+        "cyrillic": "Имамо преседање у Београду",
+        "latin": "Imamo presedanje u Beogradu",
+        "english": "We have a transfer in Belgrade"
+      },
+      "note": "Преседање/Presedanje (Ekavica) = changing buses/trains; static у Београду/u Beogradu (Locative).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имамо преседање у ______.",
+        "prompt_latin": "Imamo presedanje u ______.",
+        "answer_cyrillic": "Београду",
+        "answer_latin": "Beogradu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We have a transfer in Belgrade",
+        "options": [
+          {
+            "cyrillic": "Београду",
+            "latin": "Beogradu"
+          },
+          {
+            "cyrillic": "Београд",
+            "latin": "Beograd"
+          },
+          {
+            "cyrillic": "Београда",
+            "latin": "Beograda"
+          },
+          {
+            "cyrillic": "Београдом",
+            "latin": "Beogradom"
+          }
+        ],
+        "explanation": "Static location takes Locative: Београд → у Београду/u Beogradu."
+      }
+    },
+    {
+      "id": "A2-U10-15",
+      "audio_key": "a2_u10_15_stici_cemo_na_vreme",
+      "image_key": "a2_v_future_calendar",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Стићи ћемо на време",
+        "latin": "Stići ćemo na vreme",
+        "english": "We will arrive on time"
+      },
+      "speak_target": {
+        "cyrillic": "Стићи ћемо на време",
+        "latin": "Stići ćemo na vreme",
+        "english": "We will arrive on time"
+      },
+      "note": "Стићи/Stići ends in -ћи, so Futur I stays two words: Стићи ћемо/Stići ćemo.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Стићи ______ на време.",
+        "prompt_latin": "Stići ______ na vreme.",
+        "answer_cyrillic": "ћемо",
+        "answer_latin": "ćemo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We will arrive on time",
+        "options": [
+          {
+            "cyrillic": "ћемо",
+            "latin": "ćemo"
+          },
+          {
+            "cyrillic": "ћу",
+            "latin": "ću"
+          },
+          {
+            "cyrillic": "ће",
+            "latin": "će"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          }
+        ],
+        "explanation": "1st-person plural Futur I after -ћи infinitive uses clitic ћемо/ćemo."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully: Воз касни/Voz kasni (the train is late) vs. Стићи ћемо на време/Stići ćemo na vreme (we will arrive on time).",
+        "options": [
+          {
+            "audio_key": "a2_u10_05_voz_kasni_deset_minuta",
+            "cyrillic": "Воз касни десет минута",
+            "latin": "Voz kasni deset minuta",
+            "english": "The train is ten minutes late"
+          },
+          {
+            "audio_key": "a2_u10_15_stici_cemo_na_vreme",
+            "cyrillic": "Стићи ћемо на време",
+            "latin": "Stići ćemo na vreme",
+            "english": "We will arrive on time"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Стићи ћемо на време/Stići ćemo na vreme uses Futur I for arriving on time."
+      }
+    },
+    {
+      "id": "A2-U10-16",
+      "audio_key": "a2_u10_16_izgubio_sam_pasos",
+      "image_key": "a2_v_suitcase",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Изгубио сам пасош",
+        "latin": "Izgubio sam pasoš",
+        "english": "I lost my passport"
+      },
+      "speak_target": {
+        "cyrillic": "Изгубио сам пасош",
+        "latin": "Izgubio sam pasoš",
+        "english": "I lost my passport"
+      },
+      "note": "Изгубити/Izgubiti (perfective) = to lose; пасош/pasoš = passport.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ сам пасош.",
+        "prompt_latin": "______ sam pasoš.",
+        "answer_cyrillic": "Изгубио",
+        "answer_latin": "Izgubio",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I lost my passport",
+        "options": [
+          {
+            "cyrillic": "Изгубио",
+            "latin": "Izgubio"
+          },
+          {
+            "cyrillic": "Изгубила",
+            "latin": "Izgubila"
+          },
+          {
+            "cyrillic": "Изгубићу",
+            "latin": "Izgubiću"
+          },
+          {
+            "cyrillic": "Губим",
+            "latin": "Gubim"
+          }
+        ],
+        "explanation": "Masculine past participle of изгубити/izgubiti is Изгубио/Izgubio."
+      }
+    },
+    {
+      "id": "A2-U10-17",
+      "audio_key": "a2_u10_17_moze_li_racun_karticom",
+      "image_key": "a1_v_receipt_card",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Може ли плаћање картицом?",
+        "latin": "Može li plaćanje karticom?",
+        "english": "Is paying by card possible?"
+      },
+      "speak_target": {
+        "cyrillic": "Може ли плаћање картицом?",
+        "latin": "Može li plaćanje karticom?",
+        "english": "Is paying by card possible?"
+      },
+      "note": "Може ли/Može li + Instrumental картицом/karticom — super handy across Serbia.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Може ли плаћање ______?",
+        "prompt_latin": "Može li plaćanje ______?",
+        "answer_cyrillic": "картицом",
+        "answer_latin": "karticom",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Is paying by card possible?",
+        "options": [
+          {
+            "cyrillic": "картицом",
+            "latin": "karticom"
+          },
+          {
+            "cyrillic": "картица",
+            "latin": "kartica"
+          },
+          {
+            "cyrillic": "картицу",
+            "latin": "karticu"
+          },
+          {
+            "cyrillic": "са картицом",
+            "latin": "sa karticom"
+          }
+        ],
+        "explanation": "Payment method takes bare Instrumental: картицом/karticom."
+      }
+    },
+    {
+      "id": "A2-U10-18",
+      "audio_key": "a2_u10_18_srecan_put_i_lepo_se_provedite",
+      "image_key": "a2_v_compass",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Срећан пут и лепо се проведите!",
+        "latin": "Srećan put i lepo se provedite!",
+        "english": "Have a safe trip and enjoy yourselves!"
+      },
+      "speak_target": {
+        "cyrillic": "Срећан пут и лепо се проведите!",
+        "latin": "Srećan put i lepo se provedite!",
+        "english": "Have a safe trip and enjoy yourselves!"
+      },
+      "note": "Срећан пут!/Srećan put! is the classic Serbian farewell to any traveler.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ пут и лепо се проведите!",
+        "prompt_latin": "______ put i lepo se provedite!",
+        "answer_cyrillic": "Срећан",
+        "answer_latin": "Srećan",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Have a safe trip and enjoy yourselves!",
+        "options": [
+          {
+            "cyrillic": "Срећан",
+            "latin": "Srećan"
+          },
+          {
+            "cyrillic": "Срећна",
+            "latin": "Srećna"
+          },
+          {
+            "cyrillic": "Срећно",
+            "latin": "Srećno"
+          },
+          {
+            "cyrillic": "Срећни",
+            "latin": "Srećni"
+          }
+        ],
+        "explanation": "Пут/Put (journey) is masculine singular, so use Срећан/Srećan."
+      }
+    }
+  ]
+}

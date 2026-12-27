@@ -100,7 +100,7 @@ export function FillBlankDrill({
         top: document.documentElement.scrollHeight,
         behavior: 'smooth',
       });
-    }, 80);
+    }, 180);
     return () => window.clearTimeout(timer);
   }, [passed]);
 
@@ -298,10 +298,10 @@ export function FillBlankDrill({
       )}
 
       {passed && (
-        <div ref={feedbackRef} className="slovo-fade-up scroll-mb-32 space-y-3.5">
+        <div ref={feedbackRef} className="scroll-mb-40 space-y-3.5">
           <div
             role="status"
-            className="flex items-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3.5 text-left text-xs leading-relaxed text-[#D1FAE5]"
+            className="slovo-fade-up flex items-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3.5 text-left text-xs leading-relaxed text-[#D1FAE5]"
           >
             <WordImage
               audioKey={item.image_key ?? item.audio_key}
@@ -323,7 +323,7 @@ export function FillBlankDrill({
             voice={item.voice}
           />
 
-          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-12px_24px_rgba(0,0,0,0.95)] sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:shadow-none">
             <button
               type="button"
               onClick={() => onPass(hadMistake)}

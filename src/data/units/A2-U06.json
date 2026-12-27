@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U06",
+  "level": "A2",
+  "title": "Vocative Case & Direct Address",
+  "grammar_points": [
+    "Serbian actively uses the Vocative case whenever you call or address someone directly — and sets it off with a comma.",
+    "Masculine hard-stem nouns take -е/-e (брат → брате/brate, професор → професоре/profesore); soft-stem nouns take -у/-u (пријатељ → пријатељу/prijatelju, муж → мужу/mužu).",
+    "Watch к/k, г/g, х/h → ч/č, ж/ž, ш/š palatalization before masculine -е/-e: друг/drug → друже/druže, човек/čovek → човече/čoveče, бог/bog → боже/bože!",
+    "Feminine nouns in -а/-a typically take -о/-o (сестра → сестро/sestro, мајка → мајко/majko, госпођа → госпођо/gospođo), while -ица/-ica nouns take -е/-e (другарица → другарице/drugarice, Милица → Милице/Milice)."
+  ],
+  "items": [
+    {
+      "id": "A2-U06-01",
+      "audio_key": "a2_u06_01_brate_gde_si",
+      "image_key": "a2_v_megaphone",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Брате, где си?",
+        "latin": "Brate, gde si?",
+        "english": "Brother / bro, where are you?"
+      },
+      "speak_target": {
+        "cyrillic": "Брате, где си?",
+        "latin": "Brate, gde si?",
+        "english": "Brother / bro, where are you?"
+      },
+      "note": "Брат/Brat takes Vocative -е: Брате/Brate — hugely common among friends in Serbia.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, где си?",
+        "prompt_latin": "______, gde si?",
+        "answer_cyrillic": "Брате",
+        "answer_latin": "Brate",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Brother / bro, where are you?",
+        "options": [
+          {
+            "cyrillic": "Брате",
+            "latin": "Brate"
+          },
+          {
+            "cyrillic": "Брат",
+            "latin": "Brat"
+          },
+          {
+            "cyrillic": "Брата",
+            "latin": "Brata"
+          },
+          {
+            "cyrillic": "Брату",
+            "latin": "Bratu"
+          }
+        ],
+        "explanation": "Masculine hard-stem брат/brat takes Vocative -е: Брате/Brate."
+      }
+    },
+    {
+      "id": "A2-U06-02",
+      "audio_key": "a2_u06_02_prijatelju_hvala_ti",
+      "image_key": "a1_v_handshake",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Пријатељу, хвала ти",
+        "latin": "Prijatelju, hvala ti",
+        "english": "My friend, thank you"
+      },
+      "speak_target": {
+        "cyrillic": "Пријатељу, хвала ти",
+        "latin": "Prijatelju, hvala ti",
+        "english": "My friend, thank you"
+      },
+      "note": "Soft-stem пријатељ/prijatelj takes Vocative -у: Пријатељу/Prijatelju.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, хвала ти.",
+        "prompt_latin": "______, hvala ti.",
+        "answer_cyrillic": "Пријатељу",
+        "answer_latin": "Prijatelju",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My friend, thank you",
+        "options": [
+          {
+            "cyrillic": "Пријатељу",
+            "latin": "Prijatelju"
+          },
+          {
+            "cyrillic": "Пријатељ",
+            "latin": "Prijatelj"
+          },
+          {
+            "cyrillic": "Пријатеље",
+            "latin": "Prijatelje"
+          },
+          {
+            "cyrillic": "Пријатеља",
+            "latin": "Prijatelja"
+          }
+        ],
+        "explanation": "Masculine nouns ending in soft љ take Vocative -у: Пријатељу/Prijatelju."
+      }
+    },
+    {
+      "id": "A2-U06-03",
+      "audio_key": "a2_u06_03_profesore_imam_pitanje",
+      "image_key": "a2_v_teacher_cap",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Професоре, имам питање",
+        "latin": "Profesore, imam pitanje",
+        "english": "Professor, I have a question"
+      },
+      "speak_target": {
+        "cyrillic": "Професоре, имам питање",
+        "latin": "Profesore, imam pitanje",
+        "english": "Professor, I have a question"
+      },
+      "note": "Titles always shift to Vocative in polite Serbian: професор → Професоре/Profesore.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, имам питање.",
+        "prompt_latin": "______, imam pitanje.",
+        "answer_cyrillic": "Професоре",
+        "answer_latin": "Profesore",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Professor, I have a question",
+        "options": [
+          {
+            "cyrillic": "Професоре",
+            "latin": "Profesore"
+          },
+          {
+            "cyrillic": "Професор",
+            "latin": "Profesor"
+          },
+          {
+            "cyrillic": "Професора",
+            "latin": "Profesora"
+          },
+          {
+            "cyrillic": "Професору",
+            "latin": "Profesoru"
+          }
+        ],
+        "explanation": "Masculine titles ending in hard consonants take -е: Професоре/Profesore."
+      }
+    },
+    {
+      "id": "A2-U06-04",
+      "audio_key": "a2_u06_04_doktore_boli_me_grlo",
+      "image_key": "a2_v_stethoscope",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Докторе, боли ме грло",
+        "latin": "Doktore, boli me grlo",
+        "english": "Doctor, my throat hurts"
+      },
+      "speak_target": {
+        "cyrillic": "Докторе, боли ме грло",
+        "latin": "Doktore, boli me grlo",
+        "english": "Doctor, my throat hurts"
+      },
+      "note": "Доктор/Doktor becomes Докторе/Doktore when speaking directly to a doctor.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, боли ме грло.",
+        "prompt_latin": "______, boli me grlo.",
+        "answer_cyrillic": "Докторе",
+        "answer_latin": "Doktore",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Doctor, my throat hurts",
+        "options": [
+          {
+            "cyrillic": "Докторе",
+            "latin": "Doktore"
+          },
+          {
+            "cyrillic": "Доктор",
+            "latin": "Doktor"
+          },
+          {
+            "cyrillic": "Доктора",
+            "latin": "Doktora"
+          },
+          {
+            "cyrillic": "Доктору",
+            "latin": "Doktoru"
+          }
+        ],
+        "explanation": "Direct address to a doctor uses Vocative: Докторе/Doktore."
+      }
+    },
+    {
+      "id": "A2-U06-05",
+      "audio_key": "a2_u06_05_gospodine_izvolite",
+      "image_key": "a1_v_handshake",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Господине, изволите",
+        "latin": "Gospodine, izvolite",
+        "english": "Sir, here you go"
+      },
+      "speak_target": {
+        "cyrillic": "Господине, изволите",
+        "latin": "Gospodine, izvolite",
+        "english": "Sir, here you go"
+      },
+      "note": "Господин/Gospodin (Mr./Sir) shifts to Господине/Gospodine in Vocative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, изволите.",
+        "prompt_latin": "______, izvolite.",
+        "answer_cyrillic": "Господине",
+        "answer_latin": "Gospodine",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Sir, here you go",
+        "options": [
+          {
+            "cyrillic": "Господине",
+            "latin": "Gospodine"
+          },
+          {
+            "cyrillic": "Господин",
+            "latin": "Gospodin"
+          },
+          {
+            "cyrillic": "Господина",
+            "latin": "Gospodina"
+          },
+          {
+            "cyrillic": "Господину",
+            "latin": "Gospodinu"
+          }
+        ],
+        "explanation": "Polite address to a man uses Vocative: Господине/Gospodine."
+      }
+    },
+    {
+      "id": "A2-U06-06",
+      "audio_key": "a2_u06_06_gospodjo_izvinite",
+      "image_key": "a0_u05_09_izvini",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Госпођо, извините",
+        "latin": "Gospođo, izvinite",
+        "english": "Madam, excuse me"
+      },
+      "speak_target": {
+        "cyrillic": "Госпођо, извините",
+        "latin": "Gospođo, izvinite",
+        "english": "Madam, excuse me"
+      },
+      "note": "Feminine госпођа/gospođa (Mrs./Madam) changes -а → -о: Госпођо/Gospođo.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, извините.",
+        "prompt_latin": "______, izvinite.",
+        "answer_cyrillic": "Госпођо",
+        "answer_latin": "Gospođo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Madam, excuse me",
+        "options": [
+          {
+            "cyrillic": "Госпођо",
+            "latin": "Gospođo"
+          },
+          {
+            "cyrillic": "Госпођа",
+            "latin": "Gospođa"
+          },
+          {
+            "cyrillic": "Госпођу",
+            "latin": "Gospođu"
+          },
+          {
+            "cyrillic": "Госпође",
+            "latin": "Gospođe"
+          }
+        ],
+        "explanation": "Polite address to a woman uses feminine Vocative -о: Госпођо/Gospođo."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to polite direct address: Господине/Gospodine (Sir) vs. Госпођо/Gospođo (Madam).",
+        "options": [
+          {
+            "audio_key": "a2_u06_06_gospodjo_izvinite",
+            "cyrillic": "Госпођо, извините",
+            "latin": "Gospođo, izvinite",
+            "english": "Madam, excuse me"
+          },
+          {
+            "audio_key": "a2_u06_05_gospodine_izvolite",
+            "cyrillic": "Господине, изволите",
+            "latin": "Gospodine, izvolite",
+            "english": "Sir, here you go"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Госпођо/Gospođo addresses a woman (feminine -о), while Господине/Gospodine addresses a man (masculine -е)."
+      }
+    },
+    {
+      "id": "A2-U06-07",
+      "audio_key": "a2_u06_07_sestro_dodji_ovamo",
+      "image_key": "a1_v_family",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Сестро, дођи овамо",
+        "latin": "Sestro, dođi ovamo",
+        "english": "Sister, come over here"
+      },
+      "speak_target": {
+        "cyrillic": "Сестро, дођи овамо",
+        "latin": "Sestro, dođi ovamo",
+        "english": "Sister, come over here"
+      },
+      "note": "Сестра/Sestra changes -а → -о in Vocative: Сестро/Sestro.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, дођи овамо.",
+        "prompt_latin": "______, dođi ovamo.",
+        "answer_cyrillic": "Сестро",
+        "answer_latin": "Sestro",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Sister, come over here",
+        "options": [
+          {
+            "cyrillic": "Сестро",
+            "latin": "Sestro"
+          },
+          {
+            "cyrillic": "Сестра",
+            "latin": "Sestra"
+          },
+          {
+            "cyrillic": "Сестру",
+            "latin": "Sestru"
+          },
+          {
+            "cyrillic": "Сестри",
+            "latin": "Sestri"
+          }
+        ],
+        "explanation": "Feminine nouns in -а generally take -о in Vocative: Сестро/Sestro."
+      }
+    },
+    {
+      "id": "A2-U06-08",
+      "audio_key": "a2_u06_08_majko_volim_te",
+      "image_key": "a2_v_heart_like",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Мајко, волим те",
+        "latin": "Majko, volim te",
+        "english": "Mother, I love you"
+      },
+      "speak_target": {
+        "cyrillic": "Мајко, волим те",
+        "latin": "Majko, volim te",
+        "english": "Mother, I love you"
+      },
+      "note": "Мајка/Majka takes feminine Vocative -о: Мајко/Majko.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, волим те.",
+        "prompt_latin": "______, volim te.",
+        "answer_cyrillic": "Мајко",
+        "answer_latin": "Majko",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Mother, I love you",
+        "options": [
+          {
+            "cyrillic": "Мајко",
+            "latin": "Majko"
+          },
+          {
+            "cyrillic": "Мајка",
+            "latin": "Majka"
+          },
+          {
+            "cyrillic": "Мајку",
+            "latin": "Majku"
+          },
+          {
+            "cyrillic": "Мајци",
+            "latin": "Majci"
+          }
+        ],
+        "explanation": "Direct address for мајка/majka is Мајко/Majko."
+      }
+    },
+    {
+      "id": "A2-U06-09",
+      "audio_key": "a2_u06_09_drugarice_zdravo",
+      "image_key": "a0_u05_01_zdravo",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Другарице, здраво",
+        "latin": "Drugarice, zdravo",
+        "english": "Hey friend (female), hello"
+      },
+      "speak_target": {
+        "cyrillic": "Другарице, здраво",
+        "latin": "Drugarice, zdravo",
+        "english": "Hey friend (female), hello"
+      },
+      "note": "Feminine nouns ending in -ица/-ica take Vocative -е: другарица → Другарице/Drugarice.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, здраво!",
+        "prompt_latin": "______, zdravo!",
+        "answer_cyrillic": "Другарице",
+        "answer_latin": "Drugarice",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Hey friend (female), hello",
+        "options": [
+          {
+            "cyrillic": "Другарице",
+            "latin": "Drugarice"
+          },
+          {
+            "cyrillic": "Другарица",
+            "latin": "Drugarica"
+          },
+          {
+            "cyrillic": "Другарицо",
+            "latin": "Drugarico"
+          },
+          {
+            "cyrillic": "Другарицу",
+            "latin": "Drugaricu"
+          }
+        ],
+        "explanation": "Nouns ending in -ица/-ica take Vocative -е: Другарице/Drugarice."
+      }
+    },
+    {
+      "id": "A2-U06-10",
+      "audio_key": "a2_u06_10_milice_cekaj_me",
+      "image_key": "a2_v_megaphone",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Милице, чекај ме",
+        "latin": "Milice, čekaj me",
+        "english": "Milica, wait for me"
+      },
+      "speak_target": {
+        "cyrillic": "Милице, чекај ме",
+        "latin": "Milice, čekaj me",
+        "english": "Milica, wait for me"
+      },
+      "note": "Serbian female names in -ица/-ica (Милица, Даница) always use -е in Vocative: Милице/Milice.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, чекај ме!",
+        "prompt_latin": "______, čekaj me!",
+        "answer_cyrillic": "Милице",
+        "answer_latin": "Milice",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Milica, wait for me",
+        "options": [
+          {
+            "cyrillic": "Милице",
+            "latin": "Milice"
+          },
+          {
+            "cyrillic": "Милица",
+            "latin": "Milica"
+          },
+          {
+            "cyrillic": "Милицо",
+            "latin": "Milico"
+          },
+          {
+            "cyrillic": "Милицу",
+            "latin": "Milicu"
+          }
+        ],
+        "explanation": "Female names ending in -ица take Vocative -е: Милице/Milice."
+      }
+    },
+    {
+      "id": "A2-U06-11",
+      "audio_key": "a2_u06_11_druze_kako_ide",
+      "image_key": "a0_u05_13_kako_si",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Друже, како иде?",
+        "latin": "Druže, kako ide?",
+        "english": "Pal, how is it going?"
+      },
+      "speak_target": {
+        "cyrillic": "Друже, како иде?",
+        "latin": "Druže, kako ide?",
+        "english": "Pal, how is it going?"
+      },
+      "note": "Друг/Drug undergoes palatalization г → ж before -е: Друже/Druže.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, како иде?",
+        "prompt_latin": "______, kako ide?",
+        "answer_cyrillic": "Друже",
+        "answer_latin": "Druže",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Pal, how is it going?",
+        "options": [
+          {
+            "cyrillic": "Друже",
+            "latin": "Druže"
+          },
+          {
+            "cyrillic": "Друге",
+            "latin": "Druge"
+          },
+          {
+            "cyrillic": "Друг",
+            "latin": "Drug"
+          },
+          {
+            "cyrillic": "Другу",
+            "latin": "Drugu"
+          }
+        ],
+        "explanation": "Before Vocative -е, г softens to ж: друг → Друже/Druže."
+      },
+      "sound_trap": {
+        "prompt": "Listen closely to palatalized Vocative: Друже/Druže (pal) vs. Човече/Čoveče (man).",
+        "options": [
+          {
+            "audio_key": "a2_u06_12_covece_pazi",
+            "cyrillic": "Човече, пази!",
+            "latin": "Čoveče, pazi!",
+            "english": "Man, watch out!"
+          },
+          {
+            "audio_key": "a2_u06_11_druze_kako_ide",
+            "cyrillic": "Друже, како иде?",
+            "latin": "Druže, kako ide?",
+            "english": "Pal, how is it going?"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Друже/Druže uses ж (from друг), while Човече/Čoveče uses ч (from човек)."
+      }
+    },
+    {
+      "id": "A2-U06-12",
+      "audio_key": "a2_u06_12_covece_pazi",
+      "image_key": "a0_u04_05_covek",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Човече, пази!",
+        "latin": "Čoveče, pazi!",
+        "english": "Man, watch out!"
+      },
+      "speak_target": {
+        "cyrillic": "Човече, пази!",
+        "latin": "Čoveče, pazi!",
+        "english": "Man, watch out!"
+      },
+      "note": "Човек/Čovek undergoes palatalization к → ч before -е: Човече/Čoveče.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, пази!",
+        "prompt_latin": "______, pazi!",
+        "answer_cyrillic": "Човече",
+        "answer_latin": "Čoveče",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Man, watch out!",
+        "options": [
+          {
+            "cyrillic": "Човече",
+            "latin": "Čoveče"
+          },
+          {
+            "cyrillic": "Човеке",
+            "latin": "Čoveke"
+          },
+          {
+            "cyrillic": "Човек",
+            "latin": "Čovek"
+          },
+          {
+            "cyrillic": "Човеку",
+            "latin": "Čoveku"
+          }
+        ],
+        "explanation": "Before Vocative -е, к softens to ч: човек → Човече/Čoveče."
+      }
+    },
+    {
+      "id": "A2-U06-13",
+      "audio_key": "a2_u06_13_sine_dodji_na_rucak",
+      "image_key": "a1_v_soup_salad",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Сине, дођи на ручак",
+        "latin": "Sine, dođi na ručak",
+        "english": "Son, come for lunch"
+      },
+      "speak_target": {
+        "cyrillic": "Сине, дођи на ручак",
+        "latin": "Sine, dođi na ručak",
+        "english": "Son, come for lunch"
+      },
+      "note": "Син/Sin takes hard-stem Vocative -е: Сине/Sine.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, дођи на ручак.",
+        "prompt_latin": "______, dođi na ručak.",
+        "answer_cyrillic": "Сине",
+        "answer_latin": "Sine",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Son, come for lunch",
+        "options": [
+          {
+            "cyrillic": "Сине",
+            "latin": "Sine"
+          },
+          {
+            "cyrillic": "Син",
+            "latin": "Sin"
+          },
+          {
+            "cyrillic": "Сина",
+            "latin": "Sina"
+          },
+          {
+            "cyrillic": "Сину",
+            "latin": "Sinu"
+          }
+        ],
+        "explanation": "Син/Sin becomes Сине/Sine in direct address."
+      }
+    },
+    {
+      "id": "A2-U06-14",
+      "audio_key": "a2_u06_14_marko_idemo_na_kafu",
+      "image_key": "a1_v_dzezva",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Марко, идемо на кафу",
+        "latin": "Marko, idemo na kafu",
+        "english": "Marko, let's go for coffee"
+      },
+      "speak_target": {
+        "cyrillic": "Марко, идемо на кафу",
+        "latin": "Marko, idemo na kafu",
+        "english": "Marko, let's go for coffee"
+      },
+      "note": "Male names already ending in -о/-o stay unchanged in Vocative: Марко/Marko.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, идемо на кафу!",
+        "prompt_latin": "______, idemo na kafu!",
+        "answer_cyrillic": "Марко",
+        "answer_latin": "Marko",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Marko, let's go for coffee",
+        "options": [
+          {
+            "cyrillic": "Марко",
+            "latin": "Marko"
+          },
+          {
+            "cyrillic": "Марке",
+            "latin": "Marke"
+          },
+          {
+            "cyrillic": "Марка",
+            "latin": "Marka"
+          },
+          {
+            "cyrillic": "Марку",
+            "latin": "Marku"
+          }
+        ],
+        "explanation": "Male names ending in -о/-o keep -о in Vocative: Марко/Marko."
+      }
+    },
+    {
+      "id": "A2-U06-15",
+      "audio_key": "a2_u06_15_kolega_imate_li_minut",
+      "image_key": "a1_v_laptop",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Колега, имате ли минут?",
+        "latin": "Kolega, imate li minut?",
+        "english": "Colleague, do you have a minute?"
+      },
+      "speak_target": {
+        "cyrillic": "Колега, имате ли минут?",
+        "latin": "Kolega, imate li minut?",
+        "english": "Colleague, do you have a minute?"
+      },
+      "note": "Masculine nouns ending in -а/-a (колега/kolega, тата/tata) stay unchanged in Vocative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, имате ли минут?",
+        "prompt_latin": "______, imate li minut?",
+        "answer_cyrillic": "Колега",
+        "answer_latin": "Kolega",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Colleague, do you have a minute?",
+        "options": [
+          {
+            "cyrillic": "Колега",
+            "latin": "Kolega"
+          },
+          {
+            "cyrillic": "Колеге",
+            "latin": "Kolege"
+          },
+          {
+            "cyrillic": "Колего",
+            "latin": "Kolego"
+          },
+          {
+            "cyrillic": "Колегу",
+            "latin": "Kolegu"
+          }
+        ],
+        "explanation": "Masculine -а nouns like колега/kolega stay identical in Vocative."
+      }
+    },
+    {
+      "id": "A2-U06-16",
+      "audio_key": "a2_u06_16_konobar_racun_molim",
+      "image_key": "a1_v_receipt_card",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Конобаре, рачун молим",
+        "latin": "Konobare, račun molim",
+        "english": "Waiter, the bill please"
+      },
+      "speak_target": {
+        "cyrillic": "Конобаре, рачун молим",
+        "latin": "Konobare, račun molim",
+        "english": "Waiter, the bill please"
+      },
+      "note": "Конобар/Konobar becomes Конобаре/Konobare in Vocative (or polite Извините/Izvinite).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______, рачун молим.",
+        "prompt_latin": "______, račun molim.",
+        "answer_cyrillic": "Конобаре",
+        "answer_latin": "Konobare",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Waiter, the bill please",
+        "options": [
+          {
+            "cyrillic": "Конобаре",
+            "latin": "Konobare"
+          },
+          {
+            "cyrillic": "Конобар",
+            "latin": "Konobar"
+          },
+          {
+            "cyrillic": "Конобара",
+            "latin": "Konobara"
+          },
+          {
+            "cyrillic": "Конобару",
+            "latin": "Konobaru"
+          }
+        ],
+        "explanation": "Hard-stem masculine конобар/konobar takes Vocative -е: Конобаре/Konobare."
+      }
+    },
+    {
+      "id": "A2-U06-17",
+      "audio_key": "a2_u06_17_dragi_prijatelji_dobro_dosli",
+      "image_key": "a0_u05_17_ziveli",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Драги пријатељи, добро дошли",
+        "latin": "Dragi prijatelji, dobro došli",
+        "english": "Dear friends, welcome"
+      },
+      "speak_target": {
+        "cyrillic": "Драги пријатељи, добро дошли",
+        "latin": "Dragi prijatelji, dobro došli",
+        "english": "Dear friends, welcome"
+      },
+      "note": "In the plural, Vocative is identical to Nominative plural: Драги пријатељи/Dragi prijatelji.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Драги ______, добро дошли!",
+        "prompt_latin": "Dragi ______, dobro došli!",
+        "answer_cyrillic": "пријатељи",
+        "answer_latin": "prijatelji",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Dear friends, welcome",
+        "options": [
+          {
+            "cyrillic": "пријатељи",
+            "latin": "prijatelji"
+          },
+          {
+            "cyrillic": "пријатељу",
+            "latin": "prijatelju"
+          },
+          {
+            "cyrillic": "пријатеља",
+            "latin": "prijatelja"
+          },
+          {
+            "cyrillic": "пријатеље",
+            "latin": "prijatelje"
+          }
+        ],
+        "explanation": "Plural Vocative matches Nominative plural: пријатељи/prijatelji."
+      }
+    },
+    {
+      "id": "A2-U06-18",
+      "audio_key": "a2_u06_18_boze_moj_kako_je_lepo",
+      "image_key": "a2_v_mountain",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Боже мој, како је лепо!",
+        "latin": "Bože moj, kako je lepo!",
+        "english": "Oh my goodness, how beautiful!"
+      },
+      "speak_target": {
+        "cyrillic": "Боже мој, како је лепо!",
+        "latin": "Bože moj, kako je lepo!",
+        "english": "Oh my goodness, how beautiful!"
+      },
+      "note": "Бог/Bog palatalizes г → ж before -е: Боже мој/Bože moj (common warm exclamation).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ мој, како је лепо!",
+        "prompt_latin": "______ moj, kako je lepo!",
+        "answer_cyrillic": "Боже",
+        "answer_latin": "Bože",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Oh my goodness, how beautiful!",
+        "options": [
+          {
+            "cyrillic": "Боже",
+            "latin": "Bože"
+          },
+          {
+            "cyrillic": "Боге",
+            "latin": "Boge"
+          },
+          {
+            "cyrillic": "Бог",
+            "latin": "Bog"
+          },
+          {
+            "cyrillic": "Богу",
+            "latin": "Bogu"
+          }
+        ],
+        "explanation": "Бог/Bog softens г → ж before Vocative -е: Боже мој/Bože moj."
+      }
+    }
+  ]
+}

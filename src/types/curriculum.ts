@@ -36,6 +36,8 @@ export interface SoundTrapSpec {
     audio_key: string;
   }>;
   correct_index: number;
+  prompt?: string;
+  explanation?: string;
 }
 
 export interface LetterPracticeWord {

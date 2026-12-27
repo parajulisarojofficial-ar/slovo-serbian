@@ -59,7 +59,7 @@ export function formatBilingual(
 
 const CYRILLIC_RANGE_RE = /([\u0400-\u04FF])([–-])([\u0400-\u04FF])/g;
 const CYRILLIC_BEFORE_SLASH_RE =
-  /(-?[\u0400-\u04FF]+(?:(?:,\s+|\s+|[–—-])-?[\u0400-\u04FF]+)*[?!]?)\//g;
+  /(-?[\u0400-\u04FF]+(?:(?:,\s+|\s+|[–—-])-?[\u0400-\u04FF]+)*-?[?!]?)\//g;
 const STANDALONE_CYRILLIC_RUN_RE = /[\u0400-\u04FF]+(?:\s+[\u0400-\u04FF]+)*/g;
 const CONTRAST_PAIR_RE =
   /(?<![A-Za-zČĆĐŠŽčćđšž])(Dž|Lj|Nj|[ČĆĐŠŽčćđšž])\s+vs\.\s+(Dž|Lj|Nj|[A-Za-zČĆĐŠŽčćđšž]+)(?![A-Za-zČĆĐŠŽčćđšž])/g;

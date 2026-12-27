@@ -115,6 +115,16 @@ const UNIT_VISUALS: Record<
   'A1-U08': { icon: '👨‍👩‍👧', shortLabel: 'Family', imageKey: 'a1_v_family' },
   'A1-U09': { icon: '🌅', shortLabel: 'Routine', imageKey: 'a1_v_routine_arc' },
   'A1-U10': { icon: '💬', shortLabel: 'Questions', imageKey: 'a1_v_dialogue' },
+  'A2-U01': { icon: '⏪', shortLabel: 'Past Tense', imageKey: 'a2_v_history_clock' },
+  'A2-U02': { icon: '📅', shortLabel: 'Future Tense', imageKey: 'a2_v_future_calendar' },
+  'A2-U03': { icon: '🍎', shortLabel: 'Genitive', imageKey: 'a2_v_basket_apples' },
+  'A2-U04': { icon: '🎁', shortLabel: 'Dative', imageKey: 'a2_v_gift_box' },
+  'A2-U05': { icon: '🚌', shortLabel: 'Instrumental', imageKey: 'a2_v_bus' },
+  'A2-U06': { icon: '📣', shortLabel: 'Vocative', imageKey: 'a2_v_megaphone' },
+  'A2-U07': { icon: '⏳', shortLabel: 'Aspect', imageKey: 'a2_v_aspect_cycle' },
+  'A2-U08': { icon: '🏢', shortLabel: 'Housing & Shop', imageKey: 'a2_v_apartment' },
+  'A2-U09': { icon: '🩺', shortLabel: 'Health', imageKey: 'a2_v_stethoscope' },
+  'A2-U10': { icon: '🧳', shortLabel: 'Travel', imageKey: 'a2_v_suitcase' },
 };
 
 export function getWordVisual(cyrillic: string): string {

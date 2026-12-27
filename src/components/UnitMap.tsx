@@ -72,9 +72,13 @@ export function UnitMap({
   const unlockedUnits = syllabus.units.filter(
     (u) => u.status === 'active' && isUnitAvailable(u.unit_id)
   );
-  const unlockedLevels = Array.from(
+  const uniqueUnlockedLevels = Array.from(
     new Set(unlockedUnits.map((u) => u.level))
-  ).join(' & ');
+  );
+  const unlockedLevels =
+    uniqueUnlockedLevels.length > 2
+      ? `${uniqueUnlockedLevels[0]}–${uniqueUnlockedLevels[uniqueUnlockedLevels.length - 1]}`
+      : uniqueUnlockedLevels.join(' & ');
   const unlockedItemsTotal = unlockedUnits.reduce(
     (sum, u) => sum + (u.item_count ?? 18),
     0

@@ -626,7 +626,7 @@ export function LessonRunner({
           aria-live="polite"
           className="sticky top-[76px] z-30 mx-auto max-w-3xl px-4 pt-2"
         >
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/60 bg-[#0D0D0D]/95 px-4 py-2 text-xs text-[#FCD34D] shadow-lg backdrop-blur-md">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/70 bg-[#141008] px-4 py-2 text-xs text-[#FCD34D] shadow-xl">
             <span className="min-w-0 flex-1">{skipToast}</span>
             <button
               type="button"
@@ -927,9 +927,9 @@ export function LessonRunner({
           </div>
         </main>
       ) : currentStep ? (
-        <main className="mx-auto max-w-3xl space-y-5 px-4 py-5 pb-36 sm:py-6 sm:pb-12">
+        <main className="mx-auto max-w-3xl space-y-3 px-4 py-3.5 pb-40 sm:py-4 sm:pb-6">
           {sessionSkipSpeak && !quietMode && !skipToast && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#262626] bg-[#0D0D0D] px-3.5 py-1.5 text-xs text-[#B3B3B3]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#262626] bg-[#0D0D0D] px-3.5 py-0.5 text-xs text-[#B3B3B3]">
               <span>🔇 Speaking checks skipped for this lesson</span>
               <button
                 type="button"
@@ -942,7 +942,7 @@ export function LessonRunner({
           )}
           <div
             key={`${currentStep.item.id}-${currentStep.drill}-${stepIdx}`}
-            className="slovo-fade-up rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-7"
+            className="slovo-fade-up rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-5"
           >
             {currentStep.drill === 'study' &&
               currentStep.item.letter &&

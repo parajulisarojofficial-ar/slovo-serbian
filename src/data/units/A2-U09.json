@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U09",
+  "level": "A2",
+  "title": "Health, Pharmacy & Emergencies",
+  "grammar_points": [
+    "Express pain with Боли ме/Boli me (1 body part hurts) vs. Боле ме/Bole me (plural body parts hurt): Боли ме глава/Boli me glava vs. Боле ме леђа/Bole me leđa.",
+    "In Belgrade Ekavica, a doctor is лекар/lekar (or доктор/doktor), a pharmacy is апотека/apoteka, and a prescription is рецепт/recept.",
+    "Use Не осећам се добро/Ne osećam se dobro (I don't feel well) and Имам температуру/Imam temperaturu (I have a fever).",
+    "Emergency number in Serbia for Ambulance (Хитна помоћ/Hitna pomoć) is 194 (Police 192, Fire 193, EU 112)."
+  ],
+  "items": [
+    {
+      "id": "A2-U09-01",
+      "audio_key": "a2_u09_01_boli_me_glava",
+      "image_key": "a2_v_headache",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Боли ме глава",
+        "latin": "Boli me glava",
+        "english": "My head hurts"
+      },
+      "speak_target": {
+        "cyrillic": "Боли ме глава",
+        "latin": "Boli me glava",
+        "english": "My head hurts"
+      },
+      "note": "Глава/Glava (head) is singular, so use singular Боли/Boli + Accusative ме/me.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ ме глава.",
+        "prompt_latin": "______ me glava.",
+        "answer_cyrillic": "Боли",
+        "answer_latin": "Boli",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My head hurts",
+        "options": [
+          {
+            "cyrillic": "Боли",
+            "latin": "Boli"
+          },
+          {
+            "cyrillic": "Боле",
+            "latin": "Bole"
+          },
+          {
+            "cyrillic": "Болим",
+            "latin": "Bolim"
+          },
+          {
+            "cyrillic": "Болиш",
+            "latin": "Boliš"
+          }
+        ],
+        "explanation": "One singular body part (глава/glava) takes 3rd-person singular Боли/Boli."
+      }
+    },
+    {
+      "id": "A2-U09-02",
+      "audio_key": "a2_u09_02_boli_me_grlo",
+      "image_key": "a2_v_thermometer",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Боли ме грло",
+        "latin": "Boli me grlo",
+        "english": "My throat hurts"
+      },
+      "speak_target": {
+        "cyrillic": "Боли ме грло",
+        "latin": "Boli me grlo",
+        "english": "My throat hurts"
+      },
+      "note": "Грло/Grlo (throat) is neuter singular and features syllabic р/r.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Боли ме ______.",
+        "prompt_latin": "Boli me ______.",
+        "answer_cyrillic": "грло",
+        "answer_latin": "grlo",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My throat hurts",
+        "options": [
+          {
+            "cyrillic": "грло",
+            "latin": "grlo"
+          },
+          {
+            "cyrillic": "глава",
+            "latin": "glava"
+          },
+          {
+            "cyrillic": "стомак",
+            "latin": "stomak"
+          },
+          {
+            "cyrillic": "леђа",
+            "latin": "leđa"
+          }
+        ],
+        "explanation": "Грло/Grlo means throat (with Serbian syllabic р/r)."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to the syllabic Р: Боли ме грло/Boli me grlo vs. Боли ме зуб/Boli me zub.",
+        "options": [
+          {
+            "audio_key": "a2_u09_02_boli_me_grlo",
+            "cyrillic": "Боли ме грло",
+            "latin": "Boli me grlo",
+            "english": "My throat hurts"
+          },
+          {
+            "audio_key": "a2_u09_05_boli_me_zub",
+            "cyrillic": "Боли ме зуб",
+            "latin": "Boli me zub",
+            "english": "I have a toothache"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Грло/Grlo (throat) uses syllabic р as its vowel peak, distinct from зуб/zub (tooth)."
+      }
+    },
+    {
+      "id": "A2-U09-03",
+      "audio_key": "a2_u09_03_boli_me_stomak",
+      "image_key": "a2_v_medical_cross",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Боли ме стомак",
+        "latin": "Boli me stomak",
+        "english": "My stomach hurts"
+      },
+      "speak_target": {
+        "cyrillic": "Боли ме стомак",
+        "latin": "Boli me stomak",
+        "english": "My stomach hurts"
+      },
+      "note": "Стомак/Stomak = stomach/belly (singular masculine → Боли ме/Boli me).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Боли ______ стомак.",
+        "prompt_latin": "Boli ______ stomak.",
+        "answer_cyrillic": "ме",
+        "answer_latin": "me",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My stomach hurts",
+        "options": [
+          {
+            "cyrillic": "ме",
+            "latin": "me"
+          },
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          },
+          {
+            "cyrillic": "мој",
+            "latin": "moj"
+          }
+        ],
+        "explanation": "Болети/Boleti takes Accusative pronoun ме/me (not Dative ми/mi)."
+      }
+    },
+    {
+      "id": "A2-U09-04",
+      "audio_key": "a2_u09_04_bole_me_ledja",
+      "image_key": "a2_v_headache",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Боле ме леђа",
+        "latin": "Bole me leđa",
+        "english": "My back hurts"
+      },
+      "speak_target": {
+        "cyrillic": "Боле ме леђа",
+        "latin": "Bole me leđa",
+        "english": "My back hurts"
+      },
+      "note": "Леђа/Leđa (back) is ALWAYS plural in Serbian, so it requires plural Боле/Bole!",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ ме леђа.",
+        "prompt_latin": "______ me leđa.",
+        "answer_cyrillic": "Боле",
+        "answer_latin": "Bole",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "My back hurts",
+        "options": [
+          {
+            "cyrillic": "Боле",
+            "latin": "Bole"
+          },
+          {
+            "cyrillic": "Боли",
+            "latin": "Boli"
+          },
+          {
+            "cyrillic": "Болим",
+            "latin": "Bolim"
+          },
+          {
+            "cyrillic": "Болео",
+            "latin": "Boleo"
+          }
+        ],
+        "explanation": "Леђа/Leđa is grammatically plural in Serbian, so always use Боле/Bole."
+      },
+      "sound_trap": {
+        "prompt": "Listen closely: singular Боли ме глава/Boli me glava vs. plural Боле ме леђа/Bole me leđa.",
+        "options": [
+          {
+            "audio_key": "a2_u09_01_boli_me_glava",
+            "cyrillic": "Боли ме глава",
+            "latin": "Boli me glava",
+            "english": "My head hurts"
+          },
+          {
+            "audio_key": "a2_u09_04_bole_me_ledja",
+            "cyrillic": "Боле ме леђа",
+            "latin": "Bole me leđa",
+            "english": "My back hurts"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Боле ме леђа/Bole me leđa uses plural Боле (back is plural in Serbian), whereas Боли ме глава/Boli me glava uses singular Боли."
+      }
+    },
+    {
+      "id": "A2-U09-05",
+      "audio_key": "a2_u09_05_boli_me_zub",
+      "image_key": "a0_u04_11_zub",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Боли ме зуб",
+        "latin": "Boli me zub",
+        "english": "I have a toothache"
+      },
+      "speak_target": {
+        "cyrillic": "Боли ме зуб",
+        "latin": "Boli me zub",
+        "english": "I have a toothache"
+      },
+      "note": "Зуб/Zub (tooth) is singular → Боли ме зуб/Boli me zub.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Боли ме ______.",
+        "prompt_latin": "Boli me ______.",
+        "answer_cyrillic": "зуб",
+        "answer_latin": "zub",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a toothache",
+        "options": [
+          {
+            "cyrillic": "зуб",
+            "latin": "zub"
+          },
+          {
+            "cyrillic": "зуби",
+            "latin": "zubi"
+          },
+          {
+            "cyrillic": "зуба",
+            "latin": "zuba"
+          },
+          {
+            "cyrillic": "зубом",
+            "latin": "zubom"
+          }
+        ],
+        "explanation": "One tooth is singular Nominative зуб/zub with Боли ме/Boli me."
+      }
+    },
+    {
+      "id": "A2-U09-06",
+      "audio_key": "a2_u09_06_imam_visoku_temperaturu",
+      "image_key": "a2_v_thermometer",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Имам високу температуру",
+        "latin": "Imam visoku temperaturu",
+        "english": "I have a high fever"
+      },
+      "speak_target": {
+        "cyrillic": "Имам високу температуру",
+        "latin": "Imam visoku temperaturu",
+        "english": "I have a high fever"
+      },
+      "note": "In Serbian, температура/temperatura by itself means fever; Accusative takes -у.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам високу ______.",
+        "prompt_latin": "Imam visoku ______.",
+        "answer_cyrillic": "температуру",
+        "answer_latin": "temperaturu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a high fever",
+        "options": [
+          {
+            "cyrillic": "температуру",
+            "latin": "temperaturu"
+          },
+          {
+            "cyrillic": "температура",
+            "latin": "temperatura"
+          },
+          {
+            "cyrillic": "температуре",
+            "latin": "temperature"
+          },
+          {
+            "cyrillic": "температури",
+            "latin": "temperaturi"
+          }
+        ],
+        "explanation": "Direct object of имам/imam takes feminine Accusative -у: температуру/temperaturu."
+      }
+    },
+    {
+      "id": "A2-U09-07",
+      "audio_key": "a2_u09_07_prehladjen_sam",
+      "image_key": "a2_v_thermometer",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Прехлађен сам",
+        "latin": "Prehlađen sam",
+        "english": "I have a cold (male speaker)"
+      },
+      "speak_target": {
+        "cyrillic": "Прехлађен сам",
+        "latin": "Prehlađen sam",
+        "english": "I have a cold (male speaker)"
+      },
+      "note": "Прехлађен/Prehlađen (m) / прехлађена/prehlađena (f) = having a cold.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Прехлађен ______.",
+        "prompt_latin": "Prehlađen ______.",
+        "answer_cyrillic": "сам",
+        "answer_latin": "sam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a cold (male speaker)",
+        "options": [
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "си",
+            "latin": "si"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          }
+        ],
+        "explanation": "First-person clitic сам/sam sits in 2nd position: Прехлађен сам/Prehlađen sam."
+      }
+    },
+    {
+      "id": "A2-U09-08",
+      "audio_key": "a2_u09_08_imam_jak_kasalj",
+      "image_key": "a2_v_thermometer",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Имам јак кашаљ",
+        "latin": "Imam jak kašalj",
+        "english": "I have a strong cough"
+      },
+      "speak_target": {
+        "cyrillic": "Имам јак кашаљ",
+        "latin": "Imam jak kašalj",
+        "english": "I have a strong cough"
+      },
+      "note": "Кашаљ/Kašalj (cough) is masculine inanimate → stays Nominative in Accusative.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам јак ______.",
+        "prompt_latin": "Imam jak ______.",
+        "answer_cyrillic": "кашаљ",
+        "answer_latin": "kašalj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a strong cough",
+        "options": [
+          {
+            "cyrillic": "кашаљ",
+            "latin": "kašalj"
+          },
+          {
+            "cyrillic": "кашља",
+            "latin": "kašlja"
+          },
+          {
+            "cyrillic": "кашљу",
+            "latin": "kašlju"
+          },
+          {
+            "cyrillic": "кашљем",
+            "latin": "kašljem"
+          }
+        ],
+        "explanation": "Inanimate masculine direct object stays Nominative: кашаљ/kašalj."
+      }
+    },
+    {
+      "id": "A2-U09-09",
+      "audio_key": "a2_u09_09_ne_osecam_se_dobro",
+      "image_key": "a2_v_headache",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Не осећам се добро",
+        "latin": "Ne osećam se dobro",
+        "english": "I do not feel well"
+      },
+      "speak_target": {
+        "cyrillic": "Не осећам се добро",
+        "latin": "Ne osećam se dobro",
+        "english": "I do not feel well"
+      },
+      "note": "Осећати се/Osećati se (Ekavica) = to feel; Не осећам/Ne osećam acts as slot 1, so се/se sits 2nd.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Не осећам ______ добро.",
+        "prompt_latin": "Ne osećam ______ dobro.",
+        "answer_cyrillic": "се",
+        "answer_latin": "se",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I do not feel well",
+        "options": [
+          {
+            "cyrillic": "се",
+            "latin": "se"
+          },
+          {
+            "cyrillic": "ме",
+            "latin": "me"
+          },
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          }
+        ],
+        "explanation": "Осећати се/Osećati se is reflexive and requires се/se."
+      }
+    },
+    {
+      "id": "A2-U09-10",
+      "audio_key": "a2_u09_10_treba_mi_lekar",
+      "image_key": "a2_v_stethoscope",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Треба ми лекар",
+        "latin": "Treba mi lekar",
+        "english": "I need a doctor"
+      },
+      "speak_target": {
+        "cyrillic": "Треба ми лекар",
+        "latin": "Treba mi lekar",
+        "english": "I need a doctor"
+      },
+      "note": "Belgrade Ekavica uses лекар/lekar (physician) or доктор/doktor.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Треба ______ лекар.",
+        "prompt_latin": "Treba ______ lekar.",
+        "answer_cyrillic": "ми",
+        "answer_latin": "mi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I need a doctor",
+        "options": [
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          },
+          {
+            "cyrillic": "ме",
+            "latin": "me"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          }
+        ],
+        "explanation": "Треба/Treba (is needed) takes Dative pronoun ми/mi."
+      }
+    },
+    {
+      "id": "A2-U09-11",
+      "audio_key": "a2_u09_11_imam_zakazan_pregled",
+      "image_key": "a2_v_stethoscope",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имам заказан преглед",
+        "latin": "Imam zakazan pregled",
+        "english": "I have a scheduled appointment"
+      },
+      "speak_target": {
+        "cyrillic": "Имам заказан преглед",
+        "latin": "Imam zakazan pregled",
+        "english": "I have a scheduled appointment"
+      },
+      "note": "Заказан преглед/Zakazan pregled = booked medical checkup.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам заказан ______.",
+        "prompt_latin": "Imam zakazan ______.",
+        "answer_cyrillic": "преглед",
+        "answer_latin": "pregled",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have a scheduled appointment",
+        "options": [
+          {
+            "cyrillic": "преглед",
+            "latin": "pregled"
+          },
+          {
+            "cyrillic": "прегледа",
+            "latin": "pregleda"
+          },
+          {
+            "cyrillic": "прегледу",
+            "latin": "pregledu"
+          },
+          {
+            "cyrillic": "прегледом",
+            "latin": "pregledom"
+          }
+        ],
+        "explanation": "Inanimate masculine direct object stays Nominative: преглед/pregled."
+      }
+    },
+    {
+      "id": "A2-U09-12",
+      "audio_key": "a2_u09_12_gde_je_najbliza_apoteka",
+      "image_key": "a1_v_pharmacy",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Где је најближа апотека?",
+        "latin": "Gde je najbliža apoteka?",
+        "english": "Where is the nearest pharmacy?"
+      },
+      "speak_target": {
+        "cyrillic": "Где је најближа апотека?",
+        "latin": "Gde je najbliža apoteka?",
+        "english": "Where is the nearest pharmacy?"
+      },
+      "note": "Најближа/Najbliža is the feminine superlative of близак/blizak (near → nearest).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Где је ______ апотека?",
+        "prompt_latin": "Gde je ______ apoteka?",
+        "answer_cyrillic": "најближа",
+        "answer_latin": "najbliža",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Where is the nearest pharmacy?",
+        "options": [
+          {
+            "cyrillic": "најближа",
+            "latin": "najbliža"
+          },
+          {
+            "cyrillic": "најближи",
+            "latin": "najbliži"
+          },
+          {
+            "cyrillic": "ближе",
+            "latin": "bliže"
+          },
+          {
+            "cyrillic": "најближе",
+            "latin": "najbliže"
+          }
+        ],
+        "explanation": "Feminine апотека/apoteka takes feminine superlative најближа/najbliža."
+      }
+    },
+    {
+      "id": "A2-U09-13",
+      "audio_key": "a2_u09_13_imate_li_lek_za_bolove",
+      "image_key": "a2_v_medical_cross",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имате ли лек за болове?",
+        "latin": "Imate li lek za bolove?",
+        "english": "Do you have medicine for pain?"
+      },
+      "speak_target": {
+        "cyrillic": "Имате ли лек за болове?",
+        "latin": "Imate li lek za bolove?",
+        "english": "Do you have medicine for pain?"
+      },
+      "note": "Ekavica лек/lek = medicine; за болове/za bolove = for pains (Accusative plural).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имате ли ______ за болове?",
+        "prompt_latin": "Imate li ______ za bolove?",
+        "answer_cyrillic": "лек",
+        "answer_latin": "lek",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you have medicine for pain?",
+        "options": [
+          {
+            "cyrillic": "лек",
+            "latin": "lek"
+          },
+          {
+            "cyrillic": "лека",
+            "latin": "leka"
+          },
+          {
+            "cyrillic": "леку",
+            "latin": "leku"
+          },
+          {
+            "cyrillic": "леком",
+            "latin": "lekom"
+          }
+        ],
+        "explanation": "Inanimate masculine direct object of имате/imate is лек/lek."
+      }
+    },
+    {
+      "id": "A2-U09-14",
+      "audio_key": "a2_u09_14_treba_mi_recept",
+      "image_key": "a2_v_medical_cross",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Треба ми рецепт",
+        "latin": "Treba mi recept",
+        "english": "I need a prescription"
+      },
+      "speak_target": {
+        "cyrillic": "Треба ми рецепт",
+        "latin": "Treba mi recept",
+        "english": "I need a prescription"
+      },
+      "note": "Рецепт/Recept means both a medical prescription and a cooking recipe.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Треба ми ______.",
+        "prompt_latin": "Treba mi ______.",
+        "answer_cyrillic": "рецепт",
+        "answer_latin": "recept",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I need a prescription",
+        "options": [
+          {
+            "cyrillic": "рецепт",
+            "latin": "recept"
+          },
+          {
+            "cyrillic": "рецепта",
+            "latin": "recepta"
+          },
+          {
+            "cyrillic": "рецепту",
+            "latin": "receptu"
+          },
+          {
+            "cyrillic": "рецептом",
+            "latin": "receptom"
+          }
+        ],
+        "explanation": "With Треба ми/Treba mi, the needed item stands in Nominative: рецепт/recept."
+      }
+    },
+    {
+      "id": "A2-U09-15",
+      "audio_key": "a2_u09_15_imam_alergiju_na_lekove",
+      "image_key": "a2_v_medical_cross",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Имам алергију на лекове",
+        "latin": "Imam alergiju na lekove",
+        "english": "I have an allergy to medicines"
+      },
+      "speak_target": {
+        "cyrillic": "Имам алергију на лекове",
+        "latin": "Imam alergiju na lekove",
+        "english": "I have an allergy to medicines"
+      },
+      "note": "Алергија/Alergija takes Accusative алергију/alergiju after имам/imam.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Имам ______ на лекове.",
+        "prompt_latin": "Imam ______ na lekove.",
+        "answer_cyrillic": "алергију",
+        "answer_latin": "alergiju",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I have an allergy to medicines",
+        "options": [
+          {
+            "cyrillic": "алергију",
+            "latin": "alergiju"
+          },
+          {
+            "cyrillic": "алергија",
+            "latin": "alergija"
+          },
+          {
+            "cyrillic": "алергије",
+            "latin": "alergije"
+          },
+          {
+            "cyrillic": "алергији",
+            "latin": "alergiji"
+          }
+        ],
+        "explanation": "Feminine алергија/alergija becomes Accusative алергију/alergiju."
+      }
+    },
+    {
+      "id": "A2-U09-16",
+      "audio_key": "a2_u09_16_pozovite_hitnu_pomoc",
+      "image_key": "a2_v_medical_cross",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Позовите Хитну помоћ!",
+        "latin": "Pozovite Hitnu pomoć!",
+        "english": "Call an ambulance!"
+      },
+      "speak_target": {
+        "cyrillic": "Позовите Хитну помоћ!",
+        "latin": "Pozovite Hitnu pomoć!",
+        "english": "Call an ambulance!"
+      },
+      "note": "Хитна помоћ/Hitna pomoć (Emergency Medical Service — dial 194 in Serbia); Accusative Хитну помоћ.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Позовите ______ помоћ!",
+        "prompt_latin": "Pozovite ______ pomoć!",
+        "answer_cyrillic": "Хитну",
+        "answer_latin": "Hitnu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Call an ambulance!",
+        "options": [
+          {
+            "cyrillic": "Хитну",
+            "latin": "Hitnu"
+          },
+          {
+            "cyrillic": "Хитна",
+            "latin": "Hitna"
+          },
+          {
+            "cyrillic": "Хитне",
+            "latin": "Hitne"
+          },
+          {
+            "cyrillic": "Хитној",
+            "latin": "Hitnoj"
+          }
+        ],
+        "explanation": "Direct object of Позовите/Pozovite uses feminine Accusative: Хитну помоћ/Hitnu pomoć."
+      }
+    },
+    {
+      "id": "A2-U09-17",
+      "audio_key": "a2_u09_17_upomoc_nije_mi_dobro",
+      "image_key": "a2_v_medical_cross",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Упомоћ, није ми добро!",
+        "latin": "Upomoć, nije mi dobro!",
+        "english": "Help, I feel unwell!"
+      },
+      "speak_target": {
+        "cyrillic": "Упомоћ, није ми добро!",
+        "latin": "Upomoć, nije mi dobro!",
+        "english": "Help, I feel unwell!"
+      },
+      "note": "Упомоћ!/Upomoć! is the urgent Serbian cry for help; Није ми добро/Nije mi dobro = I feel faint/sick.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Упомоћ, ______ ми добро!",
+        "prompt_latin": "Upomoć, ______ mi dobro!",
+        "answer_cyrillic": "није",
+        "answer_latin": "nije",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Help, I feel unwell!",
+        "options": [
+          {
+            "cyrillic": "није",
+            "latin": "nije"
+          },
+          {
+            "cyrillic": "не",
+            "latin": "ne"
+          },
+          {
+            "cyrillic": "нисам",
+            "latin": "nisam"
+          },
+          {
+            "cyrillic": "нема",
+            "latin": "nema"
+          }
+        ],
+        "explanation": "Impersonal Није ми добро/Nije mi dobro uses 3rd-person negated није/nije."
+      }
+    },
+    {
+      "id": "A2-U09-18",
+      "audio_key": "a2_u09_18_osecam_se_mnogo_bolje",
+      "image_key": "a0_u05_14_dobro_sam",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Осећам се много боље",
+        "latin": "Osećam se mnogo bolje",
+        "english": "I feel much better"
+      },
+      "speak_target": {
+        "cyrillic": "Осећам се много боље",
+        "latin": "Osećam se mnogo bolje",
+        "english": "I feel much better"
+      },
+      "note": "Много боље/Mnogo bolje = much better (comparative adverb).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Осећам се много ______.",
+        "prompt_latin": "Osećam se mnogo ______.",
+        "answer_cyrillic": "боље",
+        "answer_latin": "bolje",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I feel much better",
+        "options": [
+          {
+            "cyrillic": "боље",
+            "latin": "bolje"
+          },
+          {
+            "cyrillic": "добро",
+            "latin": "dobro"
+          },
+          {
+            "cyrillic": "бољи",
+            "latin": "bolji"
+          },
+          {
+            "cyrillic": "најбољи",
+            "latin": "najbolji"
+          }
+        ],
+        "explanation": "Adverbial comparative for well → better is боље/bolje."
+      }
+    }
+  ]
+}

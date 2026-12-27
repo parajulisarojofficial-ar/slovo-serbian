@@ -1,0 +1,953 @@
+{
+  "unit_id": "A2-U04",
+  "level": "A2",
+  "title": "Dative Case & Indirect Objects",
+  "grammar_points": [
+    "Dative singular endings match Locative: masculine & neuter add -у/-u (пријатељ → пријатељу/prijatelju), feminine -а/-a changes to -и/-i (сестра → сестри/sestri).",
+    "Watch к/k, г/g, х/h → ц/c, з/z, с/s softening before feminine -и/-i: мајка/majka → мајци/majci, рука/ruka → руци/ruci, књига/knjiga → књизи/knjizi.",
+    "Dative clitic pronouns (ми/mi, ти/ti, му/mu, јој/joj, нам/nam, вам/vam, им/im) express liking and feelings: Свиђа ми се/Sviđa mi se (I like), Хладно ми је/Hladno mi je (I am cold).",
+    "Свиђати се/Sviđati se agrees with the THING liked: singular Свиђа ми се Београд/Sviđa mi se Beograd vs. plural Свиђају ми се ови људи/Sviđaju mi se ovi ljudi."
+  ],
+  "items": [
+    {
+      "id": "A2-U04-01",
+      "audio_key": "a2_u04_01_dajem_poklon_prijatelju",
+      "image_key": "a2_v_gift_box",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Дајем поклон пријатељу",
+        "latin": "Dajem poklon prijatelju",
+        "english": "I am giving a gift to a friend"
+      },
+      "speak_target": {
+        "cyrillic": "Дајем поклон пријатељу",
+        "latin": "Dajem poklon prijatelju",
+        "english": "I am giving a gift to a friend"
+      },
+      "note": "Indirect object (recipient) takes Dative: masculine пријатељ → пријатељу/prijatelju.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Дајем поклон ______.",
+        "prompt_latin": "Dajem poklon ______.",
+        "answer_cyrillic": "пријатељу",
+        "answer_latin": "prijatelju",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am giving a gift to a friend",
+        "options": [
+          {
+            "cyrillic": "пријатељу",
+            "latin": "prijatelju"
+          },
+          {
+            "cyrillic": "пријатељ",
+            "latin": "prijatelj"
+          },
+          {
+            "cyrillic": "пријатеља",
+            "latin": "prijatelja"
+          },
+          {
+            "cyrillic": "пријатељем",
+            "latin": "prijateljem"
+          }
+        ],
+        "explanation": "The recipient of giving takes Dative singular -у/-u: пријатељу/prijatelju."
+      }
+    },
+    {
+      "id": "A2-U04-02",
+      "audio_key": "a2_u04_02_pisem_poruku_majci",
+      "image_key": "a1_v_smartphone",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Пишем поруку мајци",
+        "latin": "Pišem poruku majci",
+        "english": "I am writing a message to mom"
+      },
+      "speak_target": {
+        "cyrillic": "Пишем поруку мајци",
+        "latin": "Pišem poruku majci",
+        "english": "I am writing a message to mom"
+      },
+      "note": "Feminine мајка/majka softens к → ц before Dative -и: мајци/majci.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Пишем поруку ______.",
+        "prompt_latin": "Pišem poruku ______.",
+        "answer_cyrillic": "мајци",
+        "answer_latin": "majci",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am writing a message to mom",
+        "options": [
+          {
+            "cyrillic": "мајци",
+            "latin": "majci"
+          },
+          {
+            "cyrillic": "мајки",
+            "latin": "majki"
+          },
+          {
+            "cyrillic": "мајку",
+            "latin": "majku"
+          },
+          {
+            "cyrillic": "мајке",
+            "latin": "majke"
+          }
+        ],
+        "explanation": "Feminine nouns ending in -ка/-ka soften k → c in Dative: мајка → мајци/majci."
+      }
+    },
+    {
+      "id": "A2-U04-03",
+      "audio_key": "a2_u04_03_kupujem_cvet_sestri",
+      "image_key": "a0_u03_08_cvet",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Купујем цвет сестри",
+        "latin": "Kupujem cvet sestri",
+        "english": "I am buying a flower for my sister"
+      },
+      "speak_target": {
+        "cyrillic": "Купујем цвет сестри",
+        "latin": "Kupujem cvet sestri",
+        "english": "I am buying a flower for my sister"
+      },
+      "note": "Feminine сестра/sestra takes Dative -и: сестри/sestri.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Купујем цвет ______.",
+        "prompt_latin": "Kupujem cvet ______.",
+        "answer_cyrillic": "сестри",
+        "answer_latin": "sestri",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am buying a flower for my sister",
+        "options": [
+          {
+            "cyrillic": "сестри",
+            "latin": "sestri"
+          },
+          {
+            "cyrillic": "сестра",
+            "latin": "sestra"
+          },
+          {
+            "cyrillic": "сестру",
+            "latin": "sestru"
+          },
+          {
+            "cyrillic": "сестре",
+            "latin": "sestre"
+          }
+        ],
+        "explanation": "Feminine Dative singular changes -а to -и: сестра → сестри/sestri."
+      }
+    },
+    {
+      "id": "A2-U04-04",
+      "audio_key": "a2_u04_04_pomazem_bratu",
+      "image_key": "a0_u03_01_brat",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Помажем брату",
+        "latin": "Pomažem bratu",
+        "english": "I am helping my brother"
+      },
+      "speak_target": {
+        "cyrillic": "Помажем брату",
+        "latin": "Pomažem bratu",
+        "english": "I am helping my brother"
+      },
+      "note": "Помагати/Pomagati (to help) governs the Dative case: брат → брату/bratu.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Помажем ______.",
+        "prompt_latin": "Pomažem ______.",
+        "answer_cyrillic": "брату",
+        "answer_latin": "bratu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am helping my brother",
+        "options": [
+          {
+            "cyrillic": "брату",
+            "latin": "bratu"
+          },
+          {
+            "cyrillic": "брат",
+            "latin": "brat"
+          },
+          {
+            "cyrillic": "брата",
+            "latin": "brata"
+          },
+          {
+            "cyrillic": "братом",
+            "latin": "bratom"
+          }
+        ],
+        "explanation": "The verb помагати/pomagati always takes Dative: брат → брату/bratu."
+      }
+    },
+    {
+      "id": "A2-U04-05",
+      "audio_key": "a2_u04_05_svidja_mi_se_beograd",
+      "image_key": "a2_v_heart_like",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Свиђа ми се Београд",
+        "latin": "Sviđa mi se Beograd",
+        "english": "I like Belgrade"
+      },
+      "speak_target": {
+        "cyrillic": "Свиђа ми се Београд",
+        "latin": "Sviđa mi se Beograd",
+        "english": "I like Belgrade"
+      },
+      "note": "Literally: Belgrade is pleasing to me (ми/mi = to me).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Свиђа ______ се Београд.",
+        "prompt_latin": "Sviđa ______ se Beograd.",
+        "answer_cyrillic": "ми",
+        "answer_latin": "mi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I like Belgrade",
+        "options": [
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          },
+          {
+            "cyrillic": "ме",
+            "latin": "me"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          },
+          {
+            "cyrillic": "мој",
+            "latin": "moj"
+          }
+        ],
+        "explanation": "Свиђати се/Sviđati se requires a Dative pronoun: ми/mi (to me)."
+      }
+    },
+    {
+      "id": "A2-U04-06",
+      "audio_key": "a2_u04_06_svidjaju_mi_se_ovi_ljudi",
+      "image_key": "a0_u03_14_ljudi",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Свиђају ми се ови људи",
+        "latin": "Sviđaju mi se ovi ljudi",
+        "english": "I like these people"
+      },
+      "speak_target": {
+        "cyrillic": "Свиђају ми се ови људи",
+        "latin": "Sviđaju mi se ovi ljudi",
+        "english": "I like these people"
+      },
+      "note": "Because ови људи/ovi ljudi is plural, the verb becomes plural Свиђају/Sviđaju.",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ ми се ови људи.",
+        "prompt_latin": "______ mi se ovi ljudi.",
+        "answer_cyrillic": "Свиђају",
+        "answer_latin": "Sviđaju",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I like these people",
+        "options": [
+          {
+            "cyrillic": "Свиђају",
+            "latin": "Sviđaju"
+          },
+          {
+            "cyrillic": "Свиђа",
+            "latin": "Sviđa"
+          },
+          {
+            "cyrillic": "Свиђам",
+            "latin": "Sviđam"
+          },
+          {
+            "cyrillic": "Свиђаш",
+            "latin": "Sviđaš"
+          }
+        ],
+        "explanation": "Use plural Свиђају/Sviđaju when the thing you like is plural."
+      },
+      "sound_trap": {
+        "prompt": "Listen closely: singular Свиђа ми се/Sviđa mi se vs. plural Свиђају ми се/Sviđaju mi se.",
+        "options": [
+          {
+            "audio_key": "a2_u04_06_svidjaju_mi_se_ovi_ljudi",
+            "cyrillic": "Свиђају ми се ови људи",
+            "latin": "Sviđaju mi se ovi ljudi",
+            "english": "I like these people"
+          },
+          {
+            "audio_key": "a2_u04_05_svidja_mi_se_beograd",
+            "cyrillic": "Свиђа ми се Београд",
+            "latin": "Sviđa mi se Beograd",
+            "english": "I like Belgrade"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Свиђају ми се/Sviđaju mi se agrees with plural ови људи/ovi ljudi, while Свиђа ми се/Sviđa mi se agrees with singular Београд/Beograd."
+      }
+    },
+    {
+      "id": "A2-U04-07",
+      "audio_key": "a2_u04_07_da_li_ti_se_svidja_kafa",
+      "image_key": "a1_v_dzezva",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Да ли ти се свиђа кафа?",
+        "latin": "Da li ti se sviđa kafa?",
+        "english": "Do you like the coffee?"
+      },
+      "speak_target": {
+        "cyrillic": "Да ли ти се свиђа кафа?",
+        "latin": "Da li ti se sviđa kafa?",
+        "english": "Do you like the coffee?"
+      },
+      "note": "Dative ти/ti (to you) sits right before се/se after Да ли/Da li.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Да ли ______ се свиђа кафа?",
+        "prompt_latin": "Da li ______ se sviđa kafa?",
+        "answer_cyrillic": "ти",
+        "answer_latin": "ti",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Do you like the coffee?",
+        "options": [
+          {
+            "cyrillic": "ти",
+            "latin": "ti"
+          },
+          {
+            "cyrillic": "те",
+            "latin": "te"
+          },
+          {
+            "cyrillic": "ти си",
+            "latin": "ti si"
+          },
+          {
+            "cyrillic": "твој",
+            "latin": "tvoj"
+          }
+        ],
+        "explanation": "Informal you in Dative is ти/ti: Да ли ти се свиђа?/Da li ti se sviđa?"
+      }
+    },
+    {
+      "id": "A2-U04-08",
+      "audio_key": "a2_u04_08_hladno_mi_je",
+      "image_key": "a0_u03_04_zima",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Хладно ми је",
+        "latin": "Hladno mi je",
+        "english": "I am cold"
+      },
+      "speak_target": {
+        "cyrillic": "Хладно ми је",
+        "latin": "Hladno mi je",
+        "english": "I am cold"
+      },
+      "note": "Physical sensations use adverb + Dative clitic + је/je (never *Ја сам хладан).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Хладно ______ је.",
+        "prompt_latin": "Hladno ______ je.",
+        "answer_cyrillic": "ми",
+        "answer_latin": "mi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am cold",
+        "options": [
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          },
+          {
+            "cyrillic": "ме",
+            "latin": "me"
+          },
+          {
+            "cyrillic": "сам",
+            "latin": "sam"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          }
+        ],
+        "explanation": "Say Хладно ми је/Hladno mi je (It is cold to me), using Dative ми/mi."
+      }
+    },
+    {
+      "id": "A2-U04-09",
+      "audio_key": "a2_u04_09_toplo_nam_je_ovde",
+      "image_key": "a0_u02_11_sunce",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Топло нам је овде",
+        "latin": "Toplo nam je ovde",
+        "english": "We are warm here"
+      },
+      "speak_target": {
+        "cyrillic": "Топло нам је овде",
+        "latin": "Toplo nam je ovde",
+        "english": "We are warm here"
+      },
+      "note": "Нам/Nam is the Dative clitic for us (to us).",
+      "drills": [
+        "study",
+        "sound_trap",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Топло ______ је овде.",
+        "prompt_latin": "Toplo ______ je ovde.",
+        "answer_cyrillic": "нам",
+        "answer_latin": "nam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We are warm here",
+        "options": [
+          {
+            "cyrillic": "нам",
+            "latin": "nam"
+          },
+          {
+            "cyrillic": "нас",
+            "latin": "nas"
+          },
+          {
+            "cyrillic": "смо",
+            "latin": "smo"
+          },
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          }
+        ],
+        "explanation": "Dative clitic нам/nam (to us) expresses how we feel: Топло нам је/Toplo nam je."
+      },
+      "sound_trap": {
+        "prompt": "Listen carefully to the Dative clitic pronoun: ми/mi (to me) vs. нам/nam (to us).",
+        "options": [
+          {
+            "audio_key": "a2_u04_08_hladno_mi_je",
+            "cyrillic": "Хладно ми је",
+            "latin": "Hladno mi je",
+            "english": "I am cold"
+          },
+          {
+            "audio_key": "a2_u04_09_toplo_nam_je_ovde",
+            "cyrillic": "Топло нам је овде",
+            "latin": "Toplo nam je ovde",
+            "english": "We are warm here"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Топло нам је/Toplo nam je uses нам/nam (we are warm), whereas Хладно ми је/Hladno mi je uses ми/mi (I am cold)."
+      }
+    },
+    {
+      "id": "A2-U04-10",
+      "audio_key": "a2_u04_10_drago_mi_je",
+      "image_key": "a1_v_handshake",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Драго ми је",
+        "latin": "Drago mi je",
+        "english": "Nice to meet you / I am glad"
+      },
+      "speak_target": {
+        "cyrillic": "Драго ми је",
+        "latin": "Drago mi je",
+        "english": "Nice to meet you / I am glad"
+      },
+      "note": "Literally: It is dear to me — the standard polite Serbian greeting on meeting someone.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "______ ми је.",
+        "prompt_latin": "______ mi je.",
+        "answer_cyrillic": "Драго",
+        "answer_latin": "Drago",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Nice to meet you / I am glad",
+        "options": [
+          {
+            "cyrillic": "Драго",
+            "latin": "Drago"
+          },
+          {
+            "cyrillic": "Драги",
+            "latin": "Dragi"
+          },
+          {
+            "cyrillic": "Добар",
+            "latin": "Dobar"
+          },
+          {
+            "cyrillic": "Леп",
+            "latin": "Lep"
+          }
+        ],
+        "explanation": "Impersonal feelings always use the neuter -о adverb form: Драго ми је/Drago mi je."
+      }
+    },
+    {
+      "id": "A2-U04-11",
+      "audio_key": "a2_u04_11_dosadno_mu_je",
+      "image_key": "a1_v_sleep",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Досадно му је",
+        "latin": "Dosadno mu je",
+        "english": "He is bored"
+      },
+      "speak_target": {
+        "cyrillic": "Досадно му је",
+        "latin": "Dosadno mu je",
+        "english": "He is bored"
+      },
+      "note": "Му/Mu is the Dative clitic for him (to him).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Досадно ______ је.",
+        "prompt_latin": "Dosadno ______ je.",
+        "answer_cyrillic": "му",
+        "answer_latin": "mu",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "He is bored",
+        "options": [
+          {
+            "cyrillic": "му",
+            "latin": "mu"
+          },
+          {
+            "cyrillic": "га",
+            "latin": "ga"
+          },
+          {
+            "cyrillic": "он",
+            "latin": "on"
+          },
+          {
+            "cyrillic": "његов",
+            "latin": "njegov"
+          }
+        ],
+        "explanation": "Dative clitic for he is му/mu: Досадно му је/Dosadno mu je."
+      }
+    },
+    {
+      "id": "A2-U04-12",
+      "audio_key": "a2_u04_12_joj_treba_pomoc",
+      "image_key": "a2_v_medical_cross",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Потребна јој је помоћ",
+        "latin": "Potrebna joj je pomoć",
+        "english": "She needs help"
+      },
+      "speak_target": {
+        "cyrillic": "Потребна јој је помоћ",
+        "latin": "Potrebna joj je pomoć",
+        "english": "She needs help"
+      },
+      "note": "Јој/Joj is the Dative clitic for her (to her).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Потребна ______ је помоћ.",
+        "prompt_latin": "Potrebna ______ je pomoć.",
+        "answer_cyrillic": "јој",
+        "answer_latin": "joj",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "She needs help",
+        "options": [
+          {
+            "cyrillic": "јој",
+            "latin": "joj"
+          },
+          {
+            "cyrillic": "је",
+            "latin": "je"
+          },
+          {
+            "cyrillic": "њу",
+            "latin": "nju"
+          },
+          {
+            "cyrillic": "она",
+            "latin": "ona"
+          }
+        ],
+        "explanation": "Dative clitic for she is јој/joj (to her)."
+      }
+    },
+    {
+      "id": "A2-U04-13",
+      "audio_key": "a2_u04_13_verujem_ti",
+      "image_key": "a2_v_heart_like",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Верујем ти",
+        "latin": "Verujem ti",
+        "english": "I trust you / I believe you"
+      },
+      "speak_target": {
+        "cyrillic": "Верујем ти",
+        "latin": "Verujem ti",
+        "english": "I trust you / I believe you"
+      },
+      "note": "Веровати/Verovati (to believe/trust) always takes Dative: ти/ti.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Верујем ______.",
+        "prompt_latin": "Verujem ______.",
+        "answer_cyrillic": "ти",
+        "answer_latin": "ti",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I trust you / I believe you",
+        "options": [
+          {
+            "cyrillic": "ти",
+            "latin": "ti"
+          },
+          {
+            "cyrillic": "те",
+            "latin": "te"
+          },
+          {
+            "cyrillic": "тобом",
+            "latin": "tobom"
+          },
+          {
+            "cyrillic": "твој",
+            "latin": "tvoj"
+          }
+        ],
+        "explanation": "Веровати/Verovati governs Dative: Верујем ти/Verujem ti."
+      }
+    },
+    {
+      "id": "A2-U04-14",
+      "audio_key": "a2_u04_14_hvala_vam_puno",
+      "image_key": "a0_u05_07_hvala",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Хвала вам пуно",
+        "latin": "Hvala vam puno",
+        "english": "Thank you very much (polite/pl.)"
+      },
+      "speak_target": {
+        "cyrillic": "Хвала вам пуно",
+        "latin": "Hvala vam puno",
+        "english": "Thank you very much (polite/pl.)"
+      },
+      "note": "Хвала/Hvala takes Dative: вам/vam (to you, polite/plural) or ти/ti (informal).",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Хвала ______ пуно.",
+        "prompt_latin": "Hvala ______ puno.",
+        "answer_cyrillic": "вам",
+        "answer_latin": "vam",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Thank you very much (polite/pl.)",
+        "options": [
+          {
+            "cyrillic": "вам",
+            "latin": "vam"
+          },
+          {
+            "cyrillic": "вас",
+            "latin": "vas"
+          },
+          {
+            "cyrillic": "ви",
+            "latin": "vi"
+          },
+          {
+            "cyrillic": "ваш",
+            "latin": "vaš"
+          }
+        ],
+        "explanation": "Хвала/Hvala takes Dative: вам/vam for polite or plural you."
+      }
+    },
+    {
+      "id": "A2-U04-15",
+      "audio_key": "a2_u04_15_reci_mi_istinu",
+      "image_key": "a1_v_dialogue",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Реци ми истину",
+        "latin": "Reci mi istinu",
+        "english": "Tell me the truth"
+      },
+      "speak_target": {
+        "cyrillic": "Реци ми истину",
+        "latin": "Reci mi istinu",
+        "english": "Tell me the truth"
+      },
+      "note": "Рећи/Reći (to tell) takes Dative for the listener (ми/mi) and Accusative for the message.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Реци ______ истину.",
+        "prompt_latin": "Reci ______ istinu.",
+        "answer_cyrillic": "ми",
+        "answer_latin": "mi",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Tell me the truth",
+        "options": [
+          {
+            "cyrillic": "ми",
+            "latin": "mi"
+          },
+          {
+            "cyrillic": "ме",
+            "latin": "me"
+          },
+          {
+            "cyrillic": "мном",
+            "latin": "mnom"
+          },
+          {
+            "cyrillic": "ја",
+            "latin": "ja"
+          }
+        ],
+        "explanation": "Listener with рећи/reći takes Dative: Реци ми/Reci mi."
+      }
+    },
+    {
+      "id": "A2-U04-16",
+      "audio_key": "a2_u04_16_idem_ka_stanici",
+      "image_key": "a2_v_bus",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Идем ка станици",
+        "latin": "Idem ka stanici",
+        "english": "I am heading toward the station"
+      },
+      "speak_target": {
+        "cyrillic": "Идем ка станици",
+        "latin": "Idem ka stanici",
+        "english": "I am heading toward the station"
+      },
+      "note": "Preposition ка/ka (toward) always governs Dative: станица → станици/stanici.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Идем ка ______.",
+        "prompt_latin": "Idem ka ______.",
+        "answer_cyrillic": "станици",
+        "answer_latin": "stanici",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "I am heading toward the station",
+        "options": [
+          {
+            "cyrillic": "станици",
+            "latin": "stanici"
+          },
+          {
+            "cyrillic": "станица",
+            "latin": "stanica"
+          },
+          {
+            "cyrillic": "станицу",
+            "latin": "stanicu"
+          },
+          {
+            "cyrillic": "станице",
+            "latin": "stanice"
+          }
+        ],
+        "explanation": "Ка/Ka (toward) takes Dative: feminine станица → станици/stanici."
+      }
+    },
+    {
+      "id": "A2-U04-17",
+      "audio_key": "a2_u04_17_krenuli_smo_prema_parku",
+      "image_key": "a1_v_directions",
+      "voice": "female",
+      "text": {
+        "cyrillic": "Кренули смо према парку",
+        "latin": "Krenuli smo prema parku",
+        "english": "We headed toward the park"
+      },
+      "speak_target": {
+        "cyrillic": "Кренули смо према парку",
+        "latin": "Krenuli smo prema parku",
+        "english": "We headed toward the park"
+      },
+      "note": "Према/Prema (toward) also governs Dative: парк → парку/parku.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Кренули смо према ______.",
+        "prompt_latin": "Krenuli smo prema ______.",
+        "answer_cyrillic": "парку",
+        "answer_latin": "parku",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "We headed toward the park",
+        "options": [
+          {
+            "cyrillic": "парку",
+            "latin": "parku"
+          },
+          {
+            "cyrillic": "парк",
+            "latin": "park"
+          },
+          {
+            "cyrillic": "парка",
+            "latin": "parka"
+          },
+          {
+            "cyrillic": "парком",
+            "latin": "parkom"
+          }
+        ],
+        "explanation": "Према/Prema requires Dative: masculine парк → парку/parku."
+      }
+    },
+    {
+      "id": "A2-U04-18",
+      "audio_key": "a2_u04_18_uprkos_kisi_idemo_napolje",
+      "image_key": "a2_v_compass",
+      "voice": "male",
+      "text": {
+        "cyrillic": "Упркос киши идемо напоље",
+        "latin": "Uprkos kiši idemo napolje",
+        "english": "Despite the rain we are going outside"
+      },
+      "speak_target": {
+        "cyrillic": "Упркос киши идемо напоље",
+        "latin": "Uprkos kiši idemo napolje",
+        "english": "Despite the rain we are going outside"
+      },
+      "note": "Упркос/Uprkos (despite) takes Dative: киша → киши/kiši.",
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
+      "fill_blank": {
+        "prompt_cyrillic": "Упркос ______ идемо напоље.",
+        "prompt_latin": "Uprkos ______ idemo napolje.",
+        "answer_cyrillic": "киши",
+        "answer_latin": "kiši",
+        "target_script": "active",
+        "require_speak_after": false,
+        "sentence_english": "Despite the rain we are going outside",
+        "options": [
+          {
+            "cyrillic": "киши",
+            "latin": "kiši"
+          },
+          {
+            "cyrillic": "киша",
+            "latin": "kiša"
+          },
+          {
+            "cyrillic": "кише",
+            "latin": "kiše"
+          },
+          {
+            "cyrillic": "кишу",
+            "latin": "kišu"
+          }
+        ],
+        "explanation": "Preposition упркос/uprkos always takes Dative: киша → киши/kiši."
+      }
+    }
+  ]
+}

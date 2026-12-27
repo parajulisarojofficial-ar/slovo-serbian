@@ -6,7 +6,7 @@ import {
   playPassChime,
   type AudioSpeed,
 } from '../lib/audioPlayer';
-import { formatBilingual } from '../lib/serbian/scriptFormat';
+import { formatBilingual, formatScriptCopy } from '../lib/serbian/scriptFormat';
 import { AudioBar } from './AudioBar';
 import { WordImage } from './WordImage';
 
@@ -44,14 +44,15 @@ export function SoundTrapQuiz({
         top: document.documentElement.scrollHeight,
         behavior: 'smooth',
       });
-    }, 80);
+    }, 180);
     return () => window.clearTimeout(timer);
   }, [passed]);
 
   const handleSelect = useCallback(
     (idx: number) => {
       if (!spec || passed) return;
-      const targetOption = spec.options[spec.correct_index];
+      const targetOption = spec.options?.[spec.correct_index] ?? spec.options?.[0];
+      if (!targetOption) return;
       setSelectedIdx(idx);
 
       if (idx === spec.correct_index) {
@@ -93,9 +94,16 @@ export function SoundTrapQuiz({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [hadMistake, handleSelect, onPass, passed, spec]);
 
-  if (!spec) return null;
+  if (!spec || !spec.options?.length) return null;
 
-  const targetOption = spec.options[spec.correct_index];
+  const safeCorrectIdx =
+    typeof spec.correct_index === 'number' &&
+    spec.correct_index >= 0 &&
+    spec.correct_index < spec.options.length
+      ? spec.correct_index
+      : 0;
+  const targetOption = spec.options[safeCorrectIdx];
+  if (!targetOption) return null;
 
   return (
     <div className="space-y-6">
@@ -107,7 +115,9 @@ export function SoundTrapQuiz({
           Which one did you hear?
         </h2>
         <p className="mt-1 text-xs text-[#B3B3B3]">
-          Listen closely to the sound difference, then pick the matching card.
+          {spec.prompt
+            ? formatScriptCopy(spec.prompt, scriptMode)
+            : 'Listen closely to the sound difference, then pick the matching card.'}
         </p>
       </div>
 
@@ -178,19 +188,24 @@ export function SoundTrapQuiz({
       )}
 
       {passed && (
-        <div ref={feedbackRef} className="scroll-mb-32 space-y-4">
+        <div ref={feedbackRef} className="scroll-mb-40 space-y-4">
           <div
             role="status"
-            className="flex items-center justify-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3 text-left text-sm font-medium text-[#34D399]"
+            className="slovo-fade-up flex items-center justify-center gap-3.5 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/10 px-4 py-3 text-left text-xs leading-relaxed text-[#D1FAE5]"
           >
             <WordImage
               audioKey={item.image_key ?? targetOption.audio_key}
               alt={targetOption.english}
               size="sm"
             />
-            <span>
-              Correct. Compare both sounds side by side before continuing.
-            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-[#34D399]">Correct!</p>
+              <p className="mt-1 text-[#FFFFFF]">
+                {spec.explanation
+                  ? formatScriptCopy(spec.explanation, scriptMode)
+                  : 'Compare both sounds side by side before continuing.'}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap justify-center gap-2">
@@ -208,7 +223,7 @@ export function SoundTrapQuiz({
             ))}
           </div>
 
-          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#262626] bg-[#000000] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-12px_24px_rgba(0,0,0,0.95)] sm:static sm:inset-auto sm:border-t-0 sm:bg-transparent sm:p-0 sm:shadow-none">
             <button
               type="button"
               onClick={() => onPass(hadMistake)}
