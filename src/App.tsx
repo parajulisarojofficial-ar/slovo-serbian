@@ -26,6 +26,8 @@ import {
   applyUnitCompletion,
   applyWeakItem,
   createDefaultState,
+  getUnitLockInfo,
+  getUnitResumeIndex,
   storageService,
   type UserProgressState,
 } from './lib/storageService';
@@ -83,6 +85,40 @@ type AppRoute =
 
 const PREFS_STORAGE_KEY = 'slovo_local_prefs_v2';
 const GUEST_SESSION_KEY = 'slovo_guest_session_v1';
+const CHECKPOINTS_STORAGE_PREFIX = 'slovo_unit_checkpoints_v1:';
+
+function loadSavedUnitCheckpoints(scopeKey: string): Record<string, number> {
+  try {
+    const raw = window.localStorage.getItem(
+      `${CHECKPOINTS_STORAGE_PREFIX}${scopeKey}`
+    );
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const clean: Record<string, number> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+        clean[k] = Math.round(v);
+      }
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+function saveUnitCheckpoints(
+  scopeKey: string,
+  checkpoints: Record<string, number> | undefined
+) {
+  try {
+    window.localStorage.setItem(
+      `${CHECKPOINTS_STORAGE_PREFIX}${scopeKey}`,
+      JSON.stringify(checkpoints ?? {})
+    );
+  } catch {
+    // Ignore storage quota restrictions
+  }
+}
 
 function loadGuestSession(): {
   active: boolean;
@@ -384,16 +420,30 @@ export function App() {
           ? progressRef.current
           : null;
 
+      const savedUserCheckpoints = loadSavedUnitCheckpoints(snapshot.user.id);
+      const baseState = guestCarryover ?? rawCloud;
+      const mergedCheckpoints: Record<string, number> = {
+        ...savedUserCheckpoints,
+        ...(baseState.unitCheckpoints ?? {}),
+      };
+      if (
+        baseState.lastUnitId &&
+        baseState.lastItemIndex > 0 &&
+        !(mergedCheckpoints[baseState.lastUnitId] > 0)
+      ) {
+        mergedCheckpoints[baseState.lastUnitId] = baseState.lastItemIndex;
+      }
+
       const resolved: UserProgressState = {
         ...createDefaultState(),
-        ...(guestCarryover ?? rawCloud),
-        quietMode:
-          (guestCarryover ?? rawCloud).quietMode ?? Boolean(local.quietMode),
+        ...baseState,
+        unitCheckpoints: mergedCheckpoints,
+        quietMode: baseState.quietMode ?? Boolean(local.quietMode),
         defaultSlowAudio:
-          (guestCarryover ?? rawCloud).defaultSlowAudio ??
-          Boolean(local.defaultSlowAudio),
+          baseState.defaultSlowAudio ?? Boolean(local.defaultSlowAudio),
       };
 
+      saveUnitCheckpoints(snapshot.user.id, mergedCheckpoints);
       setProgress(resolved);
 
       if (guestCarryover) {
@@ -449,6 +499,7 @@ export function App() {
           defaultSlowAudio: Boolean(next.defaultSlowAudio),
         });
         if (userId) {
+          saveUnitCheckpoints(userId, next.unitCheckpoints);
           setSyncStatus('syncing');
           storageService.syncCloudProgress(next).then((res) => {
             setSyncStatus(res.ok ? 'synced' : 'error');
@@ -529,7 +580,7 @@ export function App() {
   );
 
   const handleSelectUnit = useCallback(
-    (unitId: string, resumeFromItemIndex = 0, autoStart = false) => {
+    (unitId: string, resumeFromItemIndex?: number, autoStart = false) => {
       if (
         route.view === 'today' ||
         route.view === 'learned' ||
@@ -537,10 +588,31 @@ export function App() {
       ) {
         setReturnTab(route.view);
       }
+
+      const unitMeta = syllabusIndex.units.find((u) => u.unit_id === unitId);
+      const itemCount = unitMeta?.item_count ?? 18;
+      const targetIndex =
+        typeof resumeFromItemIndex === 'number'
+          ? Math.max(0, resumeFromItemIndex)
+          : getUnitResumeIndex(unitId, itemCount, progressRef.current);
+
+      // Strict sequential logic gate for logged-in learners: never jump past unpassed chapters
+      if (userId) {
+        const lockInfo = getUnitLockInfo(
+          syllabusIndex,
+          progressRef.current,
+          unitId,
+          true
+        );
+        if (!lockInfo.unlocked) {
+          return;
+        }
+      }
+
       if (!userId && !isGuest) {
         setPendingUnitLaunch({
           unitId,
-          itemIndex: resumeFromItemIndex,
+          itemIndex: targetIndex,
           autoStart,
         });
         setAuthModalOpen(true);
@@ -549,7 +621,7 @@ export function App() {
       navigate({
         view: 'unit',
         unitId,
-        itemIndex: resumeFromItemIndex,
+        itemIndex: targetIndex,
         autoStart,
       });
     },
@@ -636,6 +708,17 @@ export function App() {
         ? 'learned'
         : 'today';
 
+  const enforceSequentialLock = Boolean(userEmail);
+  const currentUnitLockInfo =
+    route.view === 'unit'
+      ? getUnitLockInfo(
+          syllabusIndex,
+          progress,
+          route.unitId,
+          enforceSequentialLock
+        )
+      : null;
+
   return (
     <div className="flex min-h-screen flex-col bg-[#000000] text-[#FFFFFF]">
       {!inLesson && (
@@ -655,20 +738,31 @@ export function App() {
 
       <div className="flex-1">
         <Suspense fallback={<RouteLoadingFallback />}>
-          {route.view === 'unit' ? (
+          {route.view === 'unit' && currentUnitLockInfo ? (
             <LessonRunner
               unitId={route.unitId}
-              initialItemIndex={route.itemIndex}
+              initialItemIndex={
+                route.itemIndex > 0
+                  ? route.itemIndex
+                  : getUnitResumeIndex(
+                      route.unitId,
+                      unitItemCounts[route.unitId] ?? 18,
+                      progress
+                    )
+              }
               autoStart={Boolean(route.autoStart)}
               scriptMode={progress.scriptMode}
               quietMode={Boolean(progress.quietMode)}
               defaultSlowAudio={Boolean(progress.defaultSlowAudio)}
               isGuest={isGuest && !userEmail}
+              progress={progress}
+              lockInfo={currentUnitLockInfo}
               onChangeScriptMode={handleScriptModeChange}
               onCheckpoint={handleCheckpoint}
               onDrillPass={handleDrillPass}
               onDrillMiss={handleDrillMiss}
               onUnitComplete={handleUnitComplete}
+              onOpenUnit={(uid, idx, start) => handleSelectUnit(uid, idx, start)}
               onExit={handleExitLesson}
               onOpenAuthModal={() => setAuthModalOpen(true)}
             />
@@ -677,7 +771,7 @@ export function App() {
               progress={progress}
               userEmail={userEmail}
               isGuest={isGuest}
-              onStartUnit={(id) => handleSelectUnit(id, 0, false)}
+              onStartUnit={(id) => handleSelectUnit(id, undefined, false)}
               onBackToToday={() => handleNavigateTab('today')}
               onOpenAuthModal={() => setAuthModalOpen(true)}
             />
@@ -687,8 +781,9 @@ export function App() {
               progress={progress}
               scriptMode={progress.scriptMode}
               isGuest={isGuest && !userEmail}
+              enforceSequentialLock={enforceSequentialLock}
               syncStatus={syncStatus}
-              onSelectUnit={(id) => handleSelectUnit(id, 0, false)}
+              onSelectUnit={(id) => handleSelectUnit(id, undefined, false)}
               onBackToToday={() => handleNavigateTab('today')}
             />
           ) : (
@@ -700,6 +795,7 @@ export function App() {
               userEmail={userEmail}
               userDisplayName={userDisplayName}
               isGuest={isGuest}
+              enforceSequentialLock={enforceSequentialLock}
               syncStatus={syncStatus}
               onSelectUnit={handleSelectUnit}
               onOpenLearned={() => handleNavigateTab('learned')}

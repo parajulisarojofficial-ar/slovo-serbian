@@ -510,6 +510,41 @@ describe('quizGenerator (4-option contextual fill-in-the-blank)', () => {
       }
     }
   });
+
+  it('provides valid 10–12 question Mastery Quizzes across all 5 A0 units (56 questions total)', () => {
+    let totalQuizQuestions = 0;
+    for (const unit of A0_UNITS) {
+      expect(unit.unit_quiz).toBeDefined();
+      const mq = unit.unit_quiz!;
+      expect(mq.pass_threshold_percent).toBeGreaterThanOrEqual(80);
+      expect(mq.questions.length).toBeGreaterThanOrEqual(10);
+      expect(mq.questions.length).toBeLessThanOrEqual(12);
+
+      const seenIds = new Set<string>();
+      for (const q of mq.questions) {
+        expect(seenIds.has(q.id)).toBe(false);
+        seenIds.add(q.id);
+        expect(q.prompt.trim().length).toBeGreaterThan(0);
+        expect(q.explanation.trim().length).toBeGreaterThan(0);
+        expect(q.options).toHaveLength(4);
+        expect(q.correct_index).toBeGreaterThanOrEqual(0);
+        expect(q.correct_index).toBeLessThan(4);
+
+        const uniqueOpts = new Set(
+          q.options.map((o) => o.cyrillic.trim().toLowerCase())
+        );
+        expect(uniqueOpts.size).toBe(4);
+
+        for (const opt of q.options) {
+          if (!opt.english) {
+            expect(cyrillicToLatin(opt.cyrillic)).toBe(opt.latin);
+          }
+        }
+        totalQuizQuestions += 1;
+      }
+    }
+    expect(totalQuizQuestions).toBe(56);
+  });
 });
 
 describe('learnedVocabulary', () => {

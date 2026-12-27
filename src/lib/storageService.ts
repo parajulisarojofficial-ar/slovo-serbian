@@ -1,4 +1,9 @@
-import type { CEFRLevel, ScriptMode, SyllabusIndex } from '../types/curriculum';
+import type {
+  CEFRLevel,
+  ScriptMode,
+  SyllabusIndex,
+  SyllabusUnitMeta,
+} from '../types/curriculum';
 
 export interface WeakItemRecord {
   itemId: string;
@@ -26,9 +31,16 @@ export interface UserProgressState {
   defaultSlowAudio?: boolean;
   lastUnitId: string | null;
   lastItemIndex: number;
+  unitCheckpoints?: Record<string, number>;
   completedUnits: Record<string, UnitProgressRecord>;
   completedItems: Record<string, number>;
   weakItems: Record<string, WeakItemRecord>;
+}
+
+export interface UnitLockInfo {
+  unlocked: boolean;
+  requiredUnit: SyllabusUnitMeta | null;
+  nextUnit: SyllabusUnitMeta | null;
 }
 
 export interface LevelProgressSummary {
@@ -65,6 +77,7 @@ export function createDefaultState(): UserProgressState {
     defaultSlowAudio: false,
     lastUnitId: null,
     lastItemIndex: 0,
+    unitCheckpoints: {},
     completedUnits: {},
     completedItems: {},
     weakItems: {},
@@ -114,11 +127,210 @@ export function applyCheckpoint(
   unitId: string,
   itemIndex: number
 ): UserProgressState {
+  const safeIndex = Math.max(0, Math.round(itemIndex));
+  const prevCheckpoints = state.unitCheckpoints ?? {};
+  const nextCheckpoints = {
+    ...prevCheckpoints,
+    [unitId]: safeIndex,
+  };
+
+  // Preserve the learner's active unfinished career unit if they are merely
+  // reviewing an already-completed earlier unit.
+  const isReviewingCompleted = Boolean(state.completedUnits[unitId]);
+  const hasUnfinishedLastUnit =
+    Boolean(state.lastUnitId) &&
+    state.lastUnitId !== unitId &&
+    !state.completedUnits[state.lastUnitId!];
+
+  if (isReviewingCompleted && hasUnfinishedLastUnit) {
+    return {
+      ...state,
+      unitCheckpoints: nextCheckpoints,
+    };
+  }
+
   return {
     ...state,
     lastUnitId: unitId,
-    lastItemIndex: itemIndex,
+    lastItemIndex: safeIndex,
+    unitCheckpoints: nextCheckpoints,
   };
+}
+
+/**
+ * Computes the exact per-unit item index to resume without losing progress when
+ * visiting other units. Falls back deterministically to `completedItems` so
+ * cross-device Supabase sync always restores the exact next uncompleted item.
+ */
+export function getUnitResumeIndex(
+  unitId: string,
+  itemCount: number,
+  progress: UserProgressState
+): number {
+  const cap = Math.max(1, itemCount);
+
+  // If unit is already fully completed, reviewing starts cleanly at item 0
+  // unless an explicit mid-review checkpoint exists.
+  const saved = progress.unitCheckpoints?.[unitId];
+  if (typeof saved === 'number' && Number.isFinite(saved) && saved > 0) {
+    return Math.min(Math.round(saved), cap - 1);
+  }
+
+  if (
+    progress.lastUnitId === unitId &&
+    typeof progress.lastItemIndex === 'number' &&
+    progress.lastItemIndex > 0
+  ) {
+    return Math.min(Math.round(progress.lastItemIndex), cap - 1);
+  }
+
+  if (progress.completedUnits[unitId]) {
+    return 0;
+  }
+
+  // Derive the first uncompleted item from synced `completedItems`
+  let firstUncompleted = -1;
+  let completedAny = false;
+  for (let i = 0; i < cap; i++) {
+    const itemId = `${unitId}-${String(i + 1).padStart(2, '0')}`;
+    if ((progress.completedItems[itemId] ?? 0) > 0) {
+      completedAny = true;
+    } else if (firstUncompleted === -1) {
+      firstUncompleted = i;
+    }
+  }
+
+  if (!completedAny) return 0;
+  if (firstUncompleted === -1) return cap - 1;
+  return firstUncompleted;
+}
+
+/**
+ * Counts how many unique items in a unit have been completed at least once.
+ */
+export function countUnitCompletedItems(
+  unitId: string,
+  itemCount: number,
+  progress: UserProgressState
+): number {
+  const cap = Math.max(1, itemCount);
+  if (progress.completedUnits[unitId]) return cap;
+  const prefix = `${unitId}-`;
+  let count = 0;
+  for (const [id, hits] of Object.entries(progress.completedItems)) {
+    if (hits > 0 && id.startsWith(prefix)) {
+      count += 1;
+    }
+  }
+  return Math.min(cap, count);
+}
+
+/**
+ * Returns true once every item in a unit has been practiced at least once
+ * (or the unit is already marked complete), enabling direct entry/retake of
+ * the End-of-Unit Mastery Quiz.
+ */
+export function areUnitDrillsComplete(
+  unitId: string,
+  itemCount: number,
+  progress: UserProgressState
+): boolean {
+  const cap = Math.max(1, itemCount);
+  if (progress.completedUnits[unitId]) return true;
+  for (let i = 0; i < cap; i++) {
+    const itemId = `${unitId}-${String(i + 1).padStart(2, '0')}`;
+    if ((progress.completedItems[itemId] ?? 0) <= 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function getOrderedActiveUnits(
+  syllabus: SyllabusIndex
+): SyllabusUnitMeta[] {
+  return syllabus.units
+    .filter((u) => u.status === 'active')
+    .sort((a, b) => a.order - b.order);
+}
+
+/**
+ * Returns the learner's current sequential frontier unit — the first active
+ * unit not yet passed in syllabus order (or the final active unit if all are done).
+ */
+export function getActiveFrontierUnit(
+  syllabus: SyllabusIndex,
+  progress: UserProgressState
+): SyllabusUnitMeta | null {
+  const active = getOrderedActiveUnits(syllabus);
+  if (!active.length) return null;
+  return (
+    active.find((u) => !progress.completedUnits[u.unit_id]) ??
+    active[active.length - 1]
+  );
+}
+
+/**
+ * Enforces strict sequential chapter locking for logged-in learners:
+ * - A0-U01 is always unlocked.
+ * - Each subsequent active unit unlocks ONLY after all preceding units have been passed.
+ * - Previously passed units always remain unlocked for review without erasing frontier progress.
+ */
+export function getUnitLockInfo(
+  syllabus: SyllabusIndex,
+  progress: UserProgressState,
+  unitId: string,
+  enforceLock: boolean
+): UnitLockInfo {
+  const active = getOrderedActiveUnits(syllabus);
+  const idx = active.findIndex((u) => u.unit_id === unitId);
+  if (idx === -1) {
+    return { unlocked: false, requiredUnit: null, nextUnit: null };
+  }
+
+  const nextUnit = active[idx + 1] ?? null;
+
+  if (!enforceLock || idx === 0) {
+    return { unlocked: true, requiredUnit: null, nextUnit };
+  }
+
+  const firstUnpassedIdx = active.findIndex(
+    (u) => !progress.completedUnits[u.unit_id]
+  );
+
+  // All active units completed -> everything is unlocked
+  if (firstUnpassedIdx === -1) {
+    return { unlocked: true, requiredUnit: null, nextUnit };
+  }
+
+  if (idx <= firstUnpassedIdx) {
+    return { unlocked: true, requiredUnit: null, nextUnit };
+  }
+
+  return {
+    unlocked: false,
+    requiredUnit: active[firstUnpassedIdx],
+    nextUnit,
+  };
+}
+
+export function isLevelUnlockedForUser(
+  syllabus: SyllabusIndex,
+  progress: UserProgressState,
+  level: CEFRLevel,
+  enforceLock: boolean
+): boolean {
+  if (!enforceLock) return true;
+  const levelUnits = getOrderedActiveUnits(syllabus).filter(
+    (u) => u.level === level
+  );
+  if (!levelUnits.length) return false;
+  return getUnitLockInfo(
+    syllabus,
+    progress,
+    levelUnits[0].unit_id,
+    enforceLock
+  ).unlocked;
 }
 
 export function applyDrillPass(
@@ -185,13 +397,21 @@ export function applyUnitCompletion(
   const today = getTodayIso();
   const baseTodayXp = nextState.todayXpDate === today ? (nextState.todayXp ?? 0) : 0;
 
+  const nextCheckpoints = { ...(nextState.unitCheckpoints ?? {}) };
+  delete nextCheckpoints[unitId];
+  const keepExistingLast =
+    Boolean(nextState.lastUnitId) &&
+    nextState.lastUnitId !== unitId &&
+    !nextState.completedUnits[nextState.lastUnitId!];
+
   return {
     ...nextState,
     xp: nextState.xp + bonusXp,
     todayXp: baseTodayXp + bonusXp,
     todayXpDate: today,
-    lastUnitId: unitId,
-    lastItemIndex: 0,
+    lastUnitId: keepExistingLast ? nextState.lastUnitId : unitId,
+    lastItemIndex: keepExistingLast ? nextState.lastItemIndex : 0,
+    unitCheckpoints: nextCheckpoints,
     completedUnits: {
       ...nextState.completedUnits,
       [unitId]: {

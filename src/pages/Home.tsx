@@ -1,8 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CEFRLevel, ScriptMode, SyllabusIndex } from '../types/curriculum';
 import {
+  areUnitDrillsComplete,
   computeLevelPercentages,
+  countUnitCompletedItems,
+  getActiveFrontierUnit,
   getTodayXp,
+  getUnitLockInfo,
+  getUnitResumeIndex,
+  isLevelUnlockedForUser,
   type UserProgressState,
 } from '../lib/storageService';
 import {
@@ -22,6 +28,7 @@ interface HomeProps {
   userEmail: string | null;
   userDisplayName?: string | null;
   isGuest: boolean;
+  enforceSequentialLock?: boolean;
   syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
   onSelectUnit: (
     unitId: string,
@@ -106,6 +113,7 @@ export function Home({
   userEmail,
   userDisplayName,
   isGuest,
+  enforceSequentialLock = false,
   syncStatus,
   onSelectUnit,
   onOpenLearned,
@@ -114,6 +122,11 @@ export function Home({
 }: HomeProps) {
   const [guestBannerDismissed, setGuestBannerDismissed] = useState(false);
   const [faqOpen, setFaqOpen] = useState(false);
+  const [lockedNotice, setLockedNotice] = useState<{
+    unitId: string;
+    requiredUnitId: string;
+    requiredTitle: string;
+  } | null>(null);
 
   const allActiveUnits = useMemo(
     () =>
@@ -136,25 +149,23 @@ export function Home({
   }, [allActiveUnits]);
 
   const upNextUnit = useMemo(() => {
+    // For logged-in users, ALWAYS anchor "Continue / Up Next" to their exact sequential
+    // frontier unit so peeking at another unit never erases their learning career.
+    if (enforceSequentialLock) {
+      return getActiveFrontierUnit(syllabus, progress) ?? allActiveUnits[0];
+    }
     if (progress.lastUnitId) {
       const last = allActiveUnits.find((u) => u.unit_id === progress.lastUnitId);
       if (
         last &&
-        (!progress.completedUnits[last.unit_id] || progress.lastItemIndex > 0)
+        (!progress.completedUnits[last.unit_id] ||
+          getUnitResumeIndex(last.unit_id, last.item_count ?? 18, progress) > 0)
       ) {
         return last;
       }
     }
-    const firstIncomplete = allActiveUnits.find(
-      (u) => !progress.completedUnits[u.unit_id]
-    );
-    return firstIncomplete ?? allActiveUnits[0];
-  }, [
-    allActiveUnits,
-    progress.completedUnits,
-    progress.lastItemIndex,
-    progress.lastUnitId,
-  ]);
+    return getActiveFrontierUnit(syllabus, progress) ?? allActiveUnits[0];
+  }, [allActiveUnits, enforceSequentialLock, progress, syllabus]);
 
   const [selectedPathLevel, setSelectedPathLevel] = useState<CEFRLevel>(
     () => upNextUnit?.level ?? 'A0'
@@ -187,32 +198,23 @@ export function Home({
   const todayXp = getTodayXp(progress);
 
   const upNextTotal = upNextUnit?.item_count ?? 18;
-  const upNextPrefix = upNextUnit ? `${upNextUnit.unit_id}-` : '';
   const upNextCompletedItems = useMemo(() => {
     if (!upNextUnit) return 0;
-    if (progress.completedUnits[upNextUnit.unit_id]) return upNextTotal;
-    const uniqueDone = Object.keys(progress.completedItems).filter((id) =>
-      id.startsWith(upNextPrefix)
-    ).length;
-    return Math.min(upNextTotal, uniqueDone);
-  }, [
-    progress.completedItems,
-    progress.completedUnits,
-    upNextPrefix,
-    upNextTotal,
-    upNextUnit,
-  ]);
+    return countUnitCompletedItems(upNextUnit.unit_id, upNextTotal, progress);
+  }, [progress, upNextTotal, upNextUnit]);
 
-  const resumeIndex =
-    upNextUnit && progress.lastUnitId === upNextUnit.unit_id
-      ? Math.min(progress.lastItemIndex, Math.max(0, upNextTotal - 1))
-      : upNextCompletedItems > 0 && upNextCompletedItems < upNextTotal
-        ? upNextCompletedItems
-        : 0;
+  const resumeIndex = upNextUnit
+    ? getUnitResumeIndex(upNextUnit.unit_id, upNextTotal, progress)
+    : 0;
 
-  const isStarted =
-    upNextCompletedItems > 0 ||
-    (upNextUnit && progress.lastUnitId === upNextUnit.unit_id && resumeIndex > 0);
+  const upNextReadyForQuiz = Boolean(
+    upNextUnit &&
+      upNextUnit.level === 'A0' &&
+      !progress.completedUnits[upNextUnit.unit_id] &&
+      areUnitDrillsComplete(upNextUnit.unit_id, upNextTotal, progress)
+  );
+
+  const isStarted = upNextCompletedItems > 0 || resumeIndex > 0;
   const currentStepDisplay = Math.min(
     upNextTotal,
     Math.max(upNextCompletedItems, resumeIndex)
@@ -228,13 +230,15 @@ export function Home({
   );
   const firstName = userDisplayName?.trim().split(/\s+/)[0] ?? null;
 
-  const primaryCtaLabel = userEmail
-    ? isStarted
-      ? 'Continue Lesson →'
-      : 'Continue Learning →'
-    : isStarted
-      ? 'Resume Lesson →'
-      : 'Start Lesson →';
+  const primaryCtaLabel = upNextReadyForQuiz
+    ? 'Take Mastery Quiz →'
+    : userEmail
+      ? isStarted
+        ? 'Continue Lesson →'
+        : 'Continue Learning →'
+      : isStarted
+        ? 'Resume Lesson →'
+        : 'Start Lesson →';
 
   const upNextVisual = upNextUnit ? getUnitVisual(upNextUnit.unit_id) : null;
 
@@ -360,7 +364,11 @@ export function Home({
             <button
               type="button"
               onClick={() =>
-                onSelectUnit(upNextUnit.unit_id, resumeIndex, Boolean(isStarted))
+                onSelectUnit(
+                  upNextUnit.unit_id,
+                  resumeIndex,
+                  Boolean(isStarted && !upNextReadyForQuiz)
+                )
               }
               className="slovo-tactile inline-flex min-h-[54px] flex-1 items-center justify-center rounded-2xl border-b-[#B45309] bg-[#F59E0B] px-6 font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
             >
@@ -436,19 +444,35 @@ export function Home({
                 const isSelected = selectedPathLevel === lvl;
                 const lvlSummary = levels.find((l) => l.level === lvl);
                 const count = allActiveUnits.filter((u) => u.level === lvl).length;
+                const levelUnlocked = isLevelUnlockedForUser(
+                  syllabus,
+                  progress,
+                  lvl,
+                  enforceSequentialLock
+                );
                 return (
                   <button
                     key={lvl}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    onClick={() => setSelectedPathLevel(lvl)}
+                    onClick={() => {
+                      setSelectedPathLevel(lvl);
+                      setLockedNotice(null);
+                    }}
                     className={`min-h-[44px] rounded-xl px-3 text-xs font-extrabold transition-colors sm:px-3.5 ${
                       isSelected
                         ? 'bg-[#F59E0B] text-[#000000]'
-                        : 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                        : levelUnlocked
+                          ? 'text-[#B3B3B3] hover:text-[#FFFFFF]'
+                          : 'text-[#8A8A8A] hover:text-[#B3B3B3]'
                     }`}
                   >
+                    {!levelUnlocked && (
+                      <span className="mr-1" aria-hidden="true">
+                        🔒
+                      </span>
+                    )}
                     {lvl}{' '}
                     <span
                       className={`font-semibold tabular-nums ${
@@ -466,17 +490,100 @@ export function Home({
           )}
         </div>
 
+        {lockedNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="slovo-fade-up scroll-mt-36 flex flex-col gap-3 rounded-2xl border border-[#F59E0B]/60 bg-[#141008] px-4 py-3.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex items-start justify-between gap-2 sm:flex-1 sm:items-center">
+              <p className="min-w-0 flex-1 leading-relaxed text-[#FCD34D]">
+                <span className="font-bold">🔒 {lockedNotice.unitId} is locked.</span>{' '}
+                Complete{' '}
+                <span className="font-bold text-[#FFFFFF]">
+                  {lockedNotice.requiredUnitId}
+                </span>{' '}
+                ({formatScriptCopy(lockedNotice.requiredTitle, scriptMode)}) first to
+                unlock the next chapter.
+              </p>
+              <button
+                type="button"
+                onClick={() => setLockedNotice(null)}
+                aria-label="Dismiss locked chapter notice"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-sm font-bold text-[#B3B3B3] hover:text-[#FFFFFF] sm:hidden"
+              >
+                ×
+              </button>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const reqId = lockedNotice.requiredUnitId;
+                  setLockedNotice(null);
+                  onSelectUnit(reqId, undefined, false);
+                }}
+                className="min-h-[44px] flex-1 rounded-xl bg-[#F59E0B] px-4 text-xs font-extrabold text-[#000000] hover:bg-[#FBBF24] sm:flex-none"
+              >
+                Go to {lockedNotice.requiredUnitId} →
+              </button>
+              <button
+                type="button"
+                onClick={() => setLockedNotice(null)}
+                aria-label="Dismiss locked chapter notice"
+                className="hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-sm font-bold text-[#B3B3B3] hover:text-[#FFFFFF] sm:flex"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        )}
+
         <ol className="relative space-y-3">
           {pathUnits.map((unit, idx) => {
             const completion = progress.completedUnits[unit.unit_id];
             const isCurrent = upNextUnit?.unit_id === unit.unit_id;
             const visual = getUnitVisual(unit.unit_id);
+            const unitCapacity = unit.item_count ?? 18;
+            const lockInfo = getUnitLockInfo(
+              syllabus,
+              progress,
+              unit.unit_id,
+              enforceSequentialLock
+            );
+            const isLocked = !lockInfo.unlocked;
+            const unitResume = getUnitResumeIndex(
+              unit.unit_id,
+              unitCapacity,
+              progress
+            );
+            const unitDone = countUnitCompletedItems(
+              unit.unit_id,
+              unitCapacity,
+              progress
+            );
+            const readyForQuiz =
+              !completion &&
+              !isLocked &&
+              unit.level === 'A0' &&
+              areUnitDrillsComplete(unit.unit_id, unitCapacity, progress);
+
             const countText =
               unit.unit_id === 'A0-U01'
-                ? `${unit.item_count ?? 30} letters`
+                ? `${unitCapacity} letters · 12-Q quiz`
                 : unit.level === 'A0'
-                  ? `${unit.item_count ?? 18} words`
-                  : `${unit.item_count ?? 18} phrases`;
+                  ? `${unitCapacity} words · 11-Q quiz`
+                  : `${unitCapacity} phrases`;
+
+            const statusSubtitle = completion
+              ? `Completed · ${completion.bestAccuracy}%`
+              : isLocked
+                ? `Locked · Pass ${lockInfo.requiredUnit?.unit_id ?? 'previous unit'} first`
+                : readyForQuiz
+                  ? 'Lessons done · Ready for Mastery Quiz'
+                  : unitDone > 0 || unitResume > 0
+                    ? `In progress · ${Math.max(unitDone, unitResume)} / ${unitCapacity}`
+                    : countText;
 
             return (
               <li key={unit.unit_id} className="relative">
@@ -490,31 +597,39 @@ export function Home({
                 )}
                 <button
                   type="button"
-                  onClick={() =>
-                    onSelectUnit(
-                      unit.unit_id,
-                      unit.unit_id === progress.lastUnitId
-                        ? progress.lastItemIndex
-                        : 0,
-                      false
-                    )
-                  }
-                  className={`group relative z-10 flex min-h-[76px] w-full items-center gap-4 rounded-3xl border px-4 py-3.5 text-left transition-all active:scale-[0.99] ${
-                    completion
-                      ? 'border-[#10B981]/50 bg-[#0D0D0D] hover:border-[#10B981]'
-                      : isCurrent
-                        ? 'border-[#F59E0B] bg-[#0D0D0D] hover:bg-[#141414]'
-                        : 'border-[#262626] bg-[#0D0D0D] hover:border-[#404040] hover:bg-[#141414]'
+                  aria-disabled={isLocked || undefined}
+                  onClick={() => {
+                    if (isLocked && lockInfo.requiredUnit) {
+                      setLockedNotice({
+                        unitId: unit.unit_id,
+                        requiredUnitId: lockInfo.requiredUnit.unit_id,
+                        requiredTitle: lockInfo.requiredUnit.title,
+                      });
+                      return;
+                    }
+                    setLockedNotice(null);
+                    onSelectUnit(unit.unit_id, unitResume, false);
+                  }}
+                  className={`group relative z-10 flex min-h-[76px] w-full items-center gap-4 rounded-3xl border px-4 py-3.5 text-left transition-all ${
+                    isLocked
+                      ? 'border-[#1A1A1A] bg-[#080808] opacity-75 hover:border-[#2E2E2E]'
+                      : completion
+                        ? 'border-[#10B981]/50 bg-[#0D0D0D] active:scale-[0.99] hover:border-[#10B981]'
+                        : isCurrent
+                          ? 'border-[#F59E0B] bg-[#0D0D0D] active:scale-[0.99] hover:bg-[#141414]'
+                          : 'border-[#262626] bg-[#0D0D0D] active:scale-[0.99] hover:border-[#404040] hover:bg-[#141414]'
                   }`}
                 >
                   {/* Visual Node Circle */}
                   <span
                     className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border text-xl ${
-                      completion
-                        ? 'border-[#10B981] bg-[#10B981]/15'
-                        : isCurrent
-                          ? 'border-[#F59E0B] bg-[#F59E0B]/15'
-                          : 'border-[#262626] bg-[#161616]'
+                      isLocked
+                        ? 'border-[#222222] bg-[#101010] grayscale'
+                        : completion
+                          ? 'border-[#10B981] bg-[#10B981]/15'
+                          : isCurrent
+                            ? 'border-[#F59E0B] bg-[#F59E0B]/15'
+                            : 'border-[#262626] bg-[#161616]'
                     }`}
                     aria-hidden="true"
                   >
@@ -531,14 +646,16 @@ export function Home({
                     )}
                     <span
                       className={`absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold ${
-                        completion
-                          ? 'bg-[#10B981] text-[#000000]'
-                          : isCurrent
-                            ? 'bg-[#F59E0B] text-[#000000]'
-                            : 'bg-[#262626] text-[#B3B3B3]'
+                        isLocked
+                          ? 'bg-[#262626] text-[#A3A3A3]'
+                          : completion
+                            ? 'bg-[#10B981] text-[#000000]'
+                            : isCurrent
+                              ? 'bg-[#F59E0B] text-[#000000]'
+                              : 'bg-[#262626] text-[#B3B3B3]'
                       }`}
                     >
-                      {completion ? '✓' : idx + 1}
+                      {isLocked ? '🔒' : completion ? '✓' : idx + 1}
                     </span>
                   </span>
 
@@ -547,23 +664,43 @@ export function Home({
                       <span className="font-mono text-xs font-semibold text-[#A3A3A3]">
                         {unit.unit_id}
                       </span>
+                      {readyForQuiz && (
+                        <span className="rounded-md bg-[#F59E0B]/15 px-1.5 py-0.5 text-[11px] font-bold text-[#F59E0B]">
+                          Quiz Ready
+                        </span>
+                      )}
                     </div>
-                    <h3 className="mt-0.5 font-display text-base font-extrabold text-[#FFFFFF]">
+                    <h3
+                      className={`mt-0.5 font-display text-base font-extrabold ${
+                        isLocked ? 'text-[#A3A3A3]' : 'text-[#FFFFFF]'
+                      }`}
+                    >
                       {formatScriptCopy(unit.title, scriptMode)}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#B3B3B3]">
-                      {completion ? `Completed · ${completion.bestAccuracy}%` : countText}
+                    <p
+                      className={`mt-0.5 text-xs ${
+                        readyForQuiz
+                          ? 'font-semibold text-[#F59E0B]'
+                          : isLocked
+                            ? 'text-[#8A8A8A]'
+                            : 'text-[#B3B3B3]'
+                      }`}
+                    >
+                      {statusSubtitle}
                     </p>
                   </div>
 
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold transition-colors ${
-                      isCurrent
-                        ? 'bg-[#F59E0B] text-[#000000]'
-                        : 'bg-[#161616] text-[#B3B3B3] group-hover:text-[#FFFFFF]'
+                      isLocked
+                        ? 'bg-[#121212] text-[#737373]'
+                        : isCurrent
+                          ? 'bg-[#F59E0B] text-[#000000]'
+                          : 'bg-[#161616] text-[#B3B3B3] group-hover:text-[#FFFFFF]'
                     }`}
+                    aria-hidden="true"
                   >
-                    →
+                    {isLocked ? '🔒' : '→'}
                   </span>
                 </button>
               </li>

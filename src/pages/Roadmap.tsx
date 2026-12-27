@@ -12,6 +12,7 @@ interface RoadmapProps {
   progress: UserProgressState;
   scriptMode: ScriptMode;
   isGuest: boolean;
+  enforceSequentialLock?: boolean;
   syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
   onSelectUnit: (unitId: string) => void;
   onBackToToday: () => void;
@@ -22,6 +23,7 @@ export function Roadmap({
   progress,
   scriptMode,
   isGuest,
+  enforceSequentialLock = false,
   syncStatus,
   onSelectUnit,
   onBackToToday,
@@ -60,6 +62,7 @@ export function Roadmap({
         syllabus={syllabus}
         progress={progress}
         scriptMode={scriptMode}
+        enforceSequentialLock={enforceSequentialLock}
         onSelectUnit={onSelectUnit}
       />
     </main>

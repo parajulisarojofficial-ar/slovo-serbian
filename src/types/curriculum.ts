@@ -40,6 +40,37 @@ export interface SoundTrapSpec {
   explanation?: string;
 }
 
+export interface UnitQuizOption {
+  cyrillic: string;
+  latin: string;
+  english?: string;
+}
+
+export interface UnitQuizQuestion {
+  id: string;
+  kind:
+    | 'audio_to_serbian'
+    | 'meaning_to_serbian'
+    | 'serbian_to_meaning'
+    | 'letter_sound'
+    | 'minimal_pair'
+    | 'context_dialogue';
+  prompt: string;
+  audio_key?: string;
+  audio_fallback_cyrillic?: string;
+  stimulus_cyrillic?: string;
+  stimulus_latin?: string;
+  options: UnitQuizOption[];
+  correct_index: number;
+  explanation: string;
+}
+
+export interface UnitQuizSpec {
+  title: string;
+  pass_threshold_percent: number;
+  questions: UnitQuizQuestion[];
+}
+
 export interface LetterPracticeWord {
   cyrillic: string;
   latin: string;
@@ -85,6 +116,7 @@ export interface UnitData {
   title: string;
   grammar_points: string[];
   items: LessonItem[];
+  unit_quiz?: UnitQuizSpec;
 }
 
 export type UnitStatus = 'active' | 'coming_soon';

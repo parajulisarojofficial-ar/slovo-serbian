@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'slovo-shell-v11';
-const ASSETS_CACHE = 'slovo-assets-v9';
+const SHELL_CACHE = 'slovo-shell-v12';
+const ASSETS_CACHE = 'slovo-assets-v10';
 const IMAGES_CACHE = 'slovo-images-v9';
 const AUDIO_CACHE = 'slovo-audio-v8';
 const FONT_CACHE = 'slovo-fonts-v7';

@@ -60,11 +60,11 @@ Serbian is strictly phonetic (one letter = one sound, Vuk Karadžić's standard)
 ## 3. Active Curriculum Units (25 Units Live & Playable Now)
 
 ### CEFR A0 — Foundations & Dual Script (5 Units, 102 Items)
-- **A0-U01 — The Serbian Azbuka (А–Ш)** (https://serbian.sarojparajuli.com.np/unit/A0-U01): 30 letters, 60 native-audio words, color/shape-coded categories, speaking checks, and contextual quizzes.
-- **A0-U02 — Visual False Friends** (https://serbian.sarojparajuli.com.np/unit/A0-U02): 18 high-frequency words focusing on В/V, Н/N, Р/R, С/S, Х/H.
-- **A0-U03 — Unique Cyrillic & Digraphs** (https://serbian.sarojparajuli.com.np/unit/A0-U03): 18 core words training Б, Г, Д, Ж, З, И, Л, П, Ф, Ц, Ч, Ш plus Љ/Lj, Њ/Nj, Џ/Dž.
-- **A0-U04 — Sound Traps (Minimal Pairs)** (https://serbian.sarojparajuli.com.np/unit/A0-U04): 18 words with ear-training contrasts (чај vs ћао, џак vs ђак, шала vs сала, жут vs зуб) and syllabic R.
-- **A0-U05 — Script Flip & Essential Greetings** (https://serbian.sarojparajuli.com.np/unit/A0-U05): 18 essential Serbian greetings and survival phrases.
+- **A0-U01 — The Serbian Azbuka (А–Ш)** (https://serbian.sarojparajuli.com.np/unit/A0-U01): 30 letters, 60 native-audio words, color/shape-coded categories, speaking checks, contextual drills, and a 12-question Mastery Quiz (80% pass).
+- **A0-U02 — Visual False Friends** (https://serbian.sarojparajuli.com.np/unit/A0-U02): 18 high-frequency words focusing on В/V, Н/N, Р/R, С/S, Х/H + an 11-question Mastery Quiz (80% pass).
+- **A0-U03 — Unique Cyrillic & Digraphs** (https://serbian.sarojparajuli.com.np/unit/A0-U03): 18 core words training Б, Г, Д, Ж, З, И, Л, П, Ф, Ц, Ч, Ш plus Љ/Lj, Њ/Nj, Џ/Dž + an 11-question Mastery Quiz (80% pass).
+- **A0-U04 — Sound Traps (Minimal Pairs)** (https://serbian.sarojparajuli.com.np/unit/A0-U04): 18 words with ear-training contrasts (чај vs ћао, џак vs ђак, шала vs сала, жут vs зуб), syllabic R, and an 11-question Mastery Quiz (80% pass).
+- **A0-U05 — Script Flip & Essential Greetings** (https://serbian.sarojparajuli.com.np/unit/A0-U05): 18 essential Serbian greetings and survival phrases + an 11-question Mastery Quiz (80% pass to unlock A1).
 
 ### CEFR A1 — Survival & Everyday Life (10 Units, 180 Items, Standard Ekavica)
 - **A1-U01 — Identity & Verb Biti (To Be)** (https://serbian.sarojparajuli.com.np/unit/A1-U01): Personal pronouns, 2nd-position clitics (`sam/si/je/smo/ste/su`), fused negation (`nisam/nije`), `zvati se`, and `ti` vs. polite `Vi`.

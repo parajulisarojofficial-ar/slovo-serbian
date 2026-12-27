@@ -19,7 +19,13 @@ import { AudioBar, SoundWave } from '../components/AudioBar';
 import { SpeakDrill } from '../components/SpeakDrill';
 import { FillBlankDrill } from '../components/FillBlankDrill';
 import { SoundTrapQuiz } from '../components/SoundTrapQuiz';
+import { UnitMasteryQuiz } from '../components/UnitMasteryQuiz';
 import { WordImage } from '../components/WordImage';
+import {
+  areUnitDrillsComplete,
+  type UnitLockInfo,
+  type UserProgressState,
+} from '../lib/storageService';
 
 interface LessonRunnerProps {
   unitId: string;
@@ -29,11 +35,14 @@ interface LessonRunnerProps {
   quietMode: boolean;
   defaultSlowAudio: boolean;
   isGuest: boolean;
+  progress: UserProgressState;
+  lockInfo: UnitLockInfo;
   onChangeScriptMode: (mode: ScriptMode) => void;
   onCheckpoint: (unitId: string, itemIndex: number) => void;
   onDrillPass: (itemId: string, xpEarned: number) => void;
   onDrillMiss: (unitId: string, itemId: string) => void;
   onUnitComplete: (unitId: string, accuracyPercent: number) => void;
+  onOpenUnit: (unitId: string, itemIndex?: number, autoStart?: boolean) => void;
   onExit: () => void;
   onOpenAuthModal: () => void;
 }
@@ -266,17 +275,20 @@ export function LessonRunner({
   quietMode,
   defaultSlowAudio,
   isGuest,
+  progress,
+  lockInfo,
   onChangeScriptMode,
   onCheckpoint,
   onDrillPass,
   onDrillMiss,
   onUnitComplete,
+  onOpenUnit,
   onExit,
   onOpenAuthModal,
 }: LessonRunnerProps) {
   const [unit, setUnit] = useState<UnitData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [phase, setPhase] = useState<'briefing' | 'drills' | 'summary'>(
+  const [phase, setPhase] = useState<'briefing' | 'drills' | 'quiz' | 'summary'>(
     'briefing'
   );
   const [stepIdx, setStepIdx] = useState(0);
@@ -362,9 +374,15 @@ export function LessonRunner({
     return found >= 0 ? found : 0;
   }, [steps, initialItemIndex]);
 
+  const drillsDoneForUnit = useMemo(() => {
+    if (!unit) return false;
+    return areUnitDrillsComplete(unit.unit_id, unit.items.length, progress);
+  }, [progress, unit]);
+
   useEffect(() => {
     if (
       autoStart &&
+      lockInfo.unlocked &&
       unit &&
       steps.length > 0 &&
       autoStartedUnit !== unit.unit_id
@@ -373,7 +391,14 @@ export function LessonRunner({
       setStepIdx(resumeStepIndex);
       setPhase('drills');
     }
-  }, [autoStart, autoStartedUnit, resumeStepIndex, steps.length, unit]);
+  }, [
+    autoStart,
+    autoStartedUnit,
+    lockInfo.unlocked,
+    resumeStepIndex,
+    steps.length,
+    unit,
+  ]);
 
   const currentStep = steps[stepIdx] ?? null;
 
@@ -403,10 +428,14 @@ export function LessonRunner({
     }
 
     if (nextIdx >= steps.length) {
-      const total = Math.max(1, cleanSteps + missedSteps);
-      const accuracy = Math.round((cleanSteps / total) * 100);
-      onUnitComplete(unit.unit_id, accuracy);
-      setPhase('summary');
+      if (unit.unit_quiz && unit.unit_quiz.questions.length > 0) {
+        setPhase('quiz');
+      } else {
+        const total = Math.max(1, cleanSteps + missedSteps);
+        const accuracy = Math.round((cleanSteps / total) * 100);
+        onUnitComplete(unit.unit_id, accuracy);
+        setPhase('summary');
+      }
     } else {
       setStepIdx(nextIdx);
       const nextItemIndex = steps[nextIdx]?.itemIndex ?? currentStep.itemIndex;
@@ -461,10 +490,14 @@ export function LessonRunner({
       }
 
       if (nextIdx >= steps.length) {
-        const total = Math.max(1, nextClean + nextMissed);
-        const accuracy = Math.round((nextClean / total) * 100);
-        onUnitComplete(unit.unit_id, accuracy);
-        setPhase('summary');
+        if (unit.unit_quiz && unit.unit_quiz.questions.length > 0) {
+          setPhase('quiz');
+        } else {
+          const total = Math.max(1, nextClean + nextMissed);
+          const accuracy = Math.round((nextClean / total) * 100);
+          onUnitComplete(unit.unit_id, accuracy);
+          setPhase('summary');
+        }
       } else {
         setStepIdx(nextIdx);
         const nextItemIndex = steps[nextIdx]?.itemIndex ?? currentStep.itemIndex;
@@ -497,9 +530,14 @@ export function LessonRunner({
         return;
       }
       if (e.key !== 'Enter') return;
+      if (!lockInfo.unlocked) return;
       if (phase === 'briefing' && unit) {
         e.preventDefault();
-        startDrills(resumeStepIndex > 0);
+        if (unit.unit_quiz && drillsDoneForUnit && !progress.completedUnits[unit.unit_id]) {
+          setPhase('quiz');
+        } else {
+          startDrills(resumeStepIndex > 0);
+        }
       } else if (phase === 'drills' && currentStep?.drill === 'study') {
         e.preventDefault();
         advanceStep(false, 5);
@@ -507,7 +545,18 @@ export function LessonRunner({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [advanceStep, currentStep, onExit, phase, resumeStepIndex, startDrills, unit]);
+  }, [
+    advanceStep,
+    currentStep,
+    drillsDoneForUnit,
+    lockInfo.unlocked,
+    onExit,
+    phase,
+    progress.completedUnits,
+    resumeStepIndex,
+    startDrills,
+    unit,
+  ]);
 
   const [showBriefingTips, setShowBriefingTips] = useState(false);
   const [showStudyTip, setShowStudyTip] = useState(false);
@@ -538,9 +587,11 @@ export function LessonRunner({
   const progressPct =
     phase === 'summary'
       ? 100
-      : phase === 'drills' && displayTotalSteps > 0
-        ? Math.round((displayStepNumber / displayTotalSteps) * 100)
-        : 0;
+      : phase === 'quiz'
+        ? 95
+        : phase === 'drills' && displayTotalSteps > 0
+          ? Math.round((displayStepNumber / displayTotalSteps) * 100)
+          : 0;
 
   return (
     <div className="min-h-screen bg-[#000000] text-[#FFFFFF]">
@@ -575,11 +626,15 @@ export function LessonRunner({
                 ) : null}
               </span>
               <span className="shrink-0 font-mono tabular-nums">
-                {phase === 'drills'
-                  ? `${displayStepNumber}/${displayTotalSteps}`
-                  : phase === 'summary'
-                    ? 'Done'
-                    : 'Overview'}
+                {!lockInfo.unlocked
+                  ? 'Locked'
+                  : phase === 'drills'
+                    ? `${displayStepNumber}/${displayTotalSteps}`
+                    : phase === 'quiz'
+                      ? 'Mastery Quiz'
+                      : phase === 'summary'
+                        ? 'Done'
+                        : 'Overview'}
               </span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#161616]">
@@ -650,7 +705,51 @@ export function LessonRunner({
         </div>
       )}
 
-      {loading ? (
+      {!lockInfo.unlocked ? (
+        <main className="slovo-fade-up mx-auto max-w-2xl px-4 py-12">
+          <div className="rounded-3xl border border-[#F59E0B]/50 bg-[#0D0D0D] p-6 text-center sm:p-10">
+            <div
+              className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-3xl"
+              aria-hidden="true"
+            >
+              🔒
+            </div>
+            <p className="mt-4 text-xs font-extrabold uppercase tracking-wide text-[#F59E0B]">
+              Chapter Locked
+            </p>
+            <h1 className="mt-1.5 font-display text-2xl font-extrabold text-[#FFFFFF] sm:text-3xl">
+              {unitId} unlocks after passing{' '}
+              {lockInfo.requiredUnit?.unit_id ?? 'earlier chapters'}
+            </h1>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#B3B3B3]">
+              {lockInfo.requiredUnit
+                ? `To protect your learning path and prevent skipped foundations, complete ${lockInfo.requiredUnit.unit_id} (${formatScriptCopy(lockInfo.requiredUnit.title, scriptMode)})${lockInfo.requiredUnit.level === 'A0' ? ' and pass its Mastery Quiz (80%+)' : ''} first.`
+                : 'Complete the previous chapter first to unlock this unit.'}
+            </p>
+
+            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+              {lockInfo.requiredUnit && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenUnit(lockInfo.requiredUnit!.unit_id, undefined, false)
+                  }
+                  className="slovo-tactile min-h-[54px] flex-1 rounded-2xl border-b-[#B45309] bg-[#F59E0B] px-6 font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+                >
+                  Continue {lockInfo.requiredUnit.unit_id} →
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onExit}
+                className="min-h-[54px] rounded-2xl border border-[#262626] bg-[#161616] px-6 text-sm font-semibold text-[#FFFFFF] hover:border-[#404040]"
+              >
+                Back to Today
+              </button>
+            </div>
+          </div>
+        </main>
+      ) : loading ? (
         <main className="mx-auto max-w-3xl px-4 py-16 text-center text-sm text-[#B3B3B3]">
           Loading {unitId}...
         </main>
@@ -717,6 +816,11 @@ export function LessonRunner({
                         ? `${unit.items.length} words`
                         : `${unit.items.length} phrases`}
                   </span>
+                  {unit.unit_quiz && (
+                    <span className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2 py-0.5 text-xs font-bold text-[#F59E0B]">
+                      {unit.unit_quiz.questions.length}-Q Mastery Quiz ({unit.unit_quiz.pass_threshold_percent}% pass)
+                    </span>
+                  )}
                   {quietMode && (
                     <span className="rounded-lg border border-[#262626] bg-[#161616] px-2 py-0.5 text-xs font-semibold text-[#B3B3B3]">
                       🔇 Quiet Mode
@@ -817,13 +921,32 @@ export function LessonRunner({
               </div>
             )}
 
-            <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2.5 border-t border-[#262626] bg-[#000000]/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:inset-auto sm:mt-6 sm:flex-row sm:border-t-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-              {resumeStepIndex > 0 ? (
+            <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2.5 border-t border-[#262626] bg-[#000000] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-12px_24px_rgba(0,0,0,0.95)] sm:static sm:inset-auto sm:mt-6 sm:flex-row sm:border-t-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+              {unit.unit_quiz && drillsDoneForUnit ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setPhase('quiz')}
+                    className="slovo-tactile min-h-[54px] flex-1 rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+                  >
+                    {progress.completedUnits[unit.unit_id]
+                      ? `Retake Mastery Quiz (${unit.unit_quiz.questions.length} Qs) →`
+                      : `Take Mastery Quiz (${unit.unit_quiz.questions.length} Qs) →`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => startDrills(false)}
+                    className="min-h-[52px] rounded-2xl border border-[#262626] bg-[#161616] px-5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040]"
+                  >
+                    Practice Lesson
+                  </button>
+                </>
+              ) : resumeStepIndex > 0 ? (
                 <>
                   <button
                     type="button"
                     onClick={() => startDrills(true)}
-                    className="min-h-[52px] flex-1 rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+                    className="slovo-tactile min-h-[54px] flex-1 rounded-2xl border-b-[#B45309] bg-[#F59E0B] font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
                   >
                     Resume at {isAlphabetUnit ? 'letter' : 'item'}{' '}
                     {initialItemIndex + 1} →{' '}
@@ -832,7 +955,7 @@ export function LessonRunner({
                   <button
                     type="button"
                     onClick={() => startDrills(false)}
-                    className="min-h-[52px] rounded-xl border border-[#262626] bg-[#161616] px-5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040]"
+                    className="min-h-[52px] rounded-2xl border border-[#262626] bg-[#161616] px-5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040]"
                   >
                     Restart
                   </button>
@@ -847,6 +970,27 @@ export function LessonRunner({
                 </button>
               )}
             </div>
+          </div>
+        </main>
+      ) : phase === 'quiz' && unit.unit_quiz ? (
+        <main className="mx-auto max-w-3xl px-4 py-4 pb-40 sm:py-6 sm:pb-12">
+          <div className="rounded-2xl border border-[#262626] bg-[#0D0D0D] p-5 sm:p-7">
+            <UnitMasteryQuiz
+              unitId={unit.unit_id}
+              unitTitle={unit.title}
+              quiz={unit.unit_quiz}
+              scriptMode={scriptMode}
+              defaultSpeed={defaultSpeed}
+              nextUnit={lockInfo.nextUnit}
+              isGuest={isGuest}
+              onPassQuiz={(accuracyPercent) => {
+                onUnitComplete(unit.unit_id, accuracyPercent);
+              }}
+              onReviewLesson={() => setPhase('briefing')}
+              onOpenNextUnit={(nextId) => onOpenUnit(nextId, 0, false)}
+              onExit={onExit}
+              onOpenAuthModal={onOpenAuthModal}
+            />
           </div>
         </main>
       ) : phase === 'summary' ? (
@@ -904,10 +1048,23 @@ export function LessonRunner({
             </div>
 
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              {lockInfo.nextUnit ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenUnit(lockInfo.nextUnit!.unit_id, 0, false)}
+                  className="slovo-tactile min-h-[54px] flex-1 rounded-2xl border-b-[#B45309] bg-[#F59E0B] px-5 font-display text-base font-extrabold text-[#000000] hover:bg-[#FBBF24]"
+                >
+                  Continue to {lockInfo.nextUnit.unit_id} →
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={onExit}
-                className="min-h-[52px] flex-1 rounded-xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]"
+                className={
+                  lockInfo.nextUnit
+                    ? 'min-h-[52px] rounded-2xl border border-[#262626] bg-[#161616] px-5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040]'
+                    : 'min-h-[52px] flex-1 rounded-2xl bg-[#F59E0B] text-sm font-bold text-[#000000] transition-all active:scale-[0.985] hover:bg-[#FBBF24]'
+                }
               >
                 Back to Today
               </button>
@@ -919,7 +1076,7 @@ export function LessonRunner({
                   setSessionXp(0);
                   startDrills(false);
                 }}
-                className="min-h-[52px] rounded-xl border border-[#262626] bg-[#161616] px-5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040]"
+                className="min-h-[52px] rounded-2xl border border-[#262626] bg-[#161616] px-5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#404040]"
               >
                 Practice Again
               </button>

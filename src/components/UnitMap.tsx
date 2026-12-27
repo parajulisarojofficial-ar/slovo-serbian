@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import type { CEFRLevel, ScriptMode, SyllabusIndex } from '../types/curriculum';
-import type { UserProgressState } from '../lib/storageService';
+import {
+  countUnitCompletedItems,
+  getUnitLockInfo,
+  type UserProgressState,
+} from '../lib/storageService';
 import { isUnitAvailable } from '../data/curriculumLoader';
 import { formatScriptCopy } from '../lib/serbian/scriptFormat';
 
@@ -8,6 +12,7 @@ interface UnitMapProps {
   syllabus: SyllabusIndex;
   progress: UserProgressState;
   scriptMode: ScriptMode;
+  enforceSequentialLock?: boolean;
   onSelectUnit: (unitId: string) => void;
 }
 
@@ -25,6 +30,7 @@ export function UnitMap({
   syllabus,
   progress,
   scriptMode,
+  enforceSequentialLock = false,
   onSelectUnit,
 }: UnitMapProps) {
   const [selectedLevel, setSelectedLevel] = useState<CEFRLevel | 'ALL'>('ALL');
@@ -198,9 +204,23 @@ export function UnitMap({
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {levelUnits.map((unit) => {
-                      const playable =
+                      const available =
                         unit.status === 'active' && isUnitAvailable(unit.unit_id);
+                      const lockInfo = available
+                        ? getUnitLockInfo(
+                            syllabus,
+                            progress,
+                            unit.unit_id,
+                            enforceSequentialLock
+                          )
+                        : { unlocked: false, requiredUnit: null, nextUnit: null };
+                      const isLocked = available && !lockInfo.unlocked;
+                      const playable = available && lockInfo.unlocked;
                       const completion = progress.completedUnits[unit.unit_id];
+                      const unitCap = unit.item_count ?? 18;
+                      const unitDone = available
+                        ? countUnitCompletedItems(unit.unit_id, unitCap, progress)
+                        : 0;
 
                       return (
                         <button
@@ -226,22 +246,34 @@ export function UnitMap({
                                   <span className="text-xs font-semibold text-[#34D399]">
                                     Completed · {completion.bestAccuracy}%
                                   </span>
+                                ) : unitDone > 0 ? (
+                                  <span className="text-xs font-semibold text-[#F59E0B] tabular-nums">
+                                    In progress · {unitDone}/{unitCap}
+                                  </span>
                                 ) : (
                                   <span className="text-xs text-[#B3B3B3]">
                                     {unit.unit_id === 'A0-U01'
-                                      ? `${unit.item_count ?? 30} letters`
+                                      ? `${unitCap} letters · 12-Q quiz`
                                       : unit.level === 'A0'
-                                        ? `${unit.item_count ?? 18} words`
-                                        : `${unit.item_count ?? 18} phrases`}
+                                        ? `${unitCap} words · 11-Q quiz`
+                                        : `${unitCap} phrases`}
                                   </span>
                                 )
+                              ) : isLocked ? (
+                                <span className="text-xs font-semibold text-[#A3A3A3]">
+                                  🔒 Pass {lockInfo.requiredUnit?.unit_id ?? 'prev'}
+                                </span>
                               ) : (
                                 <span className="text-xs text-[#A3A3A3]">
                                   Planned
                                 </span>
                               )}
                             </div>
-                            <h4 className="mt-2 font-display text-[15px] font-bold text-[#FFFFFF]">
+                            <h4
+                              className={`mt-2 font-display text-[15px] font-bold ${
+                                isLocked ? 'text-[#A3A3A3]' : 'text-[#FFFFFF]'
+                              }`}
+                            >
                               {formatScriptCopy(unit.title, scriptMode)}
                             </h4>
                             <p className="mt-1 text-xs leading-relaxed text-[#B3B3B3]">
@@ -253,14 +285,20 @@ export function UnitMap({
                             <div className="mt-4 flex items-center justify-between border-t border-[#262626] pt-3 text-xs">
                               <span className="inline-flex items-center gap-1 font-semibold text-[#FFFFFF] group-hover:text-[#F59E0B]">
                                 <span>
-                                  {completion ? 'Practice again' : 'Open unit'}
+                                  {completion
+                                    ? 'Practice again'
+                                    : unitDone > 0
+                                      ? 'Resume unit'
+                                      : 'Open unit'}
                                 </span>
                                 <span className="transition-transform group-hover:translate-x-0.5">
                                   →
                                 </span>
                               </span>
                               <span className="text-xs text-[#B3B3B3]">
-                                Listen · Speak · Quiz
+                                {unit.level === 'A0'
+                                  ? 'Listen · Speak · Quiz'
+                                  : 'Listen · Speak · Drill'}
                               </span>
                             </div>
                           )}

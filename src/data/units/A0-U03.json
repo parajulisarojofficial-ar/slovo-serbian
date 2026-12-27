@@ -12,10 +12,23 @@
       "id": "A0-U03-01",
       "audio_key": "a0_u03_01_brat",
       "voice": "male",
-      "text": { "cyrillic": "брат", "latin": "brat", "english": "brother", "ipa_hint": "/brât/" },
-      "speak_target": { "cyrillic": "брат", "latin": "brat", "english": "brother" },
+      "text": {
+        "cyrillic": "брат",
+        "latin": "brat",
+        "english": "brother",
+        "ipa_hint": "/brât/"
+      },
+      "speak_target": {
+        "cyrillic": "брат",
+        "latin": "brat",
+        "english": "brother"
+      },
       "note": "Unique Cyrillic Б = B (top bar distinguishes it from В = V).",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_рат",
         "prompt_latin": "_rat",
@@ -30,10 +43,23 @@
       "id": "A0-U03-02",
       "audio_key": "a0_u03_02_grad",
       "voice": "female",
-      "text": { "cyrillic": "град", "latin": "grad", "english": "city / town", "ipa_hint": "/ɡrâːd/" },
-      "speak_target": { "cyrillic": "град", "latin": "grad", "english": "city / town" },
+      "text": {
+        "cyrillic": "град",
+        "latin": "grad",
+        "english": "city / town",
+        "ipa_hint": "/ɡrâːd/"
+      },
+      "speak_target": {
+        "cyrillic": "град",
+        "latin": "grad",
+        "english": "city / town"
+      },
       "note": "Unique Cyrillic Г = hard G (as in 'go') and Д = D.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_рад",
         "prompt_latin": "_rad",
@@ -48,10 +74,23 @@
       "id": "A0-U03-03",
       "audio_key": "a0_u03_03_dan",
       "voice": "male",
-      "text": { "cyrillic": "дан", "latin": "dan", "english": "day", "ipa_hint": "/dâːn/" },
-      "speak_target": { "cyrillic": "дан", "latin": "dan", "english": "day" },
+      "text": {
+        "cyrillic": "дан",
+        "latin": "dan",
+        "english": "day",
+        "ipa_hint": "/dâːn/"
+      },
+      "speak_target": {
+        "cyrillic": "дан",
+        "latin": "dan",
+        "english": "day"
+      },
       "note": "Unique Cyrillic Д = D (looks like a little house with legs).",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_ан",
         "prompt_latin": "_an",
@@ -66,10 +105,23 @@
       "id": "A0-U03-04",
       "audio_key": "a0_u03_04_zima",
       "voice": "female",
-      "text": { "cyrillic": "зима", "latin": "zima", "english": "winter", "ipa_hint": "/zǐːma/" },
-      "speak_target": { "cyrillic": "зима", "latin": "zima", "english": "winter" },
+      "text": {
+        "cyrillic": "зима",
+        "latin": "zima",
+        "english": "winter",
+        "ipa_hint": "/zǐːma/"
+      },
+      "speak_target": {
+        "cyrillic": "зима",
+        "latin": "zima",
+        "english": "winter"
+      },
       "note": "Unique Cyrillic З = Z (looks like the number 3). Pure vowel И = I.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_има",
         "prompt_latin": "_ima",
@@ -84,10 +136,23 @@
       "id": "A0-U03-05",
       "audio_key": "a0_u03_05_list",
       "voice": "male",
-      "text": { "cyrillic": "лист", "latin": "list", "english": "leaf / sheet", "ipa_hint": "/lîːst/" },
-      "speak_target": { "cyrillic": "лист", "latin": "list", "english": "leaf / sheet" },
+      "text": {
+        "cyrillic": "лист",
+        "latin": "list",
+        "english": "leaf / sheet",
+        "ipa_hint": "/lîːst/"
+      },
+      "speak_target": {
+        "cyrillic": "лист",
+        "latin": "list",
+        "english": "leaf / sheet"
+      },
       "note": "Unique Cyrillic Л = L (arch/tent shape) + И = I.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_ист",
         "prompt_latin": "_ist",
@@ -102,10 +167,23 @@
       "id": "A0-U03-06",
       "audio_key": "a0_u03_06_put",
       "voice": "female",
-      "text": { "cyrillic": "пут", "latin": "put", "english": "road / way", "ipa_hint": "/pûːt/" },
-      "speak_target": { "cyrillic": "пут", "latin": "put", "english": "road / way" },
+      "text": {
+        "cyrillic": "пут",
+        "latin": "put",
+        "english": "road / way",
+        "ipa_hint": "/pûːt/"
+      },
+      "speak_target": {
+        "cyrillic": "пут",
+        "latin": "put",
+        "english": "road / way"
+      },
       "note": "Unique Cyrillic П = P (gate/pi shape). Don't confuse with Р (R)!",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_ут",
         "prompt_latin": "_ut",
@@ -120,10 +198,23 @@
       "id": "A0-U03-07",
       "audio_key": "a0_u03_07_film",
       "voice": "male",
-      "text": { "cyrillic": "филм", "latin": "film", "english": "movie / film", "ipa_hint": "/fîlm/" },
-      "speak_target": { "cyrillic": "филм", "latin": "film", "english": "movie / film" },
+      "text": {
+        "cyrillic": "филм",
+        "latin": "film",
+        "english": "movie / film",
+        "ipa_hint": "/fîlm/"
+      },
+      "speak_target": {
+        "cyrillic": "филм",
+        "latin": "film",
+        "english": "movie / film"
+      },
       "note": "Unique Cyrillic Ф = F (circle with vertical line).",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_илм",
         "prompt_latin": "_ilm",
@@ -138,10 +229,23 @@
       "id": "A0-U03-08",
       "audio_key": "a0_u03_08_cvet",
       "voice": "female",
-      "text": { "cyrillic": "цвет", "latin": "cvet", "english": "flower", "ipa_hint": "/tsvêːt/" },
-      "speak_target": { "cyrillic": "цвет", "latin": "cvet", "english": "flower" },
+      "text": {
+        "cyrillic": "цвет",
+        "latin": "cvet",
+        "english": "flower",
+        "ipa_hint": "/tsvêːt/"
+      },
+      "speak_target": {
+        "cyrillic": "цвет",
+        "latin": "cvet",
+        "english": "flower"
+      },
       "note": "Unique Cyrillic Ц = C ('ts' as in cats). Pronounced 'tsvet'.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_вет",
         "prompt_latin": "_vet",
@@ -156,10 +260,23 @@
       "id": "A0-U03-09",
       "audio_key": "a0_u03_09_suma",
       "voice": "male",
-      "text": { "cyrillic": "шума", "latin": "šuma", "english": "forest", "ipa_hint": "/ʃûma/" },
-      "speak_target": { "cyrillic": "шума", "latin": "šuma", "english": "forest" },
+      "text": {
+        "cyrillic": "шума",
+        "latin": "šuma",
+        "english": "forest",
+        "ipa_hint": "/ʃûma/"
+      },
+      "speak_target": {
+        "cyrillic": "шума",
+        "latin": "šuma",
+        "english": "forest"
+      },
       "note": "Unique Cyrillic Ш = Š ('sh' as in shoe). Three vertical prongs.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_ума",
         "prompt_latin": "_uma",
@@ -174,10 +291,23 @@
       "id": "A0-U03-10",
       "audio_key": "a0_u03_10_zena",
       "voice": "female",
-      "text": { "cyrillic": "жена", "latin": "žena", "english": "woman / wife", "ipa_hint": "/ʒěna/" },
-      "speak_target": { "cyrillic": "жена", "latin": "žena", "english": "woman / wife" },
+      "text": {
+        "cyrillic": "жена",
+        "latin": "žena",
+        "english": "woman / wife",
+        "ipa_hint": "/ʒěna/"
+      },
+      "speak_target": {
+        "cyrillic": "жена",
+        "latin": "žena",
+        "english": "woman / wife"
+      },
       "note": "Unique Cyrillic Ж = Ž ('zh' as in treasure/measure).",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_ена",
         "prompt_latin": "_ena",
@@ -192,10 +322,23 @@
       "id": "A0-U03-11",
       "audio_key": "a0_u03_11_ljubav",
       "voice": "male",
-      "text": { "cyrillic": "љубав", "latin": "ljubav", "english": "love", "ipa_hint": "/ʎǔːbaʋ/" },
-      "speak_target": { "cyrillic": "љубав", "latin": "ljubav", "english": "love" },
+      "text": {
+        "cyrillic": "љубав",
+        "latin": "ljubav",
+        "english": "love",
+        "ipa_hint": "/ʎǔːbaʋ/"
+      },
+      "speak_target": {
+        "cyrillic": "љубав",
+        "latin": "ljubav",
+        "english": "love"
+      },
       "note": "Digraph Љ = Lj (soft L like 'lli' in million). 1 Cyrillic letter, 2 Latin letters.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_убав",
         "prompt_latin": "_ubav",
@@ -210,10 +353,23 @@
       "id": "A0-U03-12",
       "audio_key": "a0_u03_12_njiva",
       "voice": "female",
-      "text": { "cyrillic": "њива", "latin": "njiva", "english": "field / farmland", "ipa_hint": "/ɲîʋa/" },
-      "speak_target": { "cyrillic": "њива", "latin": "njiva", "english": "field / farmland" },
+      "text": {
+        "cyrillic": "њива",
+        "latin": "njiva",
+        "english": "field / farmland",
+        "ipa_hint": "/ɲîʋa/"
+      },
+      "speak_target": {
+        "cyrillic": "њива",
+        "latin": "njiva",
+        "english": "field / farmland"
+      },
       "note": "Digraph Њ = Nj (like 'ny' in canyon or Spanish ñ).",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_ива",
         "prompt_latin": "_iva",
@@ -228,10 +384,23 @@
       "id": "A0-U03-13",
       "audio_key": "a0_u03_13_dzep",
       "voice": "male",
-      "text": { "cyrillic": "џеп", "latin": "džep", "english": "pocket", "ipa_hint": "/dʒêp/" },
-      "speak_target": { "cyrillic": "џеп", "latin": "džep", "english": "pocket" },
+      "text": {
+        "cyrillic": "џеп",
+        "latin": "džep",
+        "english": "pocket",
+        "ipa_hint": "/dʒêp/"
+      },
+      "speak_target": {
+        "cyrillic": "џеп",
+        "latin": "džep",
+        "english": "pocket"
+      },
       "note": "Digraph Џ = Dž (hard 'j' as in jacket/jam). Single Cyrillic letter.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_еп",
         "prompt_latin": "_ep",
@@ -246,10 +415,23 @@
       "id": "A0-U03-14",
       "audio_key": "a0_u03_14_ljudi",
       "voice": "female",
-      "text": { "cyrillic": "људи", "latin": "ljudi", "english": "people", "ipa_hint": "/ʎûːdi/" },
-      "speak_target": { "cyrillic": "људи", "latin": "ljudi", "english": "people" },
+      "text": {
+        "cyrillic": "људи",
+        "latin": "ljudi",
+        "english": "people",
+        "ipa_hint": "/ʎûːdi/"
+      },
+      "speak_target": {
+        "cyrillic": "људи",
+        "latin": "ljudi",
+        "english": "people"
+      },
       "note": "High-frequency noun reinforcing Љ/Lj + Д/D + И/I.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_уди",
         "prompt_latin": "_udi",
@@ -264,10 +446,23 @@
       "id": "A0-U03-15",
       "audio_key": "a0_u03_15_konj",
       "voice": "male",
-      "text": { "cyrillic": "коњ", "latin": "konj", "english": "horse", "ipa_hint": "/kôɲ/" },
-      "speak_target": { "cyrillic": "коњ", "latin": "konj", "english": "horse" },
+      "text": {
+        "cyrillic": "коњ",
+        "latin": "konj",
+        "english": "horse",
+        "ipa_hint": "/kôɲ/"
+      },
+      "speak_target": {
+        "cyrillic": "коњ",
+        "latin": "konj",
+        "english": "horse"
+      },
       "note": "Word-final Њ/Nj — release the tongue softly from the palate.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "ко_",
         "prompt_latin": "ko_",
@@ -282,10 +477,23 @@
       "id": "A0-U03-16",
       "audio_key": "a0_u03_16_bol",
       "voice": "female",
-      "text": { "cyrillic": "бол", "latin": "bol", "english": "pain", "ipa_hint": "/bôːl/" },
-      "speak_target": { "cyrillic": "бол", "latin": "bol", "english": "pain" },
+      "text": {
+        "cyrillic": "бол",
+        "latin": "bol",
+        "english": "pain",
+        "ipa_hint": "/bôːl/"
+      },
+      "speak_target": {
+        "cyrillic": "бол",
+        "latin": "bol",
+        "english": "pain"
+      },
       "note": "Short anchor combining Б (B) and Л (L).",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "бо_",
         "prompt_latin": "bo_",
@@ -300,10 +508,23 @@
       "id": "A0-U03-17",
       "audio_key": "a0_u03_17_glas",
       "voice": "male",
-      "text": { "cyrillic": "глас", "latin": "glas", "english": "voice / vote", "ipa_hint": "/ɡlâːs/" },
-      "speak_target": { "cyrillic": "глас", "latin": "glas", "english": "voice / vote" },
+      "text": {
+        "cyrillic": "глас",
+        "latin": "glas",
+        "english": "voice / vote",
+        "ipa_hint": "/ɡlâːs/"
+      },
+      "speak_target": {
+        "cyrillic": "глас",
+        "latin": "glas",
+        "english": "voice / vote"
+      },
       "note": "Unique Cyrillic Г + Л + shared А + false friend С (S).",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_лас",
         "prompt_latin": "_las",
@@ -318,10 +539,23 @@
       "id": "A0-U03-18",
       "audio_key": "a0_u03_18_dom",
       "voice": "female",
-      "text": { "cyrillic": "дом", "latin": "dom", "english": "home", "ipa_hint": "/dôːm/" },
-      "speak_target": { "cyrillic": "дом", "latin": "dom", "english": "home" },
+      "text": {
+        "cyrillic": "дом",
+        "latin": "dom",
+        "english": "home",
+        "ipa_hint": "/dôːm/"
+      },
+      "speak_target": {
+        "cyrillic": "дом",
+        "latin": "dom",
+        "english": "home"
+      },
       "note": "Unique Cyrillic Д + shared О and М.",
-      "drills": ["study", "speak", "fill_blank"],
+      "drills": [
+        "study",
+        "speak",
+        "fill_blank"
+      ],
       "fill_blank": {
         "prompt_cyrillic": "_ом",
         "prompt_latin": "_om",
@@ -332,5 +566,324 @@
         "hint": "Type Cyrillic Д (D)"
       }
     }
-  ]
+  ],
+  "unit_quiz": {
+    "title": "A0-U03 Mastery Quiz: Unique Cyrillic & Digraphs",
+    "pass_threshold_percent": 80,
+    "questions": [
+      {
+        "id": "A0-U03-Q01",
+        "kind": "serbian_to_meaning",
+        "prompt": "Read unique Cyrillic Б (B) cleanly. What does 'брат' mean?",
+        "stimulus_cyrillic": "брат",
+        "stimulus_latin": "брат",
+        "audio_key": "a0_u03_01_brat",
+        "audio_fallback_cyrillic": "брат",
+        "options": [
+          {
+            "cyrillic": "brother",
+            "latin": "brother",
+            "english": "brother"
+          },
+          {
+            "cyrillic": "city",
+            "latin": "city",
+            "english": "city"
+          },
+          {
+            "cyrillic": "home",
+            "latin": "home",
+            "english": "home"
+          },
+          {
+            "cyrillic": "pain",
+            "latin": "pain",
+            "english": "pain"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Брат/Brat means brother — top-bar Б always makes the B sound."
+      },
+      {
+        "id": "A0-U03-Q02",
+        "kind": "audio_to_serbian",
+        "prompt": "Listen to the audio and select the word for 'city / town'.",
+        "audio_key": "a0_u03_02_grad",
+        "audio_fallback_cyrillic": "град",
+        "options": [
+          {
+            "cyrillic": "глас",
+            "latin": "glas"
+          },
+          {
+            "cyrillic": "град",
+            "latin": "grad"
+          },
+          {
+            "cyrillic": "дан",
+            "latin": "dan"
+          },
+          {
+            "cyrillic": "дом",
+            "latin": "dom"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Град/Grad means city or town (Г = hard G, Д = D)."
+      },
+      {
+        "id": "A0-U03-Q03",
+        "kind": "letter_sound",
+        "prompt": "Which Cyrillic letter makes the P sound (like in пут/put = road)?",
+        "audio_key": "a0_u03_06_put",
+        "audio_fallback_cyrillic": "пут",
+        "options": [
+          {
+            "cyrillic": "Р",
+            "latin": "Р",
+            "english": "Р"
+          },
+          {
+            "cyrillic": "Г",
+            "latin": "Г",
+            "english": "Г"
+          },
+          {
+            "cyrillic": "П",
+            "latin": "П",
+            "english": "П"
+          },
+          {
+            "cyrillic": "Л",
+            "latin": "Л",
+            "english": "Л"
+          }
+        ],
+        "correct_index": 2,
+        "explanation": "Gate-shaped Cyrillic П makes the P sound (пут/put = road), whereas Р is R."
+      },
+      {
+        "id": "A0-U03-Q04",
+        "kind": "meaning_to_serbian",
+        "prompt": "Which Serbian word means 'flower' (starting with Ц/C = 'ts')?",
+        "options": [
+          {
+            "cyrillic": "лист",
+            "latin": "list"
+          },
+          {
+            "cyrillic": "шума",
+            "latin": "šuma"
+          },
+          {
+            "cyrillic": "зима",
+            "latin": "zima"
+          },
+          {
+            "cyrillic": "цвет",
+            "latin": "cvet"
+          }
+        ],
+        "correct_index": 3,
+        "explanation": "Цвет/Cvet means flower — Ц/C is always pronounced 'ts' as in cats."
+      },
+      {
+        "id": "A0-U03-Q05",
+        "kind": "audio_to_serbian",
+        "prompt": "Listen and pick the word starting with Ж/Ž ('zh' as in treasure).",
+        "audio_key": "a0_u03_10_zena",
+        "audio_fallback_cyrillic": "жена",
+        "options": [
+          {
+            "cyrillic": "жена",
+            "latin": "žena"
+          },
+          {
+            "cyrillic": "зима",
+            "latin": "zima"
+          },
+          {
+            "cyrillic": "шума",
+            "latin": "šuma"
+          },
+          {
+            "cyrillic": "њива",
+            "latin": "njiva"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Жена/Žena means woman / wife and begins with voiced Ж/Ž."
+      },
+      {
+        "id": "A0-U03-Q06",
+        "kind": "serbian_to_meaning",
+        "prompt": "What does the digraph word 'људи' mean?",
+        "stimulus_cyrillic": "људи",
+        "stimulus_latin": "ljudi",
+        "audio_key": "a0_u03_14_ljudi",
+        "audio_fallback_cyrillic": "људи",
+        "options": [
+          {
+            "cyrillic": "love",
+            "latin": "love",
+            "english": "love"
+          },
+          {
+            "cyrillic": "people",
+            "latin": "people",
+            "english": "people"
+          },
+          {
+            "cyrillic": "field",
+            "latin": "field",
+            "english": "field"
+          },
+          {
+            "cyrillic": "leaf",
+            "latin": "leaf",
+            "english": "leaf"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Људи/Ljudi means people (starting with soft palatal Љ/Lj)."
+      },
+      {
+        "id": "A0-U03-Q07",
+        "kind": "meaning_to_serbian",
+        "prompt": "Choose the Serbian word for 'field / farmland' (starting with Њ/Nj).",
+        "options": [
+          {
+            "cyrillic": "коњ",
+            "latin": "konj"
+          },
+          {
+            "cyrillic": "љубав",
+            "latin": "ljubav"
+          },
+          {
+            "cyrillic": "њива",
+            "latin": "njiva"
+          },
+          {
+            "cyrillic": "џеп",
+            "latin": "džep"
+          }
+        ],
+        "correct_index": 2,
+        "explanation": "Њива/Njiva means field / farmland and starts with digraph Њ/Nj."
+      },
+      {
+        "id": "A0-U03-Q08",
+        "kind": "audio_to_serbian",
+        "prompt": "Listen carefully and select the word for 'winter'.",
+        "audio_key": "a0_u03_04_zima",
+        "audio_fallback_cyrillic": "зима",
+        "options": [
+          {
+            "cyrillic": "жена",
+            "latin": "žena"
+          },
+          {
+            "cyrillic": "филм",
+            "latin": "film"
+          },
+          {
+            "cyrillic": "лист",
+            "latin": "list"
+          },
+          {
+            "cyrillic": "зима",
+            "latin": "zima"
+          }
+        ],
+        "correct_index": 3,
+        "explanation": "Зима/Zima means winter (Cyrillic З looks like 3 and sounds like Z)."
+      },
+      {
+        "id": "A0-U03-Q09",
+        "kind": "serbian_to_meaning",
+        "prompt": "What does 'глас' mean in English?",
+        "stimulus_cyrillic": "глас",
+        "stimulus_latin": "glas",
+        "audio_key": "a0_u03_17_glas",
+        "audio_fallback_cyrillic": "глас",
+        "options": [
+          {
+            "cyrillic": "voice / vote",
+            "latin": "voice / vote",
+            "english": "voice / vote"
+          },
+          {
+            "cyrillic": "city / town",
+            "latin": "city / town",
+            "english": "city / town"
+          },
+          {
+            "cyrillic": "pain",
+            "latin": "pain",
+            "english": "pain"
+          },
+          {
+            "cyrillic": "movie / film",
+            "latin": "movie / film",
+            "english": "movie / film"
+          }
+        ],
+        "correct_index": 0,
+        "explanation": "Глас/Glas means voice or vote."
+      },
+      {
+        "id": "A0-U03-Q10",
+        "kind": "meaning_to_serbian",
+        "prompt": "Which word means 'pocket' (using single Cyrillic letter Џ = Dž)?",
+        "options": [
+          {
+            "cyrillic": "бол",
+            "latin": "bol"
+          },
+          {
+            "cyrillic": "џеп",
+            "latin": "džep"
+          },
+          {
+            "cyrillic": "дом",
+            "latin": "dom"
+          },
+          {
+            "cyrillic": "пут",
+            "latin": "put"
+          }
+        ],
+        "correct_index": 1,
+        "explanation": "Џеп/Džep means pocket — one Cyrillic letter Џ maps to two Latin letters Dž."
+      },
+      {
+        "id": "A0-U03-Q11",
+        "kind": "audio_to_serbian",
+        "prompt": "Listen to the audio and select the word for 'leaf / sheet'.",
+        "audio_key": "a0_u03_05_list",
+        "audio_fallback_cyrillic": "лист",
+        "options": [
+          {
+            "cyrillic": "бол",
+            "latin": "bol"
+          },
+          {
+            "cyrillic": "филм",
+            "latin": "film"
+          },
+          {
+            "cyrillic": "лист",
+            "latin": "list"
+          },
+          {
+            "cyrillic": "дан",
+            "latin": "dan"
+          }
+        ],
+        "correct_index": 2,
+        "explanation": "Лист/List means leaf or sheet (unique Cyrillic Л = L + И = I)."
+      }
+    ]
+  }
 }
